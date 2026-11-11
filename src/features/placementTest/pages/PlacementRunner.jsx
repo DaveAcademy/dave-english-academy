@@ -16,7 +16,8 @@ import {
   submitPlacementAttempt,
 } from '../lib/placementApi';
 import {
-  CEFR_LEVELS,
+  ASSESSMENT_LEVELS,
+  TOTAL_LEVELS,
   QUESTIONS_PER_LEVEL,
   TOTAL_QUESTIONS,
   MAX_SCORE,
@@ -482,9 +483,9 @@ function LevelProgress({ phase, question, progress }) {
         </p>
       </div>
       <ol className="mt-2 flex items-center gap-1.5" aria-label={t('progressLabel')}>
-        {CEFR_LEVELS.map((label, i) => {
+        {ASSESSMENT_LEVELS.map((label, i) => {
           const lvl = i + 1;
-          const done = lvl < currentLevel || (lvl === 6 && asked >= total);
+          const done = lvl < currentLevel || (lvl === TOTAL_LEVELS && asked >= total);
           const active = lvl === currentLevel && phase !== 'complete';
           return (
             <li key={label} className="flex-1" aria-current={active ? 'step' : undefined}>

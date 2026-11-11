@@ -9,7 +9,9 @@ import { ArrowRight, ClipboardList, Info, Play } from 'lucide-react';
 import ErrorBanner from '../../../components/ErrorBanner';
 import { SkeletonList } from '../../../components/Skeleton';
 import { useUzbekInstructions } from '../lib/useUzbekInstructions';
+import { formatDateOnly } from '../../../utils/date';
 import {
+  getPlacementMonthlyAttempts,
   listMyPlacementAttempts,
   startPlacementAttempt,
 } from '../lib/placementApi';
@@ -19,13 +21,16 @@ import {
   cefrLabel,
   confidenceKey,
   reviewStatusKey,
+  tashkentDateISO,
 } from '../lib/placementModel';
 
 export default function PlacementTest() {
   useUzbekInstructions();
-  const { t } = useTranslation(['placement', 'common']);
+  const { t, i18n } = useTranslation(['placement', 'common']);
+  const dateLocale = i18n.language === 'uz' ? 'uz' : 'en-US';
   const navigate = useNavigate();
   const [attempts, setAttempts] = useState(null);
+  const [usage, setUsage] = useState(null);
   const [error, setError] = useState(null);
   const [starting, setStarting] = useState(false);
   const [limitReached, setLimitReached] = useState(false);
@@ -37,6 +42,11 @@ export default function PlacementTest() {
     } catch {
       setError(t('placement:loadFailed'));
       setAttempts([]);
+    }
+    try {
+      setUsage(await getPlacementMonthlyAttempts());
+    } catch {
+      setUsage(null);
     }
   }, [t]);
 
@@ -83,7 +93,7 @@ export default function PlacementTest() {
         </div>
 
         <ul className="mt-3 space-y-1.5 text-sm text-ink/70">
-          {['duration', 'sections', 'adaptive', 'rules', 'writing', 'speaking'].map((key) => (
+          {['duration', 'sections', 'adaptive', 'rules'].map((key) => (
             <li key={key} className="flex gap-2">
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand-400" aria-hidden="true" />
               <span>{t(`placement:rules.${key}`)}</span>
@@ -93,10 +103,20 @@ export default function PlacementTest() {
 
         {limitReached && (
           <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">
-            {t('placement:limitReached')}
+            {t('placement:limitReached', { limit: usage?.limit ?? 10 })}
           </p>
         )}
         {error && <ErrorBanner>{error}</ErrorBanner>}
+
+        {!limitReached && usage && (
+          <p className="mt-3 text-xs font-semibold text-ink/55">
+            {t('placement:monthlyUsage', {
+              used: usage.used,
+              limit: usage.limit,
+              remaining: Math.max(0, usage.remaining ?? 0),
+            })}
+          </p>
+        )}
 
         <div className="mt-4">
           {activeAttempt ? (
@@ -148,7 +168,7 @@ export default function PlacementTest() {
                 </span>
                 <span className="text-sm font-medium text-ink">
                   {a.status === 'in_progress'
-                    ? 'â€”'
+                    ? '—'
                     : `CEFR ${cefrLabel(a.estimated_level)}`}
                 </span>
                 {a.final_level != null && (
@@ -163,7 +183,7 @@ export default function PlacementTest() {
                   <span className="text-xs text-ink/50">{t(reviewStatusKey(a.review_status), { ns: 'placement' })}</span>
                 )}
                 <span className="ml-auto text-xs text-ink/40">
-                  {new Date(a.started_at).toLocaleDateString()}
+                  {formatDateOnly(tashkentDateISO(a.started_at), dateLocale)}
                 </span>
                 {a.status === 'in_progress' && (
                   <button

@@ -156,11 +156,11 @@ export default function PlacementReview() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-ink">
-                      {a.students?.real_name || 'â€”'}
+                      {a.students?.real_name || '—'}
                       {a.students?.english_name ? ` (${a.students.english_name})` : ''}
                     </p>
                     <p className="text-xs text-ink/40">
-                      {t('placement:groupCol')}: {a.students?.level || 'â€”'}
+                      {t('placement:groupCol')}: {a.students?.level || '—'}
                       {a.submitted_at
                         ? ` · ${new Date(a.submitted_at).toLocaleDateString()}`
                         : ''}
@@ -168,7 +168,7 @@ export default function PlacementReview() {
                   </div>
                   <div className="text-right text-xs">
                     <p className="font-semibold text-ink">
-                      {a.estimated_level ? `CEFR ${cefrLabel(a.estimated_level)}` : 'â€”'}
+                      {a.estimated_level ? `CEFR ${cefrLabel(a.estimated_level)}` : '—'}
                     </p>
                     {a.final_level != null && (
                       <p className="text-ink/50">{t('placement:finalLevel', { level: cefrLabel(a.final_level) })}</p>
@@ -302,14 +302,14 @@ function ReviewDetail({ attemptId, onBack }) {
       <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="font-display text-lg font-semibold text-ink">
-            {payload.student?.real_name || 'â€”'}
+            {payload.student?.real_name || '—'}
             {payload.student?.english_name ? ` (${payload.student.english_name})` : ''}
           </h1>
           <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${attemptStatusTone(a?.status)}`}>
             {t(attemptStatusKey(a?.status), { ns: 'placement' })}
           </span>
           <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">
-            {t('placement:groupCol')}: {payload.student?.level || 'â€”'}
+            {t('placement:groupCol')}: {payload.student?.level || '—'}
           </span>
         </div>
         <div className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
@@ -319,11 +319,11 @@ function ReviewDetail({ attemptId, onBack }) {
           </p>
           <p className="text-ink/70">
             {t('confidenceLabel', { ns: 'placement' })}:{' '}
-            <span className="font-semibold">{a?.confidence ? t(confidenceKey(a.confidence), { ns: 'placement' }) : 'â€”'}</span>
+            <span className="font-semibold">{a?.confidence ? t(confidenceKey(a.confidence), { ns: 'placement' }) : '—'}</span>
           </p>
           <p className="text-ink/70">
             {t('placement:recommendedGroup')}:{' '}
-            <span className="font-semibold">{result.recommended_academy_level || 'â€”'}</span>
+            <span className="font-semibold">{result.recommended_academy_level || '—'}</span>
           </p>
         </div>
         {a?.review_status === 'insufficient_evidence' && (
@@ -432,7 +432,7 @@ function ReviewDetail({ attemptId, onBack }) {
                     {t('placement:studentAnswer')}:{' '}
                     {typeof ans.answer === 'object'
                       ? ans.answer.text ??
-                        (q.prompt.options ? q.prompt.options[ans.answer.option_index] ?? 'â€”' : 'â€”')
+                        (q.prompt.options ? q.prompt.options[ans.answer.option_index] ?? '—' : '—')
                       : String(ans.answer)}
                   </p>
                 )}
@@ -475,7 +475,7 @@ function ReviewDetail({ attemptId, onBack }) {
               onChange={(e) => setFinalLevel(e.target.value)}
               className="mt-1 w-full rounded-xl border border-ink/10 px-3 py-2 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-200"
             >
-              <option value="">â€”</option>
+              <option value="">—</option>
               {CEFR_LEVELS.map((l, i) => (
                 <option key={l} value={String(i + 1)}>
                   {l}
@@ -577,7 +577,7 @@ function RubricBlock({
               onChange={(e) => setDim(dim, e.target.value)}
               className="w-20 rounded-lg border border-ink/10 px-2 py-1 text-xs focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-200"
             >
-              <option value="">â€”</option>
+              <option value="">—</option>
               {[0, 1, 2, 3].map((n) => (
                 <option key={n} value={n}>{n}</option>
               ))}

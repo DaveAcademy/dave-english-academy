@@ -59,6 +59,14 @@ export async function listMyPlacementAttempts() {
   return data || [];
 }
 
+// Server-authoritative monthly usage: { used, limit, remaining } for the
+// current Asia/Tashkent calendar month (the same window the cap enforces).
+export async function getPlacementMonthlyAttempts() {
+  const { data, error } = await supabase.rpc('placement_monthly_attempts');
+  if (error) throw error;
+  return data;
+}
+
 // Teacher/admin: confirm or adjust the recommended level with a recorded
 // reason. Rubric scores are validated server-side.
 export async function submitPlacementReview(payload) {

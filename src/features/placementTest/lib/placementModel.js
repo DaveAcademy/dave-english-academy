@@ -8,6 +8,11 @@
 // CEFR ladder: index 0 = level 1 (A1) ... index 5 = level 6 (C2).
 export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
+// The assessment delivers questions at A1-B2 only (placement_skill_distribution
+// covers levels 1-4; the A1-B2 restructure removed C1/C2 delivery).
+export const TOTAL_LEVELS = 4;
+export const ASSESSMENT_LEVELS = CEFR_LEVELS.slice(0, TOTAL_LEVELS);
+
 export function cefrLabel(level) {
   if (!level || level < 1 || level > 6) return '—';
   return CEFR_LEVELS[level - 1];
@@ -16,11 +21,21 @@ export function cefrLabel(level) {
 // Fixed-60 structure (mirrors placement_questions_per_level /
 // placement_points_per_question / placement_total_questions /
 // placement_max_score / placement_mastery_threshold).
-export const QUESTIONS_PER_LEVEL = 10;
+// 4 active levels (A1-B2) x 15 questions x 10 points = 60 questions / 600
+// points; the server stamps new attempts and results with format 'gv-60'.
+export const QUESTIONS_PER_LEVEL = 15;
 export const POINTS_PER_QUESTION = 10;
 export const TOTAL_QUESTIONS = 60;
 export const MAX_SCORE = 600;
 export const MASTERY_THRESHOLD = 60;
+
+// A started_at timestamptz -> the YYYY-MM-DD it belongs to on the academy
+// calendar (Asia/Tashkent). formatDateOnly consumes date-only strings; a raw
+// timestamptz would parse to NaN day components.
+export function tashkentDateISO(timestamp) {
+  if (!timestamp) return '';
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tashkent' }).format(new Date(timestamp));
+}
 
 // CEFR -> academy group level (A / A1 / B / C), mirroring
 // placement_recommended_academy_level(). A recommendation only - group
@@ -89,10 +104,12 @@ export function attemptStatusTone(status) {
   }
 }
 
-// A result is "new format" when the attempt was created under the fixed-60
-// structure (format marker persisted server-side). Legacy adaptive attempts —
-// including legacy attempts finalized after the redesign — render with their
-// own scale and never as scores out of 600.
+// A result is "new format" when the attempt was created under the fixed
+// grammar/vocabulary structure (format marker persisted server-side).
+// 'gv-60' marks current attempts (8 grammar + 7 vocabulary per level,
+// A1-B2); 'fixed-60' marks the earlier fixed-structure era. Legacy adaptive
+// attempts — including legacy attempts finalized after the redesign — render
+// with their own scale and never as scores out of 600.
 export function isFixed60Result(result) {
-  return !!result && result.format === 'fixed-60';
+  return !!result && (result.format === 'gv-60' || result.format === 'fixed-60');
 }

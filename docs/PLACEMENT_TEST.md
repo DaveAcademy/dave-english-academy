@@ -39,7 +39,11 @@ students whose group level they teach; administrators see everything.
 Duplicate-submission protection: advisory locks
 (`placement_start:<student>`, `placement_submit:<attempt>`), a partial
 unique index on active attempts, idempotent `submit_placement_attempt`
-(replays the stored result), and an attempts cap (5) re-checked under lock.
+(replays the stored result), and a monthly attempts cap
+(10 per Asia/Tashkent calendar month, `placement_max_attempts()` +
+`start_placement_attempt()` count window) re-checked under lock. In-progress
+attempts resume before the cap check; `placement_monthly_attempts()` exposes
+the server-authoritative used/limit/remaining to the student UI.
 
 ## Adaptive engine (`get_next_placement_question`)
 
