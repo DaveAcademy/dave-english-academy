@@ -27,6 +27,7 @@ import {
   Sparkles,
   Gamepad2,
   BookMarked,
+  BookOpenText,
   BarChart2,
   X,
 } from 'lucide-react';
@@ -57,6 +58,7 @@ const NAV_ITEMS = [
   // { to: '/vocabulary', label: 'vocabulary', shortLabel: 'vocabularyShort', Icon: Languages },
   { to: '/exams', label: 'exams', shortLabel: 'examsShort', Icon: FileCheck2, section: 'teaching' },
   { to: '/homework', label: 'homework', shortLabel: 'homeworkShort', Icon: BookOpen, section: 'teaching' },
+  { to: '/reading-analytics', label: 'readingAnalytics', shortLabel: 'readingAnalyticsShort', Icon: BookOpenText, section: 'teaching' },
   { to: '/certificates', label: 'certificates', shortLabel: 'certificatesShort', Icon: Award, section: 'results' },
   { to: '/rankings', label: 'rankings', shortLabel: 'rankingsShort', Icon: Trophy, section: 'results' },
   { to: '/recognition', label: 'recognition', shortLabel: 'recognitionShort', Icon: Medal, adminOnly: true, section: 'results' },
