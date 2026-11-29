@@ -26,7 +26,7 @@ import { formatStudentDisplayName } from '../../../lib/gameRecordFormat';
 import { levelToken } from '../../../lib/levels';
 import {
   QUALITY, STATE_META, playAudio, showSpeechFallback,
-  Pill, EmptyState, ErrorBanner, SkeletonRows,
+  Pill, EmptyState, ErrorBanner, SkeletonRows, SenseList,
 } from './shared';
 
 // ===================== CHALLENGE =====================
@@ -913,6 +913,7 @@ function SearchResultCard({ entry, t, added, saved, canAct, limitReached, busy, 
       </div>
       {entry.pronunciation && <p className="mt-0.5 text-sm text-ink/40">/{entry.pronunciation}/</p>}
       <p className="mt-2 break-words text-lg font-semibold text-brand-700">{entry.uzbek}</p>
+      <SenseList entry={entry} />
       {(entry.example || entry.example_uzbek) && (
         <div className="mt-3 border-t border-ink/5 pt-3">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink/40">{t('example')}</p>

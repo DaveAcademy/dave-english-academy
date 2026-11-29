@@ -17,7 +17,7 @@ import {
 } from '../api/dictionaryBridge';
 import {
   QUALITY, STATE_META, speak, showSpeechFallback,
-  Pill, EmptyState, ErrorBanner, SkeletonRows,
+  Pill, EmptyState, ErrorBanner, SkeletonRows, SenseList,
 } from '../components/shared';
 import {
   ChallengeTab, ProgressTab, LeaderboardTab, KnowledgeRankingTab, SearchTab, WordsTab,
@@ -188,6 +188,7 @@ function LearnWordCard({ word, t, showUzbek }) {
       </div>
       {word.pronunciation && <p className="mt-0.5 text-xs text-ink/40">/{word.pronunciation}/</p>}
       {showUzbek && <p className="mt-2 break-words text-base font-semibold text-brand-700">{word.uzbek}</p>}
+      {showUzbek && <SenseList entry={word} />}
       {showUzbek && word.example && (
         <p className="mt-2 break-words border-t border-ink/5 pt-2 text-xs text-ink/50">{word.example}</p>
       )}
@@ -462,7 +463,8 @@ function ScopedReviewContent({ scope, t, onRetry }) {
             <p className="text-xs uppercase tracking-wide text-ink/40">{t('translateToUzbek')}</p>
             <p className="mt-1 break-words font-display text-2xl font-bold text-ink">{current.english}</p>
             {current.pronunciation && <p className="text-xs text-ink/40">/{current.pronunciation}/</p>}
-            {showAnswer && <p className="mt-3 break-words text-lg font-semibold text-brand-700">{current.uzbek}</p>}
+        {showAnswer && <p className="mt-3 break-words text-lg font-semibold text-brand-700">{current.uzbek}</p>}
+        {showAnswer && <SenseList entry={current} />}
             {showAnswer && current.example && (
               <p className="mt-2 break-words border-t border-ink/5 pt-2 text-xs text-ink/50">{current.example}</p>
             )}

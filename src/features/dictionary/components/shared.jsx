@@ -3,6 +3,7 @@
 // staff trees can import them without cycles.
 
 import { BookOpen } from 'lucide-react';
+import { sensesOf, hasSenseData } from './senseLabel.js';
 
 export const QUALITY = { WRONG: 0, HARD: 1, CORRECT: 2, EASY: 3 };
 
@@ -187,6 +188,33 @@ export function SkeletonRows({ count = 3 }) {
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="h-24 animate-pulse rounded-xl bg-ink/[0.04]" />
       ))}
+    </div>
+  );
+}
+
+// ---------- O9: alternate-translation display ----------
+// Renders additional senses (alternate_translations with the "pos: text"
+// convention) and the usage note for a dictionary row. Renders NOTHING
+// when the row has no alternates and no usage note, so every existing
+// card keeps its exact current appearance.
+
+export function SenseList({ entry }) {
+  if (!hasSenseData(entry)) return null;
+  const senses = sensesOf(entry);
+  const note = entry.usage_note && String(entry.usage_note).trim();
+  return (
+    <div className="mt-2 space-y-1" aria-label="Additional meanings">
+      {senses.map((s, i) => (
+        <p key={`${i}-${s.text}`} className="break-words text-sm text-ink/60" lang="uz">
+          {s.pos && (
+            <span className="mr-1.5 inline-block rounded-full bg-ink/5 px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-ink/50">
+              {s.pos}
+            </span>
+          )}
+          {s.text}
+        </p>
+      ))}
+      {note && <p className="break-words text-xs leading-relaxed text-ink/45">{note}</p>}
     </div>
   );
 }

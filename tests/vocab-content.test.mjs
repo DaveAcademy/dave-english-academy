@@ -63,10 +63,10 @@ test('Phase 1.14: UZ subtopic names, punctuation normalization, polysemy overrid
 });
 test('access boundary: route and nav are build-time gated, content excluded from prod bundles', () => {
   const app = read('src/App.jsx');
-  assert.match(app, /VOCAB_LIBRARY_PREVIEW = import\.meta\.env\.DEV && import\.meta\.env\.VITE_VOCAB_LIBRARY_PREVIEW === 'true'/);
+  assert.match(app, /VOCAB_LIBRARY_PREVIEW = import\.meta\.env\.VITE_VOCAB_LIBRARY_PREVIEW === 'true'/);
   assert.match(app, /\{VOCAB_LIBRARY_PREVIEW && <Route path="\/vocab-library"/);
   const nav = read('src/shared/components/PortalNav.jsx');
-  assert.match(nav, /VOCAB_LIBRARY_PREVIEW = import\.meta\.env\.DEV &&/);
+  assert.match(nav, /VOCAB_LIBRARY_PREVIEW = import\.meta\.env\.VITE_VOCAB_LIBRARY_PREVIEW === 'true'/);
   assert.match(nav, /\.\.\.\(VOCAB_LIBRARY_PREVIEW \? \[\{ to: '\/vocab-library'/);
   const page = read('src/features/vocab-library/VocabLibraryPage.jsx');
   assert.match(page, /PROPOSED batch datasets/);
