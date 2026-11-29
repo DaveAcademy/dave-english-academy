@@ -37,6 +37,13 @@ const ManualClassScoreEntry = lazy(() => import('./pages/ManualClassScoreEntry')
 const Recognition = lazy(() => import('./features/rankings/pages/Recognition'));
 const Reports = lazy(() => import('./features/reports/pages/Reports'));
 const Settings = lazy(() => import('./features/settings/pages/Settings'));
+// Phase 1.13 gated preview: the topic-based Vocabulary Library is a
+// staging/dev-only feature until content approval (O8) and the C1 migration
+// land. The flag is a build-time constant set per environment — production
+// bundles exclude this chunk and route entirely (the variable is never set
+// in the production Vercel environment).
+const VOCAB_LIBRARY_PREVIEW = import.meta.env.VITE_VOCAB_LIBRARY_PREVIEW === 'true';
+const VocabLibraryPage = VOCAB_LIBRARY_PREVIEW ? lazy(() => import('./features/vocab-library/VocabLibraryPage')) : null;
 const Chat = lazy(() => import('./pages/Chat'));
 const FileManager = lazy(() => import('./pages/FileManager'));
 const AiAssistant = lazy(() => import('./pages/AiAssistant'));
@@ -214,6 +221,8 @@ function RoutedContent({ isStudent }) {
             {/* <Route path="/ai-assistant" element={<AiAssistant />} /> */}
             {/* <Route path="/chat" element={<Chat />} /> */}
             <Route path="/settings" element={<Settings />} />
+            {VOCAB_LIBRARY_PREVIEW && <Route path="/vocab-library" element={<VocabLibraryPage />} />}
+
           </Routes>
         ) : (
           <Routes>

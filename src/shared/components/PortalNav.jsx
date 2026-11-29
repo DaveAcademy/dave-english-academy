@@ -11,6 +11,11 @@ import { LayoutDashboard, TrendingUp, FileCheck2, BookOpen, BookOpenText, Librar
 import { useAuth } from '../../lib/AuthContext';
 import { useAcademy } from '../../lib/AcademyDataContext';
 
+// Phase 1.13 gated preview: the topic-based Vocabulary Library nav item
+// exists only in dev builds with the preview flag — production students
+// never see it (same build-time boundary as the App.jsx route).
+const VOCAB_LIBRARY_PREVIEW = import.meta.env.VITE_VOCAB_LIBRARY_PREVIEW === 'true';
+
 // label/shortLabel are nav-namespace translation keys, looked up at render
 // time (see Nav.jsx's header comment for why this can't happen up here).
 // Several keys are shared with Nav.jsx's staff items where the exact same
@@ -27,6 +32,7 @@ import { useAcademy } from '../../lib/AcademyDataContext';
 const PORTAL_NAV_ITEMS = [
   { to: '/', label: 'home', shortLabel: 'homeShort', Icon: LayoutDashboard, end: true },
   { to: '/progress', label: 'myProgress', shortLabel: 'myProgressShort', Icon: TrendingUp },
+  ...(VOCAB_LIBRARY_PREVIEW ? [{ to: '/vocab-library', label: 'vocabularyLibrary', shortLabel: 'vocabularyLibraryShort', Icon: BookOpen }] : []),
   { to: '/my-lessons', label: 'myLessonsFull', shortLabel: 'lessonsShort', Icon: Library, lessonsGroup: true },
   { to: '/my-homework', label: 'myHomeworkFull', shortLabel: 'homeworkShort', Icon: BookOpen, lessonsGroup: true },
   { to: '/my-exams', label: 'myExamsFull', shortLabel: 'examsShort', Icon: FileCheck2, lessonsGroup: true },
