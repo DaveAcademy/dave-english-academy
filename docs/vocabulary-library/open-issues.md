@@ -47,3 +47,5 @@ Supersedes the open-issues list embedded in `batch-1-review.md`. Original batch 
 - Remaining 32 of the 66 legacy conflicts (topics: shopping, emotions, education, media, city, travel…).
 - Audio pilot (Phase 3 Deliverable 7) — unchanged, still pending secrets + owner go.
 - `production-types.ts` regeneration after any DDL.
+
+**Phase 1.31 staging integration verified:** 745 entries confirmed via live read-only queries; 12 topics confirmed; RLS policies confirmed; O9 RPCs confirmed; Dictionary V1 untouched; entry-topic links 0 (C4 pending student enablement); full evidence in `phase-1.31-staging-integration-verification.md`.
