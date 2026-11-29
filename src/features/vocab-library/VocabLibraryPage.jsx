@@ -15,7 +15,7 @@
 //   practice is self-graded, progress is honest, nothing competitive.
 
 import { useState } from 'react';
-import { ChevronLeft, Volume2, Search, GraduationCap } from 'lucide-react';
+import { BookOpen, ChevronLeft, Volume2, Search, GraduationCap } from 'lucide-react';
 import { topics, findTopic, findSubtopic, entriesFor, findEntry, neighbours, allEntries, CONTENT_REVISION, CONTENT_STATUS } from './content';
 import { newRecord, grade, isDue, buildSessionQueue, summarize, appendRetry } from './progress';
 import { loadProgress, saveProgress } from './progressStore';
