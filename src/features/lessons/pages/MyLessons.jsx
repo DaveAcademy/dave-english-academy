@@ -1,17 +1,18 @@
 // MyLessons.jsx
 // Lesson Hub V2 - the student's lesson library.
 //
-// Same filter scope as before (a student sees shared lessons plus their own
-// level/group's), but built as a real learning surface instead of a plain
-// list: a Continue Learning banner pointing at the next unfinished lesson,
-// a progress bar with headline stats, search + level/month/status filters,
-// month grouping, and Duolingo-style status on every card (locked / not
-// started / in progress / completed). All unlock/status/stats logic comes
-// from lessonLogic.js so MyLessons, LessonHub and the portal home derive
-// the same answers from the same rules.
+// Open access (migration 20261130000000): a student sees and can open every
+// lesson - shared, own level/group, and every other level's - in any order,
+// with no lock states and no waiting for the class schedule. Built as a
+// real learning surface: a Continue Learning banner pointing at the next
+// unfinished lesson, a progress bar with headline stats, search +
+// level/month/status filters, month grouping, and status on every card
+// (not started / in progress / completed). All status logic comes from
+// lessonLogic.js so MyLessons, LessonHub and the portal home derive the
+// same answers from the same rules.
 //
 // PDF access is enforced server-side by can_read_lesson_pdf (migration
-// 0094) - this page's lock badges are a convenience, not the boundary.
+// 20261130000000), which grants the same open access.
 
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -24,7 +25,7 @@ import MonthGroup from '../components/MonthGroup';
 import LessonSectionTabs from '../components/LessonSectionTabs';
 import PdfViewer from '../../../components/PdfViewer';
 import {
-  LESSON_STATUS, teacherPaceFor, lessonCapFor, progressByLessonNumber,
+  LESSON_STATUS, progressByLessonNumber,
   lessonStatusFor, nextUnfinishedLesson, completionStreak, translatedLessonTitle,
 } from '../../../lib/lessonLogic';
 import { LEVELS } from '../../../lib/levels';
@@ -34,13 +35,11 @@ const STATUS_OPTIONS = [
   { value: LESSON_STATUS.COMPLETED, key: 'filterCompleted' },
   { value: LESSON_STATUS.IN_PROGRESS, key: 'filterInProgress' },
   { value: LESSON_STATUS.NOT_STARTED, key: 'filterNotStarted' },
-  { value: 'locked', key: 'filterLocked' },
-  { value: 'unlocked', key: 'filterUnlocked' },
 ];
 
 export default function MyLessons() {
   const { t } = useTranslation(['lessons', 'common', 'portal']);
-  const { students, lessons, curriculumProgress, lessonProgress, me } = useAcademy();
+  const { lessons, lessonProgress, me } = useAcademy();
 
   // --- Search + filters -------------------------------------------------
   const [query, setQuery] = useState('');
@@ -56,18 +55,11 @@ export default function MyLessons() {
     setStatusFilter('all');
   };
 
-  // A student sees shared lessons (no level/group) plus their own level or
-  // group's - the same scope PortalHome's upcoming widget uses.
-  const scopeFilter = useMemo(() => {
-    if (!me) return () => false;
-    return (l) => (!l.group_name && !l.level) || l.group_name === me.group_name || l.level === me.level;
-  }, [me]);
-
-  // Curriculum order - lesson_number first, legacy lessons after.
+  // Open access (20261130000000): a student sees every lesson - shared,
+  // own level/group, and every other level's. No scope restriction.
   const myLessons = useMemo(() => {
     if (!me) return [];
     return [...lessons]
-      .filter(scopeFilter)
       .sort((a, b) => {
         const an = a.curriculum_lessons?.lesson_number;
         const bn = b.curriculum_lessons?.lesson_number;
@@ -76,17 +68,15 @@ export default function MyLessons() {
         if (bn != null) return 1;
         return new Date(b.created_at) - new Date(a.created_at);
       });
-  }, [lessons, me, scopeFilter]);
+  }, [lessons, me]);
 
-  const pace = teacherPaceFor(curriculumProgress, me?.level);
-  const cap = lessonCapFor(curriculumProgress, me?.level);
   const progressByNum = useMemo(() => progressByLessonNumber(lessonProgress, myLessons), [lessonProgress, myLessons]);
 
   const statusByLesson = useMemo(() => {
     const map = new Map();
-    for (const l of myLessons) map.set(l.id, lessonStatusFor(l, pace, progressByNum, cap));
+    for (const l of myLessons) map.set(l.id, lessonStatusFor(l, undefined, progressByNum, undefined));
     return map;
-  }, [myLessons, pace, progressByNum, cap]);
+  }, [myLessons, progressByNum]);
 
   const stats = useMemo(() => {
     let completed = 0;
@@ -114,8 +104,8 @@ export default function MyLessons() {
   }, [myLessons, statusByLesson, lessonProgress]);
 
   const next = useMemo(
-    () => nextUnfinishedLesson(myLessons, pace, progressByNum, undefined, cap),
-    [myLessons, pace, progressByNum, cap]
+    () => nextUnfinishedLesson(myLessons, undefined, progressByNum, undefined, undefined),
+    [myLessons, progressByNum]
   );
 
   const monthOptions = useMemo(() => {
@@ -131,8 +121,7 @@ export default function MyLessons() {
       if (monthFilter !== 'all' && month !== Number(monthFilter)) return false;
       if (statusFilter !== 'all') {
         const s = statusByLesson.get(l.id);
-        if (statusFilter === 'unlocked') { if (s === 'locked') return false; }
-        else if (s !== statusFilter) return false;
+        if (s !== statusFilter) return false;
       }
       if (q) {
         const title = (l.topic || l.curriculum_lessons?.title || '').toLowerCase();

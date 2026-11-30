@@ -1,23 +1,19 @@
 // lessonLogic.js
 // Shared, pure helpers for Lesson Hub V2's progress model. Kept in one place
 // so MyLessons.jsx, LessonHub.jsx and the portal home all derive the same
-// unlock/status from the same rules - see migrations 0093/0094/0160 for the
+// unlock/status from the same rules - see migration 20261130000000 for the
 // SQL side.
 //
-// Unlock rule (mirrors can_read_lesson_pdf, migration 0160):
-//   * legacy lessons (no curriculum link) are always unlocked (level check
-//     is the only gate, enforced server-side),
-//   * curriculum lesson 1 is always unlocked,
-//   * a lesson is unlocked once the teacher's per-level pace/schedule has
-//     reached it (current_lesson_number) - this is the group's actual
-//     class schedule signal (see 0160's migration comment for why).
-// Completing a lesson no longer unlocks the next one by itself (fixed in
-// migration 0160 - it previously did, which let a student who finished
-// lesson N open lesson N+1 before the class actually got there). A
-// per-level hard ceiling (max_available_lesson, migration 0095) overrides
-// all of the above - a student can never open lessons past their level's
-// cap regardless of schedule pace. Locked is a UI state only - the
-// storage RLS policy (can_read_lesson_pdf) is the real boundary.
+// Open-access rule (migration 20261130000000 mirrors this file):
+//   * every lesson is open to every student - no level/group gate, no
+//     teacher-pace gate, no per-level cap, no completion-order gate,
+//   * students may study lessons in any order and revisit completed ones,
+//   * the storage RLS policy (can_read_lesson_pdf) is the real boundary
+//     and now grants the same open access server-side.
+// teacherPaceFor/lessonCapFor remain exported because the teacher's pace
+// and the per-level cap are still real curriculum data consumed elsewhere
+// (game/dictionary content pools server-side; progress dashboards), but
+// they no longer restrict lesson access anywhere.
 
 export const LESSON_STATUS = {
   NOT_STARTED: 'not_started',
@@ -39,15 +35,16 @@ export function translatedLessonTitle(t, lessonNumber, rawTitle) {
 }
 
 // Teacher's whole-class coverage for a level (0 when no row exists yet).
+// Informational only since open access (20261130000000) - no longer gates
+// anything in the Lesson Hub.
 export function teacherPaceFor(curriculumProgress, level) {
   return curriculumProgress.find((p) => p.level === level)?.current_lesson_number ?? 0;
 }
 
-// Hard per-level ceiling: a student can never open lessons past this number,
-// regardless of teacher pace or their own completion. Mirrors the
-// curriculum_progress.max_available_lesson column, which can_read_lesson_pdf
-// (migration 0095) enforces server-side. 100000 = effectively no cap, so a
-// missing row or column keeps today's behaviour.
+// Hard per-level ceiling value from curriculum_progress.max_available_lesson.
+// Informational only since open access (20261130000000) - game/dictionary
+// content pools still read this server-side, but it no longer gates lesson
+// access in the UI or in can_read_lesson_pdf.
 export function lessonCapFor(curriculumProgress, level) {
   return curriculumProgress?.find((p) => p.level === level)?.max_available_lesson ?? 100000;
 }
@@ -66,40 +63,31 @@ export function progressByLessonNumber(lessonProgress, lessons) {
   return map;
 }
 
-export function isLessonUnlocked(lesson, pace, progressByNum, cap = 100000) {
-  const n = lesson?.curriculum_lessons?.lesson_number;
-  if (n == null) return true; // legacy
-  if (n > cap) return false; // per-level ceiling
-  if (n <= 1) return true; // lesson 1 always unlocked
-  return n <= pace; // teacher's class schedule/pace - completing a lesson does not by itself unlock the next one (0160)
+// Open access (20261130000000): every lesson is unlocked for every student.
+// The pace/progress/cap parameters are kept for call-site compatibility and
+// intentionally ignored.
+export function isLessonUnlocked() {
+  return true;
 }
 
-// Why a locked lesson is locked, for the UI to explain instead of just
-// hiding it: 'beyond_level' (past the level's hard ceiling, never opens
-// no matter the schedule) vs 'not_scheduled' (within the level, just not
-// reached by the class yet - opens once the teacher advances the pace).
-// Returns null when the lesson isn't locked.
-export function lockReasonFor(lesson, pace, cap = 100000) {
-  const n = lesson?.curriculum_lessons?.lesson_number;
-  if (n == null) return null;
-  if (n > cap) return 'beyond_level';
-  if (n > pace) return 'not_scheduled';
+// Kept for call-site compatibility. No lesson can be locked anymore, so this
+// always returns null (no lock reason).
+export function lockReasonFor() {
   return null;
 }
 
-// UI status for a lesson: 'locked' overrides everything, otherwise it's the
-// student's stored status (not_started / in_progress / completed).
-export function lessonStatusFor(lesson, pace, progressByNum, cap = 100000) {
-  const unlocked = isLessonUnlocked(lesson, pace, progressByNum, cap);
-  if (!unlocked) return 'locked';
+// UI status for a lesson: the student's stored status
+// (not_started / in_progress / completed). The 'locked' state no longer
+// exists. pace/cap parameters are accepted and ignored (open access).
+export function lessonStatusFor(lesson, _pace, progressByNum, _cap) {
   const n = lesson?.curriculum_lessons?.lesson_number;
   return progressByNum[n]?.status ?? LESSON_STATUS.NOT_STARTED;
 }
 
 // The next lesson the student should open: the first curriculum-ordered
-// lesson that is unlocked and not completed. Returns the lesson row or null
-// when everything is done.
-export function nextUnfinishedLesson(lessons, pace, progressByNum, filter, cap = 100000) {
+// lesson that is not completed. Returns the lesson row or null when
+// everything is done. pace/cap parameters are accepted and ignored.
+export function nextUnfinishedLesson(lessons, _pace, progressByNum, filter, _cap) {
   const ordered = [...lessons]
     .filter(filter || (() => true))
     .sort((a, b) => {
@@ -110,7 +98,7 @@ export function nextUnfinishedLesson(lessons, pace, progressByNum, filter, cap =
       if (bn != null) return 1;
       return new Date(b.created_at) - new Date(a.created_at);
     });
-  return ordered.find((l) => isLessonUnlocked(l, pace, progressByNum, cap) && progressByNum[l.curriculum_lessons?.lesson_number]?.status !== LESSON_STATUS.COMPLETED) || null;
+  return ordered.find((l) => progressByNum[l.curriculum_lessons?.lesson_number]?.status !== LESSON_STATUS.COMPLETED) || null;
 }
 
 // Lesson streak from completion timestamps: consecutive calendar days with

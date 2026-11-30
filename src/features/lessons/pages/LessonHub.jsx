@@ -28,7 +28,7 @@ import {
   StickyNote, Trash2, X,
 } from 'lucide-react';
 import {
-  LESSON_STATUS, teacherPaceFor, lessonCapFor, progressByLessonNumber, lessonStatusFor, lockReasonFor,
+  LESSON_STATUS, progressByLessonNumber, lessonStatusFor,
 } from '../../../lib/lessonLogic';
 import { useAuth } from '../../../lib/AuthContext';
 import { useAcademy } from '../../../lib/AcademyDataContext';
@@ -94,7 +94,7 @@ export default function LessonHub() {
   const isStudent = role === 'student';
   const navigate = useNavigate();
   const {
-    lessons, students, me, editLesson, curriculumProgress, lessonProgress, setLessonProgress,
+    lessons, students, me, editLesson, lessonProgress, setLessonProgress,
     homework, homeworkStatus, homeworkSubmissionFiles, addHomework, editHomework, removeHomework, setHomeworkStatusForStudent,
     exams, examScores, addExam, editExam, removeExam, setExamScoreForStudent,
   } = useAcademy();
@@ -102,23 +102,17 @@ export default function LessonHub() {
   const lesson = lessons.find((l) => l.id === lessonId);
   const backHref = isStudent ? '/my-lessons' : '/lessons';
 
-  // Unlock/status shared with MyLessons (lessonLogic.js) - mirrors
-  // can_read_lesson_pdf server-side (migration 0160): teacher's class
-  // schedule/pace and lesson 1 always open; completing a lesson no longer
-  // unlocks the next one by itself. The storage RLS policy is the real
-  // boundary; this just explains a locked lesson instead of a
-  // silently-failing PDF fetch.
-  const pace = teacherPaceFor(curriculumProgress, me?.level);
-  const cap = lessonCapFor(curriculumProgress, me?.level);
+  // Status shared with MyLessons (lessonLogic.js) - open access
+  // (migration 20261130000000): every lesson is open to every student, in
+  // any order; no lock states exist anymore. The storage RLS policy
+  // (can_read_lesson_pdf) grants the same open access server-side.
   const progressByNum = useMemo(() => progressByLessonNumber(lessonProgress, lessons), [lessonProgress, lessons]);
-  const lessonStatus = isStudent && me && lesson ? lessonStatusFor(lesson, pace, progressByNum, cap) : null;
-  const isLockedForMe = lessonStatus === 'locked';
-  const lockReason = isLockedForMe ? lockReasonFor(lesson, pace, cap) : null;
+  const lessonStatus = isStudent && me && lesson ? lessonStatusFor(lesson, undefined, progressByNum, undefined) : null;
   const lessonNumber = lesson?.curriculum_lessons?.lesson_number;
 
   // --- In-lesson navigation (prev / next / jump) ------------------------
-  // Same curriculum ordering the list page uses; students navigate within
-  // their visible scope (shared + own level/group lessons).
+  // Same curriculum ordering the list page uses; open access means students
+  // navigate across every lesson, all levels included.
   const orderedLessons = useMemo(
     () =>
       [...lessons].sort((a, b) => {
@@ -131,12 +125,7 @@ export default function LessonHub() {
       }),
     [lessons]
   );
-  const navLessons = useMemo(() => {
-    if (!isStudent || !me) return orderedLessons;
-    return orderedLessons.filter(
-      (l) => (!l.group_name && !l.level) || l.group_name === me.group_name || l.level === me.level
-    );
-  }, [orderedLessons, isStudent, me]);
+  const navLessons = orderedLessons;
   const navIndex = lesson ? navLessons.findIndex((l) => l.id === lesson.id) : -1;
   const prevLesson = navIndex > 0 ? navLessons[navIndex - 1] : null;
   const nextLesson = navIndex >= 0 && navIndex < navLessons.length - 1 ? navLessons[navIndex + 1] : null;
@@ -462,31 +451,19 @@ export default function LessonHub() {
   // reflects what the student actually touched (never fires twice).
   const autoStartRef = useRef(false);
   useEffect(() => {
-    if (!isStudent || !me || !lesson || isLockedForMe) return;
+    if (!isStudent || !me || !lesson) return;
     if (autoStartRef.current) return;
     autoStartRef.current = true;
     if (lessonStatus === LESSON_STATUS.NOT_STARTED) {
       setLessonProgress(me.id, lesson.id, { status: 'in_progress' });
     }
-  }, [isStudent, me, lesson, isLockedForMe, lessonStatus, setLessonProgress]);
+  }, [isStudent, me, lesson, lessonStatus, setLessonProgress]);
 
   if (!lesson) {
     return (
       <div className="rounded-xl bg-white p-10 text-center shadow-card">
         <p className="font-display text-lg font-semibold text-ink">{t('hubNotFound')}</p>
         <Link to={backHref} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline">
-          <ArrowLeft size={14} /> {t('hubBackToLessons')}
-        </Link>
-      </div>
-    );
-  }
-
-  if (isLockedForMe) {
-    return (
-      <div className="rounded-xl bg-white p-10 text-center shadow-card">
-        <p className="font-display text-lg font-semibold text-ink">=��� {t('hubLockedTitle')}</p>
-        <p className="mt-1 text-sm text-ink/50">{t(lockReason === 'beyond_level' ? 'hubLockedSubLevel' : 'hubLockedSubSchedule')}</p>
-        <Link to={backHref} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline">
           <ArrowLeft size={14} /> {t('hubBackToLessons')}
         </Link>
       </div>
@@ -538,7 +515,7 @@ export default function LessonHub() {
             {translatedLessonTitle(t, lessonNumber, lesson.topic)}
           </h1>
           {lesson.level && <LevelBadge level={lesson.level} />}
-          {isStudent && lessonStatus && lessonStatus !== 'locked' && (
+          {isStudent && lessonStatus && (
             <span
               className={`flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                 lessonStatus === 'completed' ? 'bg-active/10 text-active' : lessonStatus === 'in_progress' ? 'bg-brand-50 text-brand-600' : 'bg-ink/5 text-ink/60'
@@ -551,7 +528,7 @@ export default function LessonHub() {
         </div>
         {lesson.group_name && <p className="mt-1 text-sm text-ink/50">{lesson.group_name}</p>}
 
-        {isStudent && me && !isLockedForMe && (
+        {isStudent && me && (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {lessonStatus === 'completed' ? (
               <>
