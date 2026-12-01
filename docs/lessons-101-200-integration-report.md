@@ -86,11 +86,35 @@ curriculum numbers ≥ 101; uploads PDFs with `upsert: false`.
 | 101–200 rollout-state check | PASS: not yet rolled out (0 rows in production) — awaiting authorization |
 | Frontend compatibility scan | No hardcoded lesson-count limits in `src/` (grep-verified); month labels, ordering, progress %, recommendation engine all derive from DB data |
 
-## 5. Known notes & limitations
+## 5. STAGING ROLLOUT — EXECUTED (2026-12-01)
 
-1. **Production rollout is intentionally pending.** The brief forbids
-   modifying production data without explicit authorization. Everything
-   needed is staged; §3 is the exact procedure.
+Owner authorized staging-only rollout (`houmgtsywbxtgsccrkpi`). Production
+(`usqzcsoolkbuxyiiawmx`) was never written to.
+
+| Step | Result |
+|---|---|
+| Migration `20261130000001` applied to staging | ✅ constraints widened (lesson_number 1..200, month 1..24); 100 curriculum rows inserted; ledger recorded |
+| Curriculum 1–100 preservation | ✅ 27 pre-existing staging rows byte-identical after migration (before/after diff); students (13), progress (4) untouched |
+| Lessons 1–100 titles drift repair | ✅ staging's 4 stale rows (L9/10/19/20 still "Review/Test") aligned to production's authoritative real-lesson titles |
+| 1–100 curriculum backfill on staging | ✅ 73 missing rows inserted from the production snapshot → staging now carries **all 200 curriculum slots, no gaps** |
+| Import (dry-run → `--apply`, then `--resume`) | ✅ 100 `lessons` rows, 100/100 PDFs uploaded to `attachments/lesson-pdfs/{id}/`, 880 vocabulary rows |
+| Pre-existing staging lessons rows (4) | ✅ byte-identical after import |
+| Storage verification | ✅ 100/100 objects listed per lesson folder; L101 downloaded (1,490,324 bytes, %PDF) |
+| Access verification (`verify-access.cjs`) | ✅ students at levels A, A1, B, C all: see curriculum 1..200, `can_read_lesson_pdf` = true for every teaching instance (no denials), download PDFs from 101–200. (The brief's "Level D" maps to the DB's fourth level, A1.) Additive per-level test accounts `exp200.level-{a,a1,b,c}@example.com` were created for this. |
+| Vercel **Preview** deployment | ✅ `https://dave-english-academy-7g454nccj-student-management-system2.vercel.app` (dpl_DtxeHMr9LkUmJv92puChnhE7My2j, target: preview) from commit `3e47537` (branch `feature/vocabulary-library-owner-review`, includes `eeaddad` access fix) |
+| Preview → staging wiring | ✅ deployed JS bundle references `houmgtsywbxtgsccrkpi` and contains **no** production URL |
+| Authenticated browser journey (Playwright + real Chrome) | ✅ login → portal (104 lessons) → Lesson Hub shows L101–L200 → open Lesson 101 (#101 Money and Banking, vocabulary visible) → PDF downloads from staging storage (HTTP 200, application/pdf, %PDF) → refresh retains session/access |
+| Existing features on Preview | ✅ /my-homework, /my-exams, /dictionary, /vocab-library, /my-ranking all render with zero page errors |
+
+Importer hardening added during rollout: `--ref <projectRef>` is required
+(production ref blocked without `--allow-production`); `--resume` backfills
+only missing PDFs/vocabulary and never rewrites existing rows.
+
+## 6. Known notes & limitations
+
+1. **Production rollout remains pending owner authorization** (production is
+   a separate project, `usqzcsoolkbuxyiiawmx`; §3 is the exact procedure once
+   approved — the importer will require `--allow-production` there).
 2. **Lessons 1–29 have no HTML source in the repo** (pre-generator era);
    their PDFs and DB vocabulary are authoritative and were included in the
    audit and baseline snapshot, not modified.
