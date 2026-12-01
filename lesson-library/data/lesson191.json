@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 191,
+      "title": "Emails Masterclass",
+      "sub": "191-dars: Email ustaxona",
+      "icon": "📧",
+      "accent": "00695c",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["📧 Write polished professional emails", "Silliql professional email yozish"],
+        ["🫧 Hedge requests politely", "So'rovlarni muloyimlashtirish"],
+        ["📎 Master attachments, CC and follow-ups", "Ilova, CC va takroriy xabarlar"]
+      ],
+      "warmup": [
+        ["📧 Email triage", "Three emails on the board: urgent, polite, unclear. Fix the unclear one in 60 seconds! / Uch email: qaysi biri tushunarsiz? Tuzating!"],
+        ["🫧 Softener bank", "Make 'Send me the file' polite in three ways. / Uch xil muloyim shakl ayting."]
+      ],
+      "vocab": [
+        {"w": "attach", "p": "/e-TACH/", "u": "ilova qilmoq", "i": "📎", "x": ["Please find the report attached.", "Hisobot ilova qilingan."]},
+        {"w": "forward", "p": "/FOR-werd/", "u": "yo'naltirmoq (xabarni)", "i": "➡️", "x": ["I'll forward you the thread.", "Suhbatni sizga yo'naltiraman."]},
+        {"w": "cc", "p": "/see-see/", "u": "nusxa qilib yubormoq", "i": "👥", "x": ["CC the manager, please — she needs visibility.", "Menejerni CC qiling."]},
+        {"w": "subject line", "p": "/SUB-jekt layn/", "u": "mavzu satrи", "i": "🗞️", "x": ["A clear subject line saves a day.", "Aniq mavzu kun tejaydi."]},
+        {"w": "follow up", "p": "/FOL-oh up/", "u": "takroriy murojaat qilmoq", "i": "🔁", "x": ["I'm following up on my email from Monday.", "Dushanbagi xatim bo'yicha takroriy murojaat."]},
+        {"w": "clarify", "p": "/KLAR-e-fy/", "u": "aniqlashtirmoq", "i": "🔍", "x": ["Could you clarify the deadline?", "Muddatni aniqlashtira olasizmi?"]},
+        {"w": "prompt", "p": "/prompt/", "u": "tez, darhol", "i": "⚡", "x": ["Thank you for your prompt reply.", "Tez javobingiz uchun rahmat."]},
+        {"w": "apologise", "p": "/e-PO-lo-jyz/", "u": "uzr so'ramoq", "i": "🙇", "x": ["I apologise for the delay in replying.", "Javob kechikkan uchun uzr."]},
+        {"w": "regards", "p": "/ri-GARDZ/", "u": "hurmat bilan", "i": "✍️", "x": ["Best regards, Dilshod.", "Hurmat bilan, Dilshod."]},
+        {"w": "thread", "p": "/thred/", "u": "xabarlar zanjiri", "i": "🧵", "x": ["Keep the whole thread in one place.", "Butun zanjirni bir joyda saqlang."]}
+      ],
+      "grammar": {
+        "rule": "**Hedged requests** for professional tone: *Could you...? / Would you mind + -ing? / I **was wondering whether** you **could**... / We **would appreciate it if** you **could**...* Stronger softener = more deference: *Send it → Could you send it? → I was wondering whether you could send it.*",
+        "uz": "Professional so'rovlar muloyim shakllarda: 'Could you...?', 'Would you mind -ing?', 'I was wondering whether you could...'.",
+        "ex": [
+          ["**Could you** send the contract **by Thursday**?", "Shartnomani payshanbagacha yubora olasizmi?"],
+          ["**Would you mind copying** the director?", "Direktorni nusxa qilsangiz qulay bo'ladimi?"],
+          ["I **was wondering whether** you **could clarify** point two.", "Ikkinchi bandni aniqlashtirishingiz mumkinmi deb o'yladim."]
+        ],
+        "mistake": ["Wrong: *I was wondering if you can send it.*", "Right: *I was wondering if you could send it.*", "'Wondering' bilan 'could' keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Soften the Request", "items": [
+          "___ you send the invoice today? (polite but direct)",
+          "Would you ___ ___ (mind / attach) the photos?",
+          "I ___ ___ ___ (wonder) whether you could review the draft.",
+          "We ___ appreciate ___ if you could confirm by Friday."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Attach", "Ilova qilmoq"],
+          ["Forward", "Yo'naltirmoq"],
+          ["Follow up", "Takroriy murojaat"],
+          ["Clarify", "Aniqlashtirmoq"],
+          ["Thread", "Xabarlar zanjiri"]
+        ]},
+        {"t": "circle", "title": "Circle the Softest", "items": [
+          "→ a) Send the file. b) Could you send the file? c) I was wondering whether you could send the file."
+        ]},
+        {"t": "order", "title": "Build the Email Line", "items": [
+          "the / Could / you / contract / send / by Thursday / ?",
+          "for / Thank / your / prompt / reply / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Email That Saved the Partnership",
+        "passage": "Two drafts, one habit, one partnership saved. Last spring, our class ran a small business letter exchange with a school in Korea, and the first emails were disasters — buried requests, angry punctuation, subject lines like 'Hello'. The coach made us rewrite one email three times. Draft one: 'Send the schedule.' Draft two: 'Could you send the schedule please?' Draft three: 'Dear Mr Han, I hope your week is going well. I was wondering whether you could share the visit schedule by Thursday, as our principal must book transport on Friday. I apologise for the tight timeline and thank you in advance for your help. Best regards, Nodira.' The reply arrived within an hour, with the schedule attached and a warm note about the polite subject line. 'Professional emails,' the coach concluded, 'are not colder — they are clearer kindness.' The partnership visit happened in September; the thread is still our template.",
+        "qs": [
+          "What was wrong with the first emails?",
+          "What three improvements appear in draft three?",
+          "What came with the reply?",
+          "What is the coach's conclusion?"
+        ]
+      },
+      "listening": {
+        "title": "Office Manager's Tips",
+        "qs": [
+          "1. What does a clear subject line do?",
+          "2. When should you follow up?",
+          "3. What should you attach, always?",
+          "4. Who should be CC'd — and who shouldn't?",
+          "5. What is the manager's one-line rule?"
+        ],
+        "script": "Manager: Email tips, thirty seconds. The subject line IS the email: 'Invoice 214 — approval needed by Friday'. Follow up after three working days, never two hours. Attach what you reference — always. CC people who need visibility, not spectators. My rule: if your grandmother can't find the request in your email, rewrite it."
+      },
+      "writing": {
+        "title": "The Real Email",
+        "task": "Write 120–140 words: a professional email (real or simulated) with a hedged request, a deadline, one attachment reference and a follow-up line.",
+        "uz": "120-140 so'z: professional email. Muloyim so'rov, muddat, ilova va follow-up bilan."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Email Clinic", "table": [
+          ["Client: dictate a messy request", "Editor: restructure it into subject + request + deadline"],
+          ["Editor: 'Soften that request.'", "Client: choose the right hedge level"],
+          ["Editor: draft the follow-up line", "Client: approve and sign off"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Write and send one real professional email this week (school, library, employer). Bring the reply if it comes. / Bu hafta bitta haqiqiy professional email yuboring."}
+      ],
+      "quiz": [
+        "___ you clarify the deadline? (polite direct)",
+        "I was wondering ___ you could review it. (if/whether)",
+        "Thank you for your ___ reply. (prompt/attached)",
+        "Order: up / I'm / following / on Monday's email / .",
+        "Correct: 'Send me the file now!' (make it professional)"
+      ],
+      "homework": "Learn the 10 new words. Save your best email as your personal template. / 10 ta so'zni o'rganing. Eng yaxshi emailni shablon sifatida saqlang.",
+      "teacher": [
+        "Answer key — fill: 1 Could/Would, 2 mind attaching, 3 was wondering, 4 would / it | circle: c | order: Could you send the contract by Thursday? / Thank you for your prompt reply.",
+        "Quiz answers: 1 Could, 2 whether/if, 3 prompt, 4 I'm following up on Monday's email., 5 e.g. 'Could you send me the file by tomorrow, please?'",
+        "Hedge levels are situational: direct to a teammate, hedged to a new partner, softest to a director.",
+        "The real-email mission connects class to life — celebrate any genuine reply!"
+      ]
+    }
+  ]
+}

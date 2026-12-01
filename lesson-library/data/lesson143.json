@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 143,
+      "title": "Budgets and Saving",
+      "sub": "143-dars: Byudjet va tejash",
+      "icon": "🧮",
+      "accent": "2e7d32",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["🧮 Plan a monthly budget precisely", "Oylik byudjetni aniq rejalashtirish"],
+        ["📊 Use few / little / plenty of / a great deal of", "'few/little/plenty of/a great deal of' ishlatish"],
+        ["💬 Give financial advice to a friend", "Do'stingizga moliyaviy maslahat bering"]
+      ],
+      "warmup": [
+        ["🧮 Where does it go?", "You receive 100,000 sums a month. Where does it all go? List 5 categories. / 100 ming so'm qayerga ketadi? 5 ta yo'nalish yozing."],
+        ["💬 Money advice", "What's the best money advice you have heard? / Eng yaxshi pul maslahati qaysi?"]
+      ],
+      "vocab": [
+        {"w": "income", "p": "/IN-kum/", "u": "daromad", "i": "💵", "x": ["Her income covers all expenses.", "Daromadi barcha xarajatlarni yopadi."]},
+        {"w": "expense", "p": "/eks-PENS/", "u": "xarajat", "i": "🧾", "x": ["Transport is my biggest expense.", "Transport — eng katta xarajatim."]},
+        {"w": "debt", "p": "/det/", "u": "qarz", "i": "⛓️", "x": ["He paid off his debt in a year.", "U qarzini bir yilda to'lagan."]},
+        {"w": "installment", "p": "/in-STORL-ment/", "u": "muddatli to'lov", "i": "📆", "x": ["We bought the fridge in installments.", "Muzlatgichni muddatli to'lovga oldik."]},
+        {"w": "savings", "p": "/SAYV-ings/", "u": "tejangan pullar", "i": "🐖", "x": ["My savings cover three months.", "Tejamlarim uch oyga yetadi."]},
+        {"w": "priority", "p": "/pray-OR-e-tee/", "u": "ustuvorlik", "i": "🥇", "x": ["Education is my top priority.", "Ta'lim — eng muhim ustuvorligim."]},
+        {"w": "essential", "p": "/e-SEN-shel/", "u": "zarur", "i": "🧰", "x": ["Food and rent are essentials.", "Ovqat va ijara — zarur narsalar."]},
+        {"w": "impulse", "p": "/IM-puls/", "u": " birdaniga qilingan harakat", "i": "⚡", "x": ["Impulse buys destroy budgets.", "Birdaniga xaridlar byudjetni buzadi."]},
+        {"w": "track", "p": "/trak/", "u": "kuzatib bormoq", "i": "📈", "x": ["Track every expense for a month.", "Bir oy har xarajatni yozib boring."]},
+        {"w": "emergency fund", "p": "/e-MER-jen-see fund/", "u": "shoshilinch jamg'arma", "i": "🚨", "x": ["An emergency fund is a great deal of peace.", "Jamg'arma — katta tinchlik."]}
+      ],
+      "grammar": {
+        "rule": "**few / a few** with countables; **little / a little** with uncountables; **plenty of** and **a great deal of** = a lot (formal). *We have **few** expenses but **little** free time. / There is **plenty of** room to save. / It takes **a great deal of** discipline.*",
+        "uz": "'few/a few' — sanoq bilаn, 'little/a little' — sanoqsiz bilan; 'plenty of' va 'a great deal of' — ko'p (rasmiyroq).",
+        "ex": [
+          ["We made **few mistakes** but saved **a little money**.", "Kam xato qildik, ozgina pul tejadik."],
+          ["There is **plenty of** information online.", "Onlaynda ko'p ma'lumot bor."],
+          ["Saving needs **a great deal of** patience.", "Tejash ko'p sabr talab qiladi."]
+        ],
+        "mistake": ["Wrong: *I have few money.*", "Right: *I have little money.*", "'Money' sanoqsiz — 'little' kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "few, little, plenty of, a great deal of", "items": [
+          "Students often have ___ money and ___ free time.",
+          "There are ___ good free apps for tracking expenses.",
+          "She saved ___ money by cooking at home (uncountable, positive).",
+          "Planning takes ___ discipline (formal 'a lot')."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Income", "Daromad"],
+          ["Debt", "Qarz"],
+          ["Installment", "Muddatli to'lov"],
+          ["Priority", "Ustuvorlik"],
+          ["Savings", "Tejangan pullar"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Buying something suddenly without planning: → a) an expense b) an impulse buy c) an installment"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "little / I / have / free time / this month / .",
+          "of / There / plenty / information / is / online / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The 50-30-20 Experiment",
+        "passage": "Our class ran a money experiment: three students tracked every expense for a month using the 50-30-20 rule — half of income for essentials, thirty percent for wants, twenty percent for savings. Dilshod, who has few regular expenses and plenty of part-time work, saved the most. Kamola, whose income is small, discovered a great deal of 'invisible spending': seven snacks a week, three taxis that could have been buses. She cut little things, not big things, and still saved fifteen percent. 'A budget is not a punishment,' says our maths teacher, whose own emergency fund started with coins in a jar. 'It is a plan that gives you permission to spend — guilt-free.'",
+        "qs": [
+          "What is the 50-30-20 rule?",
+          "Why did Dilshod save the most?",
+          "What 'invisible spending' did Kamola find?",
+          "What does the maths teacher say a budget is?"
+        ]
+      },
+      "listening": {
+        "title": "Advice at the Bank",
+        "qs": [
+          "1. How much does the client earn?",
+          "2. How many expenses does she list?",
+          "3. What does the adviser say about little purchases?",
+          "4. What is the first priority?",
+          "5. How much should the emergency fund hold?"
+        ],
+        "script": "Adviser: Your income is four million, and you listed ten expenses — good start. Little purchases hurt most: coffee, snacks, taxis. Plenty of people lose a million a year to those. First priority: an emergency fund of three months' income. It takes a great deal of discipline, but few things give as much peace. Next month: review and adjust."
+      },
+      "writing": {
+        "title": "My Monthly Budget",
+        "task": "Write 80–100 words: your (real or planned) monthly budget. Use few/little/plenty of/a great deal of at least three times.",
+        "uz": "80-100 so'z: oylik byudjetingiz. Kamida uch marta yangi quantifierlarni ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Money Clinic", "table": [
+          ["Patient: describe your money problem", "Adviser: diagnose with few/little/plenty of"],
+          ["Adviser: give two pieces of advice", "Patient: respond ('That's a great deal of help!')"],
+          ["Together: write the patient's new priority list", "Report to the class"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Track your spending for three days. Report: how many impulse buys, how much money could have been saved. / Uch kun xarajatlarni yozib boring va natijani aytib bering."}
+      ],
+      "quiz": [
+        "I have ___ close friends and ___ free time. (few/little — in that order)",
+        "There is ___ space in the budget for fun. (plenty of / few)",
+        "Money you owe: a) income b) debt c) savings",
+        "Order: of / It / takes / a great deal / discipline / .",
+        "Correct: 'She has few patience.'"
+      ],
+      "homework": "Learn the 10 new words. Write your own 50-30-20 plan for next month (5 sentences). / 10 ta so'zni o'rganing. Kelasi oy uchun 50-30-20 rejani yozing.",
+      "teacher": [
+        "Answer key — fill: 1 little / little (accept 'few' for free time is WRONG — time is uncountable here), 2 a few (few also acceptable, meaning negative), 3 a little, 4 a great deal of | circle: b | order: I have little free time this month. / There is plenty of information online.",
+        "Quiz answers: 1 few / little, 2 plenty of, 3 b, 4 It takes a great deal of discipline., 5 She has little patience.",
+        "Countable/uncountable is the whole game here — keep a quick T-chart on the board (money, time, advice, friends, expenses).",
+        "Sensitive topic: some students' families struggle financially — keep examples neutral (snacks, taxis), never personal."
+      ]
+    }
+  ]
+}

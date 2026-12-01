@@ -41,7 +41,16 @@ const BAND_META = {
   preint:     { pill: 'LEVEL B', label: 'Pre-Intermediate' },
   stronga2:   { pill: 'LEVEL B', label: 'Strong A2' },
   b1:         { pill: 'LEVEL C', label: 'Beginning B1' },
+  b1cons:     { pill: 'LEVEL C', label: 'Consolidating B1' },
+  b1strong:   { pill: 'LEVEL C', label: 'Strong B1' },
+  b2bridge:   { pill: 'LEVEL D', label: 'B2 Bridge' },
+  b2found:    { pill: 'LEVEL D', label: 'B2 Foundation' },
+  b2conf:     { pill: 'LEVEL D', label: 'B2 Confidence' },
 };
+
+// Bands where normal lessons require the full four-skill set (reading,
+// listening AND writing). 101-200 continue the 41-100 structure.
+const FULL_SKILL_BANDS = ['preint', 'stronga2', 'b1', 'b1cons', 'b1strong', 'b2bridge', 'b2found', 'b2conf'];
 
 const WASHES = ['bg-sun', 'bg-sky', 'bg-mint', 'bg-peach', 'bg-lav'];
 
@@ -332,7 +341,7 @@ function validate(l) {
       if (!l.reading) errors.push(`${tag}: elementary normal lesson missing reading`);
       if (l.n >= 31 && !l.listening) errors.push(`${tag}: lesson >=31 missing listening`);
     }
-    if (['preint', 'stronga2', 'b1'].includes(l.band)) {
+    if (FULL_SKILL_BANDS.includes(l.band)) {
       if (!l.reading) errors.push(`${tag}: ${l.band} normal lesson missing reading`);
       if (!l.listening) errors.push(`${tag}: ${l.band} normal lesson missing listening`);
       if (!l.writing) errors.push(`${tag}: ${l.band} normal lesson missing writing`);
@@ -349,7 +358,9 @@ function main() {
   for (const f of dataFiles) {
     const doc = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8'));
     const arr = Array.isArray(doc) ? doc : doc.lessons;
-    lessons = lessons.concat(arr);
+    // lessons-01-29-manual.json holds QC records for hand-authored lessons
+    // (no title/vocab) — those lessons are built outside this generator.
+    lessons = lessons.concat(arr.filter((l) => l && l.title));
   }
   lessons.sort((a, b) => a.n - b.n);
   const seen = new Set();
@@ -365,12 +376,16 @@ function main() {
   }
 
   const manifest = [];
+  // Write only the expansion lessons (101+) by default so the frozen
+  // Lessons 30-100 HTML files are never touched. Override with
+  // BUILD_FROM=30 (or any number) for a full rebuild.
+  const FROM = Number(process.env.BUILD_FROM || 101);
   for (const l of lessons) {
     const html = buildLesson(l);
     const file = `lesson${l.n}.html`;
-    fs.writeFileSync(path.join(OUT_DIR, file), html);
+    if (l.n >= FROM) fs.writeFileSync(path.join(OUT_DIR, file), html);
     manifest.push({ n: l.n, title: l.title, band: l.band, type: l.type, file, words: l.vocab.length, pages: (html.match(/<div class="page/g) || []).length });
-    console.log(`Lesson ${l.n}  ${l.title.padEnd(28)} [${l.band}] ${l.type.padEnd(8)} ${l.vocab.length} words, ${(html.match(/<div class="page/g) || []).length} pages`);
+    console.log(`Lesson ${l.n}  ${l.title.padEnd(28)} [${l.band}] ${l.type.padEnd(8)} ${l.vocab.length} words, ${(html.match(/<div class="page/g) || []).length} pages${l.n < FROM ? '  (manifest only)' : ''}`);
   }
   fs.writeFileSync(path.join(__dirname, 'manifest.json'), JSON.stringify(manifest, null, 2));
   console.log(`\nOK: ${lessons.length} lessons built -> ${OUT_DIR}`);

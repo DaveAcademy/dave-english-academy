@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 170,
+      "title": "Body Language",
+      "sub": "170-dars: Tana tili",
+      "icon": "🧍",
+      "accent": "00695c",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["🧍 Describe gestures and their messages", "Ishoralarni va ular ma'nosini tasvirlash"],
+        ["👀 Use seem to / appear to for impressions", "'seem to / appear to' bilan tasavvur bildirish"],
+        ["🎭 Read a silent scene", "Ovozli sahnani o'qing"]
+      ],
+      "warmup": [
+        ["🧍 Silent movie", "Two volunteers act a scene without words. Class reads the story! / Ikki o'quvchi so'zsiz sahna ko'rsatadi."],
+        ["👀 First impressions", "What does a handshake 'say' in different countries? / Qo'l siqish turli mamlakatlarda nimа 'aytadi'?"]
+      ],
+      "vocab": [
+        {"w": "gesture", "p": "/JES-cher/", "u": "imо-ishora", "i": "🙌", "x": ["Open gestures appear to build trust.", "Ochiq ishoralarni ishonch beradiganga o'xshaydi."]},
+        {"w": "posture", "p": "/POS-cher/", "u": "tana holati", "i": "🧍", "x": ["A straight posture seems to signal confidence.", "To'g'ri holat ishonch belgisidek ko'rinadi."]},
+        {"w": "eye contact", "p": "/eye KON-takt/", "u": "ko'z bilan aloqa", "i": "👀", "x": ["Eye contact means honesty in some cultures, challenge in others.", "Ba'zi madaniyatlarda halollik, boshqalarida qarshilik."]},
+        {"w": "expression", "p": "/eks-PRE-shen/", "u": "yuz ifodasi", "i": "😐", "x": ["Her expression didn't match her words.", "Yuz ifodasi so'zlariga mos kelmadi."]},
+        {"w": "nod", "p": "/nod/", "u": "bosh irg'atmoq", "i": "🙂", "x": ["He nodded to show he was listening.", "U tinglayotganini ko'rsatish uchun irg'adi."]},
+        {"w": "frown", "p": "/frown/", "u": "qoshlarini chimchilamoq", "i": "😟", "x": ["A frown may just mean concentration.", "Chimchila qoshlar diqqat anglatishi mumkin."]},
+        {"w": "shrug", "p": "/shrug/", "u": "yelkalarini ko'tarmoq", "i": "🤷", "x": ["A shrug appears to say 'I don't know'.", "Yelka ko'tarish 'bilmayman' deganga o'xshaydi."]},
+        {"w": "personal space", "p": "/PER-se-nel spays/", "u": "shaxsiy makon", "i": "↔️", "x": ["Personal space differs across cultures.", "Shaxsiy makon madaniyatga qarab o'zgaradi."]},
+        {"w": "mirroring", "p": "/MIR-er-ing/", "u": "harakatlarni takrorlash", "i": "🪞", "x": ["Friends often mirror each other's posture.", "Do'stlar ko'pincha bir-biri holatini takrorlaydi."]},
+        {"w": "signal", "p": "/SIG-nel/", "u": "signal", "i": "📡", "x": ["Crossed arms can signal cold — not always anger!", "Chatishtirilgan qo'llar sovuqni bildirishi mumkin — har doim g'azab emas!"]}
+      ],
+      "grammar": {
+        "rule": "**seem to / appear to + verb** = impressions, not facts: *He **seems to be** nervous. / She **appears to understand** more than she says.* Negative: *He **doesn't seem to care**.*",
+        "uz": "'seem to / appear to + fe'l' — tasavvur, fakt emas: 'asabiylashgandek ko'rinadi'.",
+        "ex": [
+          ["The speaker **seems to be** confident.", "Gapiruvchi ishonchli ko'rinadi."],
+          ["She **appears to agree**, but her arms are crossed.", "U roziligidek ko'rinadi, lekin qo'llari chatishgan."],
+          ["They **don't seem to notice** the silence.", "Ular sukutni sezmagandek ko'rinadi."]
+        ],
+        "mistake": ["Wrong: *He seems being nervous.*", "Right: *He seems to be nervous.*", "'Seem'dan keyin 'to + fe'l' keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "seem to / appear to", "items": [
+          "The new student ___ ___ ___ (seem / be) shy.",
+          "She ___ ___ ___ (appear / listen), but her eyes are on her phone.",
+          "They ___ ___ ___ (not/seem / notice) the time.",
+          "The manager ___ ___ ___ (appear / make) a decision."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Posture", "Tana holati"],
+          ["Eye contact", "Ko'z aloqasi"],
+          ["Frown", "Qosh chimchilash"],
+          ["Shrug", "Yelka ko'tarish"],
+          ["Mirroring", "Harakat takrorlash"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You're describing an impression, not a fact: → a) He is nervous. b) He seems to be nervous. c) He was nervous."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "to / He / seems / be / confident / .",
+          "to / She / appears / agree / , but... / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Silent Interview",
+        "passage": "With the sound off, the interview told two stories. The candidate's posture stayed straight; he nodded at the right moments and maintained easy eye contact — he seemed to be confident, maybe even relaxed. The interviewer, however, told a different story: her arms were crossed, she glanced at the clock twice, and she frowned during the salary question. Watching the video again with sound, the class discovered the truth: the interviewer appeared to be bored because her next meeting had been moved, not because of the candidate. Two students still insisted that crossed arms 'always' mean disagreement — until the teacher, whose office is famously freezing, pointed out that she crosses her arms every winter morning. Body language, the class concluded, offers clues, not verdicts: it seems to suggest; it never decides.",
+        "qs": [
+          "What did the candidate's body language seem to show?",
+          "What did the interviewer's body show?",
+          "Why did the interviewer really look bored?",
+          "What is the class's conclusion?"
+        ]
+      },
+      "listening": {
+        "title": "Coach's Notes",
+        "qs": [
+          "1. What does the speaker seem to do well?",
+          "2. What doesn't she seem to notice?",
+          "3. What does the coach appear to recommend?",
+          "4. What might the crossed arms actually mean?",
+          "5. What will be rehearsed next?"
+        ],
+        "script": "Coach: Your opening seems to engage everyone — well done. But you don't seem to notice the clock: at minute four, pace drops. I appear strict on video, but I'm just cold! Your arms might be crossed for warmth, not defence — still, uncross them on stage. Next rehearsal: gestures only, no words. The body speaks first."
+      },
+      "writing": {
+        "title": "Silent Scene Report",
+        "task": "Write 100–120 words: describe a silent scene (invented or from a muted video). Use seem to / appear to at least three times.",
+        "uz": "100-120 so'z: ovozli sahnani tasvirlab bering. Uch marta seem/appear to ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Silent Reading", "table": [
+          ["A: act a two-line silent scene", "B: read it aloud ('You seem to be...')"],
+          ["B: guess the real emotion", "A: confirm or surprise"],
+          ["Swap and repeat", "Choose the most misleading gesture for the class"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Watch 2 minutes of muted video (any interview). Write three 'seems to' observations. / Ovozni o'chirib, uchta 'seems to' kuzatuvi yozing."}
+      ],
+      "quiz": [
+        "She ___ ___ ___ (seem / be) tired today.",
+        "They ___ ___ ___ (not/appear / understand) the rules.",
+        "Crossed arms always mean anger: true or false?",
+        "Order: to / He / appears / listen carefully / .",
+        "Correct: 'She seems being confident.'"
+      ],
+      "homework": "Learn the 10 new words. Observe three people today and write one 'seems to' sentence per person (kindly!). / 10 ta so'zni o'rganing. Uch kishini kuzatib, uch ta 'seems to' gapini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 seems to be, 2 appears to listen, 3 don't seem to notice, 4 appears to be making (appears to make) | circle: b | order: He seems to be confident. / She appears to agree, but...",
+        "Quiz answers: 1 seems to be, 2 don't appear to understand, 3 False, 4 He appears to listen carefully., 5 She seems to be confident.",
+        "Ethics note: reading people in class must stay kind and consensual — mute videos, not classmates' private moments.",
+        "seem to recycles into hedging at L178 reports — plant it now."
+      ]
+    }
+  ]
+}

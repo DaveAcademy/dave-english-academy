@@ -1,0 +1,69 @@
+{
+  "lessons": [
+    {
+      "n": 197,
+      "title": "Mock Exam and Feedback Workshop",
+      "sub": "197-dars: Sinov imtihoni va fikr ustaxonasi",
+      "icon": "📝",
+      "accent": "5d4037",
+      "band": "b2conf",
+      "type": "workshop",
+      "goals": [
+        ["📝 Complete exam-style integrated tasks", "Imtihon uslubidagi integrated topshiriqlar"],
+        ["🔁 Give and receive structured feedback", "Tuzilgan fikr-mulohaza almashish"],
+        ["⏱️ Manage time under pressure", "Bosim ostida vaqtni boshqarish"]
+      ],
+      "warmup": [
+        ["📝 Exam map", "Four stations: reading, listening, writing, speaking. Time limits: 15/10/20/5. Plan your energy! / To'rtta stansiya va vaqtlar. Rejani tuzing."],
+        ["🔁 Feedback format", "Feedback = one strength + one fix + one encouragement. Practise on a sample! / Fikr formulasi bilan mashq qiling."]
+      ],
+      "vocab": [
+        {"w": "invigilator", "p": "/in-VIG-e-lay-ter/", "u": "nazoratchi", "i": "🧑‍🏫", "x": ["The invigilator announces the time twice.", "Nazoratchi vaqtni ikki marta e'lon qiladi."]},
+        {"w": "station", "p": "/STAY-shen/", "u": "stansiya (bosqich)", "i": "🚉", "x": ["Rotate through four stations.", "To'rtta stansiyadan o'tamiz."]},
+        {"w": "rubric", "p": "/ROO-brik/", "u": "baholash mezoni", "i": "📋", "x": ["Read the rubric before you write.", "Yozishdan oldin mezonni o'qing."]},
+        {"w": "allocate", "p": "/AL-e-kayt/", "u": "ajratmoq (vaqt)", "i": "⏳", "x": ["Allocate five minutes to plan the essay.", "Inshoga besh daqiqa rejalash ajrating."]},
+        {"w": "draft", "p": "/draft/", "u": "qoralama", "i": "📄", "x": ["A quick draft saves a slow disaster.", "Tez qoralama sekin falokatdan qutqaradi."]},
+        {"w": "peer feedback", "p": "/peer FEED-bak/", "u": "tengdosh fikri", "i": "👥", "x": ["Peer feedback works when it's specific.", "Tengdosh fikri aniq bo'lsa ishlaydi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Four Stations", "items": [
+          "Station 1 — Reading (15 min): one B2 text, eight questions, transfer answers to a grid.",
+          "Station 2 — Listening (10 min): teacher reads once; five tasks while listening.",
+          "Station 3 — Writing (20 min): one formal email (100 words) with a hedged request and deadline.",
+          "Station 4 — Speaking (5 min): 60-second opinion answer with one concession. Then peer feedback: one strength, one fix, one encouragement."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Invigilator", "Nazoratchi"],
+          ["Rubric", "Baholash mezoni"],
+          ["Allocate", "Ajratmoq"],
+          ["Draft", "Qoralama"],
+          ["Station", "Stansiya"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The list of criteria your work is marked against: → a) rubric b) draft c) station"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "The Sixty-Second Answer", "body": "Question card + one minute + one concession ('You could argue..., however...'). No notes. / Bir daqiqalik javob, bitta concession bilan."},
+        {"t": "partner", "title": "Feedback Exchange", "table": [
+          ["Speaker: deliver your answer", "Peer: note one strength with a quote"],
+          ["Peer: offer one fix ('Try pausing before the however.')", "Speaker: redo the weakest 20 seconds"],
+          ["Peer: close with encouragement", "Swap roles"]
+        ]},
+        {"t": "mission", "title": "Score Sheet", "body": "Write your own rubric for Lesson 200 presentations (four criteria, 1–5 each). / 200-dars uchun o'z mezonlaringizni yozing."}
+      ],
+      "quiz": [
+        "Give the feedback formula in three words.",
+        "How long is the writing station? What must it include?",
+        "Order: have / I / should / planned / the essay / ."
+      ],
+      "homework": "Review your four station results; bring your weakest area to Lesson 198. / To'rtta natijani ko'rib, eng kuchsiz joyni olib keling.",
+      "teacher": [
+        "Answer key — quiz: 1 strength + fix + encouragement; 2 twenty minutes, formal email with hedged request + deadline; 3 I should have planned the essay.",
+        "Run stations strictly to time — time management IS part of the assessment.",
+        "Feedback formula protects morale: fix one thing, not ten.",
+        "Use this data to tailor L198-199 coaching; note the weakest station per student."
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # Project Rule: Master Curriculum (Permanent)
 
-Dave English Academy uses one permanent master curriculum of exactly 100
+Dave English Academy uses one permanent master curriculum of exactly 200
 lessons. This rule consolidates and is authoritative over the more detailed
 rules below - if anything below ever conflicts with this, this wins.
 
-- Lessons are numbered 1-100 with no gaps.
+- Lessons are numbered 1-200 with no gaps.
 - Every numbered lesson is a real teaching lesson - workshop and
   speaking-circle lessons are real curriculum lessons and stay numbered.
 - Review sessions, tests, exams, speaking assessments, and revision weeks
@@ -12,14 +12,18 @@ rules below - if anything below ever conflicts with this, this wins.
   a lesson number.
 - Lesson numbers are permanent once published (has a `lessons` row + PDF).
   Never renumber.
-- Difficulty increases smoothly across five 20-lesson bands: 1-20
+- Difficulty increases smoothly across ten 20-lesson bands: 1-20
   Foundation, 21-40 Elementary, 41-60 Pre-Intermediate, 61-80 Strong A2,
-  81-100 Beginning B1. Full spec: `docs/lesson-hub-four-skill-progression.md`.
-- The curriculum document (`docs/curriculum-plan-lessons-21-120-proposed.md`
-  once approved) is the master source of truth for what each lesson number
-  is - do not invent lesson topics that aren't in it.
+  81-100 Beginning B1, 101-120 Consolidating B1, 121-140 Strong B1,
+  141-160 B2 Bridge, 161-180 B2 Foundation, 181-200 B2 Confidence.
+  Full spec: `docs/lesson-hub-four-skill-progression.md` +
+  `docs/curriculum-plan-lessons-101-200.md`.
+- The curriculum documents (`docs/curriculum-plan-lessons-21-120-proposed.md`
+  for 1-100 and `docs/curriculum-plan-lessons-101-200.md` for 101-200) are
+  the master source of truth for what each lesson number is - do not invent
+  lesson topics that aren't in them.
 - `curriculum_lessons` rows are inserted only for lessons actually being
-  built, in approved batches - never bulk-insert all 100 rows up front.
+  built, in approved batches - never bulk-insert rows up front.
 - Every newly built lesson must be verified immediately (not batched to
   later) for: curriculum number, PDF, vocabulary, Lesson Hub integration,
   ordering, progression, and design consistency.
@@ -76,13 +80,17 @@ noting it for a later batch check.
 # Project Rule: Lesson Hub Four-Skill Progression
 
 Curriculum difficulty and lesson structure must evolve gradually across the
-100-lesson curriculum (every number 1-100 is a real teaching lesson, no
+200-lesson curriculum (every number 1-200 is a real teaching lesson, no
 reserved Review/Test slots, no gaps - workshop/speaking-circle lessons count
 as real lessons), not use one fixed template everywhere - see
 `docs/lesson-hub-four-skill-progression.md` for the full band-by-band spec
 (1-20 foundation, 21-30 adds reading, 31-40 adds listening, 41-60 balanced
-four skills, 61-80 intermediate, 81-100 confident communication/real-world).
-Read that file before building any new lesson. Never redesign earlier
+four skills, 61-80 intermediate, 81-100 confident communication/real-world)
+and `docs/curriculum-plan-lessons-101-200.md` for the 101-200 bands (101-120
+Consolidating B1, 121-140 Strong B1, 141-160 B2 Bridge, 161-180 B2
+Foundation, 181-200 B2 Confidence - full four-skill lessons with rising text
+length, register control and capstone projects at the end).
+Read those files before building any new lesson. Never redesign earlier
 lessons to match later ones - earlier lessons are intentionally simpler.
 
 # Project Rule: Lesson PDF Design Lock (Critical)
@@ -92,7 +100,7 @@ official, locked Dave English Academy lesson template - not a starting
 point. `lesson-template.css` (shared stylesheet, same file every lesson
 links to) must never be modified for a single lesson: typography, colors,
 header/footer, margins, activity-box/vocab-table/section layout, and overall
-page balance are fixed across all 100 lessons.
+page balance are fixed across all 200 lessons.
 
 Only two things vary per lesson:
 1. Educational content (title, vocabulary, grammar, reading, listening,
@@ -112,7 +120,8 @@ fails and must be rebuilt against the locked template - never redesign to
 
 Before creating any new lesson, first identify which curriculum band it
 belongs to (1-20, 21-40, 41-60, 61-80, 81-100 - see
-`docs/lesson-hub-four-skill-progression.md`). Then verify:
+`docs/lesson-hub-four-skill-progression.md`; 101-200 - see
+`docs/curriculum-plan-lessons-101-200.md`). Then verify:
 
 - The lesson's difficulty matches that band.
 - The lesson introduces only the skills allowed for that stage (don't add

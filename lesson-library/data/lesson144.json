@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 144,
+      "title": "Renting a Home",
+      "sub": "144-dars: Uy ijaraga olish",
+      "icon": "🏠",
+      "accent": "795548",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["🏠 Understand rental agreements and costs", "Ijara shartnomasi va xarajatlarni tushunish"],
+        ["⚖️ Express preferences with would rather / prefer", "'would rather / prefer' bilan afzallik bildirish"],
+        ["🤝 Negotiate politely with a landlord", "Uy egasi bilan muloyim kelishmoq"]
+      ],
+      "warmup": [
+        ["🏠 Dream rental", "One room or a whole flat? City centre or suburbs? Choose and justify. / Bir xona yoki kvartira? Markazmi yoki chekka? Tanlang."],
+        ["🤝 Rent reality", "What do you know about rental deposits in our city? / Garov haqida nimani bilasiz?"]
+      ],
+      "vocab": [
+        {"w": "landlord", "p": "/LAND-lord/", "u": "uy egasi (ijara beruvchi)", "i": "🧑‍💼", "x": ["The landlord fixed the window quickly.", "Uy egasi oynani tez ta'mirladi."]},
+        {"w": "tenant", "p": "/TEN-ent/", "u": "ijarachi", "i": "🧍", "x": ["Tenants pay rent on the fifth.", "Ijarachilar beshinchi kuni to'laydi."]},
+        {"w": "deposit", "p": "/de-POZ-it/", "u": "garov puli", "i": "💰", "x": ["The deposit equals one month's rent.", "Garov bir oylik ijaraga teng."]},
+        {"w": "lease", "p": "/lees/", "u": "ijara shartnomasi", "i": "📜", "x": ["Read the lease before signing.", "Imzolashdan oldin shartnomani o'qing."]},
+        {"w": "utilities", "p": "/yoo-TIL-e-teez/", "u": "kommunal xizmatlar", "i": "💡", "x": ["Utilities are not included in the rent.", "Kommunal to'lovlar ijaraga kirmaydi."]},
+        {"w": "furnished", "p": "/FER-nisht/", "u": "mebelli", "i": "🛋️", "x": ["The flat comes fully furnished.", "Kvartira to'liq mebelli topshiriladi."]},
+        {"w": "suburb", "p": "/SUB-erb/", "u": "shahar chekkasi", "i": "🌳", "x": ["Rents are lower in the suburbs.", "Chekkada ijara arzonroq."]},
+        {"w": "commute", "p": "/ke-MYOOT/", "u": "ishga borib-kelmoq", "i": "🚌", "x": ["My commute takes forty minutes.", "Ishga borish qirq daqiqa oladi."]},
+        {"w": "neighbour", "p": "/NAY-ber/", "u": "qo'shni", "i": "👋", "x": ["Our neighbours are quiet and kind.", "Qo'shnilarimiz osoyishta va mehribon."]},
+        {"w": "notice period", "p": "/NOH-tis PEER-e-ed/", "u": "ogohlantirish muddati", "i": "📅", "x": ["The lease has a one-month notice period.", "Shartnomada bir oylik ogohlantirish muddati bor."]}
+      ],
+      "grammar": {
+        "rule": "**would rather + verb** (I'd rather live alone) vs **prefer + -ing / to + verb** (I prefer walking / I prefer to walk); **would rather + subject + past** for someone else: *I'd rather you **paid** in cash.*",
+        "uz": "'would rather + fe'l' — shaxsiy afzal ko'rish; 'prefer + -ing/to'; boshqa odam haqida: 'I'd rather you paid' (kelin zamon shakli).",
+        "ex": [
+          ["I **'d rather rent** near the metro.", "Men metroya yaqin ijaraga olishni afzal ko'raman."],
+          ["She **prefers living** in the suburbs.", "U chekkada yashashni afzal ko'radi."],
+          ["I **'d rather you didn't smoke** indoors.", "Ichkarida chekmasligingizni xohlayman."]
+        ],
+        "mistake": ["Wrong: *I'd rather to live alone.*", "Right: *I'd rather live alone.*", "'rather'dan keyin 'to' yo'q."]
+      },
+      "practice": [
+        {"t": "fill", "title": "would rather / prefer", "items": [
+          "I ___ ___ pay more for a shorter commute. (would rather)",
+          "She ___ living near her parents. (prefer)",
+          "We ___ ___ you didn't keep pets in the flat. (would rather)",
+          "They ___ to visit the flat twice before signing. (prefer)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Landlord", "Uy egasi"],
+          ["Tenant", "Ijarachi"],
+          ["Deposit", "Garov puli"],
+          ["Utilities", "Kommunal xizmatlar"],
+          ["Commute", "Ishga borish"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Money you leave as security and get back later: → a) rent b) deposit c) utilities"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "rather / I'd / rent / a furnished flat / .",
+          "prefers / She / the suburbs / living in / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Two Tenants, One Flat",
+        "passage": "The flat on Navoi Street was small but perfectly located, so two friends decided to rent it together. The landlord, whose family had owned the building for decades, asked for one month's deposit and a six-month lease. Aziza would rather pay a little more and include utilities; Nigora preferred to pay utilities separately, convinced that winter bills would be lower. They compromised: utilities separate, but the landlord would rather they reported problems immediately than waited. 'I'd rather fix a small leak today than a flooded kitchen tomorrow,' he laughed. Both tenants signed, split the commute equally — twenty minutes each — and agreed on one house rule: quiet after eleven. Their first month's bills were smaller than either had predicted.",
+        "qs": [
+          "What did the landlord ask for?",
+          "How did Aziza and Nigora differ about utilities?",
+          "What would the landlord rather they do about problems?",
+          "What house rule did they agree on?"
+        ]
+      },
+      "listening": {
+        "title": "Flat Viewing",
+        "qs": [
+          "1. How much is the rent?",
+          "2. What is included?",
+          "3. Why does the tenant prefer the top floor?",
+          "4. What would the landlord rather she sign?",
+          "5. When can she move in?"
+        ],
+        "script": "Landlord: Rent is three million a month; water is included, electricity is not. Tenant: I'd rather live on the top floor — quieter. Is it free? Landlord: From the first. I'd rather you signed a six-month lease, but three is possible. Tenant: Perfect. I prefer to decide after the weekend — can I visit again? Landlord: Any time."
+      },
+      "writing": {
+        "title": "My Perfect Rental Ad",
+        "task": "Write 80–100 words: an advert for a flat you are 'renting out'. Include price, deposit, what's included, and one 'would rather' house rule.",
+        "uz": "80-100 so'z: kvartira e'loni. Narx, garov, shartlar va bitta 'would rather' qoidasi bilan."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Landlord & Tenant", "table": [
+          ["Tenant: ask about price, deposit, utilities", "Landlord: answer + one condition"],
+          ["Tenant: express a preference ('I'd rather...')", "Landlord: negotiate ('I'd rather you...')"],
+          ["Both: agree and 'sign' the lease", "Each states one final term"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Look at one real rental advert online. Report: price, deposit, and whether it is furnished. / Haqiqiy ijara e'lonini topib, uchta faktini aytib bering."}
+      ],
+      "quiz": [
+        "I'd rather ___ (live) closer to work.",
+        "She prefers ___ (walk) to taking the bus.",
+        "Money for water and electricity: a) deposit b) utilities c) lease",
+        "Order: rather / We'd / you didn't play / music at night / .",
+        "Correct: 'I'd rather to pay monthly.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about your ideal home with would rather/prefer. / 10 ta so'zni o'rganing. Ideald uy haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 would rather, 2 prefers, 3 would rather, 4 prefer | circle: b | order: I'd rather rent a furnished flat. / She prefers living in the suburbs.",
+        "Quiz answers: 1 live, 2 walking, 3 b, 4 We'd rather you didn't play music at night., 5 I'd rather pay monthly.",
+        "'would rather + subject + past' is the hardest bit — the landlord joke line in the reading models it naturally.",
+        "Recycle L105 (too/enough) for flat descriptions in the speaking task if time allows."
+      ]
+    }
+  ]
+}

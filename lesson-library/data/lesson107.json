@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 107,
+      "title": "Travel Problems Workshop",
+      "sub": "107-dars: Sayohat muammolari ustaxonasi",
+      "icon": "🧳",
+      "accent": "f4511e",
+      "band": "b1cons",
+      "type": "workshop",
+      "goals": [
+        ["🎭 Solve travel problems in role-plays", "Sayohat muammolarini rolli o'yinlarda hal qilish"],
+        ["🧷 Reuse question tags and polite requests", "Ajratuvchi savollar va muloyim so'rovlarni qayta ishlatish"],
+        ["🤝 Reach a solution as customer and staff", "Mijoz va xodim sifatida yechim topish"]
+      ],
+      "warmup": [
+        ["🎲 Problem cards", "Each pair gets a problem card: delayed flight, lost booking, wrong order, broken zipper. React in English! / Har juftlik muammo kartasi oladi va inglizcha javob beradi."],
+        ["🗺️ Vocabulary sprint", "In 60 seconds, list everything you can say at a hotel reception or service desk. / 60 sekundda xizmat stolida aytadigan so'zlaringizni yozing."]
+      ],
+      "vocab": [
+        {"w": "booking", "p": "/BOOK-ing/", "u": "oldindan bandlangan joy", "i": "🎫", "x": ["There is a problem with my booking.", "Mening bandlovimda muammo bor."]},
+        {"w": "delayed", "p": "/di-LAYD/", "u": "kechikkan", "i": "⏰", "x": ["Our train is delayed by an hour.", "Poyezdimiz bir soatga kechikdi."]},
+        {"w": "cancelled", "p": "/KAN-seld/", "u": "bekor qilingan", "i": "🚫", "x": ["The flight was cancelled because of fog.", "Parvoz tuman sababli bekor qilindi."]},
+        {"w": "solution", "p": "/so-LOO-shen/", "u": "yechim", "i": "💡", "x": ["We need a solution before six o'clock.", "Yechimni soat oltigacha topishimiz kerak."]},
+        {"w": "apologize", "p": "/a-PO-lo-jayz/", "u": "uzr so'ramoq", "i": "🙇", "x": ["The airline apologized for the delay.", "Aviakompaniya kechikish uchun uzr so'radi."]},
+        {"w": "compensate", "p": "/KOM-pen-sayt/", "u": "tovon bermoq", "i": "🪙", "x": ["They compensated us with a free dinner.", "Ular bepul kechki ovqat bilan tovon berdi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "The Problem Line", "items": [
+          "Pair A is a traveller, Pair B is staff. Draw a problem card and act it out for two minutes.",
+          "Swap roles with a new card. Staff must offer two different solutions.",
+          "Class votes: which pair found the most polite AND fastest solution?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Booking", "Bandlov"],
+          ["Delayed", "Kechikkan"],
+          ["Cancelled", "Bekor qilingan"],
+          ["Solution", "Yechim"],
+          ["Compensate", "Tovon bermoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Your train leaves later than planned. It is: → a) cancelled b) delayed c) booked"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "A Trip Gone Wrong", "body": "Tell your group about a real travel problem (or invent one): what happened, what you said, how it ended. Use at least one question tag. / Guruhta haqiqiy sayohat muammosini gapirib bering, kamida bitta 'tag' ishlating."},
+        {"t": "partner", "title": "The Service Desk", "table": [
+          ["Traveller: explain the problem with two tags ('You promised a sea view, didn't you?')", "Staff: apologize, check the system"],
+          ["Traveller: ask for a solution", "Staff: offer two options and their price"],
+          ["Traveller: choose one and confirm", "Staff: confirm and close politely"]
+        ]},
+        {"t": "mission", "title": "The Fix", "body": "Write the 3-line solution your pair agreed on and read it to the class like a service announcement. / Kelishuvni 3 qatorda yozib, e'lon kabi o'qing."}
+      ],
+      "quiz": [
+        "Complete the tag: 'You confirmed the room, ___?'",
+        "Complete the tag: 'The flight isn't cancelled, ___?'",
+        "Staff offer money or a free service after a problem. This is to: a) apologize b) compensate c) delay"
+      ],
+      "homework": "Write a 6-line dialogue: a traveller and staff solve a problem. Use two tags and one polite request. / 6 qatorli dialog yozing: ikkita 'tag' va bitta muloyim so'rov bilan.",
+      "teacher": [
+        "Answer key — quiz: 1 didn't you, 2 is it, 3 b.",
+        "This workshop reuses 101–106 vocabulary; add no new lists, push fluency instead.",
+        "Time-box each role-play strictly (2 min) so every pair performs twice.",
+        "Listen for question-tag intonation and polite softeners; note two good phrases to praise publicly."
+      ]
+    }
+  ]
+}

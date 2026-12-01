@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 195,
+      "title": "Interview Masterclass",
+      "sub": "195-dars: Suhbat (intervyu) mahorati",
+      "icon": "🤵",
+      "accent": "00838f",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["🤵 Answer hard interview questions", "Qiyin suhbat savollariga javob berish"],
+        ["⏮️ Deploy modal perfects in self-review", "O'zini baholashda modal perfectlar"],
+        ["🎯 Structure STAR answers", "STAR usulida javob berish"]
+      ],
+      "warmup": [
+        ["🤵 Hardest question", "'What is your weakness?' — draft a real, survivable answer. / 'Zaif tomoningiz?' — haqiqiy javob tayyorlang."],
+        ["⏮️ Regret drill", "After a failed interview, what should you have researched? / Muvaffaqiyatsiz suhbatdan keyin nimаni o'rganish kerak edi?"]
+      ],
+      "vocab": [
+        {"w": "strength", "p": "/strengkth/", "u": "kuchli tomon", "i": "💪", "x": ["Name one strength with proof.", "Bitta kuchli tomonni dalil bilan ayting."]},
+        {"w": "weakness", "p": "/WEE-knes/", "u": "zaif tomon", "i": "🩹", "x": ["A real weakness, plus what you're doing about it.", "Haqiqiy zaiflik va uni tuzatish yo'li."]},
+        {"w": "achievement", "p": "/e-CHEEV-ment/", "u": "yutuq", "i": "🏆", "x": ["Choose an achievement you can quantify.", "Raqam bilan ko'rsatiladigan yutuq tanlang."]},
+        {"w": "challenge", "p": "/CHAL-enj/", "u": "qiyin vaziyat", "i": "🧗", "x": ["Describe a challenge you handled calmly.", "Tinch hal qilgan qiyin vaziyatni ayting."]},
+        {"w": "reference", "p": "/REF-e-rens/", "u": "tavsiyanoma manbasi", "i": "📇", "x": ["Line up two references in advance.", "Ikki tavsiya manbasini oldindan tayyorlang."]},
+        {"w": "salary expectation", "p": "/SAL-e-ree ek-spek-TAY-shen/", "u": "maosh kutganingiz", "i": "💵", "x": ["Research the range before the salary question.", "Maosh savolidan oldin diapazonni o'rganing."]},
+        {"w": "STAR", "p": "/star/", "u": "STAR usuli (Situation-Task-Action-Result)", "i": "⭐", "x": ["STAR answers take sixty seconds.", "STAR javoblar bir daqiqa oladi."]},
+        {"w": "notice period", "p": "/NOH-tis PEER-e-ed/", "u": "ogohlantirish muddati (ishdan)", "i": "📅", "x": ["My notice period is one month.", "Ogohlantirish muddatim — bir oy."]},
+        {"w": "negotiate", "p": "/ne-GOH-shee-ayt/", "u": "muzokara qilmoq", "i": "🤝", "x": ["Negotiate terms, not personalities.", "Shartlarni muzokara qiling, shaxslarni emas."]},
+        {"w": "follow up", "p": "/FOL-oh up/", "u": "rahmat xati yubormoq (keyin)", "i": "📨", "x": ["Send a follow-up email within a day.", "Bir kunda rahmat xatini yuboring."]}
+      ],
+      "grammar": {
+        "rule": "**Modal perfects in self-review**: *I **should have researched** the company. / I **needn't have panicked** — the question was standard. / I **could have given** an example.* Use them to turn a failed interview into a training plan.",
+        "uz": "O'zini baholashda: 'should have' — kerak edi, 'needn't have' — shart emas edi, 'could have' — qila olardi.",
+        "ex": [
+          ["I **should have prepared** two questions for them.", "Ular uchun ikkita savol tayyorlashim kerak edi."],
+          ["I **needn't have memorised** the whole speech.", "Butun nutqni yod olishning hojat yo'q edi."],
+          ["Next time, I **could have** examples **ready** in numbers.", "Kelgusi safar misollarni raqamli tayyorlashim mumkin edi."]
+        ],
+        "mistake": ["Wrong: *I should have went earlier.*", "Right: *I should have gone earlier.*", "'Have' + V3."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Interview Review", "items": [
+          "I ___ ___ ___ (research) the company — they asked about it!",
+          "I ___ ___ ___ (worry) — the panel was friendly. (unnecessary)",
+          "I ___ ___ ___ (give) a number with my achievement.",
+          "I ___ ___ ___ (send) a follow-up the same day."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Strength", "Kuchli tomon"],
+          ["Achievement", "Yutuq"],
+          ["Reference", "Tavsiya manbasi"],
+          ["STAR", "Javob usuli"],
+          ["Follow up", "Rahmat xati"]
+        ]},
+        {"t": "circle", "title": "Circle the STAR Answer", "items": [
+          "'Tell me about a challenge.' → a) 'I'm very good at challenges.' b) 'Last spring our team lost its leader; I took the schedule... result: we delivered on time.' c) 'Challenges are normal.'"
+        ]},
+        {"t": "order", "title": "Build the Review", "items": [
+          "have / I / should / researched / the company / .",
+          "have / She / needn't / panicked / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Interview That Taught",
+        "passage": "Failure by failure, Rustam built his interview method. Interview one: he should have researched the company — the panel asked what he knew about their clients, and he had nothing. Interview two: he over-revised and froze; he needn't have memorised his answers word for word. Interview three taught the STAR lesson: asked about a challenge, he finally told a story with four beats — the situation (a vanished teammate), the task (the deadline), the action (he split the work and renegotiated two dates), the result (on-time delivery, a written thank-you). He didn't get that job either; the letter said 'we chose someone with more experience', which he read as 'keep going'. By interview five he had numbers ready, two references lined up, and one honest weakness with a fix in progress. That one he got. 'I should have started practising earlier,' he says now, 'but every should-have found its job eventually.'",
+        "qs": [
+          "What went wrong in interview one?",
+          "What does STAR stand for in his story?",
+          "Why didn't he get the third job?",
+          "What was different in interview five?"
+        ]
+      },
+      "listening": {
+        "title": "HR Coach's Golden Rules",
+        "qs": [
+          "1. What should candidates have ready?",
+          "2. What needn't be memorised?",
+          "3. What does every claim need?",
+          "4. What is the salary-question advice?",
+          "5. When should the follow-up be sent?"
+        ],
+        "script": "Coach: Golden rules. Two questions for THEM — always ready. Nothing need be memorised; know your stories, not your script. Every claim needs a number. For the salary question, research the range first and give a band, not a plea. And the follow-up: one day, three lines, one thank-you."
+      },
+      "writing": {
+        "title": "My STAR Bank",
+        "task": "Write 120–140 words: two STAR answers (achievement + challenge) you could use in any interview.",
+        "uz": "120-140 so'z: ikkita STAR javob (yutuq + qiyin vaziyat)."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Mock Panel", "table": [
+          ["Panel: 'Tell me about yourself' (60 seconds)", "Candidate: present, then ask one question back"],
+          ["Panel: 'What is your weakness?'", "Candidate: honest weakness + fix in progress"],
+          ["Panel: salary question", "Candidate: researched range + negotiation line"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one real job listing you could apply to. Prepare your STAR answers for ITS requirements. / Haqiqiy ish e'lonini topib, uning talablariga STAR javoblarni tayyorlang."}
+      ],
+      "quiz": [
+        "I ___ ___ ___ (research) their products before the interview.",
+        "I ___ ___ ___ (panic) — the question was friendly. (unnecessary)",
+        "Every claim needs a: a) number b) mood c) apology",
+        "Order: have / should / We / prepared / two questions / .",
+        "Correct: 'I should have went to the career fair.'"
+      ],
+      "homework": "Learn the 10 new words. Rehearse your two STAR answers aloud — record once. / 10 ta so'zni o'rganing. STAR javoblarni ovozga olib mashq qiling.",
+      "teacher": [
+        "Answer key — fill: 1 should have researched, 2 needn't have panicked, 3 could have given, 4 should have sent | circle: b | order: I should have researched the company. / She needn't have panicked.",
+        "Quiz answers: 1 should have researched, 2 needn't have panicked, 3 a, 4 We should have prepared two questions., 5 I should have gone to the career fair.",
+        "STAR discipline beats charisma: four beats, sixty seconds, one number.",
+        "Weakness answers must be real — 'I'm a perfectionist' fails the honesty test in every panel."
+      ]
+    }
+  ]
+}

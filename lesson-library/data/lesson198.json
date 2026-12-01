@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 198,
+      "title": "Speaking Circle: Gratitude and Goals",
+      "sub": "198-dars: Gapirish to'garagi — Minnatdorchilik va maqsadlar",
+      "icon": "🙏",
+      "accent": "00695c",
+      "band": "b2conf",
+      "type": "speaking",
+      "goals": [
+        ["🙏 Thank people specifically and sincerely", "Aniq va samimiy minnatdorchilik"],
+        ["🎯 Set goals you can actually measure", "O'lchanadigan maqsadlar qo'yish"],
+        ["👂 Receive thanks with grace", "Minnatdorchilikni quchoq olish"]
+      ],
+      "warmup": [
+        ["🙏 Thank-you sprint", "Thank one person in this room for something specific. GO! / Xonadagi bittasiga aniq rahmat ayting."],
+        ["🎯 Goal ladder", "'By Lesson 200, I will have...' — finish the sentence with a number! / Raqam bilan to'ldiring."]
+      ],
+      "vocab": [
+        {"w": "gratitude", "p": "/GRAT-e-tood/", "u": "minnatdorchilik", "i": "🙏", "x": ["Specific gratitude lands; general floats away.", "Aniq minnatdorchilik yetadi, umumiy uchib ketadi."]},
+        {"w": "owe", "p": "/oh/", "u": "qarzdor bo'lmoq (minnatdor)", "i": "🤲", "x": ["I owe my fluency to this circle.", "Ravonligimni shu to'garakka qarzdorman."]},
+        {"w": "mentor", "p": "/MEN-tor/", "u": "ustoz", "i": "🧑‍🏫", "x": ["Every learner needs one mentor and one rival.", "Har o'quvchiga bitta ustoz va bitta raqib kerak."]},
+        {"w": "milestone", "p": "/MAYL-stohn/", "u": "bosqich", "i": "🚩", "x": ["Milestones deserve a pause and a smile.", "Bosqichlar to'xtash va tabassum talab qiladi."]},
+        {"w": "sustain", "p": "/ser-STAYN/", "u": "davom ettirmoq (uzoq)", "i": "🔁", "x": ["Sustain the habit after the course ends.", "Kurs tugagach ham odatni davom ettiring."]},
+        {"w": "next step", "p": "/nekst step/", "u": "keyingi qadam", "i": "➡️", "x": ["Name the next step tonight — dating it helps.", "Kechqurun keyingi qadamni sana bilan ayting."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Thanks and Targets", "items": [
+          "Round 1 — Thanks: 'I owe you for...' — be specific (a moment, a phrase, a push).",
+          "Round 2 — Targets: 'By Lesson 200, I will have...' with a measurable finish.",
+          "Round 3 — Support: partners exchange one practical help offer each."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Gratitude", "Minnatdorchilik"],
+          ["Owe", "Minnatdor bo'lmoq"],
+          ["Mentor", "Ustoz"],
+          ["Milestone", "Bosqich"],
+          ["Sustain", "Davom ettirmoq"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Two-Minute Address", "body": "Address the circle: what this group gave you, whom you thank, what you promise for Lesson 200. / Doiraga murojaat: nimа oldingiz, kimlarga rahmat, 200-darsga va'da."},
+        {"t": "partner", "title": "The Handshake", "table": [
+          ["A: thank B for something specific", "B: receive it ('That means a lot — I remember that day too.')"],
+          ["B: state one goal for Lesson 200", "A: offer one concrete help"],
+          ["Both: confirm the checkpoint date", "Shake on it!"]
+        ]},
+        {"t": "mission", "title": "Gratitude Note", "body": "Write one anonymous gratitude card for the class wall — name the act, not the actor. / Anonim minnatdorchilik kartochkasi yozing."}
+      ],
+      "quiz": [
+        "Give one specific thank-you to a classmate.",
+        "State your measurable goal for Lesson 200.",
+        "Correct: 'I owe you for helping me last year.'"
+      ],
+      "homework": "Deliver one real thank-you outside class this week (parent, teacher, friend) and note how it felt. / Bu hafta biror kishiga rahmat aytib, his-tuyg'uni yozing.",
+      "teacher": [
+        "Answer key — quiz: open; check specificity in 1 and a measurable finish in 2.",
+        "Specificity is the whole lesson: 'thanks for helping' floats, 'thanks for reading my draft at 11pm' lands.",
+        "Receiving thanks gracefully is a skill — model 'that means a lot' without deflecting.",
+        "The goal statements become the opening slide of Lesson 200 presentations."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 167,
+      "title": "Charity Project Workshop",
+      "sub": "167-dars: Xayriya loyihasi ustaxonasi",
+      "icon": "❤️",
+      "accent": "c62828",
+      "band": "b2found",
+      "type": "workshop",
+      "goals": [
+        ["❤️ Plan and pitch a charity campaign", "Xayriya kampaniyasini rejalashtirish va taqdim etish"],
+        ["🧵 Reuse gerunds, contrast and purpose language", "Gerund, zid va maqsad tilini qayta ishlatish"],
+        ["🗳️ Choose one project to actually run", "Bitta loyihani tanlab, haqiqatan o'tkazish"]
+      ],
+      "warmup": [
+        ["❤️ Cause circle", "Name one local cause worth a class campaign. 20 seconds each. / Mahalliy sabablarni ayting."],
+        ["🧵 Grammar kit", "Your pitch needs: a gerund subject, one whereas/while, one purpose clause. / Taqdimotda uch unsur bo'lishi shart."]
+      ],
+      "vocab": [
+        {"w": "donation", "p": "/doh-NAY-shen/", "u": "ehson, hadya", "i": "🎁", "x": ["Donations will be counted publicly.", "Ehsonlar ommaviy hisoblanadi."]},
+        {"w": "poster", "p": "/POH-ster/", "u": "plakat", "i": "🖼️", "x": ["Designing posters is half the campaign.", "Plakat chizish — kampaniyaning yarmi."]},
+        {"w": "volunteer roster", "p": "/vol-en-TEER ROS-ter/", "u": "ko'ngillilar jadvali", "i": "📋", "x": ["The roster succeeded in covering every hour.", "Jadval har soatni qoplashga erishdi."]},
+        {"w": "target", "p": "/TAR-git/", "u": "maqsad (summa/son)", "i": "🎯", "x": ["Our target is fifty blankets.", "Maqsadimiz — ellik ko'rpа."]},
+        {"w": "logistics", "p": "/lo-JIS-tiks/", "u": "tashkiliy ishlar", "i": "🚚", "x": ["Good logistics beat loud slogans.", "Yaxshi tashkilot shiorlardan kuchli."]},
+        {"w": "impact", "p": "/IM-pakt/", "u": "ta'sir, samara", "i": "💥", "x": ["Measure the impact: how many, how soon.", "Samara o'lchansin: qancha, qachon."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Campaign Sprint", "items": [
+          "Teams of four choose ONE cause and plan: target, date, volunteer roster, poster slogan, logistics, impact measure.",
+          "Write the pitch: 6 sentences with the three grammar-kit items.",
+          "Pitch in 90 seconds; class votes with reasons — the winning campaign will actually run this month."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Donation", "Ehson"],
+          ["Roster", "Jadval (ko'ngillilar)"],
+          ["Target", "Maqsad"],
+          ["Logistics", "Tashkiliy ishlar"],
+          ["Impact", "Samara"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The number you promise to reach: → a) impact b) target c) logistics"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "The Pitch", "body": "Open with a gerund subject ('Collecting blankets this winter means...') and end with the impact measure. / Gerund bilan boshlang, samara bilan tugating."},
+        {"t": "partner", "title": "Tough Questions", "table": [
+          ["Panel: 'While other classes collect pens, why blankets?'", "Team: contrast and defend"],
+          ["Panel: 'How will the money be counted?'", "Team: answer with a passive"],
+          ["Panel: vote and justify", "Team: accept the result graciously"]
+        ]},
+        {"t": "mission", "title": "Campaign Wall", "body": "Design the winning campaign's poster together — one slogan, one date, one target. / G'olib kampaniya plakatini birgalikda chizing."}
+      ],
+      "quiz": [
+        "Give your campaign's gerund-subject opening line.",
+        "Give one whereas/while contrast from your pitch.",
+        "What is the difference between a target and an impact? One sentence."
+      ],
+      "homework": "Finalise your team's one-pager; the winning campaign starts this week. / Loyiha varaqasini yakunlang.",
+      "teacher": [
+        "Answer key — quiz: 1 any correct gerund opening, 2 any correct contrast, 3 e.g. 'A target is what you promise; impact is what actually changed.'",
+        "The winning campaign must be genuinely runnable — size it to one week and zero budget.",
+        "Grammar checklist = the assessment grid; check during pitches, not after.",
+        "Safety and dignity: charity must never photograph recipients without consent — say it aloud."
+      ]
+    }
+  ]
+}

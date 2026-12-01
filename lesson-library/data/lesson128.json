@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 128,
+      "title": "Speaking Circle: Our Changing World",
+      "sub": "128-dars: Gapirish to'garagi — O'zgarayotgan dunyomiz",
+      "icon": "🌍",
+      "accent": "00897b",
+      "band": "b1strong",
+      "type": "speaking",
+      "goals": [
+        ["🌍 Discuss change: technology, nature, education", "O'zgarishlar haqida suhbat: texnologiya, tabiat, ta'lim"],
+        ["🎯 Support opinions with examples", "Fikrlarni misollar bilan asoslash"],
+        ["🔁 Use perfect and passive forms naturally", "Perfect va passiv shakllarni tabiiy ishlatish"]
+      ],
+      "warmup": [
+        ["📉 Then vs now", "Finish it: 'Ten years ago people ..., now they ...' / Gapni to'ldiring."],
+        ["🌍 World record", "What change in the world surprises you most? / Dunyodagi qaysi o'zgarish sizni hayron qiladi?"]
+      ],
+      "vocab": [
+        {"w": "change", "p": "/chaynj/", "u": "o'zgarish", "i": "🔄", "x": ["Education has changed a lot.", "Ta'lim ko'p o'zgardi."]},
+        {"w": "development", "p": "/di-VEL-e-ment/", "u": "rivojlanish", "i": "🏙️", "x": ["The development of the city is fast.", "Shahar rivojlanishi tez."]},
+        {"w": "future", "p": "/FYOO-cher/", "u": "kelajak", "i": "🔮", "x": ["What will schools be like in the future?", "Kelajakda maktablar qanday bo'ladi?"]},
+        {"w": "progress", "p": "/PROH-gres/", "u": "taraqqiyot", "i": "📈", "x": ["Medicine has made huge progress.", "Tibbiyot ulkan taraqqiyot qildi."]},
+        {"w": "influence", "p": "/IN-floo-ens/", "u": "ta'sir", "i": "🧲", "x": ["Technology influences how we learn.", "Texnologiya o'qishimizga ta'sir qiladi."]},
+        {"w": "generation", "p": "/jen-e-RAY-shen/", "u": "avlod", "i": "👪", "x": ["My generation has never known life without phones.", "Avlodim telefonsiz hayotni bilmagan."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Change Debate Cards", "items": [
+          "Card 1: 'Life was better twenty years ago.' Agree or disagree with one example.",
+          "Card 2: 'Schools of the future will have no books.' Predict and support.",
+          "Card 3: 'One change I would make in our city is...' Explain your plan."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Change", "O'zgarish"],
+          ["Development", "Rivojlanish"],
+          ["Progress", "Taraqqiyot"],
+          ["Influence", "Ta'sir"],
+          ["Generation", "Avlod"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Then and Now", "body": "One minute: describe one big change in your lifetime. Use 'has changed / have been doing / is protected...' naturally. / Bir daqiqa: hayotingizdagi katta o'zgarish haqida gapiring."},
+        {"t": "partner", "title": "Future Council", "table": [
+          ["A: 'What will have changed by 2040?'", "B: predict + reason"],
+          ["A: 'What is being protected well in our country?'", "B: answer with a passive"],
+          ["A: disagree politely", "B: respond with an example"]
+        ]},
+        {"t": "mission", "title": "Reporter Round", "body": "Interview two classmates about their parents' school days. Report one difference in one sentence. / Ikkala sinfdoshni intervyu qilib, bitta farqni xabar qiling."}
+      ],
+      "quiz": [
+        "Say one sentence comparing life now and 20 years ago (perfect tense).",
+        "Ask a partner one question about the future (continuous).",
+        "Correct: 'The river clean every spring by volunteers.'"
+      ],
+      "homework": "Ask a family member: 'What has changed most in our town?' Write their answer plus your opinion (3 sentences). / Kattadan so'rang va javobini fikringiz bilan yozing.",
+      "teacher": [
+        "Answer key — quiz: 1 any correct present perfect comparison, 2 e.g. 'What will you be doing in 2040?', 3 'The river is cleaned every spring by volunteers.'",
+        "Push for the target forms, but mark fluency first in speaking circles.",
+        "The 'Future Council' recycles L122 Future Continuous + L125/126 passives.",
+        "End with a class 'top changes' list on the board for the band review."
+      ]
+    }
+  ]
+}

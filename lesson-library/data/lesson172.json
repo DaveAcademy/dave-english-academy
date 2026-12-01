@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 172,
+      "title": "Idioms and Informal English",
+      "sub": "172-dars: Ibiomalar va erkin ingliz tili",
+      "icon": "🎭",
+      "accent": "ad1457",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["🎭 Use eight common idioms naturally", "Sakkizta keng tarqalgan ibiomani tabiiy ishlatish"],
+        ["🤫 Understand informal speech and slang", "Erkin nutq va jargonni tushunish"],
+        ["⚖️ Choose formal vs informal by situation", "Vaziyatga qarab rasmiy/erkin uslub tanlash"]
+      ],
+      "warmup": [
+        ["🎭 Guess the idiom", "Act out 'piece of cake' or 'under the weather' — class guesses! / Ibiomani harakat bilan ko'rsating."],
+        ["🤫 Register switch", "Say 'I'm exhausted' three ways: formal, neutral, slang. / Uch xil uslubda ayting."]
+      ],
+      "vocab": [
+        {"w": "piece of cake", "p": "/pees ov KAYK/", "u": "oson ish", "i": "🍰", "x": ["The test was a piece of cake.", "Test juda oson bo'ldi."]},
+        {"w": "under the weather", "p": "/UN-der e WETH-er/", "u": "sal kasal, ruhi tushgan", "i": "🤒", "x": ["I'm a bit under the weather today.", "Bugun sal o'zimni yaxshi his qilmayman."]},
+        {"w": "once in a blue moon", "p": "/wens in e bloo MOON/", "u": "kamdan-kam", "i": "🌙", "x": ["We meet once in a blue moon.", "Biz kamdan-kam uchrashamiz."]},
+        {"w": "spill the beans", "p": "/spil e beenz/", "u": "sirni ochib qo'ymoq", "i": "🫘", "x": ["Who spilled the beans about the party?", "Kecha bazma haqidagi sirni kim ochdi?"]},
+        {"w": "hit the books", "p": "/hit e books/", "u": "qattiq o'qishga kirishmoq", "i": "📚", "x": ["Exams in two weeks — time to hit the books.", "Ikki haftada imtihon — o'qishga kirishish kerak."]},
+        {"w": "cost an arm and a leg", "p": "/kost en arm end e leg/", "u": "juda qimmat", "i": "💸", "x": ["That phone cost an arm and a leg.", "O'sha telefon juda qimmat tushdi."]},
+        {"w": "break the ice", "p": "/brayk thee ays/", "u": "muzni buzmoq (munosabatni)", "i": "🧊", "x": ["A joke broke the ice at the meeting.", "Hazil uchrashuvda muzni buzdi."]},
+        {"w": "call it a day", "p": "/kawl it e day/", "u": "ishni tugatmoq (kunga)", "i": "🌇", "x": ["It's nine — let's call it a day.", "Soat to'qqiz — bugungi ishni tugatamiz."]},
+        {"w": "hang out", "p": "/hang owt/", "u": "bo'sh vaqt o'tkazmoq (do'stlar bilan)", "i": "🛋️", "x": ["We hang out at the café on Fridays.", "Jumalari kafeda o'tiramiz."]},
+        {"w": "no big deal", "p": "/noh big deel/", "u": "ahamiyatsiz ish", "i": "🤷", "x": ["Losing the game? No big deal — we'll win the next one.", "O'yinni yo'qotdim? Ahamiyatsiz — keyingisida yutamiz."]}
+      ],
+      "grammar": {
+        "rule": "**Idioms are fixed phrases**: the words can't change (*a piece of cake*, never *a piece of pie*). **Informal register** uses contractions, short forms and idioms; formal register avoids them: *I'm knackered (inf.) → I'm exhausted (neutral) → I am fatigued (formal).*",
+        "uz": "Idiomalar qat'iy iboralar — so'zlari o'zgarmaydi. Erkin uslubda qisqartmalar va idiomalar ko'p; rasmiy uslubda yo'q.",
+        "ex": [
+          ["The quiz **was a piece of cake** for her. (informal)", "Test u uchun juda oson edi."],
+          ["Sorry, I **can't make it** — I'm **under the weather**. (informal)", "Kela olmayman — sal kasalman."],
+          ["The tickets **cost an arm and a leg**.", "Chiptalar juda qimmat turadi."]
+        ],
+        "mistake": ["Wrong: *Let's break the ice-cream at the party.*", "Right: *Let's break the ice at the party.*", "Idiomani so'zlari o'zgartirilmaydi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Idiom", "items": [
+          "Studying for him is a ___ ___ ___. (very easy)",
+          "She's feeling a bit ___ ___ ___ — nothing serious.",
+          "These boots ___ an ___ and a ___. (very expensive)",
+          "OK, team, let's ___ it a ___. (finish for today)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Piece of cake", "Oson ish"],
+          ["Once in a blue moon", "Kamdan-kam"],
+          ["Spill the beans", "Sirni ochmoq"],
+          ["Break the ice", "Muzni buzmoq"],
+          ["No big deal", "Ahamiyatsiz"]
+        ]},
+        {"t": "circle", "title": "Circle the Register", "items": [
+          "Talking to your headmaster about absence, you say: → a) I'm hanging out today. b) I'm feeling unwell and can't attend. c) I'm under the weather, no big deal."
+        ]},
+        {"t": "order", "title": "Build the Idiom", "items": [
+          "moon / once / a / in / blue / a / .",
+          "beans / Who / the / spilled / ?"
+        ]}
+      ],
+      "reading": {
+        "title": "The Reunion",
+        "passage": "Once in a blue moon, our old primary-school group meets, and last Saturday was one of those days. Breaking the ice was easy — ten years of shared memories. Bakhtiyor, who now works in a bank, arrived late and announced that his week had been 'a nightmare at 300 per hour', while his twin admitted, under the weather but smiling, that she had just called it a day on her restaurant plan: the licence had cost an arm and a leg. Nobody spilled the beans about the surprise guest, and when Ms Karimova — our first English teacher — walked in, the room went silent, then exploded. She tested us in English: 'How are you really?' The answers came fast and informal — 'hanging in there!', 'living the dream!', 'no big deal' — and she laughed: 'You've all grown up, but you still speak like my class.' Best reunion ever; we're not waiting a blue moon for the next one.",
+        "qs": [
+          "How often does the group meet?",
+          "What happened to the twin's restaurant plan?",
+          "Who was the surprise guest?",
+          "What did the teacher notice about their English?"
+        ]
+      },
+      "listening": {
+        "title": "Café Catch-Up",
+        "qs": [
+          "1. Why is Aziz under the weather?",
+          "2. What cost an arm and a leg?",
+          "3. Who spilled the beans?",
+          "4. What do they decide to call a day?",
+          "5. When will they hang out next?"
+        ],
+        "script": "Nigora: You look under the weather! Aziz: Two exams in one day... Nigora: And your new bike? Aziz: An arm and a leg — but worth it. By the way, who spilled the beans about the picnic? Nigora: Your brother, obviously! Aziz: Ha! Should we call it a day on planning and just go? Nigora: Sunday, ten o'clock — it's a piece of cake to find the spot."
+      },
+      "writing": {
+        "title": "Informal Message",
+        "task": "Write 100–120 words: a message to a friend inviting them somewhere. Use four idioms from today.",
+        "uz": "100-120 so'z: do'stingizga taklif xabari. To'rtta idiomani ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Idiom Interview", "table": [
+          ["A: 'When did you last hit the books?'", "B: answer with one idiom"],
+          ["B: 'What costs an arm and a leg these days?'", "A: complain with an idiom"],
+          ["A: tell a tiny story using 'spill the beans'", "B: react ('No big deal!' or similar)"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Use one idiom with a family member tonight. Report whether they understood it. / Kechqurun bir qarindoshingizga idiomani ishlating."}
+      ],
+      "quiz": [
+        "Very easy = a ___ of ___.",
+        "Very expensive = cost an ___ and a ___.",
+        "To reveal a secret = spill the ___.",
+        "Order: weather / I'm / a bit / under / the / .",
+        "Correct (make it formal): 'I'm under the weather, no big deal.'"
+      ],
+      "homework": "Learn the 8 idioms. Write a 5-line informal dialogue with three of them. / 8 ta idiomani o'rganing. Uchtasi bilan dialog yozing.",
+      "teacher": [
+        "Answer key — fill: 1 piece of cake, 2 under the weather, 3 cost / arm / leg, 4 call / day | circle: b | order: once in a blue moon / Who spilled the beans?",
+        "Quiz answers: 1 piece / cake, 2 arm / leg, 3 beans, 4 I'm a bit under the weather., 5 e.g. 'I'm feeling unwell and unable to attend.'",
+        "Register judgement is the real goal — drill the circle exercise with three roles (friend, teacher, director).",
+        "Idioms are culture-loaded: accept close Uzbek equivalents in translation, note differences."
+      ]
+    }
+  ]
+}

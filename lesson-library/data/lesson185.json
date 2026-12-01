@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 185,
+      "title": "Writing a Blog",
+      "sub": "185-dars: Blog yuritish",
+      "icon": "✍️",
+      "accent": "e64a19",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["✍️ Structure a blog post that people finish", "Oxirigacha o'qiladigan post tuzish"],
+        ["🔗 Cohere with moreover / in addition / as a result", "Bog'lovchilar bilan uyg'un yozish"],
+        ["🎯 Find your niche and voice", "Nisha va ovoz topish"]
+      ],
+      "warmup": [
+        ["✍️ Blog scan", "Open any blog: what makes you stop reading? / Har qanday blog: nimа o'qishni to'xtatadi?"],
+        ["🎯 Niche talk", "What could you write 50 posts about without running dry? / Qaysi mavzuda 50 post yozolishingiz mumkin?"]
+      ],
+      "vocab": [
+        {"w": "blog", "p": "/blog/", "u": "blog", "i": "🖥️", "x": ["A blog is a promise kept weekly.", "Blog — haftalik bajariladigan va'da."]},
+        {"w": "post", "p": "/pohst/", "u": "yozuv (post)", "i": "📝", "x": ["Draft the post, then cut a third.", "Postni yozib, uchdan birini olib tashlang."]},
+        {"w": "follower", "p": "/FOL-oh-wer/", "u": "obunachi", "i": "👥", "x": ["Followers stay for usefulness, not noise.", "Obunachilar foyda uchun qoladi."]},
+        {"w": "niche", "p": "/neesh/", "u": "tor mavzu (nisha)", "i": "🎯", "x": ["A narrow niche beats a broad whisper.", "Tor nisha keng shivirdan kuchli."]},
+        {"w": "draft", "p": "/draft/", "u": "qoralama", "i": "📄", "x": ["Every good post had three drafts.", "Har yaxshi postning uch qoralamasi bor edi."]},
+        {"w": "publish", "p": "/PUB-lish/", "u": "e'lon qilmoq (chop etmoq)", "i": "🚀", "x": ["Publish before you feel ready.", "Tayyor bo'lishdan oldin e'lon qiling."]},
+        {"w": "headline", "p": "/HED-layn/", "u": "sarlavha", "i": "🗞️", "x": ["Write ten headlines, keep one.", "O'n sarlavha yozib, bittasini qoldiring."]},
+        {"w": "hook", "p": "/hook/", "u": "diqqat tortuvchi boshlanish", "i": "🪝", "x": ["The first line is a hook or a goodbye.", "Birinchi qator — ilga yoki xayrlashuv."]},
+        {"w": "archive", "p": "/AR-kayv/", "u": "arxiv", "i": "🗂️", "x": ["Your archive is your teacher.", "Arxivingiz — ustozingiz."]},
+        {"w": "voice", "p": "/voys/", "u": "yozuv ovozi (uslub)", "i": "🎙️", "x": ["Voice is what stays when the topic changes.", "Ovoz — mavzu o'zgarganda qoladigan narsa."]}
+      ],
+      "grammar": {
+        "rule": "**Cohesive devices** glue paragraphs: **moreover / in addition** (add), **as a result / therefore** (result), **however** (contrast), **for example** (illustrate). One device per junction — no stacking: *The costs fell. **As a result**, orders doubled. **Moreover**, returns dropped.*",
+        "uz": "Bog'lovchilar paragraflarni yopishtiradi: 'moreover/in addition' — qo'shish, 'as a result/therefore' — natija, 'however' — zidlik.",
+        "ex": [
+          ["The guide took an hour to write. **As a result**, comments doubled.", "Qo'llanma bir soat yozildi. Natijada sharhlar ikki barobar oshdi."],
+          ["**In addition**, the archive helps new readers.", "Bundan tashqari, arxiv yangi o'quvchilarga yordam beradi."],
+          ["The niche is small. **However**, the readers are loyal.", "Nisha kichik. Biroq o'quvchilar sadoqatli."]
+        ],
+        "mistake": ["Wrong: *Moreover, and also, in addition the costs fell.*", "Right: *Moreover, the costs fell.*", "Har joyda bitta bog'lovchi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Cohere the Post", "items": [
+          "The first posts flopped. ___, the tenth one was shared a hundred times.",
+          "___, keep a list of reader questions — each one is a post.",
+          "The guide solved a real problem; ___, subscribers doubled.",
+          "___, edit twice: once for sense, once for length."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Niche", "Tor mavzu"],
+          ["Draft", "Qoralama"],
+          ["Publish", "Chop etmoq"],
+          ["Hook", "Boshlanish ilgagi"],
+          ["Voice", "Yozuv ovozi"]
+        ]},
+        {"t": "circle", "title": "Circle the Cohesive Device", "items": [
+          "Which one shows RESULT? → a) moreover b) as a result c) however"
+        ]},
+        {"t": "order", "title": "Build the Junction", "items": [
+          "result / Orders doubled / as a / .",
+          "However / the niche is small / readers are loyal / , / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Twenty Posts In",
+        "passage": "Twenty posts in, our class blogger Aziza shared what worked. Her niche — exam anxiety, written by someone living it — is narrow, and that is the point: broad blogs compete with the internet; narrow ones compete with loneliness. Her hook rule came from failure: posts that opened with background lost half their readers, whereas posts that opened with a scene kept them. Moreover, she keeps a running list of reader questions; as a result, she never faces an empty page. In addition, every post is drafted three times — once for honesty, once for structure, once for length — and cut by a third. However, her biggest discovery costs nothing: publishing before she feels ready. 'The archive,' she says, 'is the proof that voice is built, not born.'",
+        "qs": [
+          "What is Aziza's niche, and why narrow?",
+          "What is her hook rule?",
+          "What does the reader-question list give her?",
+          "What is her biggest discovery?"
+        ]
+      },
+      "listening": {
+        "title": "Blogger Q&A",
+        "qs": [
+          "1. How often does the guest publish?",
+          "2. What happened as a result of the shorter posts?",
+          "3. Moreover, what system does she recommend?",
+          "4. However, what advice does she give about voices?",
+          "5. What will she launch next month?"
+        ],
+        "script": "Host: How often should a beginner publish? Guest: Weekly — the archive grows as a result. In addition, shorter posts hold readers; mine doubled their finish rate. Moreover, keep an idea bank: ten lines, one post. However, don't copy voices — your first draft is more 'you' than your fifth. Next month I launch a free template pack for new bloggers."
+      },
+      "writing": {
+        "title": "My First Post",
+        "task": "Write 120–140 words: your blog's first post (hook, two paragraphs, one cohesive device per junction, closing question).",
+        "uz": "120-140 so'z: birinchi post (ilgak, ikki paragraf, har bo'g'inda bitta bog'lovchi, yakuniy savol)."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Editor's Desk", "table": [
+          ["Blogger: pitch your post in 30 seconds (hook first)", "Editor: 'What's the niche?'"],
+          ["Editor: check one junction — is the device right?", "Blogger: defend or fix it"],
+          ["Editor: suggest the headline", "Blogger: choose and thank"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Read two real blog posts this week. Bring one hook and one cohesive junction you admired. / Ikki post o'qib, bitta ilgak va bitta bog'lovchi olib keling."}
+      ],
+      "quiz": [
+        "The costs fell; ___, orders doubled. (result device)",
+        "___, keep an idea bank. (add device)",
+        "A narrow topic you own is your: a) archive b) niche c) hook",
+        "Order: However / the guide is long / , / it works / .",
+        "Correct: 'Moreover, and in addition, the archive helps.'"
+      ],
+      "homework": "Learn the 10 new words. Finish and format your first post; the class blog wall awaits. / 10 ta so'zni o'rganing. Postni yakunlang.",
+      "teacher": [
+        "Answer key — fill: 1 However, 2 In addition (Moreover), 3 as a result, 4 Moreover (In addition) | circle: b | order: Orders doubled as a result. / However, the niche is small, readers are loyal.",
+        "Quiz answers: 1 as a result, 2 In addition, 3 b, 4 However, the guide is long, it works., 5 Moreover, the archive helps.",
+        "One device per junction is the editing rule — stack-hunt in students' drafts.",
+        "The class blog wall creates a real audience — that's what lifts the writing."
+      ]
+    }
+  ]
+}

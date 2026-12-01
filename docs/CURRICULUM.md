@@ -33,6 +33,21 @@ Groups (`class_group`, Ranking V2) exist within a level — e.g. "A1 - Evening" 
 
 Per this proposal: reviews/tests/quizzes become teacher-scheduled events, not curriculum lesson numbers — the old model of reserved "Review"/"Test" slots (e.g. old-numbering lessons 9-10, 19-20) is retired in favor of every number 1-100 being a real teaching lesson.
 
+**Expansion to 200 lessons (2026-11-30):** the curriculum is extended to
+exactly 200 lessons. `docs/curriculum-plan-lessons-101-200.md` is the master
+plan for 101-200 (bands: 101-120 Consolidating B1, 121-140 Strong B1,
+141-160 B2 Bridge, 161-180 B2 Foundation, 181-200 B2 Confidence; lesson
+pills LEVEL C for 101-140 and LEVEL D for 141-200). All 100 lessons are
+authored in `lesson-library/data/lesson101..200.json`, built as HTML
+(`lesson-library/lessons/lesson101..200.html`) and PDFs
+(`lesson-library/pdf/Lesson_101..200_*.pdf`). Production rollout is staged:
+migration `20261130000001_curriculum_lessons_101_200.sql` widens the
+lesson_number (1..200) and month (1..24) checks and inserts the 100
+`curriculum_lessons` rows; `lesson-library/import-lessons-101-200.cjs`
+(dry-run by default, `--apply` required) then creates the teaching
+instances, uploads PDFs and loads vocabulary. It refuses to run until the
+migration is applied and never touches lessons 1-100.
+
 ## 4. Four-skill progression rule (permanent, confirmed-current as a standing content rule)
 
 Documented in `docs/lesson-hub-four-skill-progression.md` and treated as a permanent authoring rule for all future lesson content:

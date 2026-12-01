@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 193,
+      "title": "Capstone Project Workshop",
+      "sub": "193-dars: Bitiruv loyihasi ustaxonasi",
+      "icon": "🏗️",
+      "accent": "3949ab",
+      "band": "b2conf",
+      "type": "workshop",
+      "goals": [
+        ["🏗️ Plan your graduation project properly", "Bitiruv loyihasini to'g'ri rejalashtirish"],
+        ["🧵 Choose a topic that uses YOUR English", "O'z ingliz tilingizni ishlatadigan mavzu"],
+        ["📅 Commit to a realistic timeline", "Real muddatga majburiy olish"]
+      ],
+      "warmup": [
+        ["🏗️ Project menu", "Options: a 3-minute talk, a 300-word story, a mini-research report, a portfolio. Choose your lane! /_variantlardan birini tanlang."],
+        ["📅 Timeline draft", "Two weeks until Lesson 200. Map: draft, rehearse, polish. / Ikki hafta jadvalini tuzing."]
+      ],
+      "vocab": [
+        {"w": "capstone", "p": "/KAP-stohn/", "u": "yakunlovchi loyiha", "i": "🎓", "x": ["The capstone shows the whole building.", "Yakunlovchi loyiha butun binoni ko'rsatadi."]},
+        {"w": "scope", "p": "/skohp/", "u": "qamrov", "i": "📐", "x": ["Narrow the scope or drown in it.", "Qamrovni toraytiring yoki cho'kasiz."]},
+        {"w": "milestone", "p": "/MAYL-stohn/", "u": "bosqich", "i": "🚩", "x": ["Three milestones: draft, rehearsal, polish.", "Uch bosqich: qoralama, mashq, sayqal."]},
+        {"w": "allocate", "p": "/AL-e-kayt/", "u": "ajratmoq (vaqt/resurs)", "i": "⏳", "x": ["Allocate your weakest skill the most time.", "Eng kuchsiz ko'nikmangizga ko'proq vaqt ajrating."]},
+        {"w": "checkpoint", "p": "/CHEK-poynt/", "u": "nazorat nuqtasi", "i": "✅", "x": ["Set one checkpoint with a partner.", "Hamkor bilan bitta nazorat nuqtasi belgilang."]},
+        {"w": "deliverable", "p": "/de-LIV-e-re-bel/", "u": "topshiriladigan natija", "i": "📦", "x": ["Name your deliverable in one sentence.", "Natijangizni bitta gapda nomlang."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Project Blueprint", "items": [
+          "Choose your capstone: talk / story / research / portfolio. Write the blueprint: topic, scope (one sentence), deliverable, three milestones with dates.",
+          "Pair up: exchange blueprints and stress-test them — 'Can this really be done in two weeks?'",
+          "Fix the scope until your partner signs it. Teacher countersigns."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Capstone", "Yakun loyiha"],
+          ["Scope", "Qamrov"],
+          ["Milestone", "Bosqich"],
+          ["Allocate", "Ajratmoq"],
+          ["Deliverable", "Topshiriladigan natija"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The amount your project covers: → a) scope b) checkpoint c) capstone"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "The Pitch", "body": "One minute: pitch your capstone — why this topic, what it shows, what it needs. / Bir daqiqa: loyihangizni taqdim eting."},
+        {"t": "partner", "title": "Blueprint Review", "table": [
+          ["Author: present the blueprint", "Partner: 'Narrow the scope — how?'"],
+          ["Partner: stress-test the timeline", "Author: adjust one milestone"],
+          ["Partner: sign or reject", "Author: accept the verdict professionally"]
+        ]},
+        {"t": "mission", "title": "Accountability Pair", "body": "Agree with your partner: one checkpoint message by Friday ('Draft done' or an honest delay). / Hamkor bilan juma tekshiruviga kelishib oling."}
+      ],
+      "quiz": [
+        "State your deliverable in one sentence.",
+        "Name your three milestones.",
+        "Why must the scope be narrow? One sentence."
+      ],
+      "homework": "Complete milestone one: the draft (or outline) exists by Friday. / Birinchi bosqichni bajaring: juma kuniga qadar qoralama tayyor.",
+      "teacher": [
+        "Answer key — quiz: open; check the one-sentence deliverable and dated milestones.",
+        "Scope discipline is the whole workshop: 'one talk, one story, one report' — not a museum.",
+        "Stress-test in pairs prevents the classic two-week disaster (topic too big).",
+        "Keep signed blueprints — Lesson 200 grading starts from them."
+      ]
+    }
+  ]
+}

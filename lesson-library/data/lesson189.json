@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 189,
+      "title": "Plans That Changed",
+      "sub": "189-dars: O'zgargan rejarlar",
+      "icon": "🗺️",
+      "accent": "00695c",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["🗺️ Explain plans that didn't happen", "Amalga oshmagan rejalar haqida gapirish"],
+        ["🔄 Use be supposed to / was going to", "'be supposed to / was going to' ishlatish"],
+        ["🧭 Reschedule and adapt in real talk", "Rejani o'zgartirishni real suhbatda bilish"]
+      ],
+      "warmup": [
+        ["🗺️ The plan that wasn't", "Tell one plan that collapsed. Keep it light! / Buzilgan bitta reja haqida gapiring."],
+        ["🔄 Pivot drill", "You were supposed to meet at six; the train is cancelled. Reschedule in two lines! / Rejani o'zgartiring."]
+      ],
+      "vocab": [
+        {"w": "cancel", "p": "/KAN-sel/", "u": "bekor qilmoq", "i": "🚫", "x": ["The trip was cancelled twice.", "Sayohat ikki marta bekor qilindi."]},
+        {"w": "postpone", "p": "/pohst-POHN/", "u": "kechiktirmoq", "i": "⏭️", "x": ["The exam was postponed a week.", "Imtihon bir haftaga kechiktirildi."]},
+        {"w": "rearrange", "p": "/ree-e-RAYNJ/", "u": "qaytadan tartiblamoq", "i": "🔀", "x": ["We rearranged the schedule in minutes.", "Jadvalni daqiqalarda qayta tartibladik."]},
+        {"w": "abandon", "p": "/e-BAN-den/", "u": "tashlab ketmoq (rejani)", "i": "🕳️", "x": ["The original idea was abandoned, sadly.", "Afsuski, asl g'oya tashlandi."]},
+        {"w": "reroute", "p": "/ree-ROOT/", "u": "yo'lni o'zgartirmoq", "i": "↪️", "x": ["The flight was rerouted via Tashkent.", "Parvoz Toshkent orqali yo'naltirildi."]},
+        {"w": "delay", "p": "/de-LAY/", "u": "kechikmoq, kechiktirmoq", "i": "⏰", "x": ["A two-hour delay turned into six.", "Ikki soatlik kechikish oltiga aylandi."]},
+        {"w": "change of plan", "p": "/chaynj ov plan/", "u": "reja o'zgarishi", "i": "🔄", "x": ["Slight change of plan — we meet at seven!", "Reja biroz o'zgardi — soat yettida uchrashamiz!"]},
+        {"w": "pivot", "p": "/PIV-et/", "u": "yo'nalishni keskin o'zgartirmoq", "i": "🌀", "x": ["The team pivoted to online sales.", "Jamoa onlayn sotuvga o'tdi."]},
+        {"w": "improvise", "p": "/IM-pre-vyz/", "u": "shu zahotda uyushtirmoq", "i": "🎭", "x": ["We improvised a picnic in the hall.", "Zalda shu zahotda piknik uyushtirdik."]},
+        {"w": "rain check", "p": "/RAYN chek/", "u": "keyinga qoldirilgan taklif", "i": "☔", "x": ["Can I take a rain check on Friday? Something came up.", "Juma taklifini keyinga qoldirsam bo'ladimi?"]}
+      ],
+      "grammar": {
+        "rule": "**Unfulfilled plans**: **be supposed to + verb** (an arrangement/expectation that failed): *We **were supposed to meet** at six.* **was/were going to + verb** (an intention that changed): *I **was going to call**, but the line died.*",
+        "uz": "Amalga oshmagan rejalar: 'be supposed to' — kutilgan tuzilish; 'was going to' — niyat bo'lgan, lekin o'zgargan.",
+        "ex": [
+          ["We **were supposed to fly** on Monday, but the storm stopped us.", "Dushanba uchishimiz kerak edi, lekin bo'ron to'sdi."],
+          ["I **was going to bring** the cake — the bakery closed early.", "Tort olib kelmoqchi edim — nonvoyxona erta yopildi."],
+          ["The plan **was supposed to work** in two stages.", "Reja ikki bosqichda ishlashi kerak edi."]
+        ],
+        "mistake": ["Wrong: *We were suppose to meet.*", "Right: *We were supposed to meet.*", "'Supposed' qo'shimcha -d bilan."]
+      },
+      "practice": [
+        {"t": "fill", "title": "What Was Supposed to Happen", "items": [
+          "We ___ ___ ___ (suppose / meet) at noon, but the museum was closed.",
+          "I ___ ___ ___ (go / bring) snacks, but the shop was shut.",
+          "The launch ___ ___ ___ (suppose / happen) in May.",
+          "They ___ ___ ___ (go / drive) there, but fuel prices doubled."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Postpone", "Kechiktirmoq"],
+          ["Abandon", "Tashlab ketmoq"],
+          ["Reroute", "Yo'lni o'zgartirmoq"],
+          ["Pivot", "Yo'nalish o'zgartirish"],
+          ["Rain check", "Keyinga qoldirilgan taklif"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Polite way to postpone a plan: → a) Take a rain check? b) We abandoned it. c) It was rerouted."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "to / were / We / supposed / meet at six / .",
+          "going / I / was / to call / , but... / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Wedding That Moved",
+        "passage": "Every family has one legendary change of plan. Ours is my cousin's wedding, which was supposed to take place on a rooftop in May. It was going to be small: forty guests, one photographer, and a cake ordered from a bakery two streets away. Then the rains arrived a month early. The venue flooded; the photographer's flight was rerouted; the bakery itself had to close for two days. The family was supposed to gather anyway — we had all booked trains — so my aunt pivoted: the celebration moved to the mahalla hall, the cake became three trays of homemade pastries, and the photographer, whose new flight landed at midnight, improvised a sunrise shoot instead. Nobody who attended remembers the rooftop. 'Plans are drafts,' my aunt says. 'The day itself is the final version.'",
+        "qs": [
+          "What was the original plan?",
+          "What three things went wrong?",
+          "How did the aunt pivot?",
+          "What is her line about plans?"
+        ]
+      },
+      "listening": {
+        "title": "The Message Thread",
+        "qs": [
+          "1. What were they supposed to do at six?",
+          "2. What was going to be the backup?",
+          "3. Why was the backup abandoned?",
+          "4. What is the final arrangement?",
+          "5. What does one friend still owe?"
+        ],
+        "script": "Message 1: We were supposed to play football at six — pitch is flooded! Message 2: We were going to move to the sports hall, but it closes at five. Message 3: Slight change of plan: Sunday, ten o'clock, same pitch. Message 4: I'll bring the balls — I still owe you one from March! Message 5: Deal. Rain check accepted for today."
+      },
+      "writing": {
+        "title": "The Plan That Bounced",
+        "task": "Write 110–130 words: a real (or legendary) plan that changed. Use be supposed to and was going to at least twice each.",
+        "uz": "110-130 so'z: o'zgargan reja. Ikkala tuzilmani ikki marta ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Rescheduling Desk", "table": [
+          ["A: 'We were supposed to... — problem: ...'", "B: offer two new options"],
+          ["B: 'I was going to... but...'", "A: accept or take a rain check"],
+          ["Both: confirm the final plan in one message", "Send it 'to the group' (read aloud)"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one real cancellation notice (event, transport). Report: what was supposed to happen, what changed. / Haqiqiy bekor qilish e'lonini topib, ayting."}
+      ],
+      "quiz": [
+        "We ___ ___ ___ (suppose / start) at nine.",
+        "She ___ ___ ___ (go / join) us, but her bus died.",
+        "A polite postpone = take a ___ ___ . (rain check)",
+        "Order: supposed / The match / was / to begin / at six / .",
+        "Correct: 'We were suppose to meet.'"
+      ],
+      "homework": "Learn the 10 new words. Write a 5-line message thread about a plan that changed. / 10 ta so'zni o'rganing. O'zgargan reja haqida 5 xabarli chat yozing.",
+      "teacher": [
+        "Answer key — fill: 1 were supposed to meet, 2 was going to bring, 3 was supposed to happen, 4 were going to drive | circle: a | order: We were supposed to meet at six. / I was going to call, but...",
+        "Quiz answers: 1 were supposed to start, 2 was going to join, 3 rain check, 4 The match was supposed to begin at six., 5 We were supposed to meet.",
+        "supposed to = external expectation; going to = personal intention — one example pair locks it in.",
+        "Recycles L106 (present continuous arrangements) and L189 leads into L195's negotiation of schedules."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 123,
+      "title": "Science and Discoveries",
+      "sub": "123-dars: Fan va kashfiyotlar",
+      "icon": "🔬",
+      "accent": "00897b",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🔬 Talk about science and discoveries", "Fan va kashfiyotlar haqida gapirish"],
+        ["⏮️ Say what had happened before something else (Past Perfect)", "Past Perfect bilan oldingi voqeani bildirish"],
+        ["🧪 Present a small science fact to the class", "Sinfga kichik fakt taqdim etish"]
+      ],
+      "warmup": [
+        ["🔬 Science talk", "Name one invention you cannot live without. Why? / Hayotda bo'lishi shart bo'lgan bitta ixtiro ayting."],
+        ["⏮️ Order the story", "First the vaccine, then the disease disappeared. Which happened first? / Qaysi voqea avval bo'ldi?"]
+      ],
+      "vocab": [
+        {"w": "experiment", "p": "/eks-PE-ri-ment/", "u": "tajriba", "i": "🧪", "x": ["The experiment took three months.", "Tajriba uch oy davom etdi."]},
+        {"w": "theory", "p": "/THEE-e-ree/", "u": "nazariya", "i": "💡", "x": ["His theory changed physics.", "Uning nazariyasi fizikani o'zgartirdi."]},
+        {"w": "discover", "p": "/dis-KA-ver/", "u": "kashf qilmoq", "i": "🔍", "x": ["Scientists had studied the rock before they discovered the fossil.", "Olimlar toshni o'rganganlaridan keyin qazilmani topishdi."]},
+        {"w": "research", "p": "/ri-SERCH/", "u": "tadqiqot", "i": "📊", "x": ["The research took ten years.", "Tadqiqot o'n yil oldi."]},
+        {"w": "lab", "p": "/lab/", "u": "laboratoriya", "i": "⚗️", "x": ["They tested the water in the lab.", "Suvni laboratoriyada tekshirishdi."]},
+        {"w": "cure", "p": "/kloor/", "u": "davo, davolash vositasi", "i": "💊", "x": ["They found a cure after years of work.", "Yillar davomidа ishdan keyin davoni topishdi."]},
+        {"w": "gravity", "p": "/GRAV-e-tee/", "u": "gravitatsiya", "i": "🍎", "x": ["Gravity pulls everything down.", "Gravitatsiya hamma narsani pastga tortadi."]},
+        {"w": "prove", "p": "/proov/", "u": "isbotlamoq", "i": "✅", "x": ["The data proved the theory right.", "Ma'lumotlar nazariyani to'g'ri deb isbotladi."]},
+        {"w": "invention", "p": "/in-VEN-shen/", "u": "ixtiro", "i": "💡", "x": ["The printing press was a huge invention.", "Matbosha — ulkan ixtiro edi."]},
+        {"w": "achievement", "p": "/e-CHEEV-ment/", "u": "yutuq", "i": "🏆", "x": ["The vaccine was a great achievement.", "Vaksina — katta yutuq edi."]}
+      ],
+      "grammar": {
+        "rule": "**Past Perfect** = the earlier of two past events: **had + V3**. *The scientists **had finished** the tests before the storm **arrived**.* Past Perfect shows 'earlier past'; Past Simple shows the later event.",
+        "uz": "Past Perfect — o'tmishda ikki voqeadan avvalgisini bildiradi: 'had + 3-shakl'.",
+        "ex": [
+          ["She **had studied** chemistry for years before she **made** the discovery.", "Kashfiyot qilishidan oldin u yillar kimyoni o'rgangan edi."],
+          ["By 1928, doctors **had found** the first antibiotic.", "1928-yilga kelib shifokorlar birinchi antibiotikni topgan edilar."],
+          ["When we **arrived**, the lecture **had already started**.", "Biz kelganda ma'ruza allaqachon boshlangan edi."]
+        ],
+        "mistake": ["Wrong: *Before he discovered it, he searched for years.* (ambiguous order)", "Right: *Before he discovered it, he had searched for years.*", "Avvalgi harakat Past Perfect'da bo'ladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Past Perfect or Past Simple?", "items": [
+          "By the time we arrived, the experiment ___ (finish).",
+          "Marie Curie ___ (win) two Nobel Prizes.",
+          "They ___ (test) the medicine many times before they sold it.",
+          "When the storm started, the scientists ___ (already/leave) the lab."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Experiment", "Tajriba"],
+          ["Theory", "Nazariya"],
+          ["Research", "Tadqiqot"],
+          ["Cure", "Davo"],
+          ["Achievement", "Yutuq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The earlier of two past actions uses: → a) Past Simple b) Past Perfect c) Present Perfect"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "had / left / They / before / we / arrived / .",
+          "had / By 1969 / astronauts / walked / on the Moon / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Scientist Who Kept Going",
+        "passage": "By the time she was thirty, Dr Nilufar Yusupova had already spent ten years studying mountain plants. She had collected samples from twenty valleys and had tested them in her small lab in Tashkent. Most scientists believed the project was hopeless, and she had applied for funding five times — and failed five times. But in 2024, her team discovered that a common root could slow one kind of infection. The discovery came quietly: she had been analysing an old sample that everyone had ignored. Today, three pharmaceutical companies use her method. 'Science rewards patience,' she says. 'I had failed many times before I succeeded once — and that once was enough.'",
+        "qs": [
+          "What had Dr Yusupova done by the age of thirty?",
+          "How many times had she applied for funding?",
+          "What did her team discover in 2024?",
+          "What is her message about failure?"
+        ]
+      },
+      "listening": {
+        "title": "The Story of the Vaccine",
+        "qs": [
+          "1. What had the team studied before 2020?",
+          "2. What had happened to the first tests?",
+          "3. What did they change in the second year?",
+          "4. When did they announce success?",
+          "5. What had they achieved by the end?"
+        ],
+        "script": "Presenter: The story began years earlier — the team had studied similar viruses for a decade. Their first tests had failed completely. In the second year, they changed the formula, and the results improved. By 2024, they had tested it on two thousand volunteers. Last month, they announced success: they had produced an effective, cheap vaccine — an achievement many had called impossible."
+      },
+      "writing": {
+        "title": "A Discovery Timeline",
+        "task": "Write 70–90 words about a real or invented discovery. Use Past Perfect at least twice to show what had happened before the key event.",
+        "uz": "70-90 so'z: haqiqiy yoki tasavvuriy kashfiyot haqida yozing. Past Perfect'ni kamida ikki marta ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Science Fact Exchange", "table": [
+          ["Tell a science fact you know", "Partner asks: 'What had happened before that?'"],
+          ["Partner retells your fact with Past Perfect", "Check: is the order correct?"],
+          ["Swap roles and repeat", "Choose the most surprising fact for the class"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one Uzbek scientist's story online or in a book. Bring one sentence about what they had achieved before their big discovery. / O'zbek olimi haqida bitta jumla topib keling."}
+      ],
+      "quiz": [
+        "By the time the bell rang, we ___ (finish) the test.",
+        "She ___ (live) in Korea before she moved to Tashkent.",
+        "A place where scientists work: a) lab b) cure c) theory",
+        "Order: had / the storm / left / Before / started / they / .",
+        "Correct: 'When I arrived, the lesson started already.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about a famous scientist using Past Perfect twice. / 10 ta so'zni o'rganing. Mashhur olim haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 had finished, 2 won, 3 had tested, 4 had already left | circle: b | order: They had left before we arrived. / By 1969, astronauts had walked on the Moon.",
+        "Quiz answers: 1 had finished, 2 had lived, 3 a, 4 Before the storm started, they had left., 5 When I arrived, the lesson had already started.",
+        "Timeline drawing on the board (event A ← event B) makes Past Perfect click instantly.",
+        "Check L91 (Past Simple biography) knowledge first — this lesson extends it, not replaces it."
+      ]
+    }
+  ]
+}
