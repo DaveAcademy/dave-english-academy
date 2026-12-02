@@ -472,3 +472,72 @@ stable before/after.
 - Staging legacy keys: **no remaining consumers**; they are active but unused by the four
   scripts, the deployed Preview (publishable key), or the deployed Edge Function
   (`SUPABASE_SECRET_KEYS`). Ready for owner deactivation (runbook D1–D5) on approval.
+
+---
+
+# OWNER-EXECUTION CHECKLIST — Staging legacy API-key deactivation (final, reconciled)
+
+**Prepared 2026-12-02 from commit `c379d5d` + live staging facts.** Everything below is a
+manual Dashboard/browser action by the owner. No automated step deactivates keys, revokes
+signing keys, deploys, or touches Production.
+
+## Prerequisites (verify personally)
+
+| # | Prerequisite | How to verify | Status |
+|---|---|---|---|
+| P1 | Owner staging login works | Preview → "Forgot password" with your production email (self-service reset) → log in | **Owner-only** (no owner-style staging account was verifiable remotely) |
+| P2 | Secret-key file populated + verifier green | `node lesson-library/production-release/verify-ops-scripts.cjs` → all PASS incl. live `sb_secret_` Data-API call | Automated — rerun once after P1 |
+| P3 | Zero legacy usage (last-used indicators) | Dashboard → `houmgtsywbxtgsccrkpi` → Settings → API Keys → **Last used** columns on legacy `anon` and `service_role` | **Owner-only** (indicators are dashboard-only) |
+| P4 | No scheduled jobs / webhooks / integrations on legacy keys | Dashboard → Integrations (pg_cron), Database → Webhooks, third-party integrations | **Owner-only** (staging has no known cron jobs or webhooks) |
+| P5 | Preview + Edge Function healthy | Latest Preview (Ready) + admin create-user round-trip green | ✅ already verified (`quuycq2vt`, regression 13/13, round-trip PASSED) |
+
+## D1. Pre-deactivation sweep (5 min)
+
+1. Confirm P1–P4 above.
+2. Run `node lesson-library/production-release/verify-ops-scripts.cjs` one final time — all PASS.
+3. Note the current **Last used** timestamps for both legacy keys (rollback evidence).
+
+## D2. Deactivate legacy `anon` → test (2 min)
+
+1. Settings → API Keys → legacy `anon` row → **Deactivate** (reversible).
+2. Test immediately (Preview): fresh student login → Lesson Hub → Lesson #101 detail →
+   PDF download → Vocabulary Library.
+3. **Rollback:** re-activate the key (instant) if anything 401s.
+
+## D3. Deactivate legacy `service_role` → test (2 min)
+
+1. Settings → API Keys → legacy `service_role` row → **Deactivate**.
+2. Test immediately:
+   - Admin login → Admin panel → **create a teacher user** (exercises `admin-create-user`
+     via `SUPABASE_SECRET_KEYS`) → account created → delete it.
+   - Vocabulary Library, Lesson Hub, one game round, Rankings page → OK.
+3. **Rollback:** re-activate the key (instant).
+
+## D4. Token-expiry waiting period (1 h 15 min)
+
+- Confirmed live: staging access-token expiry = **3600 s (1 hour)**
+  (`config/auth.jwt_exp`).
+- After D3, wait **1 hour 15 minutes** so every access token signed by the legacy key has
+  expired naturally. Signed-in users are unaffected earlier because auth-js refreshes
+  tokens (refresh tokens are not JWTs).
+
+## D5. Revoke the legacy JWT signing key — SEPARATE FINAL OWNER APPROVAL
+
+1. Dashboard → Settings → API → JWT Signing Keys → the imported legacy secret under
+   **Previously used** → **Revoke**.
+2. Reversible: a revoked key can be moved back to **Standby** and rotated in. Do not use
+   permanent deletion.
+3. Re-run the full regression checklist once more (D2/D3 tests + Preview browser journey).
+
+## GO / NO-GO
+
+**GO:** P1–P5 verified · D1 indicators clean · D2 + D3 tests green · D4 window elapsed.
+**NO-GO / ROLLBACK:** any 401 on student/admin flows → re-activate the corresponding key
+(instant) and investigate; signing-key revocation is reversible until permanent deletion.
+
+## What the owner must personally verify and approve
+
+1. P1 (owner staging login) — cannot be verified by an operator session.
+2. P3–P4 (last-used indicators, scheduled automations) — dashboard-only screens.
+3. Authorization to execute D2 and D3 (deactivations).
+4. Separate authorization for D5 (JWT signing-key revocation) after the D4 window.
