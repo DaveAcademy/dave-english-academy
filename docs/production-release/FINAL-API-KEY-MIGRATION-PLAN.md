@@ -276,3 +276,65 @@ live Data API call with `sb_secret_` OK).
 verified.
 **NO-GO:** any test failure after deactivation → re-activate the affected key (instant),
 fix, retry.
+
+---
+
+# VERIFIER AUDIT — `verify-ops-scripts.cjs` (2026-12-02, static — verifier not executed)
+
+## 1. The ten scripts covered
+
+Staging/dual-target (4): `import-lessons-101-200.cjs` (dual: `--ref` selects staging secret
+file or production legacy), `backfill-staging-curriculum-1-100.cjs`,
+`create-level-test-students.cjs`, `repair-level-a.cjs` (staging-only).
+Production-scoped (6): `import-lessons.cjs`, `audit-lessons-1-100.cjs`,
+`verify-expansion.cjs`, `capture-rollback-baseline.cjs`, `preflight-production.cjs`,
+`verify-production.cjs` — production keys unchanged (production deactivation is a separate
+future migration).
+
+## 2. What the verifier actually does per script
+
+It **never executes** any of the ten scripts. For each it reads the source file from disk
+and pattern-checks: staging scripts must reference `ops-keys.cjs`/`resolveServiceKey`
+(sb_secret exclusive); production scripts must reference the production ref (scope guard).
+No subprocess, no function invocation, no DB call per script.
+
+## 3. Writes / updates / deletes
+
+**None possible.** The only Data API statement in the verifier is a
+`select … limit 2` on `vocabulary_topics` (a read, and only when the owner has supplied
+the secret key). No `fs.writeFileSync` on any data path; the verifier only reads local
+files. The Management API is no longer called by the verifier at all.
+
+## 4. Production requests
+
+**Zero** (hardened this audit): the previous production `api-keys` GET was replaced by a
+local check against `rollback-baseline-prod.json` (project id + curriculum hash
+`d83e5d0aa9fda64d` + student-data counts). The verifier's remaining network calls target
+staging (Data API read when the secret key is present) and the Preview site (bundle scan).
+
+## 5. Staging secret exclusivity + production-credential mis-selection
+
+- The staging secret key is used **only** against `https://houmgtsywbxtgsccrkpi.supabase.co`.
+- The verifier now hard-fails if `staging-api-keys.local.json` declares a `project_ref`
+  other than staging — a production key pasted into the staging file can never be silently
+  used (and could not authenticate against staging anyway: keys are project-scoped
+  server-side).
+- `ops-keys.cjs` routes strictly by ref: staging → local secret file; other refs →
+  Management API legacy resolution (production-scoped scripts only).
+
+## 6. Key file excluded from Git
+
+`lesson-library/staging-api-keys.local.json` matches the repo's `*.local.json` gitignore
+rule (verified with `git check-ignore`).
+
+## 7. Verification-status legend for the audit report
+
+- **PASS** — verified without execution (static checks + local baseline).
+- **PENDING OWNER** — requires either the secret-key file (live sb_secret check) or a
+  Dashboard confirmation (scheduled automations).
+
+## 8. Post-audit hardening applied to the verifier
+
+1. Removed the single production network call (replaced by the local baseline check).
+2. Removed a dead staging GET to the query endpoint.
+3. Added the `project_ref` guard on the key file.

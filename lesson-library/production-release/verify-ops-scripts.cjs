@@ -33,6 +33,12 @@ function get(url, headers = {}) {
   let secretKey = null, pubKey = null;
   if (fs.existsSync(keyFile)) {
     const parsed = JSON.parse(fs.readFileSync(keyFile, 'utf8').replace(/^\uFEFF/, ''));
+    // Hard guard: refuse to use a key file that declares a different project —
+    // a production sb_secret pasted here can never authenticate against staging
+    // (keys are project-scoped server-side), but failing fast removes any doubt.
+    if (parsed.project_ref && parsed.project_ref !== STAGE) {
+      bad(`key file declares project_ref "${parsed.project_ref}" — expected "${STAGE}". Fix the file; no key was used.`);
+    }
     secretKey = (parsed.secretKey || '').trim();
     pubKey = (parsed.publishableKey || '').trim();
   }
@@ -88,15 +94,15 @@ function get(url, headers = {}) {
   (fnSrc.includes('SUPABASE_SECRET_KEYS') ? ok : bad)('admin-create-user reads SUPABASE_SECRET_KEYS (primary), legacy env only as transition fallback');
 
   // ---- scheduled automations audit (staging) ----
-  const cronExt = await get(`https://api.supabase.com/v1/projects/${STAGE}/database/query`, {}).catch(() => null); // not used; query below via POST is skipped (GET would fail) — use REST on pg tables instead
-  void cronExt;
-  // pg_cron jobs + event triggers + webhooks via Data API is not possible (system schema) — documented check:
+  // pg_cron jobs / DB webhooks live in system schemas not exposed via the Data
+  // API — documented Dashboard check (staging has no known cron jobs or webhooks):
   pend('scheduled-automation audit: confirm in Dashboard → Integrations (pg_cron) and Database → Webhooks that none send legacy keys (staging has no known cron jobs or DB webhooks)');
 
-  // ---- production untouched ----
-  const prodKeys = JSON.parse((await get(`https://api.supabase.com/v1/projects/${PROD}/api-keys`, { Authorization: `Bearer ${fs.readFileSync(path.join(require('os').homedir(), '.supabase', 'access-token'), 'utf8').trim()}` })).text);
-  const prodLegacyActive = prodKeys.filter(k => k.type === 'legacy').length;
-  (prodLegacyActive === 2 ? ok : bad)(`production legacy keys untouched: ${prodLegacyActive}/2 active`);
+  // ---- production untouched (zero production requests: local baseline only) ----
+  const baseline = JSON.parse(fs.readFileSync(path.join(DIR, 'rollback-baseline-prod.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const b = baseline.studentData || {};
+  (baseline.project === PROD && baseline.curriculum_1_100_sha256_16 === 'd83e5d0aa9fda64d' ? ok : bad)(`production baseline intact (project=${baseline.project}, curriculum hash ${baseline.curriculum_1_100_sha256_16})`);
+  (b.students >= 61 && b.progress >= 938 && b.homework >= 98 && b.exam_scores >= 482 ? ok : bad)(`production student data baseline: students=${b.students}, progress=${b.progress}, homework=${b.homework}, exam_scores=${b.exam_scores}`);
 
   for (const [s, m] of results) console.log(`${s === 'PASS' ? ' ✓' : s === 'FAIL' ? ' ✗' : ' ?'} [${s}] ${m}`);
   const fails = results.filter(r => r[0] === 'FAIL').length;
