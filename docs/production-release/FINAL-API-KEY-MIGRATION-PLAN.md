@@ -338,3 +338,88 @@ rule (verified with `git check-ignore`).
 1. Removed the single production network call (replaced by the local baseline check).
 2. Removed a dead staging GET to the query endpoint.
 3. Added the `project_ref` guard on the key file.
+
+---
+
+# ACTUAL EXECUTION VALIDATION — four staging/dual-target scripts (prepared 2026-12-02)
+
+**Status: BLOCKED on one owner step.** The owner created
+`lesson-library/staging-api-keys.local.json` but both values are still the placeholders —
+the staging publishable and secret keys have not been pasted yet. Everything else is ready:
+the one-command validator `lesson-library/production-release/validate-staging-scripts.cjs`
+runs all four validations (guards, per-script execution, before/after staging counts) and
+passes only when every script works via the `sb_secret_` path with zero legacy access and
+zero unexpected data changes.
+
+## Owner step (1 minute)
+
+Dashboard → `houmgtsywbxtgsccrkpi` → Settings → API Keys → copy the **default** publishable
+key and **default** secret key into
+`lesson-library/staging-api-keys.local.json` (gitignored):
+
+```json
+{ "secretKey": "sb_secret_…", "publishableKey": "sb_publishable_…" }
+```
+
+Then run: `node lesson-library/production-release/validate-staging-scripts.cjs`
+
+## Per-script analysis
+
+### 1. import-lessons-101-200.cjs (dual-target)
+
+- **Credential resolution:** `ops-keys.cjs` → staging = local `sb_secret_` file
+  (exclusive); `--ref usqzcsoolkbuxyiiawmx` = Management-API legacy (production untouched).
+- **Dry-run:** YES — default mode; writes require `--apply`.
+- **Execution reads:** `data/lesson101..200.json`, staging `curriculum_lessons` 101-200
+  (title match asserted), staging `lessons` rows, storage listing.
+- **Execution writes (with `--apply`):** +100 `lessons` rows, +880 `lesson_vocabulary`,
+  100 storage PDFs. **Refuses to run when any 101-200 row exists** — the 100 lessons are
+  already imported, so the validated execution test is the **dry-run only**.
+- **Ref enforcement:** `--ref` required; production blocked without `--allow-production`.
+- **Legacy access:** none (no `api-keys` fetch remains; resolver staging path = file only).
+- **Rollback:** R6 — delete `lesson_vocabulary` + `lessons` rows by the 101-200 curriculum
+  ids, delete the `lesson-pdfs/{id}/` storage folders. (Not needed for the dry-run.)
+
+### 2. backfill-staging-curriculum-1-100.cjs (staging-only)
+
+- **Credential resolution:** `ops-keys.cjs` (staging `sb_secret_` exclusive).
+- **Dry-run:** no flag — **idempotent by construction**: inserts only rows *missing* from
+  staging (`on conflict do nothing`) and drift-repairs only rows *differing from
+  production* (none remain — the 4 alignments were applied on 2026-12-01).
+- **Execution reads:** `prod-snapshot-lessons-1-100.json`, staging curriculum 1-100.
+- **Execution writes:** up to 73 inserts + 4 title updates — **already applied**; a re-run
+  is a verified no-op (0 inserts, 0 updates, 200 rows stable).
+- **Ref enforcement:** staging const hardcoded.
+- **Legacy access:** none.
+- **Rollback:** delete the 73 backfilled rows (production snapshot rows not in the
+  original 27) and restore the 4 drifted titles from `staging-cur-before.json`.
+
+### 3. create-level-test-students.cjs (staging-only)
+
+- **Credential resolution:** `ops-keys.cjs`.
+- **Dry-run:** no flag — **idempotent**: the four `exp200.level-{a,a1,b,c}` accounts exist,
+  so the run skips creation ("already registered") and writes nothing.
+- **Execution reads:** staging auth users (admin list), students rows.
+- **Execution writes:** creates only *missing* test accounts + their students rows.
+- **Ref enforcement:** staging const hardcoded.
+- **Legacy access:** none.
+- **Rollback:** delete the four `exp200.level-*` auth users (+ students rows).
+
+### 4. repair-level-a.cjs (staging-only)
+
+- **Credential resolution:** `ops-keys.cjs`.
+- **Dry-run:** no flag — operates **only on the `exp200.level-a` test account**: rotates
+  its password (updating `level-test-credentials.local.json`) and ensures the students row
+  exists (it does → no DB-visible change).
+- **Execution writes:** one auth-users password update on the test account.
+- **Ref enforcement:** staging const hardcoded.
+- **Legacy access:** none.
+- **Rollback:** not required (throwaway test account; the validator asserts the students
+  row is unchanged).
+
+## Staging-ref enforcement + legacy-inaccessibility (verified per script by the validator)
+
+- All four import `ops-keys.cjs` (sb_secret exclusive for staging).
+- The dual-target importer blocks the production ref without `--allow-production`.
+- The three staging-only scripts hardcode `REF = 'houmgtsywbxtgsccrkpi'`.
+- None references `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_ANON_KEY` / any legacy JWT.
