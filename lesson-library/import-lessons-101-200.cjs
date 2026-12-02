@@ -29,6 +29,7 @@ const path = require('path');
 const os = require('os');
 const https = require('https');
 const { createClient } = require('@supabase/supabase-js');
+const { resolveServiceKey } = require(path.join(__dirname, 'ops-keys.cjs'));
 
 const APPLY = process.argv.includes('--apply');
 const RESUME = process.argv.includes('--resume');
@@ -66,21 +67,7 @@ function pdfFor(n) {
   return m ? { absPath: path.join(PDF_DIR, m), name: m } : null;
 }
 
-function fetchServiceRole() {
-  return new Promise((resolve, reject) => {
-    const token = fs.readFileSync(path.join(os.homedir(), '.supabase', 'access-token'), 'utf8').trim();
-    https.get(`https://api.supabase.com/v1/projects/${REF}/api-keys`, { headers: { Authorization: `Bearer ${token}` } }, res => {
-      let s = '';
-      res.on('data', d => s += d);
-      res.on('end', () => {
-        try {
-          const keys = JSON.parse(s);
-          resolve((keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key);
-        } catch (e) { reject(new Error('api-keys: ' + s.slice(0, 200))); }
-      });
-    }).on('error', reject);
-  });
-}
+function fetchServiceRole() { return resolveServiceKey(REF).then(r => r.key); }
 
 const scopeTag = REF === PROD_REF ? 'PRODUCTION' : `staging ${REF}`;
 console.log(`[target] ${scopeTag}`);
@@ -93,7 +80,7 @@ console.log(`[target] ${scopeTag}`);
   const missingPdfs = lessons.filter(l => !pdfFor(l.n));
   if (missingPdfs.length) { console.error('[fatal] missing PDFs:', missingPdfs.map(l => l.n).join(',')); process.exit(1); }
 
-  const serviceRole = await fetchServiceRole();
+  const serviceRole = await resolveServiceKey(REF);
   const sb = createClient(URL, serviceRole, { auth: { persistSession: false, autoRefreshToken: false } });
 
   // ---- read-only pre-state ----

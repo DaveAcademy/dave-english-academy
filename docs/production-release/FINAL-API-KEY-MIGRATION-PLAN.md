@@ -1,5 +1,25 @@
 # FINAL API-KEY MIGRATION PLAN — Staging legacy keys → new Supabase API keys
 
+## ✅ DEACTIVATION-PHASE PREP COMPLETE (2026-12-02, post-migration)
+
+Legacy-key usage audit (`verify-ops-scripts.cjs`): **10/10 ops scripts wired** — the four
+staging scripts (`import-lessons-101-200`, `backfill-staging-curriculum-1-100`,
+`create-level-test-students`, `repair-level-a`) resolve credentials exclusively through
+`ops-keys.cjs` → gitignored `staging-api-keys.local.json` (`sb_secret_` only, zero legacy
+access); the six production-scoped scripts keep production's own keys (production
+migration is a separate future phase). Deployed Preview: publishable key only. Deployed
+Edge Function: `SUPABASE_SECRET_KEYS` primary. Production legacy keys: 2/2 active
+(untouched).
+
+**One owner step unlocks the final verification:** paste the staging `default` secret key
+into `lesson-library/staging-api-keys.local.json` (gitignored):
+`{ "secretKey": "sb_secret_…", "publishableKey": "sb_publishable_…" }` — then run
+`node lesson-library/production-release/verify-ops-scripts.cjs` (checks all ten scripts'
+credential paths + one live Data API call with the secret key, no values printed).
+
+---
+
+
 **Date:** 2026-12-02 · **Commit base:** `b37a02f` · **Supersedes the 2026-12-01 version of
 this file** (two findings corrected — see §8).
 **Staging:** `houmgtsywbxtgsccrkpi` · **JWT Signing Keys: LIVE** (JWKS publishes 2 ES256 EC
@@ -182,3 +202,77 @@ const secretKey = JSON.parse(fs.readFileSync(secretFile, "utf8")).secretKey; // 
 3. `verify_jwt` guidance reconciled: the current `functions/auth-headers` reference
    validates both legacy and signing-key JWTs; the `auth/signing-keys` caution is retained
    as a test-gate + documented fallback (`@supabase/server`).
+
+---
+
+# LEGACY KEY DEACTIVATION RUNBOOK (owner, after the secret-key file is populated)
+
+**Precondition:** `verify-ops-scripts.cjs` passes every check (secret key file populated;
+live Data API call with `sb_secret_` OK).
+
+## D1. Confirm zero legacy usage (Dashboard)
+
+1. `houmgtsywbxtgsccrkpi` → **Settings → API Keys**.
+2. Inspect the **Last used** indicators on the legacy `anon` and `service_role` keys.
+3. Requirement: **no recent use** (after the Preview redeploy and the last ops-script run,
+   both indicators must show the pre-migration timestamp or nothing).
+4. If either shows recent use: find the straggler with the sweep tools
+   (`bundle-key-classify.cjs`, repo grep) before deactivating.
+
+## D2. Deactivate staging `anon` (2 min)
+
+1. Settings → API Keys → legacy `anon` row → **Deactivate** (reversible).
+2. Immediate tests (Preview, existing session + fresh login):
+   - Student login (fresh password grant) → OK.
+   - Lesson Hub, Lesson #101 detail + PDF download → OK.
+   - Vocabulary Library opens, search works → OK.
+3. Failure → **Re-activate** the key (instant rollback) and investigate before retrying.
+
+## D3. Deactivate staging `service_role` (2 min)
+
+1. Settings → API Keys → legacy `service_role` row → **Deactivate**.
+2. Immediate tests:
+   - Admin login → **Admin panel → create a teacher user** (exercises `admin-create-user`
+     with `SUPABASE_SECRET_KEYS`) → account created → delete it.
+   - Vocabulary Library, Lesson Hub, one game round → OK.
+3. Failure → **Re-activate** (instant rollback). If `admin-create-user` 401s here, the
+   function's `SUPABASE_SECRET_KEYS` parse is not receiving the key — check
+   Edge Functions → Secrets.
+
+## D4. Token-expiry window before JWT revocation
+
+1. Check the configured access-token lifetime: Dashboard → Authentication →
+   (JWT expiry, default 3600 s = 1 hour).
+2. Wait **expiry + 15 min margin** after D3 so every pre-rotation access token has expired
+   naturally.
+3. Do NOT skip this: revoking the signing key while any legacy-signed access token is
+   alive force-signs-out that user.
+
+## D5. Revoke the legacy JWT signing key (final, owner)
+
+1. Dashboard → Settings → API → **JWT Settings → JWT Signing Keys**.
+2. The imported legacy secret sits under **Previously used** → select → **Revoke**.
+3. Reversible: a revoked key can be moved back to **Standby** and rotated in (per
+   `auth/signing-keys`); only permanent deletion is irreversible — do not delete.
+4. Re-run the full regression (final checklist) one last time.
+
+## Final regression checklist (run at D2, D3 and D5)
+
+| Test | Tool / where |
+|---|---|
+| Student login (level A) + session survives reload | `preview-regression.cjs` |
+| Admin login + admin user creation | `admin-create-user-roundtrip.cjs` |
+| Vocabulary Library (topics, search, study session) | Preview browser: `/vocab-library` |
+| Lessons 1–200 visible + L101 detail | `preview-regression.cjs` |
+| PDF downloads (1-100 sample + 101/150/200) | `verify-access.cjs` |
+| Homework page renders | `preview-regression.cjs` |
+| Exams page renders | `preview-regression.cjs` |
+| Rankings page renders | `preview-regression.cjs` |
+| All ten operations scripts (credential + live call) | `verify-ops-scripts.cjs` |
+
+## Go / no-go for revocation
+
+**GO:** D1 indicators clean · D2 + D3 tests green · D4 window elapsed · secret-key file
+verified.
+**NO-GO:** any test failure after deactivation → re-activate the affected key (instant),
+fix, retry.

@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 const { createClient } = require('@supabase/supabase-js');
+const { resolveServiceKey } = require(path.join(__dirname, 'ops-keys.cjs'));
 
 const REF = 'houmgtsywbxtgsccrkpi';
 const ROOT = path.resolve(__dirname, '..');
@@ -33,14 +34,8 @@ const LEVELS = [
 ];
 
 (async () => {
-  const token = fs.readFileSync(path.join(require('os').homedir(), '.supabase', 'access-token'), 'utf8').trim();
-  let keys = null;
-  for (let i = 0; i < 4 && !Array.isArray(keys); i++) {
-    keys = await apiGet(`/projects/${REF}/api-keys`).catch(e => { console.log('[retry] api-keys fetch error:', e.message); return null; });
-    if (!Array.isArray(keys)) { console.log('[retry] unexpected payload:', JSON.stringify(keys).slice(0, 120)); await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
-  }
-  if (!Array.isArray(keys)) { console.error('[fatal] api-keys fetch failed after retries'); process.exit(1); }
-  const sr = (keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key;
+  const { key: sr, source } = await resolveServiceKey(REF);
+  console.log(`[keys] service key source: ${source}`);
   const admin = createClient(`https://${REF}.supabase.co`, sr, { auth: { persistSession: false, autoRefreshToken: false } });
 
   const out = [];

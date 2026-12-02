@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 const { createClient } = require('@supabase/supabase-js');
+const { resolveServiceKey } = require(path.join(__dirname, 'ops-keys.cjs'));
 
 const REF = 'houmgtsywbxtgsccrkpi';
 const ROOT = path.resolve(__dirname, '..');
@@ -18,9 +19,8 @@ function apiGet(p) {
 }
 
 (async () => {
-  const token = fs.readFileSync(path.join(require('os').homedir(), '.supabase', 'access-token'), 'utf8').trim();
-  const keys = await apiGet(`/projects/${REF}/api-keys`);
-  const sr = (keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key;
+  const { key: sr, source } = await resolveServiceKey(REF);
+  console.log(`[keys] service key source: ${source}`);
   const admin = createClient(`https://${REF}.supabase.co`, sr, { auth: { persistSession: false, autoRefreshToken: false } });
 
   const email = 'exp200.level-a@example.com';
