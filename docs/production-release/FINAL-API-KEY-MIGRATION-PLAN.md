@@ -1,4 +1,4 @@
-# FINAL API-KEY MIGRATION PLAN — Staging legacy keys → new Supabase API keys
+﻿# FINAL API-KEY MIGRATION PLAN — Staging legacy keys → new Supabase API keys
 
 ## ✅ DEACTIVATION-PHASE PREP COMPLETE (2026-12-02, post-migration)
 
@@ -485,12 +485,18 @@ signing keys, deploys, or touches Production.
 
 | # | Prerequisite | How to verify | Status |
 |---|---|---|---|
-| P1 | Owner staging login works | Preview → "Forgot password" with your production email (self-service reset) → log in | **Owner-only** (no owner-style staging account was verifiable remotely) |
+| P1 | Owner staging login works + admin dashboard loads | Log in at the current Preview URL with your **existing staging credentials** (no password reset, no emails). Confirm the admin dashboard loads: admin sidebar with Students / Payments / Exams admin pages visible. Then log out. | **Owner-only** (your credentials are yours alone — never shared or reset as part of this task) |
 | P2 | Secret-key file populated + verifier green | `node lesson-library/production-release/verify-ops-scripts.cjs` → all PASS incl. live `sb_secret_` Data-API call | Automated — rerun once after P1 |
 | P3 | Zero legacy usage (last-used indicators) | Dashboard → `houmgtsywbxtgsccrkpi` → Settings → API Keys → **Last used** columns on legacy `anon` and `service_role` | **Owner-only** (indicators are dashboard-only) |
 | P4 | No scheduled jobs / webhooks / integrations on legacy keys | Dashboard → Integrations (pg_cron), Database → Webhooks, third-party integrations | **Owner-only** (staging has no known cron jobs or webhooks) |
 | P5 | Preview + Edge Function healthy | Latest Preview (Ready) + admin create-user round-trip green | ✅ already verified (`quuycq2vt`, regression 13/13, round-trip PASSED) |
 
+
+> **P1 scope note (owner revision):** password-reset flows are explicitly OUT of scope for
+> this API-key migration — no reset emails are triggered and no account credentials are
+> changed by any step. P1 is a pure login verification with credentials you already hold.
+> The Preview URL is per-deployment; the login itself is served by staging Supabase Auth,
+> so any current Preview URL works (latest: `dave-english-academy-quuycq2vt-student-management-system2.vercel.app`).
 ## D1. Pre-deactivation sweep (5 min)
 
 1. Confirm P1–P4 above.
