@@ -80,7 +80,7 @@ console.log(`[target] ${scopeTag}`);
   const missingPdfs = lessons.filter(l => !pdfFor(l.n));
   if (missingPdfs.length) { console.error('[fatal] missing PDFs:', missingPdfs.map(l => l.n).join(',')); process.exit(1); }
 
-  const serviceRole = await resolveServiceKey(REF);
+  const serviceRole = (await resolveServiceKey(REF)).key;
   const sb = createClient(URL, serviceRole, { auth: { persistSession: false, autoRefreshToken: false } });
 
   // ---- read-only pre-state ----

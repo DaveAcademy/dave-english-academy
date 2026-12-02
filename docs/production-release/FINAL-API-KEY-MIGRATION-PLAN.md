@@ -423,3 +423,52 @@ Then run: `node lesson-library/production-release/validate-staging-scripts.cjs`
 - The dual-target importer blocks the production ref without `--allow-production`.
 - The three staging-only scripts hardcode `REF = 'houmgtsywbxtgsccrkpi'`.
 - None references `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_ANON_KEY` / any legacy JWT.
+
+---
+
+# EXECUTION VALIDATION RESULTS — 2026-12-02 (owner keys supplied, all four scripts executed)
+
+**Validator:** `node lesson-library/production-release/validate-staging-scripts.cjs`
+**Result: ALL FOUR SCRIPTS PASSED** — `sb_secret_` path, zero legacy access, staging counts
+stable before/after.
+
+## Staging counts (before == after — no unexpected writes)
+
+| Metric | Value |
+|---|---|
+| curriculum_lessons | 200 |
+| lessons | 104 |
+| lesson_vocabulary | 880 |
+| exp200 level test students rows | 4 |
+
+## Per-script results
+
+| Script | Execution | Result |
+|---|---|---|
+| import-lessons-101-200 | DRY-RUN only (writes refused — 100 lessons already imported) | ✅ exit 0, zero writes planned, 100 curriculum rows + titles matched |
+| backfill-staging-curriculum-1-100 | idempotent re-run | ✅ exit 0, 0 inserts/updates (200 rows stable) |
+| create-level-test-students | idempotent re-run | ✅ exit 0, 4/4 level test accounts skipped (no new users) |
+| repair-level-a | idempotent re-run | ✅ exit 0, students row unchanged (own test-account password rotation only) |
+
+## Defect caught by actual execution (fixed)
+
+- `import-lessons-101-200.cjs` line 83 used the resolver's return **object** as the key
+  (`await resolveServiceKey(REF)` → `{key, source}`), crashing the dry-run with
+  `key.startsWith is not a function`. Fixed to `(await resolveServiceKey(REF)).key`.
+  This is exactly why execution validation was required — the static wiring checks passed
+  while the call site was wrong.
+
+## Credential-path proof
+
+- All four scripts ran end-to-end authenticated with the staging `sb_secret_` key from the
+  gitignored local file (values never printed; file confirmed gitignored).
+- No legacy `anon`/`service_role` JWT was read, resolved, or transmitted by any of the
+  four scripts (source-verified + live execution).
+- Production: zero requests from this validation (all queries targeted `houmgtsywbxtgsccrkpi`).
+
+## Remaining legacy dependencies
+
+- Production's own legacy keys (separate future migration — untouched).
+- Staging legacy keys: **no remaining consumers**; they are active but unused by the four
+  scripts, the deployed Preview (publishable key), or the deployed Edge Function
+  (`SUPABASE_SECRET_KEYS`). Ready for owner deactivation (runbook D1–D5) on approval.
