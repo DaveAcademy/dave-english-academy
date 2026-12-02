@@ -61,9 +61,14 @@ const AdminOnlineTestAnalytics = lazy(() => import('./features/onlineTests/pages
 const IqBrainHub = lazy(() => import('./features/iqbrain/pages/IqBrainHub'));
 const IqChallengeRunner = lazy(() => import('./features/iqbrain/pages/IqChallengeRunner'));
 const IqHistory = lazy(() => import('./features/iqbrain/pages/IqHistory'));
-const ReadingLibrary = lazy(() => import('./features/reading/pages/ReadingLibrary'));
-const ReadingExercise = lazy(() => import('./features/reading/pages/ReadingExercise'));
-const ReadingAnalytics = lazy(() => import('./features/reading/pages/ReadingAnalytics'));
+// Reading ships feature-flagged (same pattern as Vocabulary Library): the
+// reading_* migrations are already in production, but the module's own
+// release review concluded NO-GO — so it stays out of the production UI until
+// the owner enables VITE_READING_PREVIEW in the Vercel environment.
+const READING_PREVIEW = import.meta.env.VITE_READING_PREVIEW === 'true';
+const ReadingLibrary = READING_PREVIEW ? lazy(() => import('./features/reading/pages/ReadingLibrary')) : null;
+const ReadingExercise = READING_PREVIEW ? lazy(() => import('./features/reading/pages/ReadingExercise')) : null;
+const ReadingAnalytics = READING_PREVIEW ? lazy(() => import('./features/reading/pages/ReadingAnalytics')) : null;
 const PlacementTest = lazy(() => import('./features/placementTest/pages/PlacementTest'));
 const PlacementRunner = lazy(() => import('./features/placementTest/pages/PlacementRunner'));
 const PlacementReview = lazy(() => import('./features/placementTest/pages/PlacementReview'));
@@ -188,8 +193,8 @@ function RoutedContent({ isStudent }) {
             <Route path="/iq-brain" element={<IqBrainHub />} />
             <Route path="/iq-brain/history" element={<IqHistory />} />
             <Route path="/iq-brain/:attemptId" element={<IqChallengeRunner />} />
-            <Route path="/reading" element={<ReadingLibrary />} />
-            <Route path="/reading/:exerciseId" element={<ReadingExercise />} />
+            {READING_PREVIEW && <Route path="/reading" element={<ReadingLibrary />} />}
+            {READING_PREVIEW && <Route path="/reading/:exerciseId" element={<ReadingExercise />} />}
             <Route path="/my-homework" element={<MyHomework />} />
             <Route path="/my-lessons" element={<MyLessons />} />
             <Route path="/my-lessons/:id" element={<LessonHub />} />
@@ -246,7 +251,7 @@ function RoutedContent({ isStudent }) {
             <Route path="/reports" element={<Reports />} />
             <Route path="/online-test-analytics" element={<AdminOnlineTestAnalytics />} />
             <Route path="/placement-review" element={<PlacementReview />} />
-            <Route path="/reading-analytics" element={<ReadingAnalytics />} />
+            {READING_PREVIEW && <Route path="/reading-analytics" element={<ReadingAnalytics />} />}
             {/* AI Assistant hidden from normal navigation - page, client, and
                 backend kept intact for later restore. Uncomment to re-expose. */}
             {/* <Route path="/ai-assistant" element={<AiAssistant />} /> */}

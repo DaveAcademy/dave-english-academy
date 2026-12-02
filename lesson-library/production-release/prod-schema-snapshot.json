@@ -1,0 +1,83 @@
+{
+ "generatedAt": "2026-12-02T06:35:20.952Z",
+ "project": "usqzcsoolkbuxyiiawmx",
+ "sections": {
+  "curriculum": {
+   "total": 100,
+   "n_1_100": 100,
+   "n_101_200": 0,
+   "max_num": 100,
+   "ln_check": "CHECK (((lesson_number >= 1) AND (lesson_number <= 120)))",
+   "month_check": "CHECK (((month >= 1) AND (month <= 12)))"
+  },
+  "lessonsVocab": {
+   "lessons_total": 100,
+   "lessons_linked": 100,
+   "vocab_total": 938,
+   "vocab_101_200": 0
+  },
+  "studentData": {
+   "students": 61,
+   "progress": 938,
+   "homework": 98,
+   "homework_status": 2,
+   "exams": 45,
+   "exam_scores": 482,
+   "points": 3796,
+   "game_sessions": 10152
+  },
+  "functions": {
+   "open_access_pdf": false,
+   "open_access_vocab": false,
+   "fn_exists": 1
+  },
+  "vocabLibrary": {
+   "c1_tables": 0,
+   "dict_cols": 0,
+   "dict_entries": 396
+  },
+  "appSettings": {
+   "app_settings_exists": 1
+  },
+  "migrationsTail": [
+   {
+    "version": "20261126000220",
+    "name": "20261126000220_reading_seed_b1.sql"
+   },
+   {
+    "version": "20261126000210",
+    "name": "20261126000210_reading_seed_a2.sql"
+   },
+   {
+    "version": "20261126000200",
+    "name": "20261126000200_reading_seed_a1.sql"
+   },
+   {
+    "version": "20261126000100",
+    "name": "20261126000100_reading_rpcs.sql"
+   },
+   {
+    "version": "20261126000000",
+    "name": "20261126000000_reading_foundation.sql"
+   }
+  ],
+  "dictSpotCheck": [
+   {
+    "id": 2,
+    "english": "family"
+   },
+   {
+    "id": 296,
+    "english": "child"
+   },
+   {
+    "id": 299,
+    "english": "boy"
+   },
+   {
+    "id": 355,
+    "english": "grow"
+   }
+  ]
+ }
+}

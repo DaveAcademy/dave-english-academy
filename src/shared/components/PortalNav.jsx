@@ -16,6 +16,10 @@ import { useAcademy } from '../../lib/AcademyDataContext';
 // never see it (same build-time boundary as the App.jsx route).
 const VOCAB_LIBRARY_PREVIEW = import.meta.env.VITE_VOCAB_LIBRARY_PREVIEW === 'true';
 
+// Reading is feature-flagged like Vocabulary Library (see App.jsx) — its own
+// release review concluded NO-GO, so the nav item exists only with the flag.
+const READING_PREVIEW = import.meta.env.VITE_READING_PREVIEW === 'true';
+
 // label/shortLabel are nav-namespace translation keys, looked up at render
 // time (see Nav.jsx's header comment for why this can't happen up here).
 // Several keys are shared with Nav.jsx's staff items where the exact same
@@ -36,7 +40,7 @@ const PORTAL_NAV_ITEMS = [
   { to: '/my-lessons', label: 'myLessonsFull', shortLabel: 'lessonsShort', Icon: Library, lessonsGroup: true },
   { to: '/my-homework', label: 'myHomeworkFull', shortLabel: 'homeworkShort', Icon: BookOpen, lessonsGroup: true },
   { to: '/my-exams', label: 'myExamsFull', shortLabel: 'examsShort', Icon: FileCheck2, lessonsGroup: true },
-  { to: '/reading', label: 'readingFull', shortLabel: 'readingShort', Icon: BookOpenText },
+  ...(READING_PREVIEW ? [{ to: '/reading', label: 'readingFull', shortLabel: 'readingShort', Icon: BookOpenText }] : []),
   { to: '/online-tests', label: 'onlineTestsFull', shortLabel: 'onlineTestsShort', Icon: ClipboardList },
   { to: '/placement', label: 'placementFull', shortLabel: 'placementShort', Icon: ListChecks },
   { to: '/iq-brain', label: 'iqBrainFull', shortLabel: 'iqBrainShort', Icon: Brain },

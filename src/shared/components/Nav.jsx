@@ -39,6 +39,10 @@ import { useAcademy } from '../../lib/AcademyDataContext';
 // module-level and can't call the useTranslation hook itself.
 // `section` groups related items under a header in the sidebar (labels in
 // SECTION_LABELS below). Items without a section render ungrouped.
+// Reading is feature-flagged (see App.jsx) — hidden from staff nav too until
+// the owner enables VITE_READING_PREVIEW in the environment.
+const READING_PREVIEW = import.meta.env.VITE_READING_PREVIEW === 'true';
+
 const NAV_ITEMS = [
   { to: '/', label: 'home', shortLabel: 'homeShort', Icon: LayoutDashboard, end: true },
   { to: '/students', label: 'students', shortLabel: 'studentsShort', Icon: Users, section: 'manage' },
@@ -58,7 +62,7 @@ const NAV_ITEMS = [
   // { to: '/vocabulary', label: 'vocabulary', shortLabel: 'vocabularyShort', Icon: Languages },
   { to: '/exams', label: 'exams', shortLabel: 'examsShort', Icon: FileCheck2, section: 'teaching' },
   { to: '/homework', label: 'homework', shortLabel: 'homeworkShort', Icon: BookOpen, section: 'teaching' },
-  { to: '/reading-analytics', label: 'readingAnalytics', shortLabel: 'readingAnalyticsShort', Icon: BookOpenText, section: 'teaching' },
+  ...(READING_PREVIEW ? [{ to: '/reading-analytics', label: 'readingAnalytics', shortLabel: 'readingAnalyticsShort', Icon: BookOpenText, section: 'teaching' }] : []),
   { to: '/certificates', label: 'certificates', shortLabel: 'certificatesShort', Icon: Award, section: 'results' },
   { to: '/rankings', label: 'rankings', shortLabel: 'rankingsShort', Icon: Trophy, section: 'results' },
   { to: '/recognition', label: 'recognition', shortLabel: 'recognitionShort', Icon: Medal, adminOnly: true, section: 'results' },

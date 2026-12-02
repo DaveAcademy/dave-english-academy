@@ -1,0 +1,1094 @@
+{
+ "generatedAt": "2026-12-02T06:40:16.943Z",
+ "resolved": [
+  {
+   "headword": "family",
+   "cefr": "A1",
+   "prodId": 2
+  },
+  {
+   "headword": "mother",
+   "cefr": "A1",
+   "prodId": 13
+  },
+  {
+   "headword": "father",
+   "cefr": "A1",
+   "prodId": 12
+  },
+  {
+   "headword": "parents",
+   "cefr": "A1",
+   "prodId": 16
+  },
+  {
+   "headword": "brother",
+   "cefr": "A1",
+   "prodId": 14
+  },
+  {
+   "headword": "sister",
+   "cefr": "A1",
+   "prodId": 15
+  },
+  {
+   "headword": "grandmother",
+   "cefr": "A1",
+   "prodId": 19
+  },
+  {
+   "headword": "grandfather",
+   "cefr": "A1",
+   "prodId": 20
+  },
+  {
+   "headword": "son",
+   "cefr": "A1",
+   "prodId": 17
+  },
+  {
+   "headword": "daughter",
+   "cefr": "A1",
+   "prodId": 18
+  },
+  {
+   "headword": "child",
+   "cefr": "A1",
+   "prodId": 296
+  },
+  {
+   "headword": "baby",
+   "cefr": "A1",
+   "prodId": 298
+  },
+  {
+   "headword": "wife",
+   "cefr": "A1",
+   "prodId": 22
+  },
+  {
+   "headword": "husband",
+   "cefr": "A1",
+   "prodId": 21
+  },
+  {
+   "headword": "aunt",
+   "cefr": "A1",
+   "prodId": 304
+  },
+  {
+   "headword": "uncle",
+   "cefr": "A1",
+   "prodId": 303
+  },
+  {
+   "headword": "cousin",
+   "cefr": "A2",
+   "prodId": 305
+  },
+  {
+   "headword": "relative",
+   "cefr": "A2",
+   "prodId": 25
+  },
+  {
+   "headword": "marriage",
+   "cefr": "A2",
+   "prodId": 26
+  },
+  {
+   "headword": "love",
+   "cefr": "A1",
+   "prodId": 121
+  },
+  {
+   "headword": "friend",
+   "cefr": "A1",
+   "prodId": 23
+  },
+  {
+   "headword": "meet",
+   "cefr": "A1",
+   "prodId": 360
+  },
+  {
+   "headword": "adult",
+   "cefr": "A2",
+   "prodId": 301
+  },
+  {
+   "headword": "room",
+   "cefr": "A1",
+   "prodId": 46
+  },
+  {
+   "headword": "kitchen",
+   "cefr": "A1",
+   "prodId": 41
+  },
+  {
+   "headword": "garden",
+   "cefr": "A1",
+   "prodId": 53
+  },
+  {
+   "headword": "roof",
+   "cefr": "A2",
+   "prodId": 54
+  },
+  {
+   "headword": "door",
+   "cefr": "A1",
+   "prodId": 47
+  },
+  {
+   "headword": "window",
+   "cefr": "A1",
+   "prodId": 48
+  },
+  {
+   "headword": "table",
+   "cefr": "A1",
+   "prodId": 49
+  },
+  {
+   "headword": "chair",
+   "cefr": "A1",
+   "prodId": 50
+  },
+  {
+   "headword": "bed",
+   "cefr": "A1",
+   "prodId": 51
+  },
+  {
+   "headword": "house",
+   "cefr": "A1",
+   "prodId": 45
+  },
+  {
+   "headword": "apple",
+   "cefr": "A1",
+   "prodId": 34
+  },
+  {
+   "headword": "bread",
+   "cefr": "A1",
+   "prodId": 27
+  },
+  {
+   "headword": "rice",
+   "cefr": "A1",
+   "prodId": 30
+  },
+  {
+   "headword": "meat",
+   "cefr": "A1",
+   "prodId": 31
+  },
+  {
+   "headword": "egg",
+   "cefr": "A1",
+   "prodId": 38
+  },
+  {
+   "headword": "soup",
+   "cefr": "A1",
+   "prodId": 39
+  },
+  {
+   "headword": "sugar",
+   "cefr": "A1",
+   "prodId": 36
+  },
+  {
+   "headword": "salt",
+   "cefr": "A1",
+   "prodId": 37
+  },
+  {
+   "headword": "cook",
+   "cefr": "A1",
+   "prodId": 179
+  },
+  {
+   "headword": "delicious",
+   "cefr": "A1",
+   "prodId": 42
+  },
+  {
+   "headword": "hungry",
+   "cefr": "A1",
+   "prodId": 43
+  },
+  {
+   "headword": "thirsty",
+   "cefr": "A1",
+   "prodId": 44
+  },
+  {
+   "headword": "full",
+   "cefr": "A1",
+   "prodId": 393
+  },
+  {
+   "headword": "water",
+   "cefr": "A1",
+   "prodId": 28
+  },
+  {
+   "headword": "tea",
+   "cefr": "A1",
+   "prodId": 35
+  },
+  {
+   "headword": "milk",
+   "cefr": "A1",
+   "prodId": 29
+  },
+  {
+   "headword": "drink",
+   "cefr": "A1",
+   "prodId": 175
+  },
+  {
+   "headword": "wake up",
+   "cefr": "A1",
+   "prodId": 177
+  },
+  {
+   "headword": "get dressed",
+   "cefr": "A1",
+   "prodId": 339
+  },
+  {
+   "headword": "wash",
+   "cefr": "A1",
+   "prodId": 178
+  },
+  {
+   "headword": "sleep",
+   "cefr": "A1",
+   "prodId": 176
+  },
+  {
+   "headword": "rest",
+   "cefr": "A1",
+   "prodId": 132
+  },
+  {
+   "headword": "forget",
+   "cefr": "A1",
+   "prodId": 158
+  },
+  {
+   "headword": "remember",
+   "cefr": "A1",
+   "prodId": 157
+  },
+  {
+   "headword": "start",
+   "cefr": "A1",
+   "prodId": 189
+  },
+  {
+   "headword": "finish",
+   "cefr": "A1",
+   "prodId": 190
+  },
+  {
+   "headword": "help",
+   "cefr": "A1",
+   "prodId": 191
+  },
+  {
+   "headword": "wait",
+   "cefr": "A1",
+   "prodId": 192
+  },
+  {
+   "headword": "clean",
+   "cefr": "A1",
+   "prodId": 55
+  },
+  {
+   "headword": "listen",
+   "cefr": "A1",
+   "prodId": 160
+  },
+  {
+   "headword": "read",
+   "cefr": "A1",
+   "prodId": 362
+  },
+  {
+   "headword": "walk",
+   "cefr": "A1",
+   "prodId": 73
+  },
+  {
+   "headword": "visit",
+   "cefr": "A1",
+   "prodId": 279
+  },
+  {
+   "headword": "hobby",
+   "cefr": "A1",
+   "prodId": 142
+  },
+  {
+   "headword": "usually",
+   "cefr": "A1",
+   "prodId": 240
+  },
+  {
+   "headword": "always",
+   "cefr": "A1",
+   "prodId": 236
+  },
+  {
+   "headword": "often",
+   "cefr": "A1",
+   "prodId": 238
+  },
+  {
+   "headword": "sometimes",
+   "cefr": "A1",
+   "prodId": 239
+  },
+  {
+   "headword": "never",
+   "cefr": "A1",
+   "prodId": 237
+  },
+  {
+   "headword": "busy",
+   "cefr": "A1",
+   "prodId": 396
+  },
+  {
+   "headword": "tired",
+   "cefr": "A1",
+   "prodId": 117
+  },
+  {
+   "headword": "tall",
+   "cefr": "A1",
+   "prodId": 386
+  },
+  {
+   "headword": "short",
+   "cefr": "A1",
+   "prodId": 209
+  },
+  {
+   "headword": "young",
+   "cefr": "A1",
+   "prodId": 385
+  },
+  {
+   "headword": "old",
+   "cefr": "A1",
+   "prodId": 213
+  },
+  {
+   "headword": "beautiful",
+   "cefr": "A1",
+   "prodId": 4
+  },
+  {
+   "headword": "strong",
+   "cefr": "A1",
+   "prodId": 133
+  },
+  {
+   "headword": "weak",
+   "cefr": "A1",
+   "prodId": 134
+  },
+  {
+   "headword": "kind",
+   "cefr": "A1",
+   "prodId": 227
+  },
+  {
+   "headword": "funny",
+   "cefr": "A1",
+   "prodId": 231
+  },
+  {
+   "headword": "quiet",
+   "cefr": "A1",
+   "prodId": 234
+  },
+  {
+   "headword": "honest",
+   "cefr": "B1",
+   "prodId": 228
+  },
+  {
+   "headword": "polite",
+   "cefr": "A2",
+   "prodId": 230
+  },
+  {
+   "headword": "brave",
+   "cefr": "B1",
+   "prodId": 229
+  },
+  {
+   "headword": "man",
+   "cefr": "A1",
+   "prodId": 294
+  },
+  {
+   "headword": "woman",
+   "cefr": "A1",
+   "prodId": 295
+  },
+  {
+   "headword": "time",
+   "cefr": "A1",
+   "prodId": 259
+  },
+  {
+   "headword": "hour",
+   "cefr": "A1",
+   "prodId": 376
+  },
+  {
+   "headword": "minute",
+   "cefr": "A1",
+   "prodId": 375
+  },
+  {
+   "headword": "today",
+   "cefr": "A1",
+   "prodId": 244
+  },
+  {
+   "headword": "tomorrow",
+   "cefr": "A1",
+   "prodId": 245
+  },
+  {
+   "headword": "yesterday",
+   "cefr": "A1",
+   "prodId": 246
+  },
+  {
+   "headword": "now",
+   "cefr": "A1",
+   "prodId": 247
+  },
+  {
+   "headword": "morning",
+   "cefr": "A1",
+   "prodId": 252
+  },
+  {
+   "headword": "afternoon",
+   "cefr": "A1",
+   "prodId": 253
+  },
+  {
+   "headword": "evening",
+   "cefr": "A1",
+   "prodId": 254
+  },
+  {
+   "headword": "night",
+   "cefr": "A1",
+   "prodId": 255
+  },
+  {
+   "headword": "day",
+   "cefr": "A1",
+   "prodId": 374
+  },
+  {
+   "headword": "week",
+   "cefr": "A1",
+   "prodId": 256
+  },
+  {
+   "headword": "month",
+   "cefr": "A1",
+   "prodId": 257
+  },
+  {
+   "headword": "year",
+   "cefr": "A1",
+   "prodId": 258
+  },
+  {
+   "headword": "neighborhood",
+   "cefr": "A2",
+   "prodId": 319
+  },
+  {
+   "headword": "change",
+   "cefr": "B1",
+   "prodId": 199
+  },
+  {
+   "headword": "close",
+   "cefr": "A1",
+   "prodId": 188
+  },
+  {
+   "headword": "free",
+   "cefr": "A1",
+   "prodId": 395
+  },
+  {
+   "headword": "like",
+   "cefr": "A1",
+   "prodId": 205
+  },
+  {
+   "headword": "party",
+   "cefr": "A1",
+   "prodId": 277
+  },
+  {
+   "headword": "proud",
+   "cefr": "B1",
+   "prodId": 116
+  },
+  {
+   "headword": "subject",
+   "cefr": "A2",
+   "prodId": 329
+  },
+  {
+   "headword": "reading",
+   "cefr": "A1",
+   "prodId": 137
+  },
+  {
+   "headword": "hospital",
+   "cefr": "A1",
+   "prodId": 126
+  },
+  {
+   "headword": "restaurant",
+   "cefr": "A1",
+   "prodId": 40
+  },
+  {
+   "headword": "library",
+   "cefr": "A1",
+   "prodId": 332
+  },
+  {
+   "headword": "office",
+   "cefr": "A1",
+   "prodId": 76
+  },
+  {
+   "headword": "station",
+   "cefr": "A1",
+   "prodId": 313
+  },
+  {
+   "headword": "street",
+   "cefr": "A1",
+   "prodId": 60
+  },
+  {
+   "headword": "road",
+   "cefr": "A1",
+   "prodId": 59
+  },
+  {
+   "headword": "bridge",
+   "cefr": "A2",
+   "prodId": 314
+  },
+  {
+   "headword": "map",
+   "cefr": "A1",
+   "prodId": 71
+  },
+  {
+   "headword": "city",
+   "cefr": "A1",
+   "prodId": 57
+  },
+  {
+   "headword": "village",
+   "cefr": "A1",
+   "prodId": 58
+  },
+  {
+   "headword": "market",
+   "cefr": "A1",
+   "prodId": 267
+  },
+  {
+   "headword": "traffic",
+   "cefr": "A2",
+   "prodId": 312
+  },
+  {
+   "headword": "money",
+   "cefr": "A1",
+   "prodId": 264
+  },
+  {
+   "headword": "pay",
+   "cefr": "A1",
+   "prodId": 182
+  },
+  {
+   "headword": "buy",
+   "cefr": "A1",
+   "prodId": 180
+  },
+  {
+   "headword": "sell",
+   "cefr": "A1",
+   "prodId": 181
+  },
+  {
+   "headword": "cheap",
+   "cefr": "A1",
+   "prodId": 222
+  },
+  {
+   "headword": "expensive",
+   "cefr": "A1",
+   "prodId": 221
+  },
+  {
+   "headword": "price",
+   "cefr": "A1",
+   "prodId": 265
+  },
+  {
+   "headword": "spend",
+   "cefr": "B1",
+   "prodId": 368
+  },
+  {
+   "headword": "shop",
+   "cefr": "A1",
+   "prodId": 266
+  },
+  {
+   "headword": "website",
+   "cefr": "A2",
+   "prodId": 89
+  },
+  {
+   "headword": "boy",
+   "cefr": "A1",
+   "prodId": 299
+  },
+  {
+   "headword": "girl",
+   "cefr": "A1",
+   "prodId": 300
+  },
+  {
+   "headword": "people",
+   "cefr": "A1",
+   "prodId": 293
+  },
+  {
+   "headword": "guest",
+   "cefr": "A1",
+   "prodId": 278
+  },
+  {
+   "headword": "health",
+   "cefr": "A1",
+   "prodId": 123
+  },
+  {
+   "headword": "fever",
+   "cefr": "A1",
+   "prodId": 129
+  },
+  {
+   "headword": "cold",
+   "cefr": "A1",
+   "prodId": 224
+  },
+  {
+   "headword": "headache",
+   "cefr": "A1",
+   "prodId": 130
+  },
+  {
+   "headword": "pain",
+   "cefr": "A1",
+   "prodId": 128
+  },
+  {
+   "headword": "medicine",
+   "cefr": "A1",
+   "prodId": 127
+  },
+  {
+   "headword": "doctor",
+   "cefr": "A1",
+   "prodId": 124
+  },
+  {
+   "headword": "nurse",
+   "cefr": "A1",
+   "prodId": 125
+  },
+  {
+   "headword": "exercise",
+   "cefr": "A1",
+   "prodId": 131
+  },
+  {
+   "headword": "school",
+   "cefr": "A1",
+   "prodId": 143
+  },
+  {
+   "headword": "teacher",
+   "cefr": "A1",
+   "prodId": 3
+  },
+  {
+   "headword": "classroom",
+   "cefr": "A1",
+   "prodId": 321
+  },
+  {
+   "headword": "lesson",
+   "cefr": "A1",
+   "prodId": 146
+  },
+  {
+   "headword": "homework",
+   "cefr": "A1",
+   "prodId": 147
+  },
+  {
+   "headword": "student",
+   "cefr": "A1",
+   "prodId": 144
+  },
+  {
+   "headword": "pencil",
+   "cefr": "A1",
+   "prodId": 326
+  },
+  {
+   "headword": "pen",
+   "cefr": "A1",
+   "prodId": 325
+  },
+  {
+   "headword": "book",
+   "cefr": "A1",
+   "prodId": 327
+  },
+  {
+   "headword": "notebook",
+   "cefr": "A1",
+   "prodId": 324
+  },
+  {
+   "headword": "page",
+   "cefr": "A1",
+   "prodId": 328
+  },
+  {
+   "headword": "break",
+   "cefr": "A1",
+   "prodId": 350
+  },
+  {
+   "headword": "study",
+   "cefr": "A1",
+   "prodId": 154
+  },
+  {
+   "headword": "learn",
+   "cefr": "A1",
+   "prodId": 152
+  },
+  {
+   "headword": "teach",
+   "cefr": "A1",
+   "prodId": 153
+  },
+  {
+   "headword": "practice",
+   "cefr": "A1",
+   "prodId": 9
+  },
+  {
+   "headword": "question",
+   "cefr": "A1",
+   "prodId": 150
+  },
+  {
+   "headword": "answer",
+   "cefr": "A1",
+   "prodId": 151
+  },
+  {
+   "headword": "knowledge",
+   "cefr": "B1",
+   "prodId": 149
+  },
+  {
+   "headword": "write",
+   "cefr": "A1",
+   "prodId": 371
+  },
+  {
+   "headword": "exam",
+   "cefr": "A1",
+   "prodId": 148
+  },
+  {
+   "headword": "test",
+   "cefr": "A1",
+   "prodId": 331
+  },
+  {
+   "headword": "grade",
+   "cefr": "A1",
+   "prodId": 330
+  },
+  {
+   "headword": "result",
+   "cefr": "A1",
+   "prodId": 378
+  },
+  {
+   "headword": "happy",
+   "cefr": "A1",
+   "prodId": 110
+  },
+  {
+   "headword": "sad",
+   "cefr": "A1",
+   "prodId": 111
+  },
+  {
+   "headword": "angry",
+   "cefr": "A1",
+   "prodId": 112
+  },
+  {
+   "headword": "afraid",
+   "cefr": "A1",
+   "prodId": 113
+  },
+  {
+   "headword": "worried",
+   "cefr": "B1",
+   "prodId": 119
+  },
+  {
+   "headword": "surprised",
+   "cefr": "A1",
+   "prodId": 118
+  },
+  {
+   "headword": "excited",
+   "cefr": "A1",
+   "prodId": 114
+  },
+  {
+   "headword": "calm",
+   "cefr": "A1",
+   "prodId": 120
+  },
+  {
+   "headword": "nervous",
+   "cefr": "B1",
+   "prodId": 115
+  },
+  {
+   "headword": "hope",
+   "cefr": "A2",
+   "prodId": 122
+  },
+  {
+   "headword": "feel",
+   "cefr": "A1",
+   "prodId": 353
+  },
+  {
+   "headword": "think",
+   "cefr": "A1",
+   "prodId": 201
+  },
+  {
+   "headword": "understand",
+   "cefr": "A1",
+   "prodId": 8
+  },
+  {
+   "headword": "know",
+   "cefr": "A1",
+   "prodId": 202
+  },
+  {
+   "headword": "clever",
+   "cefr": "A1",
+   "prodId": 226
+  },
+  {
+   "headword": "idea",
+   "cefr": "A1",
+   "prodId": 282
+  },
+  {
+   "headword": "problem",
+   "cefr": "A1",
+   "prodId": 280
+  },
+  {
+   "headword": "solution",
+   "cefr": "B1",
+   "prodId": 281
+  },
+  {
+   "headword": "decide",
+   "cefr": "B1",
+   "prodId": 198
+  },
+  {
+   "headword": "choose",
+   "cefr": "A1",
+   "prodId": 197
+  },
+  {
+   "headword": "try",
+   "cefr": "A1",
+   "prodId": 196
+  },
+  {
+   "headword": "reason",
+   "cefr": "B1",
+   "prodId": 377
+  },
+  {
+   "headword": "internet",
+   "cefr": "A1",
+   "prodId": 83
+  },
+  {
+   "headword": "go",
+   "cefr": "A1",
+   "prodId": 345
+  },
+  {
+   "headword": "come",
+   "cefr": "A1",
+   "prodId": 347
+  },
+  {
+   "headword": "take",
+   "cefr": "A1",
+   "prodId": 184
+  },
+  {
+   "headword": "give",
+   "cefr": "A1",
+   "prodId": 183
+  },
+  {
+   "headword": "make",
+   "cefr": "A1",
+   "prodId": 185
+  },
+  {
+   "headword": "put",
+   "cefr": "A1",
+   "prodId": 361
+  },
+  {
+   "headword": "sit",
+   "cefr": "A1",
+   "prodId": 367
+  },
+  {
+   "headword": "stand",
+   "cefr": "A1",
+   "prodId": 369
+  },
+  {
+   "headword": "open",
+   "cefr": "A1",
+   "prodId": 187
+  },
+  {
+   "headword": "bring",
+   "cefr": "A1",
+   "prodId": 349
+  },
+  {
+   "headword": "see",
+   "cefr": "A1",
+   "prodId": 346
+  },
+  {
+   "headword": "say",
+   "cefr": "A1",
+   "prodId": 161
+  },
+  {
+   "headword": "tell",
+   "cefr": "A1",
+   "prodId": 163
+  },
+  {
+   "headword": "ask",
+   "cefr": "A1",
+   "prodId": 164
+  },
+  {
+   "headword": "eat",
+   "cefr": "A1",
+   "prodId": 174
+  },
+  {
+   "headword": "run",
+   "cefr": "A1",
+   "prodId": 171
+  },
+  {
+   "headword": "phone",
+   "cefr": "A1",
+   "prodId": 84
+  },
+  {
+   "headword": "job",
+   "cefr": "A1",
+   "prodId": 74
+  },
+  {
+   "headword": "thing",
+   "cefr": "A1",
+   "prodId": 372
+  }
+ ],
+ "ambiguous": [],
+ "sourceFixes": [
+  {
+   "headword": "minute",
+   "stagingId": 370,
+   "sourceValue": "Iltimos",
+   "fixedTo": "verified"
+  }
+ ],
+ "missing": [],
+ "c3Inserts": 350,
+ "c3AlreadyInProd": [
+  "desk"
+ ]
+}
