@@ -1,123 +1,160 @@
 # FINAL API-KEY MIGRATION PLAN — Staging legacy keys → new Supabase API keys
 
-**Date:** 2026-12-02 · **Commit base:** `d3037eb` → tooling updated this phase
-**Staging:** `houmgtsywbxtgsccrkpi` · **JWT Signing Keys: LIVE** (JWKS returns 2 ES256 EC keys)
-**Legacy keys: still present and valid** (anon + service_role JWTs, `iat` 2026-09-16) — NOT revoked
-**Production: untouched.** Every production key/env stays as-is; this plan is staging-only.
+**Date:** 2026-12-02 · **Commit base:** `b37a02f` · **Supersedes the 2026-12-01 version of
+this file** (two findings corrected — see §8).
+**Staging:** `houmgtsywbxtgsccrkpi` · **JWT Signing Keys: LIVE** (JWKS publishes 2 ES256 EC
+keys) · **Legacy keys still valid, NOT revoked** · **Production: untouched, out of scope.**
+
+## 0. Authoritative documentation used (reconciled)
+
+- Migrating to publishable and secret API keys — `supabase.com/docs/guides/getting-started/migrating-to-new-api-keys`
+- Authorization headers (Edge Functions) — `supabase.com/docs/guides/functions/auth-headers`
+- Securing Edge Functions — `supabase.com/docs/guides/functions/auth`
+- JWT Signing Keys — `supabase.com/docs/guides/auth/signing-keys`
+
+### Reconciled behaviours (docs vs observed staging behaviour)
+
+| Topic | Official position | Staging observation | Resolution |
+|---|---|---|---|
+| New-format keys on the Data API | Send `sb_publishable_`/`sb_secret_` on the **`apikey` header only**; they are not JWTs | Publishable key → 200 via `apikey` header. Secret key → 401 **only because the Management API returns it masked** (41 chars ending `······`; secret keys are not re-extractable) | Transport is `apikey`-header; the earlier "supabase-js 2.110.1 incompatible" conclusion was an artifact of testing a masked key — **corrected** |
+| `verify_jwt=true` after signing-keys migration | `functions/auth-headers`: the platform check validates legacy HS256 **and** new signing-key JWTs | JWKS live (ES256); no function invocation has yet traversed the Functions gateway with a new-key JWT | Keep `verify_jwt=true` for `admin-create-user` (callers send user JWTs) and **test**; `auth/signing-keys` retains an older caution ("may break… turn off this setting") — if a 401 appears, the documented fallback is `verify_jwt=false` + the `@supabase/server` SDK (`auth: 'user'`), which verifies via `SUPABASE_JWKS` |
+| Edge Function env for new keys | Platform adds `SUPABASE_PUBLISHABLE_KEYS` and `SUPABASE_SECRET_KEYS` (JSON objects keyed by key **name**) alongside the legacy `SUPABASE_ANON_KEY`/`SUPABASE_SERVICE_ROLE_KEY` | Not remotely inspectable — confirm in Dashboard → Edge Functions → Secrets | Parse `SUPABASE_SECRET_KEYS["default"]` (exact change in §2) |
+| Legacy `anon`/`service_role` deactivation | Dashboard → Settings → API Keys → deactivate (reversible); **revoking the legacy JWT secret requires disabling these first** (they are JWTs signed by that secret); use the dashboard **last-used indicators** to prove zero usage first | Staging legacy keys still resolve and validate | Deactivation is the final gated step (§5 step 7) |
 
 ---
 
 ## 1. Frontend migration (legacy anon key → staging publishable key)
 
-### Current uses of the legacy anon key (complete)
+### Legacy anon key uses (complete)
 
-| # | Location | Current value | Evidence |
+| # | Location | Current value | Change |
 |---|---|---|---|
-| F1 | **Vercel Preview scope** `VITE_SUPABASE_ANON_KEY` | legacy staging anon JWT (HS256) | deployed bundle `au5j5l09x` embeds `eyJ…` legacy JWT next to the staging URL (`bundle-key-classify.cjs`) |
-| F2 | `.env.phase4.local` (local staging config, gitignored) | **already the staging publishable key** (`sb_publishable_…`) | env file; validated by all Phase 4 API tests |
-| F3 | App source | keys only via `import.meta.env` — zero hardcoded keys (1,579-file scan) | `scan-committed-jwts.cjs` |
+| F1 | **Vercel Preview scope** `VITE_SUPABASE_ANON_KEY` | legacy staging anon JWT (deployed bundle embeds `eyJ…` legacy JWT beside the staging URL — `bundle-key-classify.cjs`) | replace with the staging **publishable** key (`default`, `sb_publishable_…`) + redeploy |
+| F2 | `.env.phase4.local` (local, gitignored) | **already the publishable key** | none |
+| F3 | App source (`src/`) | keys only via `import.meta.env`; zero hardcoded keys | none |
+| — | Vercel **Production** scope / `.env.development.local` / `.env.vercel` | production legacy JWTs | **out of scope** — separate production migration later |
 
-Production-scope envs (`.env.development.local`, `.env.vercel`, Vercel Production) hold
-**production** legacy JWTs — out of scope here and untouched.
+**Exact change:** one Vercel Preview environment variable (value = the staging publishable
+key copied from Dashboard → Settings → API Keys) + one Preview redeploy. No source change.
+`supabase-js 2.120.0` (bumped this phase from 2.110.1) handles publishable keys natively.
 
-### Required change
+## 2. Backend migration (legacy service_role key → `SUPABASE_SECRET_KEYS` / secret key)
 
-- **F1 only:** set Vercel **Preview** scope `VITE_SUPABASE_ANON_KEY` = the staging
-  **publishable** key (`sb_publishable_…`, name `default`), then redeploy the Preview.
-- **No code change:** the app passes the key to `createClient` via `import.meta.env`;
-  supabase-js **2.110.1** (repo + lockfile) works with `sb_publishable_` keys — validated
-  empirically: every Phase-4 staging access test (login, RPC gates, PDF downloads) ran
-  through `createClient` using the publishable key.
-- Post-change check: deployed bundle contains **no staging `eyJ…` JWT** and
-  `sb_publishable_` present; login + full regression pass.
+### Legacy service_role uses (complete)
 
-## 2. Backend migration (legacy service_role key → staging secret key)
+| # | Location | How the key is obtained | Change |
+|---|---|---|---|
+| B1 | 10 ops scripts: `import-lessons.cjs`, `import-lessons-101-200.cjs`, `audit-lessons-1-100.cjs`, `backfill-staging-curriculum-1-100.cjs`, `create-level-test-students.cjs`, `repair-level-a.cjs`, `verify-expansion.cjs`, `production-release/{capture-rollback-baseline,preflight-production,verify-production,gen-production-vocab-import,inspect-production}.cjs` | Management API `api-keys` → **legacy `service_role` first, `sb_secret_` fallback** (hardened this phase) | none today; at deactivation add a local secret-key source (see exact diff below) |
+| B2 | Edge Function `admin-create-user` (index.ts lines 64-66) | `Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")` | parse `SUPABASE_SECRET_KEYS` (exact diff below) |
+| B3 | All DB inspections (`staging-sql.cjs` + production inspections) | Management API access token | **none — already legacy-free** |
 
-### Current uses of the legacy service_role key (complete)
+**Exact source diff for `supabase/functions/admin-create-user/index.ts`** (apply only at
+migration step 3, after the owner confirms `SUPABASE_SECRET_KEYS` exists in
+Dashboard → Edge Functions → Secrets):
 
-| # | Location | How the key is obtained |
+```ts
+// before (lines 64-66)
+const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+// after (transition-safe: falls back to the legacy variable until it is removed)
+const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+const publishableKeys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}");
+const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+const anonKey = publishableKeys["default"] ?? Deno.env.get("SUPABASE_ANON_KEY")!;
+const serviceRoleKey = secretKeys["default"] ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+```
+
+`verify_jwt=true` **stays on** (caller is an authenticated administrator; the platform
+check validates new signing-key JWTs per `functions/auth-headers`).
+
+### Exact env variables
+
+| Variable | Where | New value source |
 |---|---|---|
-| B1 | 10 ops scripts in `lesson-library/` + `lesson-library/production-release/` (importers, audit, preflight, verify, baseline, reconciliation) | Management API `api-keys` endpoint → **legacy `service_role` first, new `sb_secret_` fallback** (updated this phase; previously secret-first, which failed — see compatibility note) |
-| B2 | Edge Function `admin-create-user` (deployed staging + prod) | platform-injected `SUPABASE_SERVICE_ROLE_KEY` at runtime |
-| B3 | Management API itself (`staging-sql.cjs`, all DB inspections) | owner CLI **access token** — unrelated to JWT keys, unaffected |
+| `SUPABASE_SECRET_KEYS` | Edge Functions runtime (platform-injected) | automatic — confirm present in Dashboard → Edge Functions → Secrets |
+| `SUPABASE_PUBLISHABLE_KEYS` | Edge Functions runtime (platform-injected) | automatic |
+| `VITE_SUPABASE_ANON_KEY` | Vercel Preview scope | staging publishable key (`default`) |
+| (ops scripts, at deactivation) | local gitignored file, e.g. `staging-secret-key.local.json` | staging secret key (`default`) copied from the Dashboard — **the Management API returns it masked, so the Dashboard is the only source** |
 
-No `service_role` key is hardcoded anywhere (scan-verified). Staging has one new-format
-secret key (`sb_secret_…`, name `default`).
+## 3. Edge Function migration (`admin-create-user`)
 
-### Required changes
+- Function body unchanged except the key-source diff above.
+- `verify_jwt=true` retained; regression (§5 step 5) is the empirical gate. Documented
+  fallback if the gateway rejects new-key JWTs (conflicting doc statements): set
+  `verify_jwt=false` in `supabase/config.toml` for the function and adopt
+  `@supabase/server` (`withSupabase({ auth: 'user' })`), which verifies the caller via
+  `SUPABASE_JWKS` and provides `ctx.supabase` + `ctx.supabaseAdmin`.
+- Deployment: `supabase functions deploy admin-create-user --project-ref houmgtsywbxtgsccrkpi`.
 
-- **B1:** none today (legacy-first works while legacy keys exist). After legacy
-  **deactivation** the scripts automatically fall back to the `sb_secret_` key — with one
-  caveat: supabase-js **2.110.1** sends it as a Bearer token, which new-format secret keys
-  reject ("Invalid API key" — reproduced). Remediation at that point: upgrade
-  `@supabase/supabase-js` (≥ 2.117 handles new-format keys correctly — the deployed Edge
-  Function bundle already runs 2.117.3) or switch the scripts to Management-API queries.
-- **B2:** redeploy the Edge Function after migration so the platform injects current keys
-  (see §3). If the injected `SUPABASE_SERVICE_ROLE_KEY` remains a revoked legacy JWT after
-  redeploy, set the new secret as a function secret (`supabase secrets set …`) and read it
-  in `index.ts` — one-line change, prepared but NOT applied.
+## 4. Operations script migration (all 10, legacy-free at deactivation)
 
-## 3. Edge Function compatibility (`admin-create-user` — the only deployed function)
+- **Read-only ops** (audits, verification, inspections): the supported legacy-free path is
+  the Management API query endpoint (`staging-sql.cjs` pattern) — already used throughout
+  this project; zero key dependency.
+- **Write ops** (importer: DB inserts + storage uploads): at legacy deactivation, supply
+  the staging secret key via a local gitignored file and read it instead of the Management
+  API. Exact resolution diff (applied at deactivation, not before):
 
-- **No local JWT verification** (deployed source verified): no `SUPABASE_JWT_SECRET`, no
-  HMAC/JWKS checks. Authorization = platform gateway (`verify_jwt=true`) + PostgREST
-  `is_admin()` + injected service key for privileged calls.
-- **`verify_jwt=true` after legacy revocation:** the Edge gateway verifies tokens against
-  the project's **current signing keys** — the JWKS endpoint already publishes 2 ES256
-  keys. Tokens signed by the new key pass; tokens signed by the revoked legacy secret
-  fail. Browser sessions refresh automatically via opaque refresh tokens, so users obtain
-  new-key tokens transparently.
-- **`getClaims()`:** Supabase's recommendation for **client-side** verification of
-  asymmetric tokens. Required only where code manually inspects tokens — this app and
-  function do not. `@supabase/auth-js` 2.110.1 (repo) already includes `getClaims()` and
-  asymmetric-key session handling; the deployed Edge bundle runs supabase-js **2.117.3**
-  (includes new-format key handling). No change needed; absence of manual verification is
-  safe here **because** verification is delegated to the gateway/PostgREST, which the
-  platform upgrades server-side.
-- Residual check after migration: exercise the admin create-user flow on staging (create a
-  throwaway user, then delete it) — this proves the injected service key works post-migration.
+```js
+// replace the api-keys lookup in fetchServiceRole() with:
+const secretFile = process.env.STAGING_SECRET_KEY_FILE
+  ?? path.join(__dirname, "staging-secret-key.local.json");
+const secretKey = JSON.parse(fs.readFileSync(secretFile, "utf8")).secretKey; // "sb_secret_…"
+```
 
-## 4. Ordered migration plan (staging only)
+- The 2026-12-01 version of this plan claimed supabase-js 2.110.1 was incompatible with
+  `sb_secret_` keys. **Corrected:** the reproduced 401 came from the Management API's
+  **masked** secret-key value. supabase-js **2.120.0** (bumped this phase) implements the
+  documented transport (`apikey` header, no Bearer for new-format keys).
 
-| # | Step | Command / action | Expected result |
+## 5. Ordered staging deployment steps
+
+| # | Step | Action | Expected |
 |---|---|---|---|
-| 1 | Retrieve new keys | Management API `api-keys` (done): publishable `sb_publishable_…` + secret `sb_secret_…` exist | both present |
-| 2 | Update Preview env | Vercel → Preview scope: `VITE_SUPABASE_ANON_KEY` = staging **publishable** key (owner action; CLI equivalent `vercel env rm VITE_SUPABASE_ANON_KEY preview && vercel env add VITE_SUPABASE_ANON_KEY preview`) | env updated |
-| 3 | Redeploy Preview | `vercel --yes` | new deployment Ready; bundle has `sb_publishable_`, **no staging `eyJ…` JWT** |
-| 4 | Redeploy Edge Function | `supabase functions deploy admin-create-user --project-ref houmgtsywbxtgsccrkpi` | function ACTIVE, updated timestamp fresh |
-| 5 | Authenticated regression | `preview-regression.cjs` (URL updated to the new deployment) + `verify-access.cjs` | login, 200-lesson hub, PDF download, vocab library, homework/exams/rankings — all pass |
-| 6 | Admin create-user flow check | staging admin panel: create + delete a throwaway user | account created (proves injected service key works) |
-| 7 | Legacy-usage sweep | `bundle-key-classify.cjs` (no staging JWT in bundle); scripts grep (no `name==='service_role'`-only resolution left as sole path) | zero legacy usages |
-| 8 | **Owner decision gate:** deactivate legacy anon/service_role keys + revoke the old JWT secret | Supabase dashboard (`houmgtsywbxtgsccrkpi` → Settings → API) | legacy keys gone; JWKS unchanged; all flows still green |
-
-Only after step 8's deactivation: re-run steps 5–7 and upgrade the ops scripts'
-supabase-js (B1 caveat) before the next scripted run.
-
-## 5. Verification tests (step 5 detail)
-
-- `verify-access.cjs` — student login (level A), all 200 curriculum slots visible, 0
-  `can_read_lesson_pdf` denials, PDFs from 101-200 download (`%PDF`).
-- `preview-regression.cjs` — full authenticated browser journey (14 checks).
-- Admin create-user round-trip (step 6) — exercises the Edge Function's service-role path.
+| 1 | Keys present | Management API check (done): publishable + secret keys exist | ✅ |
+| 2 | Owner confirms `SUPABASE_SECRET_KEYS`/`SUPABASE_PUBLISHABLE_KEYS` in Dashboard → Edge Functions → Secrets | manual | both visible |
+| 3 | Frontend env swap (F1) + Preview redeploy (`vercel --yes`) | owner/operator | bundle embeds `sb_publishable_`, no staging `eyJ…` JWT |
+| 4 | Apply the §2 diff to `admin-create-user` + redeploy (`supabase functions deploy admin-create-user --project-ref houmgtsywbxtgsccrkpi`) | operator | function ACTIVE |
+| 5 | Regression | `verify-access.cjs` + browser journey + admin create-user round-trip (create + delete a throwaway user) | all pass |
+| 6 | Legacy-usage sweep | `bundle-key-classify.cjs`; dashboard **last-used indicators** for `anon`/`service_role` show zero recent use | zero legacy usages |
+| 7 | **Owner gate:** deactivate legacy keys in Dashboard → Settings → API Keys (reversible), then plan JWT-secret revocation per `auth/signing-keys` (legacy key → Previously used → Revoke after the access-token expiry window) | owner | legacy keys inactive |
+| 8 | Post-deactivation regression | same as step 5 + one ops script run with the local secret key | all pass |
 
 ## 6. Rollback
 
-- Preview env: restore the previous value (the legacy staging anon JWT — still valid until
-  step 8) and redeploy. No DB or data involvement; Vercel retains the prior deployment for
-  instant revert.
-- Edge Function: redeploy the previous bundle (`supabase functions deploy` from the same
-  repo state); injected legacy keys are still valid until step 8.
-- After step 8 (deactivation) there is no key rollback — the legacy keys are gone; the
-  rollback is re-issuing/re-enabling them in the dashboard (possible while the project
-  keeps its JWT secret history) plus the same redeploys.
+- Preview: restore the previous `VITE_SUPABASE_ANON_KEY` (legacy JWT — valid until step 7)
+  and redeploy; or promote the previous Vercel deployment.
+- Edge Function: redeploy the prior bundle; the legacy injected keys remain valid until
+  step 7.
+- After step 7 deactivation: re-activate the legacy keys in the Dashboard (reversible) and
+  redeploy — the JWT secret itself is only revocable after deactivation and revocation is
+  itself reversible (key states can move back to standby per `auth/signing-keys`).
 
-## 7. Unresolved risks
+## 7. Conditions required BEFORE legacy deactivation and JWT revocation
 
-1. supabase-js **2.110.1** mishandles `sb_secret_` keys as Bearer (reproduced). Affects
-   only the ops scripts after legacy deactivation; fix = dependency upgrade or
-   Management-API queries. Web app unaffected (publishable key works).
-2. Edge Function injected env values post-migration are platform-managed and not
-   remotely inspectable — mitigated by the step-6 create-user round-trip.
-3. `verify_jwt=true` relies on the gateway supporting ES256 JWKS — live on staging now
-   (JWKS returns 2 ES256 keys) and exercised by every authenticated request since the
-   migration.
+1. `SUPABASE_SECRET_KEYS` / `SUPABASE_PUBLISHABLE_KEYS` confirmed in the Edge Functions
+   environment (Dashboard).
+2. `admin-create-user` migrated (§2 diff), redeployed, and the admin create-user
+   round-trip passes on staging.
+3. Preview redeployed with the publishable key and the full authenticated regression
+   passes (14/14 + student access verification).
+4. Dashboard **last-used indicators** for `anon` and `service_role` show no recent use.
+5. Ops scripts that must run post-deactivation have the local secret-key file in place
+   (or run via the Management API path).
+6. Production is deliberately NOT part of this migration; its legacy keys stay active
+   until its own (later) migration.
+
+## 8. Corrections to the 2026-12-01 version
+
+1. "supabase-js 2.110.1 incompatible with `sb_secret_`" — **withdrawn.** The reproduced
+   401 came from testing the Management API's **masked** secret value. The library's
+   transport obligations come from the docs (apikey header only); supabase-js was also
+   bumped to 2.120.0 this phase.
+2. "Redeploying the Edge Function alone may not replace the legacy key" — replaced by the
+   exact `SUPABASE_SECRET_KEYS` parse (the platform injects the new variables; the legacy
+   variable remains as fallback until removed).
+3. `verify_jwt` guidance reconciled: the current `functions/auth-headers` reference
+   validates both legacy and signing-key JWTs; the `auth/signing-keys` caution is retained
+   as a test-gate + documented fallback (`@supabase/server`).
