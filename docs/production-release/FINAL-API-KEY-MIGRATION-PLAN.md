@@ -5,6 +5,30 @@ this file** (two findings corrected — see §8).
 **Staging:** `houmgtsywbxtgsccrkpi` · **JWT Signing Keys: LIVE** (JWKS publishes 2 ES256 EC
 keys) · **Legacy keys still valid, NOT revoked** · **Production: untouched, out of scope.**
 
+## ✅ EXECUTION REPORT — §5 steps 1–6 COMPLETED (2026-12-02, owner-authorized)
+
+| Authorized action | Result |
+|---|---|
+| 1. Preview frontend → publishable key | ✅ Vercel Preview scope `VITE_SUPABASE_ANON_KEY` replaced with the staging publishable key (`default`); Preview redeployed (`quuycq2vt`, Ready). Bundle now embeds `sb_publishable_…` — **no staging legacy JWT remains in any deployed bundle** (`bundle-key-classify.cjs`) |
+| 2. `admin-create-user` → `SUPABASE_SECRET_KEYS` | ✅ `supabase/functions/admin-create-user/index.ts` updated (transition-safe parse with legacy fallback); deployed via `supabase functions deploy` (required adding the previously-missing `supabase/config.toml`) |
+| 3. supabase-js upgrade | ✅ 2.110.1 → **2.120.0** (repo + lockfile); build + tests green |
+| 4. Ops scripts per v2 plan | ✅ 10 scripts resolve legacy `service_role` first with `sb_secret_` fallback; local secret-key file diff documented for deactivation day (not applied — keys not deactivated) |
+| 5. Edge Function deployed | ✅ staging ACTIVE after deploy |
+| 6. Staging regression | ✅ **all green**: browser journey 13/13 (login, 104-lesson portal, L101+L200 hub, L101 detail + vocabulary, PDF download from staging storage, Vocabulary Library, homework/exams/rankings, reload persistence, zero console errors); API access verification 6 accounts × levels A/A1/B/C — 0 denials, PDFs OK; **admin create-user round-trip via the Edge Function PASSED** (new-key path proven end-to-end; throwaway user created then fully deleted incl. profile row) |
+| 7. Legacy-usage sweep | ✅ deployed bundle: publishable only; no staging `eyJ…` JWT in any bundle; remaining legacy dependencies listed below |
+| 8. Legacy-key deactivation / JWT revocation | ⏸ **NOT executed — awaiting separate owner approval** (dashboard action; runbook steps below remain valid) |
+
+**Remaining legacy dependencies (staging):** the 10 ops scripts' fallback path (inert while
+legacy keys are active; local secret-key file needed only at deactivation); the legacy
+`anon` key is no longer used by any deployed frontend. **Remaining legacy dependencies
+(production):** production's own legacy keys (separate migration, not in scope).
+
+**Files changed this phase:** `supabase/functions/admin-create-user/index.ts`,
+`supabase/config.toml` (new, CLI-required), `package.json`/`package-lock.json`
+(supabase-js 2.120.0), 10 ops scripts (key-resolution hardening), this document.
+
+---
+
 ## 0. Authoritative documentation used (reconciled)
 
 - Migrating to publishable and secret API keys — `supabase.com/docs/guides/getting-started/migrating-to-new-api-keys`

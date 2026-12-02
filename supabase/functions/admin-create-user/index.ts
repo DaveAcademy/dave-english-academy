@@ -62,8 +62,15 @@ Deno.serve(async (req: Request) => {
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+  // New-API-keys model (platform injects named-key JSON objects alongside the
+  // legacy variables). Prefer the named publishable/secret keys; fall back to
+  // the legacy variables until they are deactivated, so this function works
+  // identically before, during, and after the API-key migration.
+  const publishableKeys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}");
+  const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+  const anonKey = publishableKeys["default"] ?? Deno.env.get("SUPABASE_ANON_KEY")!;
+  const serviceRoleKey = secretKeys["default"] ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
   // Scoped to the caller's own JWT — used ONLY to check is_admin(), never
   // to perform the privileged create-user call below.

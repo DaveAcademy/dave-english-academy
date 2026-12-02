@@ -1,4 +1,4 @@
-// bundle-key-classify.cjs — classify the key embedded in the CURRENT preview bundle.
+﻿// bundle-key-classify.cjs â€” classify the key embedded in the CURRENT preview bundle.
 const https = require('https');
 function get(u) {
   return new Promise((res, rej) => {
@@ -6,7 +6,7 @@ function get(u) {
   });
 }
 (async () => {
-  const BASE = 'https://dave-english-academy-au5j5l09x-student-management-system2.vercel.app';
+  const BASE = 'https://dave-english-academy-quuycq2vt-student-management-system2.vercel.app';
   const html = await get(BASE + '/');
   const assets = [...html.matchAll(/src="(\/assets\/[^"]+\.js)"/g)].map(m => m[1]);
   for (const a of assets) {
