@@ -1,4 +1,4 @@
-// verify-security-cleanup.cjs — staging security cleanup verification (READ-ONLY).
+// verify-security-cleanup.cjs â€” staging security cleanup verification (READ-ONLY).
 // Checks (owner-reported complete): JWT rotation, preview key replacement,
 // preview->staging exclusivity, student login, vocab library, lessons/PDFs,
 // vocab-uat deletion, owner staging access, production untouched.
@@ -56,7 +56,7 @@ function decodeJwt(t) {
   } else {
     (publishable ? ok : nv)('staging: legacy anon JWT absent, publishable key present (JWT-secret rotation does not affect publishable keys)');
   }
-  const svc = kj.find(k => k.name === 'service_role');
+  const svc = (kj.find(k => k.name === 'service_role') || kj.find(k => k.type === 'secret'));
   if (svc && svc.api_key && svc.api_key.startsWith('eyJ')) {
     const d = decodeJwt(svc.api_key);
     const iatDate = d && d.iat ? new Date(d.iat * 1000).toISOString().slice(0, 10) : 'unknown';
@@ -79,7 +79,7 @@ function decodeJwt(t) {
   const bundleJwts = [...bundle.matchAll(/eyJ[A-Za-z0-9_-]{40,}\.eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}/g)].map(m => m[0]);
   if (publishable && bundleKeys.includes(publishable)) ok('preview bundle uses the CURRENT publishable key (replacement applied)');
   else if (legacyAnon && bundleJwts.length && bundleJwts.some(t => t === legacyAnon)) ok('preview bundle uses the CURRENT legacy anon JWT (matches post-rotation key)');
-  else if (publishable || legacyAnon) bad('preview bundle key does NOT match current staging keys — redeploy needed');
+  else if (publishable || legacyAnon) bad('preview bundle key does NOT match current staging keys â€” redeploy needed');
   else nv('preview key comparison inconclusive');
 
   // ---- 4. student login (fresh JWT from password grant) ----
@@ -115,7 +115,7 @@ function decodeJwt(t) {
   }
 
   // ---- 7. vocab-uat-* deleted ----
-  const adminKey = (kj.find(k => k.name === 'service_role') || {}).api_key;
+  const adminKey = ((kj.find(k => k.name === 'service_role') || kj.find(k => k.type === 'secret')) || {}).api_key;
   if (adminKey) {
     const listed = await get(`https://${STAGE}.supabase.co/auth/v1/admin/users?per_page=200`, { apikey: adminKey, Authorization: `Bearer ${adminKey}` });
     const users = (listed.json && listed.json.users) || [];
@@ -132,13 +132,13 @@ function decodeJwt(t) {
   // ---- 9. production unchanged ----
   const mProd = await get(`https://api.supabase.com/v1/projects/${PROD}/api-keys`, { Authorization: `Bearer ${mToken}` });
   const pk = JSON.parse(mProd.text);
-  const sbProd = createClient(`https://${PROD}.supabase.co`, pk.find(k => k.name === 'service_role').api_key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const sbProd = createClient(`https://${PROD}.supabase.co`, (pk.find(k => k.name === 'service_role') || pk.find(k => k.type === 'secret')).api_key, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: curP } = await sbProd.from('curriculum_lessons').select('lesson_number');
   (curP && curP.length === 100 ? ok : bad)(`production curriculum rows: ${curP ? curP.length : '?'} (must be 100)`);
   const { data: stuP } = await sbProd.from('students').select('id', { count: 'exact', head: true });
   (stuP ? ok('production students readable (count via head)') : bad('production students read failed'));
 
-  for (const [s, m] of results) console.log(`${s === 'PASS' ? ' ✓' : s === 'FAIL' ? ' ✗' : ' ?'} [${s}] ${m}`);
+  for (const [s, m] of results) console.log(`${s === 'PASS' ? ' âœ“' : s === 'FAIL' ? ' âœ—' : ' ?'} [${s}] ${m}`);
   const fails = results.filter(r => r[0] === 'FAIL').length;
   console.log(fails ? `\nRESULT: ${fails} FAILURE(S)` : '\nRESULT: SECURITY CLEANUP VERIFIED');
   process.exit(fails ? 1 : 0);

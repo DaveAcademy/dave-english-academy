@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * audit-lessons-1-100.cjs — Phase 1 curriculum audit tool.
+ * audit-lessons-1-100.cjs â€” Phase 1 curriculum audit tool.
  *
  * READ-ONLY against production (SELECT only; never writes).
  *
  * Outputs:
- *   1. lesson-library/prod-snapshot-lessons-1-100.json  — baseline snapshot
+ *   1. lesson-library/prod-snapshot-lessons-1-100.json  â€” baseline snapshot
  *      (curriculum_lessons + lessons + lesson_vocabulary for 1-100) used by
  *      verify-lessons-1-100-unchanged.cjs after the 101-200 work.
- *   2. docs/curriculum-audit-lessons-1-100.md           — the audit document
+ *   2. docs/curriculum-audit-lessons-1-100.md           â€” the audit document
  *      (per-lesson tables generated here; analysis sections are hand-added).
  *
  * Sources: lesson-library/data/*.json (lessons 30-100), lesson-library/pdf
@@ -38,7 +38,7 @@ function fetchServiceRole() {
       res.on('end', () => {
         try {
           const keys = JSON.parse(s);
-          resolve(keys.find(k => k.name === 'service_role').api_key);
+          resolve((keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key);
         } catch (e) { reject(new Error('api-keys: ' + s.slice(0, 200))); }
       });
     }).on('error', reject);
@@ -107,7 +107,7 @@ function bandOf(n) {
 
   fs.writeFileSync(OUT_SNAPSHOT, JSON.stringify({
     generatedAt: new Date().toISOString(),
-    scope: 'lessons 1-100 (curriculum_lessons, linked lessons rows, lesson_vocabulary) — read-only baseline',
+    scope: 'lessons 1-100 (curriculum_lessons, linked lessons rows, lesson_vocabulary) â€” read-only baseline',
     curriculumLessons: curRows,
     lessons: lesRows.filter(r => curIds.has(r.curriculum_lesson_id)),
     lessonVocabulary: vocabRows.filter(v => lesById100.has(v.lesson_id)),
@@ -138,10 +138,10 @@ function bandOf(n) {
     const band = bandOf(n)[0];
     stats.byBand[band] = stats.byBand[band] || { lessons: 0, built: 0 };
     stats.byBand[band].lessons++; if (built) stats.byBand[band].built++;
-    push(`| ${n} | ${title} | ${type || 'normal'} | ${grammar || '—'} | ${themes || '—'} | ${built ? `Yes (${dbVocab.length} words)` : (les ? 'Partial' : 'No')} |`);
+    push(`| ${n} | ${title} | ${type || 'normal'} | ${grammar || 'â€”'} | ${themes || 'â€”'} | ${built ? `Yes (${dbVocab.length} words)` : (les ? 'Partial' : 'No')} |`);
   }
 
-  const md = `# Curriculum Audit — Lessons 1-100 (Dave English Academy)
+  const md = `# Curriculum Audit â€” Lessons 1-100 (Dave English Academy)
 
 **Generated:** ${new Date().toISOString().slice(0, 10)} by \`lesson-library/audit-lessons-1-100.cjs\`
 **Sources:** \`lesson-library/data/*.json\` (authored content 30-100), \`lesson-library/pdf\` filenames (1-29),
@@ -232,7 +232,7 @@ cultural heritage & tourism impact, presentations/public speaking as a skill.
   their authoritative content lives in production (PDF + lesson_vocabulary).
 - DB \`curriculum_lessons.lesson_type\` is 'normal' for all built lessons; workshop/speaking distinction
   is kept in the content JSON and lesson titles only.
-- DB checks (from 0089/0090): \`lesson_number between 1 and 120\`, \`month between 1 and 12\` —
+- DB checks (from 0089/0090): \`lesson_number between 1 and 120\`, \`month between 1 and 12\` â€”
   both must be widened before lessons 101-200 can be inserted.
 `;
   fs.writeFileSync(OUT_MD, md);

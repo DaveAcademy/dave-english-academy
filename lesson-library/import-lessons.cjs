@@ -57,7 +57,7 @@ function fetchServiceRole() {
       res.on('end', () => {
         try {
           const keys = JSON.parse(s);
-          resolve(keys.find(k => k.name === 'service_role').api_key);
+          resolve((keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key);
         } catch (e) { reject(new Error('api-keys: ' + s.slice(0, 200))); }
       });
     }).on('error', reject);

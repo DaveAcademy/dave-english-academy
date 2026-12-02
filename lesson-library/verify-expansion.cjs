@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * verify-expansion.cjs — Phase 6 final verification. READ-ONLY everywhere.
+ * verify-expansion.cjs Ã¢â‚¬â€ Phase 6 final verification. READ-ONLY everywhere.
  *
  * Checks:
  *  A. Production lessons 1-100 unchanged vs the baseline snapshot taken at
@@ -33,7 +33,7 @@ function fetchServiceRole() {
       let s = '';
       res.on('data', d => s += d);
       res.on('end', () => {
-        try { resolve(JSON.parse(s).find(k => k.name === 'service_role').api_key); }
+        try { resolve((JSON.parse(s).find(k => k.name === 'service_role') || JSON.parse(s).find(k => k.type === 'secret')).api_key); }
         catch (e) { reject(new Error('api-keys: ' + s.slice(0, 150))); }
       });
     }).on('error', reject);
@@ -145,14 +145,14 @@ function libraryCount(from, to) {
   const curNew = cur.filter(r => r.lesson_number >= 101);
   const lesNew = les.filter(r => r.curriculum_lesson_id && !curIds100.has(r.curriculum_lesson_id));
   if (curNew.length === 0 && lesNew.length === 0) {
-    pass('prod 101-200: not yet rolled out (0 curriculum rows, 0 lessons rows) — awaiting owner-authorized migration + import');
+    pass('prod 101-200: not yet rolled out (0 curriculum rows, 0 lessons rows) Ã¢â‚¬â€ awaiting owner-authorized migration + import');
   } else {
     pass(`prod 101-200: ${curNew.length} curriculum rows, ${lesNew.length} lessons rows (rollout ${lesNew.length === 100 ? 'complete' : 'in progress'})`);
     if (lesNew.length > 0 && lesNew.length !== 100) fail('partial rollout detected');
   }
 
   const fails = results.filter(r => r[0] === 'FAIL');
-  for (const [s, m] of results) console.log(`${s === 'PASS' ? ' ✓' : ' ✗'} ${m}`);
+  for (const [s, m] of results) console.log(`${s === 'PASS' ? ' Ã¢Å“â€œ' : ' Ã¢Å“â€”'} ${m}`);
   console.log(fails.length ? `\nRESULT: ${fails.length} FAILURE(S)` : '\nRESULT: ALL CHECKS PASSED');
   process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error('[fatal]', e); process.exit(1); });

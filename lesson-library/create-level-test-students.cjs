@@ -1,4 +1,4 @@
-// create-level-test-students.cjs — Phase 4 helper (STAGING ONLY).
+// create-level-test-students.cjs â€” Phase 4 helper (STAGING ONLY).
 // Creates four additive test students (one per academy level A1/A/B/C) via the
 // Supabase admin API, so every level's access can be verified end-to-end.
 // Additive only: never modifies existing users/rows. Writes credentials to
@@ -40,7 +40,7 @@ const LEVELS = [
     if (!Array.isArray(keys)) { console.log('[retry] unexpected payload:', JSON.stringify(keys).slice(0, 120)); await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
   }
   if (!Array.isArray(keys)) { console.error('[fatal] api-keys fetch failed after retries'); process.exit(1); }
-  const sr = keys.find(k => k.name === 'service_role').api_key;
+  const sr = (keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key;
   const admin = createClient(`https://${REF}.supabase.co`, sr, { auth: { persistSession: false, autoRefreshToken: false } });
 
   const out = [];

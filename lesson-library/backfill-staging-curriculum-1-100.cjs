@@ -1,4 +1,4 @@
-// backfill-staging-curriculum-1-100.cjs — STAGING ONLY, additive.
+// backfill-staging-curriculum-1-100.cjs â€” STAGING ONLY, additive.
 // Staging's curriculum_lessons 1-100 were only partially seeded (27 rows).
 // This backfills the MISSING 1-100 rows from the production baseline snapshot
 // (prod-snapshot-lessons-1-100.json) so staging carries the full 200-slot
@@ -22,7 +22,7 @@ function apiGet(p) {
 (async () => {
   const token = fs.readFileSync(path.join(require('os').homedir(), '.supabase', 'access-token'), 'utf8').trim();
   const keys = await apiGet(`/projects/${REF}/api-keys`);
-  const sr = keys.find(k => k.name === 'service_role').api_key;
+  const sr = (keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key;
   const sb = createClient(`https://${REF}.supabase.co`, sr, { auth: { persistSession: false, autoRefreshToken: false } });
 
   const snap = JSON.parse(fs.readFileSync(path.join(__dirname, 'prod-snapshot-lessons-1-100.json'), 'utf8').replace(/^\uFEFF/, ''));

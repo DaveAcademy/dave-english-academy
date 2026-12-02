@@ -4,7 +4,7 @@
  *
  * PREREQUISITES (run before --apply):
  *   supabase/migrations/20261130000001_curriculum_lessons_101_200.sql must be
- *   applied â€” it widens the lesson_number (1..200) and month (1..24) checks
+ *   applied Ã¢â‚¬â€ it widens the lesson_number (1..200) and month (1..24) checks
  *   and inserts the 100 curriculum_lessons rows. This script verifies the
  *   pre-state and refuses to run otherwise.
  *
@@ -12,7 +12,7 @@
  *   1. Load library JSON (lesson101..200.json) -> 100 lessons.
  *   2. Read live DB state for 101-200 (read-only).
  *   3. Verify: migration applied (200-number check exists is NOT readable via
- *      API; instead we verify curriculum rows 101-200 exist â€” they only can
+ *      API; instead we verify curriculum rows 101-200 exist Ã¢â‚¬â€ they only can
  *      if the widened check is in place), no lessons rows exist yet.
  *   4. Insert lessons rows (linked via curriculum_lesson_id).
  *   5. Upload 100 PDFs to attachments/lesson-pdfs/{lesson_id}/{pdf_name};
@@ -35,7 +35,7 @@ const RESUME = process.argv.includes('--resume');
 const ALLOW_PRODUCTION = process.argv.includes('--allow-production');
 // Target selection: --ref <projectRef> is REQUIRED. Production
 // (usqzcsoolkbuxyiiawmx) is hard-blocked unless --allow-production is also
-// passed â€” this importer was built for staging rollout.
+// passed Ã¢â‚¬â€ this importer was built for staging rollout.
 const PROD_REF = 'usqzcsoolkbuxyiiawmx';
 const refIdx = process.argv.indexOf('--ref');
 const REF = refIdx !== -1 ? process.argv[refIdx + 1] : null;
@@ -75,7 +75,7 @@ function fetchServiceRole() {
       res.on('end', () => {
         try {
           const keys = JSON.parse(s);
-          resolve(keys.find(k => k.name === 'service_role').api_key);
+          resolve((keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key);
         } catch (e) { reject(new Error('api-keys: ' + s.slice(0, 200))); }
       });
     }).on('error', reject);
@@ -117,7 +117,7 @@ console.log(`[target] ${scopeTag}`);
     .select('id, curriculum_lesson_id, topic, pdf_path');
   if (e2) { console.error('[fatal] lessons read:', e2.message); process.exit(1); }
   const curIdByNum = new Map(curRows.map(r => [r.lesson_number, r.id]));
-  // Key by curriculum_lesson_id (bigint id), NOT by lesson number — ids for
+  // Key by curriculum_lesson_id (bigint id), NOT by lesson number â€” ids for
   // 101-200 are the sequence values (28..127), unrelated to lesson numbers.
   // Scope guard comes from lookups using curIdByNum (101-200 ids only).
   const lesByCur = new Map(lesRows.filter(r => r.curriculum_lesson_id).map(r => [r.curriculum_lesson_id, r]));
@@ -146,7 +146,7 @@ console.log(`[target] ${scopeTag}`);
   if (!APPLY) { console.log('\n[dry-run] no writes performed. Pass --apply to execute.'); process.exit(0); }
 
   if (existing.length && !RESUME) {
-    console.error('[fatal] some lessons 101-200 already exist â€” refusing partial re-import.');
+    console.error('[fatal] some lessons 101-200 already exist Ã¢â‚¬â€ refusing partial re-import.');
     console.error('        Existing: ' + existing.map(l => l.n).join(','));
     console.error('        Pass --resume to backfill ONLY missing PDFs/vocabulary for existing rows.');
     process.exit(1);
@@ -219,5 +219,5 @@ console.log(`[target] ${scopeTag}`);
   }
   console.log(`[ok] vocabulary inserted: ${voc}${vocFail.length ? ' | failures: ' + vocFail.join('; ') : ''}`);
 
-  console.log('\n[done] import complete. Run verification next (docs/lessons-101-200-integration-report.md Â§verification).');
+  console.log('\n[done] import complete. Run verification next (docs/lessons-101-200-integration-report.md Ã‚Â§verification).');
 })().catch(e => { console.error('[fatal]', e); process.exit(1); });

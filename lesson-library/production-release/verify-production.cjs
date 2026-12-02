@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * verify-production.cjs — post-rollout verification (READ-ONLY).
+ * verify-production.cjs â€” post-rollout verification (READ-ONLY).
  * Run AFTER the production rollout. Compares against:
  *   - rollback-baseline-prod.json  (pre-rollout capture)
  *   - absolute expectations for the three features
@@ -36,7 +36,7 @@ function prodQuery(sql) {
   const keys = await new Promise((res, rej) => {
     https.get(`https://api.supabase.com/v1/projects/${REF}/api-keys`, { headers: { Authorization: `Bearer ${token}` } }, r => { let s = ''; r.on('data', d => s += d); r.on('end', () => res(JSON.parse(s))); }).on('error', rej);
   });
-  const sb = createClient(`https://${REF}.supabase.co`, keys.find(k => k.name === 'service_role').api_key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const sb = createClient(`https://${REF}.supabase.co`, (keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key, { auth: { persistSession: false, autoRefreshToken: false } });
   const one = async (sql) => (await prodQuery(sql))[0] || {};
 
   // 1. curriculum: 200 slots, no gaps, 1-100 unchanged
@@ -107,7 +107,7 @@ function prodQuery(sql) {
 
   const fails = results.filter(r => r[0] === 'FAIL');
   console.log('');
-  for (const [s, m] of results) console.log(`${s === 'PASS' ? ' ✓' : ' ✗'} ${m}`);
+  for (const [s, m] of results) console.log(`${s === 'PASS' ? ' âœ“' : ' âœ—'} ${m}`);
   console.log(fails.length ? `\nVERIFICATION: ${fails.length} FAILURE(S)` : '\nVERIFICATION: ALL ACCEPTANCE CRITERIA PASSED');
   process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error('[fatal]', e.message); process.exit(1); });

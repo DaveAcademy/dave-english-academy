@@ -1,4 +1,4 @@
-// repair-level-a.cjs — one-shot: fix my own exp200.level-a test account
+// repair-level-a.cjs â€” one-shot: fix my own exp200.level-a test account
 // (auth user exists from the failed first run: set a fresh password + add the
 // missing students row). STAGING ONLY, touches only this account.
 const fs = require('fs');
@@ -20,7 +20,7 @@ function apiGet(p) {
 (async () => {
   const token = fs.readFileSync(path.join(require('os').homedir(), '.supabase', 'access-token'), 'utf8').trim();
   const keys = await apiGet(`/projects/${REF}/api-keys`);
-  const sr = keys.find(k => k.name === 'service_role').api_key;
+  const sr = (keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key;
   const admin = createClient(`https://${REF}.supabase.co`, sr, { auth: { persistSession: false, autoRefreshToken: false } });
 
   const email = 'exp200.level-a@example.com';

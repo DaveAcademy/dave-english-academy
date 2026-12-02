@@ -1,4 +1,4 @@
-// inspect-production.cjs — UNIFIED RELEASE Phase 2: read-only production inspection.
+// inspect-production.cjs â€” UNIFIED RELEASE Phase 2: read-only production inspection.
 // SELECT-only. No writes of any kind. Target: production usqzcsoolkbuxyiiawmx.
 const fs = require('fs');
 const path = require('path');
@@ -20,7 +20,7 @@ function apiGet(p) {
 (async () => {
   const token = fs.readFileSync(path.join(require('os').homedir(), '.supabase', 'access-token'), 'utf8').trim();
   const keys = await apiGet(`/projects/${REF}/api-keys`);
-  const sr = keys.find(k => k.name === 'service_role').api_key;
+  const sr = (keys.find(k => k.name === 'service_role') || keys.find(k => k.type === 'secret')).api_key;
   const sb = createClient(`https://${REF}.supabase.co`, sr, { auth: { persistSession: false, autoRefreshToken: false } });
 
   const out = { generatedAt: new Date().toISOString(), project: REF, sections: {} };
