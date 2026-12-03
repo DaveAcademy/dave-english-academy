@@ -1010,3 +1010,64 @@ added one — expected.
   Standby).
 - Staging RLS exposure (`game_points_forensic_log`, `game_level_corrections`): separate
   remediation task (documented above; unchanged by this migration).
+
+---
+
+# D4 EXECUTION RESULTS — Token-expiry window verification (2026-12-03)
+
+**D4 verdict: WAITING — the conservative 1 h 15 min deadline has NOT yet elapsed.**
+No keys were modified; read-only probes + documentation only.
+
+## 1. Exact deactivation timestamp: **UNAVAILABLE**
+
+- The owner performed the Dashboard deactivation ("Disable legacy API keys") outside this
+  session; no timestamp was recorded at the time and the plan does not contain one.
+- Management API audit endpoints: **404** (`/v1/projects/{ref}/audit`,
+  `/audit/logs` — verified read-only this phase). The Dashboard Audit Logs page is the
+  only source for the exact moment — **owner action** (see §6).
+- Per the task instruction: **not guessed.**
+
+## 2. Rigorous time bounds (from committed probe evidence; all times Asia/Tashkent, +05:00)
+
+| Bound | Timestamp (Tashkent +05) | Evidence |
+|---|---|---|
+| Last confirmed **VALID** legacy key probe | ≤ **2026-12-02 evening** (D1-era security-cleanup probes: legacy anon JWT HTTP 200) | commits `857f9b8`/`22cb375` era, 2026-12-02 |
+| First confirmed **REJECTED** legacy key probe | ≤ **2026-12-03 20:06:41 +05** | commit `7f48537` (D2 results documenting HTTP 401 on both legacy keys); the probes ran before that commit |
+| Deactivation moment | **between** those two points — exact value UNAVAILABLE | |
+
+## 3. Conservative deadline calculation (no guessing)
+
+Worst case: the deactivation happened at the latest possible moment consistent with the
+evidence — on-or-before the first rejected-probe record:
+
+- First rejected-probe record: **2026-12-03 20:06:41 +05** (commit `7f48537`)
+- **Conservative deadline = 2026-12-03 21:21:41 +05** (+ 1 h 15 min)
+
+## 4. Has the window elapsed?
+
+**NO — not yet** (conservative bound). Current time at verification:
+**2026-12-03 20:11:35 +05** → ~**70 minutes remaining** until the conservative deadline.
+(If the owner deactivates later than the bound implies — impossible, the bound is the
+latest consistent moment — the window would still be future.) A fresh probe re-confirmed:
+legacy keys **still rejected**, publishable key **still valid**, current state unchanged.
+
+## 5. Timezone
+
+All times above are **Asia/Tashkent (+05:00)** — the project's established convention.
+The legacy `api_keys` entries themselves carry **no timestamps at all** (Management API
+fields: `api_key, id, type, prefix, name, description, hash`).
+
+## 6. Owner action to obtain the exact timestamp (optional, dashboard-only)
+
+Dashboard → `houmgtsywbxtgsccrkpi` → **Logs → Audit Logs** → filter for the API-key
+deactivation event ("api key", "disable", or similar). Report the event timestamp; if it
+is earlier than the conservative bound, the D4 wait is confirmed complete sooner.
+
+## 7. Recommended next action
+
+1. **Wait until 2026-12-03 21:21:41 +05** (conservative deadline) — or confirm the exact
+   deactivation timestamp via the Dashboard Audit Logs and apply 1 h 15 min to that.
+2. Run `node lesson-library/production-release/legacy-jwt-post-deactivation.cjs` once more
+   (confirm both legacy keys still rejected) — optional sanity check.
+3. **D5 (JWT signing-key revocation) remains a separate owner approval** — runbook D5;
+   reversible via Standby; never delete.
