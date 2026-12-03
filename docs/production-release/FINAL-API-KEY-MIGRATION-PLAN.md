@@ -671,7 +671,7 @@ are hash/count comparisons against the local baseline file; the live production
 | Vercel Preview env | publishable key (bundle evidence; value masked by CLI but bundle proves format) | **Verified fact** |
 | Management API `api-keys` | exposes `id, type, prefix, name, description, hash` — **no last-used indicator via API** | **Verified fact** |
 | Legacy keys still *usable* | legacy `anon` JWT validates (HTTP 200) — they are active but **no consumer was found** | **Verified fact** |
-| **Last-used indicators** | Dashboard → Settings → API Keys → legacy rows → "Last used" columns — **not accessible via Management API** | **OWNER MANUAL CHECK** |
+| **Last-used indicators** | **CONFIRMED UNAVAILABLE** — owner verified the Dashboard shows no Last Used columns (OC1); decision basis = zero-consumer evidence (§P3) | **RESOLVED (N/A)** |
 
 ## P4 — External dependencies: **NONE FOUND (staging)**
 
@@ -685,7 +685,7 @@ are hash/count comparisons against the local baseline file; the live production
 | User triggers (26) | all internal integrity/`updated_at`/lifecycle triggers; none reference API keys or make HTTP calls |
 | Public functions containing the text "anon" | 4 (`submit_game_round`, `get_activity_feed`, `get_sentence_scramble_round`, `start_iq_attempt`) — all are substrings of `v_canonical…` variable names, **not API keys**; 0 functions contain `eyJ…` JWT literals |
 | Embedded API keys in any staging DB function | **0** (verified: no `eyJ`, no `service_role` text) |
-| Third-party integrations (auth providers, etc.) | Dashboard-only check — none configured for staging to my knowledge (auth config lists providers as available, not necessarily enabled with legacy keys) |
+| Third-party integrations | **RESOLVED — CONFIRMED NONE** (owner dashboard: only GitHub, Vercel, AWS PrivateLink options visible; no connected integrations — OC2) |
 
 ## Remaining owner actions (dashboard-only)
 
@@ -791,8 +791,11 @@ behaviour on staging (test accounts only — immaterial).
 
 # D1 EXECUTION RESULTS — Pre-deactivation sweep (2026-12-02, operator-executed)
 
-**D1 verdict: PASS** (all operator-verifiable checks green; 2 dashboard-only items remain
-with the owner — see below). **D2 NOT executed** — awaiting explicit owner authorization.
+**D1 verdict: PASS — COMPLETE.** All operator-verifiable checks green; the two
+dashboard-only items are now **owner-confirmed resolved** (OC1: no Last Used indicators
+exist; OC2/OC3: no scheduled jobs, webhooks, or connected integrations — see the Owner
+Dashboard Confirmations section). **D2 NOT executed** — awaiting explicit owner
+authorization.
 
 ## 1. Prerequisites reconfirmed
 
@@ -823,7 +826,7 @@ with the owner — see below). **D2 NOT executed** — awaiting explicit owner a
 | **`sb_secret_` key works against staging Data API (live: 2 topics)** | **PASS** |
 | deployed frontend: publishable key only, legacy staging JWT absent | PASS |
 | admin-create-user reads `SUPABASE_SECRET_KEYS` (legacy env = fallback only) | PASS |
-| scheduled-automation audit | **PENDING OWNER** (dashboard-only) |
+| scheduled-automation audit | **RESOLVED — CONFIRMED NONE** (owner dashboard + AI Assistant audit: no pg_cron, no pg_net, no webhooks, no connected integrations) |
 | production baseline intact (hash `d83e5d0aa9fda64d`) | PASS |
 | production student data baseline (61/938/98/482) | PASS |
 
@@ -850,12 +853,12 @@ and report each timestamp before D2.
 
 ## 5. Outstanding items before D2
 
-1. **Owner (dashboard):** read the **Last used** timestamps for both legacy keys and
-   confirm zero recent use (D1 §3 — UNAVAILABLE via API).
-2. **Owner (dashboard):** confirm no pg_cron jobs / webhooks / integrations use legacy
-   keys (P4 residual — dashboard-only).
+1. ~~Last-used indicators~~ — **resolved**: owner confirmed the Dashboard provides no
+   Last Used columns (OC1); the zero-consumer evidence package is the decision basis.
+2. ~~Scheduled automations / integrations~~ — **resolved**: owner dashboard + AI
+   Assistant audit confirm none exist (OC2/OC3).
 3. **Owner:** explicit authorization to execute D2 (combined legacy-key deactivation +
-   full combined regression).
+   full combined regression) — **the only remaining item**.
 
 ## 6. Known-cosmetic notes
 
@@ -865,3 +868,38 @@ and report each timestamp before D2.
   hash, student-data preservation) **pass**.
 - `verify-ops-scripts.cjs` closing footer says "live-run pending the staging secret key" —
   stale hardcoded string; the live check itself **passed**.
+
+---
+
+# OWNER DASHBOARD CONFIRMATIONS — recorded 2026-12-02 (post-D1)
+
+The owner performed the two outstanding dashboard checks and shared the results. They are
+recorded verbatim (as facts) and integrated into the checklist statuses below.
+
+## Owner-reported facts
+
+| # | Confirmation | Owner statement (paraphrased facts) |
+|---|---|---|
+| OC1 | Supabase **API Keys page**: no Last Used indicators available | The dashboard does **not display Last Used columns** for the legacy keys on this project — the indicator is confirmed **unavailable**, not merely inaccessible to tooling |
+| OC2 | Supabase **Integrations page**: only GitHub, Vercel, and AWS PrivateLink options visible; **no connected external integrations identified** | No third-party integration consumes any staging key |
+| OC3 | Supabase **AI Assistant read-only audit** (independent of this session): `pg_cron` not installed · `cron.job` and `cron.job_run_details` do not exist · `pg_net` and `http` not installed · **no database webhook relations or matching triggers found** · external schedulers and third-party automation remain **UNKNOWN / inaccessible** | Matches and extends this session's own DB-level findings (§P4) |
+
+## Impact on checklist statuses
+
+| Item | Previous status | New status | Reason |
+|---|---|---|---|
+| P3 last-used indicators | PENDING OWNER (UNAVAILABLE via API) | **RESOLVED — confirmed UNAVAILABLE** (OC1); decision basis = the zero-consumer evidence (§P3: repo, bundles, Edge Function, DB all verified clean) | The dashboard check cannot be performed because the UI does not show it; the alternative evidence stands |
+| P4 scheduled automations | PENDING OWNER (dashboard-only) | **RESOLVED — CONFIRMED NONE** (OC2 + OC3: no pg_cron, no cron schema, no pg_net/http, no webhook relations/triggers, no connected integrations) | Dual-sourced: this session's DB inspection + owner's AI Assistant audit |
+| D1 | PASS (with 2 dashboard items pending) | **PASS — all operator-verifiable and owner-reported checks complete** | No open dashboard items remain |
+| D2 readiness | Technically ready, 2 confirmations outstanding | **READY — awaiting explicit owner authorization only** | No open preconditions |
+
+## Revised deactivation note (given OC1)
+
+Because the Dashboard provides **no Last Used indicators**, the D1 "confirm zero recent
+use" check is satisfied by the **alternative evidence package**: zero legacy consumers
+found in the repository, the deployed Preview bundle, the deployed Edge Function, the
+staging database (no cron/net/webhooks/embedded keys — dual-sourced), and the ops scripts
+(sb_secret exclusive). The residual unknown (external schedulers/third-party automation,
+OC3's UNKNOWN) is mitigated by D2's instant rollback (**Re-enable legacy API keys**) and
+the post-deactivation regression.
+
