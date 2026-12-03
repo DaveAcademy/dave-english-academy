@@ -598,3 +598,78 @@ the owner.
 The `phase4.admin` sandbox account remains an administrator on staging (it was the
 promoter). Deactivating or renaming it is optional staging hygiene, not required for the
 API-key migration.
+
+---
+
+# P2–P4 EXECUTION & EVIDENCE (2026-12-02, owner authorized; commit base `d00f5a7`+)
+
+## P1 — Owner confirmation: **PASS** (owner-confirmed)
+
+Owner logged into the Preview via the dedicated staging admin account
+(`staging.admin@example.com`) and confirmed the admin dashboard loads.
+
+## P2 — Operations validation: **PASS** (live run, 16 checks)
+
+`node lesson-library/production-release/verify-ops-scripts.cjs` — every check:
+
+| Check | Result |
+|---|---|
+| staging secret key file present and well-formed (value not printed) | PASS |
+| import-lessons-101-200 wired to ops-keys resolver (`sb_secret_` exclusive) | PASS |
+| backfill-staging-curriculum-1-100 wired to ops-keys resolver | PASS |
+| create-level-test-students wired to ops-keys resolver | PASS |
+| repair-level-a wired to ops-keys resolver | PASS |
+| import-lessons.cjs production-scoped (production keys unchanged) | PASS |
+| audit-lessons-1-100.cjs production-scoped | PASS |
+| verify-expansion.cjs production-scoped | PASS |
+| capture-rollback-baseline.cjs production-scoped | PASS |
+| preflight-production.cjs production-scoped | PASS |
+| verify-production.cjs production-scoped | PASS |
+| **`sb_secret_` key works against staging Data API (live call: 2 topics)** | **PASS** |
+| deployed frontend: publishable key only (legacy staging JWT absent) | PASS |
+| admin-create-user reads `SUPABASE_SECRET_KEYS` (primary; legacy env = fallback only) | PASS |
+| production baseline intact (hash `d83e5d0aa9fda64d`) | PASS |
+| production student data baseline (61/938/98/482) | PASS |
+| scheduled-automation audit | PENDING OWNER (dashboard-only — see P4) |
+
+**Conclusion:** the staging `sb_secret_` key works live; all four staging scripts use the
+intended staging credentials; **no Production project access occurs** (production checks
+are hash/count comparisons against the local baseline file; the live production
+`api-keys` GET was removed in the verifier audit).
+
+## P3 — Legacy API-key usage investigation: **NO USAGE FOUND (one dashboard check remains)**
+
+| Evidence source | Finding | Type |
+|---|---|---|
+| Repo source scan (1,579 tracked files) | 0 JWTs committed; staging scripts use `sb_secret_` exclusively; `.env.phase4.local` = publishable key | **Verified fact** |
+| Deployed Preview bundle (`quuycq2vt`) | embeds `sb_publishable_…` only; **no staging legacy JWT** | **Verified fact** |
+| Deployed Edge Function source | reads `SUPABASE_SECRET_KEYS`/`SUPABASE_PUBLISHABLE_KEYS` (legacy vars only as fallback; fallback exercised only if the new vars are absent — they are present) | **Verified fact** |
+| Ops scripts (10) | legacy-first resolution REMOVED from staging scripts; production scripts resolve production keys only | **Verified fact** |
+| Vercel Preview env | publishable key (bundle evidence; value masked by CLI but bundle proves format) | **Verified fact** |
+| Management API `api-keys` | exposes `id, type, prefix, name, description, hash` — **no last-used indicator via API** | **Verified fact** |
+| Legacy keys still *usable* | legacy `anon` JWT validates (HTTP 200) — they are active but **no consumer was found** | **Verified fact** |
+| **Last-used indicators** | Dashboard → Settings → API Keys → legacy rows → "Last used" columns — **not accessible via Management API** | **OWNER MANUAL CHECK** |
+
+## P4 — External dependencies: **NONE FOUND (staging)**
+
+| Check (read-only, staging DB) | Finding |
+|---|---|
+| pg_cron extension | **absent** (0) |
+| pg_net extension | **absent** (0) |
+| Database Webhooks (`supabase_functions.hooks`) | **absent** (0 tables) |
+| Scheduled jobs (`cron.job`) | **none** (no cron schema) |
+| `net.http_post` usage in any public function | **none** (0) |
+| User triggers (26) | all internal integrity/`updated_at`/lifecycle triggers; none reference API keys or make HTTP calls |
+| Public functions containing the text "anon" | 4 (`submit_game_round`, `get_activity_feed`, `get_sentence_scramble_round`, `start_iq_attempt`) — all are substrings of `v_canonical…` variable names, **not API keys**; 0 functions contain `eyJ…` JWT literals |
+| Embedded API keys in any staging DB function | **0** (verified: no `eyJ`, no `service_role` text) |
+| Third-party integrations (auth providers, etc.) | Dashboard-only check — none configured for staging to my knowledge (auth config lists providers as available, not necessarily enabled with legacy keys) |
+
+## Remaining owner actions (dashboard-only)
+
+1. **Last-used indicators:** Dashboard → `houmgtsywbxtgsccrkpi` → Settings → API Keys →
+   inspect the **Last used** columns on legacy `anon` and `service_role`. Report whether
+   each shows recent use (and from which app, if shown).
+2. **Integrations sweep:** Dashboard → Integrations + Authentication → Providers + Edge
+   Functions → Secrets: confirm none reference legacy keys.
+3. Then D2/D3 deactivations on your approval (runbook D1–D3 above), D4 window (1 h 15 min,
+   confirmed `jwt_exp = 3600 s`), and D5 revocation as a separate approval.
