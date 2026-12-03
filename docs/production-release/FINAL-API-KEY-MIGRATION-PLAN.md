@@ -903,3 +903,53 @@ staging database (no cron/net/webhooks/embedded keys — dual-sourced), and the 
 OC3's UNKNOWN) is mitigated by D2's instant rollback (**Re-enable legacy API keys**) and
 the post-deactivation regression.
 
+
+---
+
+# FINAL OAUTH AUDIT — External application check (2026-12-02, owner-provided facts)
+
+The owner completed the final external-consumer check (Dashboard → Account → OAuth
+Applications) that the tooling could not reach. Recorded verbatim as facts.
+
+## Findings
+
+| # | Item | Result |
+|---|---|---|
+| O1 | Published OAuth applications | **NONE** |
+| O2 | Authorized OAuth applications | **ONE** — name **Claude (Anthropic)**, app ID `9574bd8b-076e-42d6-8773-2a8674b45362`, authorized **23 July 2026** |
+| O3 | Owner status | The owner **no longer uses Claude** |
+| O4 | Whether Claude depends on the legacy staging API keys | **UNKNOWN / UNVERIFIED** — the OAuth authorization's scope and key usage are not inspectable with available tooling |
+| O5 | Confirmed legacy-key consumers among OAuth applications | **NONE identified** |
+
+## Assessment
+
+- The single authorized OAuth application (Claude) is an **account-level authorization**
+  (Dashboard access/integration), not a demonstrated consumer of the staging legacy
+  `anon`/`service_role` API keys. Its dependency status is **UNKNOWN** because OAuth
+  authorizations can retain server-side access tokens whose transport headers are not
+  visible in any available log or API.
+- Revoking it would be the clean resolution, but **revocation is out of scope** for this
+  phase (owner action, one click in Account → OAuth Applications if desired).
+
+## D2 risk assessment update
+
+| Risk | Before OAuth audit | After OAuth audit |
+|---|---|---|
+| Unknown legacy-key consumer surfaces | AI-Assistant logs (attribution partial) + external schedulers (UNKNOWN) | + **one unresolved OAuth authorization (Claude)** — dependency on legacy keys UNKNOWN |
+
+**D2 remains executable with the documented instant rollback** (Re-enable legacy API
+keys), but the deactivation decision now carries one explicitly unresolved item: if the
+Claude authorization holds a long-lived legacy-key-derived credential, deactivating the
+legacy keys will break that integration until it is revoked or re-authorized. Given the
+owner no longer uses Claude, the practical impact is expected to be nil — but it is
+**unverified**, so it is recorded as a risk, not dismissed.
+
+## Updated D2 gate
+
+**GO requires:** P1–P5 verified (done) · D1 clean (done) · owner accepts the Claude
+UNKNOWN-credential risk (or revokes the authorization first — recommended one-click
+pre-step, owner action).
+
+**Recommended pre-D2 owner action (optional but clean):** Dashboard → Account → OAuth
+Applications → Claude (Anthropic) → **Revoke**. This closes the only unresolved
+consumer surface and makes the D2 gate fully green.
