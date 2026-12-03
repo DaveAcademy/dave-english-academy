@@ -673,3 +673,93 @@ are hash/count comparisons against the local baseline file; the live production
    Functions → Secrets: confirm none reference legacy keys.
 3. Then D2/D3 deactivations on your approval (runbook D1–D3 above), D4 window (1 h 15 min,
    confirmed `jwt_exp = 3600 s`), and D5 revocation as a separate approval.
+
+---
+
+# SUPABASE AI ASSISTANT FINDINGS — INVESTIGATION RESULTS (2026-12-02, read-only)
+
+## A. Edge Function `admin-create-user` — deployed source re-verified
+
+- Re-downloaded the **currently deployed** bundle (updated 2026-12-02T12:41:37Z — the
+  migration deploy) and compared with the repository: **byte-identical**.
+- The deployed function reads, in priority order: `SUPABASE_URL` (platform) →
+  `SUPABASE_PUBLISHABLE_KEYS["default"]` (anon key for the `is_admin` check) →
+  `SUPABASE_SECRET_KEYS["default"]` (privileged createUser calls) → **legacy
+  `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` only as fallback when the new
+  variables are absent**.
+- Platform secrets inspection (names only): the function env contains **all seven**
+  variables — including `SUPABASE_SECRET_KEYS`, `SUPABASE_PUBLISHABLE_KEYS` and
+  `SUPABASE_JWKS`. Therefore the new-key path is **active** and the legacy fallback is
+  **dormant** (it cannot trigger while the new variables exist).
+- The AI Assistant could not access the deployed source; the Management API body endpoint
+  can (`GET /v1/projects/{ref}/functions/{slug}/body` + sourcemap extraction).
+
+## B. Application dependencies — deployed vs obsolete
+
+| Component | Legacy env reads | Deployed? | Classification |
+|---|---|---|---|
+| `admin-create-user` (staging + prod) | legacy vars as **fallback only** | ✅ deployed (both) | current; no legacy dependency while new vars exist |
+| `admin-delete-student`, `admin-reset-password`, `ai-assistant`, `dictionary-tts`, `self-claim-student`, `send-payment-reminder`, `telegram-webhook` | read `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` directly | ❌ **NOT deployed** (staging or prod) | obsolete source references — must adopt the `SUPABASE_SECRET_KEYS` pattern **before any future deployment** |
+| Frontend bundle (Preview) | publishable key only | ✅ deployed | current |
+| Ops scripts (10) | staging: `sb_secret_` file exclusive; production: production legacy keys (separate migration) | n/a (local tooling) | current per plan |
+| Vercel config / deployment metadata | no env definitions in `vercel.json`/`.vercel/` | ✅ inspected | clean |
+
+Legacy env-var references in **tracked source**: only the files listed above
+(`supabase/functions/*` + this release's own evidence copies). No `src/` references.
+
+## C. JWT log investigation — attribution (PARTIAL: logs API not accessible)
+
+The Management API analytics/logs endpoint returns **404** for this project
+(`/v1/projects/{ref}/analytics/endpoints/logs.all`) — direct log querying is not
+available with current tooling. Attribution is therefore **analytical**:
+
+| Observed bearer (per AI Assistant) | Most probable origin | Reasoning |
+|---|---|---|
+| HS256, role `anon` | The legacy **anon** key, sent as Bearer by a client running a **pre-migration bundle** (all deployments before `quuycq2vt` embedded the legacy anon JWT) or a cached PWA service worker | User-session JWTs carry role `authenticated` (never `anon`); the current bundle sends `sb_publishable_` (not a JWT) |
+| HS256, role `service_role` | The legacy **service_role** key, sent as Bearer by the **pre-migration** `admin-create-user` deployment during its privileged `auth.admin.createUser` calls | Service-key calls hit the Auth/Data API as `Bearer <service_role JWT>`; the post-migration function uses `sb_secret_` (not a JWT) |
+| HS256, role `authenticated` | User session tokens issued **after** the signing-keys migration | GoTrue now signs with the current ES256 key (JWKS live) |
+
+**Decisive post-revocation test (owner):** after the legacy key is revoked, invoke the
+admin create-user flow once — if the gateway/function still authenticate, no component
+depends on the legacy secret.
+
+## D. RLS findings — REAL PRE-EXISTING SECURITY ISSUE (both environments, NOT introduced by this migration)
+
+| Table | Staging | Production | RLS | Grants to `anon` | Anonymous SELECT probe |
+|---|---|---|---|---|---|
+| `public.game_points_forensic_log` | 3 rows | 3 rows | **disabled**, 0 policies | SELECT, INSERT, UPDATE, DELETE, **TRUNCATE**, REFERENCES, TRIGGER | **ALLOWED** |
+| `public.game_level_corrections` | 0 rows | 43 rows (contains `student_id` references) | **disabled**, 0 policies | SELECT, INSERT, UPDATE, DELETE, **TRUNCATE**, REFERENCES, TRIGGER | **ALLOWED** |
+
+- Both tables are **exposed through the Data API**: any caller holding ANY project key
+  (publishable included) can read, and per the grants, **write, update, delete and
+  TRUNCATE** these tables. `game_level_corrections` on production carries student
+  references — an anonymous read/write surface on student-related data.
+- **Identical state in staging and production** (same migration lineage) — the exposure
+  predates and is unchanged by the API-key migration. The new publishable key grants the
+  same access the legacy anon key already granted; deactivation neither worsens nor fixes it.
+- **Not modified** (per restrictions). Recommended remediation (separate owner-approved
+  task): `alter table … enable row level security;` + service/admin-only policies, and
+  revoke `anon` DML grants — for **both** environments. These are operational/forensic
+  tables written by service code; no legitimate anonymous access exists.
+
+## E. Evidence-based assessment
+
+| Key | Verdict | Basis |
+|---|---|---|
+| Legacy staging `anon` | **SAFE TO DEACTIVATE** (staging) | Deployed frontend uses the publishable key (bundle-verified); no repo consumer; no DB function embeds it; no cron/webhooks; ops scripts use `sb_secret_`. Residual risk: cached PWA bundles on staging would 401 until their service worker updates (test accounts only). |
+| Legacy staging `service_role` | **SAFE TO DEACTIVATE** (staging) | The only deployed Edge Function prefers `SUPABASE_SECRET_KEYS` (present in its env — verified); ops scripts use the local `sb_secret_` file; no DB function embeds it; no cron/webhooks. Residual risk: the 10 undeployed repo functions must adopt the new pattern before any future deployment (documented). |
+| Legacy **production** keys | **NOT SAFE / OUT OF SCOPE** | Production migration not started; production deploy state not inspected for this purpose. |
+
+**Remaining uncertainties:** (1) live log attribution (logs API 404 — analytical only);
+(2) Dashboard-only facts: last-used indicators, third-party integrations; (3) cached-PWA
+behaviour on staging (test accounts only — immaterial).
+
+## Recommended next action
+
+1. Owner executes D1 (last-used indicators) + P4 dashboard confirmation (Integrations),
+   then **D2: deactivate legacy `anon`** → regression → **D3: deactivate legacy
+   `service_role`** → regression → D4 window (1 h 15 min) → **D5: revoke the legacy JWT
+   signing key** (separate approval, reversible via Standby).
+2. In parallel (separate task, both environments): enable RLS on
+   `game_points_forensic_log` and `game_level_corrections` with service/admin-only
+   policies and revoke `anon` DML grants.
