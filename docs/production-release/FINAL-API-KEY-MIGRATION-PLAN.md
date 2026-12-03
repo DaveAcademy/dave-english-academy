@@ -219,25 +219,32 @@ live Data API call with `sb_secret_` OK).
 4. If either shows recent use: find the straggler with the sweep tools
    (`bundle-key-classify.cjs`, repo grep) before deactivating.
 
-## D2. Deactivate staging `anon` (2 min)
+## D2. Deactivate BOTH legacy API keys together (5 min) — combined control
 
-1. Settings → API Keys → legacy `anon` row → **Deactivate** (reversible).
-2. Immediate tests (Preview, existing session + fresh login):
+> **Dashboard discovery (owner-verified):** the "Disable legacy API keys" control
+> deactivates **both** legacy `anon` and `service_role` keys **together** — they cannot be
+> disabled independently through this control. The earlier separate D2/D3 sequence is
+> therefore merged into this single combined procedure.
+
+1. Settings → API Keys → **"Disable legacy API keys"** control → confirm (deactivates both
+   `anon` and `service_role` together; reversible via **Re-activate**).
+2. Run the **full combined regression** immediately (checklist below) — every test, not a
+   subset:
    - Student login (fresh password grant) → OK.
    - Lesson Hub, Lesson #101 detail + PDF download → OK.
-   - Vocabulary Library opens, search works → OK.
-3. Failure → **Re-activate** the key (instant rollback) and investigate before retrying.
-
-## D3. Deactivate staging `service_role` (2 min)
-
-1. Settings → API Keys → legacy `service_role` row → **Deactivate**.
-2. Immediate tests:
    - Admin login → **Admin panel → create a teacher user** (exercises `admin-create-user`
      with `SUPABASE_SECRET_KEYS`) → account created → delete it.
-   - Vocabulary Library, Lesson Hub, one game round → OK.
-3. Failure → **Re-activate** (instant rollback). If `admin-create-user` 401s here, the
-   function's `SUPABASE_SECRET_KEYS` parse is not receiving the key — check
-   Edge Functions → Secrets.
+   - Vocabulary Library opens, search + one study interaction → OK.
+   - One game round → OK.
+3. Failure → **Re-enable legacy API keys** (single control, instant rollback) and
+   investigate. If `admin-create-user` 401s here, check Edge Functions → Secrets for
+   `SUPABASE_SECRET_KEYS` presence.
+
+## D3. Merged into D2
+
+The independent `service_role` deactivation step no longer exists: the Dashboard control
+deactivates both legacy keys together. The combined regression after D2 covers everything
+the old D2+D3 sequence tested.
 
 ## D4. Token-expiry window before JWT revocation
 
@@ -256,7 +263,13 @@ live Data API call with `sb_secret_` OK).
    `auth/signing-keys`); only permanent deletion is irreversible — do not delete.
 4. Re-run the full regression (final checklist) one last time.
 
-## Final regression checklist (run at D2, D3 and D5)
+## Final regression checklist (run at D2 and D5)
+
+> **Separate high-priority security issue (both staging and production):** the tables
+> `public.game_points_forensic_log` and `public.game_level_corrections` have RLS
+> disabled with full CRUD grants to `anon`/`authenticated` (anonymous read/write/
+> TRUNCATE verified). Pre-existing and unchanged by this migration — remediation is a
+> separate owner-approved task. See the AI-Assistant findings section below.
 
 | Test | Tool / where |
 |---|---|
@@ -268,12 +281,13 @@ live Data API call with `sb_secret_` OK).
 | Homework page renders | `preview-regression.cjs` |
 | Exams page renders | `preview-regression.cjs` |
 | Rankings page renders | `preview-regression.cjs` |
+| One game round completes | Preview browser: Games → any game |
 | All ten operations scripts (credential + live call) | `verify-ops-scripts.cjs` |
 
 ## Go / no-go for revocation
 
-**GO:** D1 indicators clean · D2 + D3 tests green · D4 window elapsed · secret-key file
-verified.
+**GO:** D1 indicators clean · D2 combined regression green · D4 window elapsed ·
+secret-key file verified.
 **NO-GO:** any test failure after deactivation → re-activate the affected key (instant),
 fix, retry.
 
@@ -503,27 +517,35 @@ signing keys, deploys, or touches Production.
 2. Run `node lesson-library/production-release/verify-ops-scripts.cjs` one final time — all PASS.
 3. Note the current **Last used** timestamps for both legacy keys (rollback evidence).
 
-## D2. Deactivate legacy `anon` → test (2 min)
+## D2. Deactivate BOTH legacy API keys together → full combined regression (5 min)
 
-1. Settings → API Keys → legacy `anon` row → **Deactivate** (reversible).
-2. Test immediately (Preview): fresh student login → Lesson Hub → Lesson #101 detail →
-   PDF download → Vocabulary Library.
-3. **Rollback:** re-activate the key (instant) if anything 401s.
+> **Dashboard discovery (owner-verified):** the "Disable legacy API keys" control
+> deactivates **both** legacy `anon` and `service_role` keys **together** — they cannot be
+> disabled independently. The earlier separate anon-then-service_role sequence is merged
+> into this single combined procedure.
 
-## D3. Deactivate legacy `service_role` → test (2 min)
+1. Settings → API Keys → **"Disable legacy API keys"** → confirm (reversible via
+   **Re-enable legacy API keys**).
+2. Run the **full combined regression** immediately — every test, not a subset:
+   - Student login (fresh password grant) → Lesson Hub → Lesson #101 detail → PDF
+     download → Vocabulary Library → one game round → OK.
+   - Admin login → Admin panel → **create a teacher user** (exercises
+     `admin-create-user` via `SUPABASE_SECRET_KEYS`) → account created → delete it →
+     Rankings page → OK.
+   - Homework and Exams pages render → OK.
+3. **Rollback (instant):** **Re-enable legacy API keys** (single control) → re-verify.
 
-1. Settings → API Keys → legacy `service_role` row → **Deactivate**.
-2. Test immediately:
-   - Admin login → Admin panel → **create a teacher user** (exercises `admin-create-user`
-     via `SUPABASE_SECRET_KEYS`) → account created → delete it.
-   - Vocabulary Library, Lesson Hub, one game round, Rankings page → OK.
-3. **Rollback:** re-activate the key (instant).
+## D3. Merged into D2
+
+The Dashboard's combined control deactivates both legacy keys together; the earlier
+separate anon-then-service_role steps no longer exist. The combined regression after D2
+covers everything the old D2+D3 sequence tested.
 
 ## D4. Token-expiry waiting period (1 h 15 min)
 
 - Confirmed live: staging access-token expiry = **3600 s (1 hour)**
   (`config/auth.jwt_exp`).
-- After D3, wait **1 hour 15 minutes** so every access token signed by the legacy key has
+- After D2, wait **1 hour 15 minutes** so every access token signed by the legacy key has
   expired naturally. Signed-in users are unaffected earlier because auth-js refreshes
   tokens (refresh tokens are not JWTs).
 
@@ -537,7 +559,8 @@ signing keys, deploys, or touches Production.
 
 ## GO / NO-GO
 
-**GO:** P1–P5 verified · D1 indicators clean · D2 + D3 tests green · D4 window elapsed.
+**GO:** P1–P5 verified · D1 indicators clean · D2 combined regression green · D4
+window elapsed.
 **NO-GO / ROLLBACK:** any 401 on student/admin flows → re-activate the corresponding key
 (instant) and investigate; signing-key revocation is reversible until permanent deletion.
 
@@ -757,9 +780,9 @@ behaviour on staging (test accounts only — immaterial).
 ## Recommended next action
 
 1. Owner executes D1 (last-used indicators) + P4 dashboard confirmation (Integrations),
-   then **D2: deactivate legacy `anon`** → regression → **D3: deactivate legacy
-   `service_role`** → regression → D4 window (1 h 15 min) → **D5: revoke the legacy JWT
-   signing key** (separate approval, reversible via Standby).
+   then **D2: deactivate BOTH legacy API keys together** (single Dashboard control) →
+   full combined regression → **D4: token-expiry window (1 h 15 min)** → **D5: revoke the
+   legacy JWT signing key** (separate approval, reversible via Standby).
 2. In parallel (separate task, both environments): enable RLS on
    `game_points_forensic_log` and `game_level_corrections` with service/admin-only
    policies and revoke `anon` DML grants.
