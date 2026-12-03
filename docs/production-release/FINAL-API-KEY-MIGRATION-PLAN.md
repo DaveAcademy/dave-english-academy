@@ -953,3 +953,60 @@ pre-step, owner action).
 **Recommended pre-D2 owner action (optional but clean):** Dashboard → Account → OAuth
 Applications → Claude (Anthropic) → **Revoke**. This closes the only unresolved
 consumer surface and makes the D2 gate fully green.
+
+---
+
+# D2 EXECUTION RESULTS — Legacy API-key deactivation (2026-12-03)
+
+**Overall D2 verdict: PASS.** The owner deactivated both legacy staging API keys
+(combined Dashboard control) and manually confirmed the critical flows; all automated
+post-deactivation checks pass; staging counts stable; Production untouched.
+
+## Owner-confirmed manual test results (reported by owner, not independently browser-verified)
+
+| # | Owner test | Result |
+|---|---|---|
+| M1 | Fresh staging admin login after deactivation | **PASS** |
+| M2 | Admin dashboard loads | **PASS** |
+| M3 | Students page works | **PASS** |
+| M4 | A staging student account was created (admin panel — exercises `admin-create-user` via `SUPABASE_SECRET_KEYS`) | **PASS** |
+| M5 | Fresh student login works | **PASS** |
+| M6 | Logged in as the staging student; checked every available student section — everything worked | **PASS** |
+
+## Automated post-deactivation validation (this phase)
+
+| Check | Result |
+|---|---|
+| Legacy `anon` JWT rejected by Data API (HTTP 401) | ✅ deactivation effective |
+| Legacy `service_role` JWT rejected by Data API (HTTP 401) | ✅ deactivation effective |
+| Staging publishable key still valid (HTTP 200) | ✅ |
+| `sb_secret_` key works against staging Data API (live: 2 topics) | ✅ proves the new secret key is the sole service credential |
+| verify-ops-scripts.cjs: 16/16 checks (incl. deployed bundle publishable-only, Edge Function `SUPABASE_SECRET_KEYS`, production baseline hash `d83e5d0aa9fda64d`, student counts ≥ baseline) | ✅ |
+| verify-access.cjs: 6 accounts × levels A/A1/B/C — login, 200 curriculum slots, 0 `can_read_lesson_pdf` denials, PDFs L120/L160/L200 (`%PDF`) | ✅ |
+| validate-staging-scripts.cjs: all four scripts PASS via `sb_secret_` (importer dry-run zero-writes, backfill/create-level/repair idempotent), staging counts stable (200/104/880) | ✅ |
+| Production untouched: curriculum 1-100 hash `d83e5d0aa9fda64d`, students 61, progress 938, homework 98, exam_scores 486 (live activity since baseline), last prod deploy 11 days old | ✅ |
+
+Note: the "default (secret): REJECTED (401)" line in the legacy-key probe is an artifact —
+the Management API returns the secret key **masked**, so probing with it must fail. The
+real `sb_secret_` key (local file) was verified working in the same phase.
+
+## Incident during validation (caught, fixed, documented)
+
+Re-running `create-level-test-students.cjs` during the earlier validation **overwrote
+`level-test-credentials.local.json`**, replacing the recorded passwords for
+`exp200.level-{a1,b,c}` with `undefined` (existing accounts skip creation → no password in
+the output entry). The three logins then failed with `invalid_credentials` — caught by
+`verify-access.cjs`. Remediation (staging-only, synthetic test accounts): passwords reset
+via the admin API (`auth.admin.updateUserById`), file restored, and the script patched to
+**preserve previously recorded passwords on re-runs**. No student records touched; the
+`students` table went 17 → 18 rows only because the owner's manual student creation (M4)
+added one — expected.
+
+## Pending items
+
+- **D4 window:** 1 h 15 min after the owner's D2 execution, before D5 revocation is safe
+  (owner confirms the D2 deactivation timestamp).
+- **D5 JWT signing-key revocation:** separate owner approval (runbook D5; reversible via
+  Standby).
+- Staging RLS exposure (`game_points_forensic_log`, `game_level_corrections`): separate
+  remediation task (documented above; unchanged by this migration).

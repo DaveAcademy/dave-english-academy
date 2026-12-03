@@ -38,6 +38,11 @@ const LEVELS = [
   console.log(`[keys] service key source: ${source}`);
   const admin = createClient(`https://${REF}.supabase.co`, sr, { auth: { persistSession: false, autoRefreshToken: false } });
 
+  // Preserve previously recorded passwords so re-runs never clobber the credentials file.
+  const credFile = path.join(ROOT, 'level-test-credentials.local.json');
+  const previousPasswords = fs.existsSync(credFile)
+    ? (JSON.parse(fs.readFileSync(credFile, 'utf8').replace(/^\uFEFF/, '')).users || [])
+    : [];
   const out = [];
   for (const spec of LEVELS) {
     const password = 'Exp200-' + Math.random().toString(36).slice(2, 10) + '!A';
@@ -46,7 +51,12 @@ const LEVELS = [
       user_metadata: { real_name: spec.name },
     });
     if (eC) {
-      if (/already/i.test(eC.message)) { console.log(`[skip] ${spec.email} already exists`); out.push({ ...spec, exists: true }); continue; }
+      if (/already/i.test(eC.message)) {
+        const prev = previousPasswords.find(x => x.email === spec.email);
+        console.log(`[skip] ${spec.email} already exists`);
+        out.push({ ...spec, exists: true, ...(prev ? { password: prev.password } : {}) });
+        continue;
+      }
       console.error(`[fatal] create ${spec.email}: ${eC.message}`); process.exit(1);
     }
     // link a students row (additive; mirrors the columns staging requires)
