@@ -786,3 +786,82 @@ behaviour on staging (test accounts only — immaterial).
 2. In parallel (separate task, both environments): enable RLS on
    `game_points_forensic_log` and `game_level_corrections` with service/admin-only
    policies and revoke `anon` DML grants.
+
+---
+
+# D1 EXECUTION RESULTS — Pre-deactivation sweep (2026-12-02, operator-executed)
+
+**D1 verdict: PASS** (all operator-verifiable checks green; 2 dashboard-only items remain
+with the owner — see below). **D2 NOT executed** — awaiting explicit owner authorization.
+
+## 1. Prerequisites reconfirmed
+
+| # | Prerequisite | Status |
+|---|---|---|
+| P1 | Owner staging admin login + admin dashboard | **PASS — owner-confirmed** (dedicated account `staging.admin@example.com`) |
+| P2 | Operations validation | **PASS — 16/16 checks** (live run this phase; see §P2 table above) |
+| P3 | Legacy-key usage investigation | **PASS — no consumers found** (repo, bundles, Edge Function, DB; see §P3 above) |
+| P4 | Database dependency investigation | **PASS — no cron, no pg_net, no webhooks, 0 embedded keys** (see §P4 above) |
+
+## 2. Final validator run (complete results)
+
+`verify-ops-scripts.cjs` — **16 PASS, 0 FAIL, 1 PENDING OWNER**:
+
+| Check | Result |
+|---|---|
+| staging secret key file present and well-formed | PASS |
+| import-lessons-101-200 wired to ops-keys resolver (`sb_secret_` exclusive) | PASS |
+| backfill-staging-curriculum-1-100 wired to ops-keys resolver | PASS |
+| create-level-test-students wired to ops-keys resolver | PASS |
+| repair-level-a wired to ops-keys resolver | PASS |
+| import-lessons.cjs production-scoped | PASS |
+| audit-lessons-1-100.cjs production-scoped | PASS |
+| verify-expansion.cjs production-scoped | PASS |
+| capture-rollback-baseline.cjs production-scoped | PASS |
+| preflight-production.cjs production-scoped | PASS |
+| verify-production.cjs production-scoped | PASS |
+| **`sb_secret_` key works against staging Data API (live: 2 topics)** | **PASS** |
+| deployed frontend: publishable key only, legacy staging JWT absent | PASS |
+| admin-create-user reads `SUPABASE_SECRET_KEYS` (legacy env = fallback only) | PASS |
+| scheduled-automation audit | **PENDING OWNER** (dashboard-only) |
+| production baseline intact (hash `d83e5d0aa9fda64d`) | PASS |
+| production student data baseline (61/938/98/482) | PASS |
+
+Note: the validator's closing footer text ("live-run pending the staging secret key") is
+stale — the live `sb_secret_` check **passed**; the footer is a hardcoded string scheduled
+for cleanup with the D2 regression run.
+
+## 3. Last-used indicators: **UNAVAILABLE** (API + tooling)
+
+The Management API `api-keys` endpoint exposes only
+`api_key, id, type, prefix, name, description, hash` — **no last-used field**. The
+Dashboard's Last-used columns are not accessible with available tooling. **Status:
+UNAVAILABLE — owner must read them in the Dashboard** (Settings → API Keys → legacy rows)
+and report each timestamp before D2.
+
+## 4. Final safety review (all confirmed live)
+
+| Check | Evidence | Result |
+|---|---|---|
+| No legacy keys deactivated | Management API: staging legacy `anon` + `service_role` both present and active (2/2) | PASS |
+| No JWT signing keys revoked | staging legacy anon JWT still validates (HTTP 200); JWKS unchanged (2 ES256 keys) | PASS |
+| Production untouched | curriculum 1-100 hash `d83e5d0aa9fda64d` unchanged; student counts ≥ baseline (+1 student / +4 exam scores are live production activity since the baseline — the verifier's ≥ assertions account for this); last production deploy 11 days old | PASS |
+| No deployments / env changes / DB modifications | git working tree clean (docs-only commits); no deploy commands run this phase; all DB access read-only | PASS |
+
+## 5. Outstanding items before D2
+
+1. **Owner (dashboard):** read the **Last used** timestamps for both legacy keys and
+   confirm zero recent use (D1 §3 — UNAVAILABLE via API).
+2. **Owner (dashboard):** confirm no pg_cron jobs / webhooks / integrations use legacy
+   keys (P4 residual — dashboard-only).
+3. **Owner:** explicit authorization to execute D2 (combined legacy-key deactivation +
+   full combined regression).
+
+## 6. Known-cosmetic notes
+
+- `verify-production.cjs` currently reports 10 failures — **all expected**: they are the
+  post-rollout criteria (200 curriculum rows, 101-200 imports, vocab library) that cannot
+  pass before the production rollout. Its baseline-integrity checks (curriculum 1-100
+  hash, student-data preservation) **pass**.
+- `verify-ops-scripts.cjs` closing footer says "live-run pending the staging secret key" —
+  stale hardcoded string; the live check itself **passed**.
