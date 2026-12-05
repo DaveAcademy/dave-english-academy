@@ -20,3 +20,9 @@ supabase/.branches/
 C:/Dave-Academy-Deploy/
 
 *.local.json
+
+# Production manual backups (never commit)
+lesson-library/production-release/backups/
+
+# Full production data backup (never commit)
+lesson-library/backups/
