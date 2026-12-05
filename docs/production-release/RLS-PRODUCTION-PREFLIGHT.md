@@ -96,3 +96,65 @@ values.
 5. Manual spot-check: student login → Lesson Hub → one game round → Rankings (all should
    be unaffected — no student-facing feature reads these tables).
 6. Record the migration in the ledger (`supabase_migrations.schema_migrations`).
+
+---
+
+# D4 EXECUTION STATUS — backup gate BLOCKED, awaiting owner confirmation (2026-12-03)
+
+## Backup / recovery verification result: **BLOCKED**
+
+| Check | Finding |
+|---|---|
+| WAL-G backup infrastructure | **enabled** (`walg_enabled: true` — verified via Management API) |
+| PITR (point-in-time recovery) | **disabled** (`pitr_enabled: false`) |
+| Backup list via Management API | **empty** (`/database/backups` returns `backups: []` — the endpoint does not list the platform's daily logical backups; they are Dashboard-only) |
+| Audit-log access (for the deactivation timestamp) | **404** via Management API (Dashboard-only) |
+
+**Conclusion:** the backup infrastructure is active, but **no completed backup timestamp
+could be verified programmatically**. Per the standing instruction ("If no usable backup
+or recovery point can be verified, STOP and report the issue"), **the migration has NOT
+been executed.**
+
+## Owner verification required (2 minutes)
+
+Dashboard → `usqzcsoolkbuxyiiawmx` → **Database → Backups**:
+1. Confirm the latest **daily backup** exists and note its date (expected: within the last
+   24–48 h; the platform runs daily backups automatically on all projects).
+2. Report the timestamp back — the D4 gate is then satisfied and execution can proceed.
+
+Alternatively, if you accept the risk explicitly (the migration is access-rule-only, zero
+data writes, with a tested instant rollback), state that in your authorization reply.
+
+## Pre-execution state captured (read-only, this phase)
+
+| Metric | Production value | Baseline | Drift |
+|---|---|---|---|
+| `game_points_forensic_log` rows | **3** | 3 | none |
+| `game_level_corrections` rows | **43** | 43 | none |
+| curriculum 1-100 sha256-16 | **`d83e5d0aa9fda64d`** | `d83e5d0aa9fda64d` | none |
+| students | **63** | 61 | +2 (live signups — expected) |
+| student_lesson_progress | **938** | 938 | none |
+| homework | **98** | 98 | none |
+| exam_scores | **486** | 482 | +4 (live activity) |
+| game_sessions | **10,160** | 10,152 | +8 (live activity) |
+| auth_users | **61** | 61 | none |
+
+All counts ≥ baseline — **zero unexpected data changes**. Grants: all four roles retain
+full CRUD+TRUNCATE on both tables (pre-hardening state intact). RLS: disabled on both.
+Anonymous SELECT probes: **ALLOWED** (exposure live — the issue this migration closes).
+curriculum 1-100 hash: **UNCHANGED**.
+
+## Prepared files (verified, NOT executed)
+
+- Migration: `lesson-library/production-release/rls-harden-game-forensic-PRODUCTION.sql`
+  (transactional; enable+force RLS both tables; REVOKE ALL from anon/authenticated;
+  service_role + postgres preserved; idempotent)
+- Rollback: `lesson-library/production-release/rollback-rls-harden-game-forensic-PRODUCTION.sql`
+  (exact reverse; restores the pre-hardening access state)
+- Both reviewed against the live production schema in the Phase-3 preflight
+  (`RLS-PRODUCTION-PREFLIGHT.md`) — identical pre-states confirmed.
+
+## Rollback status
+
+**Ready and unexercised** — the exact reverse SQL restores the prior access state
+instantly. No data is involved in either direction.
