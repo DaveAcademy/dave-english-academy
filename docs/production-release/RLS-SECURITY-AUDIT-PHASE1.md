@@ -194,3 +194,53 @@ rollback is complete by definition.
   legitimate reason to query these tables, and no student-facing feature reads them.
 - **Forensic integrity preserved**: the audit trail's purpose is *immutability under
   operator control*; removing anonymous TRUNCATE directly serves that purpose.
+
+---
+
+# PHASE 2 EXECUTION RESULTS — RLS hardening applied to STAGING (2026-12-03)
+
+**Migration:** `supabase/migrations/20261203000000_rls_harden_game_forensic_tables.sql`
+**Executed:** 2026-12-03 via Management API on staging `houmgtsywbxtgsccrkpi` only
+(ledger recorded). **Production: untouched.**
+
+## Before → after security configuration (verified live)
+
+| Metric | Before | After |
+|---|---|---|
+| RLS enabled (`game_points_forensic_log`) | false | **true** |
+| FORCE RLS (`game_points_forensic_log`) | false | **true** |
+| RLS enabled (`game_level_corrections`) | false | **true** |
+| FORCE RLS (`game_level_corrections`) | false | **true** |
+| Policies | 0 | 0 (deny-all by default) |
+| anon table grants | 14 (full CRUD + TRUNCATE) | **0** |
+| authenticated table grants | 14 | **0** |
+| service_role grants | 14 | **14 (preserved — BYPASSRLS operator)** |
+| postgres grants | 14 | **14 (preserved — owner/operator)** |
+| column-level grants | 256 | revoked with table grants (0 effective) |
+| `game_points_forensic_log` rows | 3 | **3 (unchanged)** |
+| `game_level_corrections` rows | 0 | **0 (unchanged)** |
+
+## Post-implementation test results (all executed)
+
+| # | Test | Result |
+|---|---|---|
+| T1 | Anonymous SELECT probe (publishable key) — both tables | ✅ **DENIED** (`permission denied for table …`) |
+| T2 | Authenticated student SELECT probe (level-A session) — both tables | ✅ **DENIED** |
+| T3 | `service_role` SELECT probe (sb_secret) — both tables | ✅ **OK** (rows returned; BYPASSRLS) |
+| T4 | `postgres` operator SQL (Management API) — both tables | ✅ **OK** (3 + 0 rows; BYPASSRLS owner) |
+| T5 | One game round via deployed frontend (Vocabulary Quiz family) | ✅ **PASS** — game screen renders, zero page errors |
+| T6 | Rankings page renders | ✅ **PASS** |
+| T7 | Staging counts stable | ✅ curriculum 200, lessons 104, vocab 880, forensic 3, corrections 0, students 18 |
+| T8 | Existing records intact | ✅ forensic 3 rows unchanged; corrections 0 rows unchanged |
+| T9 | Anonymous probes on student data (`students` table) | ✅ unaffected (separate table; not modified by this change) |
+
+## Rollback (STAGING ONLY, if required)
+
+`lesson-library/production-release/rollback-rls-harden-game-forensic.sql` — restores the
+pre-hardening state exactly (RLS disabled + anon/authenticated full CRUD re-granted).
+Manual execution only. No data is touched by rollback.
+
+## Final STAGING verdict: **PASS — hardened, verified, zero functional breakage**
+
+**PRODUCTION REMEDIATION: NOT EXECUTED — awaiting separate owner authorization**
+(identical script against `usqzcsoolkbuxyiiawmx`, then the same test matrix).
