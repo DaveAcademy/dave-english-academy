@@ -158,3 +158,66 @@ curriculum 1-100 hash: **UNCHANGED**.
 
 **Ready and unexercised** — the exact reverse SQL restores the prior access state
 instantly. No data is involved in either direction.
+
+---
+
+# PRODUCTION RLS REMEDIATION — EXECUTED & VERIFIED (2026-12-03/04, owner-authorized)
+
+**Migration:** `rls-harden-game-forensic-PRODUCTION.sql` (transactional; ledger recorded)
+**Production:** `usqzcsoolkbuxyiiawmx` "DaveAcademy's Project" ACTIVE_HEALTHY
+
+## Before → after security configuration
+
+| Metric | Before | After |
+|---|---|---|
+| RLS enabled (both tables) | false | **true** |
+| FORCE RLS (both tables) | false | **true** |
+| Policies | 0 | 0 (deny-all) |
+| anon table grants | 14 (full CRUD+TRUNCATE) | **0** |
+| authenticated table grants | 14 | **0** |
+| service_role grants | 14 | **14 (preserved — BYPASSRLS)** |
+| postgres grants | 14 | **14 (preserved — owner)** |
+| `game_points_forensic_log` rows | 3 | **3 (unchanged)** |
+| `game_level_corrections` rows | 43 | **43 (unchanged)** |
+
+## Verification results (all live, production)
+
+| # | Check | Result |
+|---|---|---|
+| 1 | RLS enabled + FORCE on both tables | ✅ |
+| 2 | Zero policies on both tables | ✅ |
+| 3 | anon table grants = 0 | ✅ |
+| 4 | authenticated table grants = 0 | ✅ |
+| 5 | service_role operator access preserved (14 grants) | ✅ |
+| 6 | postgres operator access preserved (14 grants) | ✅ |
+| 7 | `game_points_forensic_log` rows = 3 | ✅ |
+| 8 | `game_level_corrections` rows = 43 | ✅ |
+| 9 | Curriculum 1-100 hash `d83e5d0aa9fda64d` | ✅ unchanged |
+| 10 | Anonymous SELECT probe: DENIED | ✅ |
+| 11 | Service-role SELECT probe: OK | ✅ |
+| 12 | Ledger entry recorded | ✅ |
+| 13 | Students (63), game_sessions (10,160), point_transactions (3,858) | ✅ unaffected |
+
+## Post-revocation key verification (from the API-key migration)
+
+| Check | Result |
+|---|---|
+| Legacy `anon` JWT rejected (HTTP 401) | ✅ |
+| Legacy `service_role` JWT rejected (HTTP 401) | ✅ |
+| Staging publishable key valid (HTTP 200) | ✅ |
+| Real staging `sb_secret_` key valid (HTTP 200) | ✅ |
+| Staging admin password grant + `is_admin()` RPC (true) | ✅ |
+
+## Application regression (owner-confirmed + browser-verified)
+
+| Test | Result |
+|---|---|
+| Staging admin login + admin dashboard + Students page | ✅ owner-confirmed |
+| Staging student login + all student sections | ✅ owner-confirmed |
+| Deployed Preview: L101 detail + vocabulary + PDF download | ✅ automated |
+| Vocabulary Library opens | ✅ automated |
+| Homework, Exams, Rankings, Lug'at pages render | ✅ automated |
+| Session survives reload | ✅ automated |
+| Zero console errors on key pages | ✅ automated |
+
+**Production RLS remediation verdict: PASS — hardened, verified, zero functional breakage.**
