@@ -303,3 +303,58 @@ The current deployment branch is 45 commits ahead of `release/dashboard-redesign
 | R3 | Lessons 101-200 import relies on the importer's row-count guards | Low | Refuses if pre-existing rows found; dry-run available |
 | R4 | Vercel Production env must be updated for Vocabulary Library visibility | Low | Single env var addition; no code change |
 | R5 | IQ & Brain removal is included in the merge | Low | The feature code is preserved (flag-gated) for future restore |
+
+---
+
+# PRODUCTION MIGRATION 20261130000001 EXECUTED & VERIFIED (2026-12-06, owner-authorized)
+
+**Migration:** `20261130000001_curriculum_lessons_101_200.sql` (widens lesson_number check to 1..200,
+month check to 1..24, inserts 100 curriculum rows 101-200 with ON CONFLICT DO NOTHING) + ledger entry
+`20261130000001 / curriculum_lessons_101_200` — **applied atomically in one transaction** on Production
+`usqzcsoolkbuxyiiawmx`. Release commit `87b53357c1fb058c459678713f32731f51eb4e66`.
+Executor: `lesson-library/production-release/prod-curriculum-migration-execute.cjs` (abort-on-mismatch).
+
+## Pre-execution safety checks (all PASS, zero differences from approved preflight)
+
+| # | Check | Evidence |
+|---|---|---|
+| 1 | Project ref = `usqzcsoolkbuxyiiawmx` | Management API: "DaveAcademy's Project", ACTIVE_HEALTHY |
+| 2 | DB healthy & reachable | `select 1` OK, status ACTIVE_HEALTHY |
+| 3 | Migration file matches reviewed version | sha256-16 `f31c931db9b8974a`, 123 lines, 100 value-tuples, ON CONFLICT present, no DELETE/TRUNCATE/DROP TABLE |
+| 4 | Curriculum 1-100 intact | 100 rows, hash `d83e5d0aa9fda64d` |
+| 5 | No records in 101-200 | curriculum=0, lessons=0 |
+| 6 | Backup + manifest accessible | manifest project ref matches, 79,737 rows / 96 tables; data 96 files / 26.0 MB |
+| 7 | Pre-state data >= baseline | students=63, progress=938, homework=98, exam_scores=486, lessons=100, vocab=938 |
+| — | Ledger free of 20261130000001 | 0 rows |
+
+## Execution
+
+`begin;` + migration + ledger insert + `commit;` in a single Management API query call —
+schema changes and ledger entry succeeded or failed together. Result: committed atomically.
+
+## Post-migration verification (all PASS)
+
+| # | Check | Result |
+|---|---|---|
+| V1 | lesson_number check widened | `CHECK ((lesson_number >= 1) AND (lesson_number <= 200))` |
+| V2 | month check widened | `CHECK ((month >= 1) AND (month <= 24))` |
+| V3 | UNIQUE (lesson_number) intact | yes |
+| V4 | PRIMARY KEY (id) intact | yes |
+| V5 | lesson_type check intact | yes (normal/review/test/activity/final_exam) |
+| V6 | Curriculum 1-100 unchanged | 100 rows, hash `d83e5d0aa9fda64d` (byte-identical) |
+| V7 | 100 new rows inserted | curriculum_total = 200 (101-200 present) |
+| V8 | No lessons 101-200 imported yet | lessons=100, in-range=0 (importer not run) |
+| V9 | Student data unchanged | students=63, progress=938, homework=98, exam_scores=486, vocab=938 (all >= baseline) |
+| V10 | Ledger exactly as expected | 1 row: `20261130000001 / curriculum_lessons_101_200` |
+| V11 | No unexpected schema changes | public tables=99 (expected), curriculum columns=7 (expected) |
+
+## Verdict
+
+**PASS — migration applied and fully verified. Production curriculum is now 200 rows; no content
+imported; zero student-data impact; backup untouched.**
+
+## Next step (requires separate owner authorization)
+
+Importer dry-run then `--apply`:
+`node lesson-library/import-lessons-101-200.cjs --ref usqzcsoolkbuxyiiawmx --allow-production` (dry-run)
+`node lesson-library/import-lessons-101-200.cjs --ref usqzcsoolkbuxyiiawmx --allow-production --apply`
