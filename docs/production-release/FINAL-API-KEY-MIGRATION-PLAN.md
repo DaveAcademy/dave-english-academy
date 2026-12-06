@@ -1124,3 +1124,70 @@ new JWT signing keys (ES256). Zero legacy-key dependencies remain.**
    legacy keys remain active there by design until then).
 4. External schedulers/third-party automation: UNKNOWN/inaccessible (owner-confirmed
    limitation — mitigated by post-deactivation regression all-green).
+
+---
+
+# PRODUCTION API-KEY AUDIT — Phase 1 findings (2026-12-03, read-only)
+
+**Audit tool:** `lesson-library/production-release/prod-apikey-full-audit.cjs` (read-only; zero writes)
+
+## 1. Project identity
+
+`usqzcsoolkbuxyiiawmx` — DaveAcademy's Project — ACTIVE_HEALTHY — **verified**.
+
+## 2. Production API-key inventory
+
+| Key name | Type | Status | JWT details (legacy only) |
+|---|---|---|---|
+| `anon` | legacy | **ACTIVE** (not deactivated) | role=anon, iat=2026-07-07 |
+| `service_role` | legacy | **ACTIVE** (not deactivated) | role=service_role, iat=2026-07-07 |
+| `default` | publishable | ACTIVE | opaque (not a JWT) |
+| `dave` | publishable | ACTIVE | opaque |
+| `default` | secret | ACTIVE | opaque |
+| `dave` | secret | ACTIVE | opaque |
+
+Both legacy keys **remain valid** (HTTP 200 on profiles SELECT via each key).
+
+## 3. Deployed production frontend
+
+The production Vercel deployment embeds the **legacy anon JWT** (role=anon, iat=2026-07-07) — expected pre-migration. The production bundle does **NOT** contain the staging publishable key, `sb_secret_` keys, or the staging project ref.
+
+## 4. Deployed Edge Functions (Production: 8 total)
+
+| Function | verify_jwt | Legacy env dependency |
+|---|---|---|
+| `admin-create-user` | true | `SUPABASE_SECRET_KEYS` (new path active — deployed 2026-12-02) |
+| `admin-delete-student` | true | `SUPABASE_SERVICE_ROLE_KEY` (legacy — not yet migrated) |
+| `admin-reset-password` | true | `SUPABASE_SERVICE_ROLE_KEY` (legacy) |
+| `ai-assistant` | true | `SUPABASE_ANON_KEY` (legacy) |
+| `dictionary-tts` | true | `SUPABASE_ANON_KEY` (legacy) |
+| `self-claim-student` | true | `SUPABASE_SERVICE_ROLE_KEY` (legacy) |
+| `send-payment-reminder` | true | `SUPABASE_ANON_KEY` (legacy) |
+| `telegram-webhook` | **false** | `SUPABASE_SERVICE_ROLE_KEY` (legacy) + `TELEGRAM_WEBHOOK_SECRET` |
+
+**All 8 Edge Functions use platform-injected env vars.** After legacy-key deactivation, the platform updates the injected values automatically (the variables are managed by Supabase, not hardcoded). Functions using `SUPABASE_SERVICE_ROLE_KEY` will receive the new-format secret key after migration; no code changes are required for the platform to update the injected value.
+
+## 5. Production database (verified via service_role)
+
+- `game_points_forensic_log`: 3 rows (RLS hardened — anon DENIED, service bypass works)
+- `game_level_corrections`: 43 rows (RLS hardened — anon DENIED, service bypass works)
+- `curriculum_lessons`: 100 rows (200-lesson expansion NOT yet applied to Production)
+- `students`: 63
+
+## 6. Key findings for legacy-key deactivation readiness
+
+| # | Finding | Blocks deactivation? |
+|---|---|---|
+| K1 | Both legacy keys active and valid | No (expected — this is the migration target) |
+| K2 | Production frontend uses legacy anon JWT | **Yes** — Vercel production env `VITE_SUPABASE_ANON_KEY` must be swapped to the publishable key and redeployed |
+| K3 | Production Edge Functions use legacy env names (`SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`) | **No** — the platform updates the injected values automatically after deactivation; the variable names stay the same |
+| K4 | Production `game_points_forensic_log` + `game_level_corrections` RLS already hardened | No — RLS migration already complete on production |
+| K5 | Production curriculum still 100 (200-lesson expansion not applied to Production) | No — separate project |
+| K6 | `telegram-webhook` uses `verify_jwt=false` (by design for external webhooks) | No — unaffected by key deactivation |
+
+## 7. Required remediation steps before legacy-key deactivation
+
+1. **Vercel Production env**: change `VITE_SUPABASE_ANON_KEY` from the legacy JWT to the new publishable key (`default`), then redeploy. This is the ONLY frontend change needed.
+2. **Edge Functions**: no code changes needed — the platform updates the injected `SUPABASE_SERVICE_ROLE_KEY`/`SUPABASE_ANON_KEY` values to the new-format keys automatically when the legacy keys are deactivated. However, test each function after deactivation.
+3. **Database**: RLS hardening already applied (this project). No further DB changes needed.
+4. **Vocabulary Library**: already deployed to production frontend behind the `VITE_VOCAB_LIBRARY_PREVIEW` flag (not yet enabled in production scope).
