@@ -358,3 +358,51 @@ imported; zero student-data impact; backup untouched.**
 Importer dry-run then `--apply`:
 `node lesson-library/import-lessons-101-200.cjs --ref usqzcsoolkbuxyiiawmx --allow-production` (dry-run)
 `node lesson-library/import-lessons-101-200.cjs --ref usqzcsoolkbuxyiiawmx --allow-production --apply`
+
+---
+
+# PRODUCTION IMPORTER DRY-RUN VERIFIED (2026-12-06, owner-authorized — DRY-RUN ONLY)
+
+**Command:** `node lesson-library/import-lessons-101-200.cjs --ref usqzcsoolkbuxyiiawmx --allow-production`
+(no `--apply` — explicitly prohibited). Exit 0. Target printed: `[target] PRODUCTION`.
+
+## Pre-dry-run checks
+
+| Check | Result |
+|---|---|
+| Active project ref | `usqzcsoolkbuxyiiawmx` "DaveAcademy's Project" ACTIVE_HEALTHY ? |
+| Migration in ledger | `20261130000001 / curriculum_lessons_101_200` recorded ? |
+| Post-migration state | curriculum rows 101-200 = 100, lessons = 100 ? |
+
+## Dry-run cannot write (code-path proof)
+
+`import-lessons-101-200.cjs:133` — `if (!APPLY) { ...; process.exit(0); }` exits before any write.
+All write operations are strictly after this line and unreachable in dry-run mode:
+lessons insert (L147), storage upload (L173), lessons update (L175), vocabulary insert (L202).
+Confirmed empirically: post-dry-run counts identical (curriculum=200, lessons=100, vocab=938,
+students=63, progress=938); zero PDFs uploaded.
+
+## Planned operations (for the future --apply run)
+
+| Operation | Count | Detail |
+|---|---|---|
+| Lessons rows to insert | **100** | numbers 101-200, linked via curriculum_lesson_id |
+| PDFs to upload | **100** | to `attachments/lesson-pdfs/{lesson_id}/{name}` |
+| Vocabulary rows to insert | **~880** | 100 lessons × library entries (880 total in JSON) |
+| Rows skipped | 0 | clean run — no existing rows in range |
+
+## Safety guard results
+
+| Guard | Result |
+|---|---|
+| Production ref hard-block | bypassed intentionally by `--allow-production` (owner-authorized) |
+| Curriculum rows 101-200 present | 100/100 ? (migration prerequisite satisfied) |
+| Title conflicts | none — DB titles match library titles exactly ? |
+| Partial-import guard | clean — 0 existing lessons rows; would refuse if >0 without `--resume` ? |
+| Overwrite/duplicate risk | none — insert-only, new lesson ids; 1-100 rows never read-modified ? |
+| Expected post-apply counts | lessons 100?200, lesson_vocabulary 938?1818, PDFs +100 ? |
+
+## Verdict
+
+**PASS — dry-run complete, zero writes, zero uploads, zero guard failures. The importer is
+ready for `--apply` upon separate owner authorization.**
