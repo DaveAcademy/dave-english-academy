@@ -508,3 +508,47 @@ Production curriculum 200 lessons; lessons 101-200 complete (100 lessons + 100 P
 vocabulary). Student data untouched. DB work for Lessons 101-200 is COMPLETE.
 Remaining: commit/push (this commit), then deploy + post-deploy verification under separate
 authorization.
+
+---
+
+# PRODUCTION OPEN-ALL-LESSONS FIX EXECUTED & VERIFIED (2026-12-06, owner-authorized)
+
+**Root cause (investigation):** migration `20261130000000_open_all_lessons_to_all_students.sql`
+had never been applied to Production. `can_read_lesson_pdf()` still enforced the per-level cap
+(curriculum_progress.max_available_lesson: A=40, A1=40, B=70, C=80), and the `attachments_read`
+storage policy gates `lesson-pdfs/*` for students exclusively through that function — so Storage
+denied every PDF beyond the student's cap (all of 101-200 for every level; 41+ for A/A1, 71+ for
+B, 81+ for C). The lessons LIST stayed open via `lessons_read_all` (0005) — matching the report
+"all 200 lessons visible, PDFs error".
+
+**Executed:** `lesson-library/production-release/prod-open-all-lessons-PRODUCTION.sql`
+(two create-or-replace function bodies == approved migration, byte-verified; 4 grant/revoke;
+ledger entry `20261130000000`; one transaction). Preflight 12/12 PASS (dollar-quote-aware
+statement parser; rollback file verified to restore the exact live-captured prior bodies).
+Execution: atomic commit, zero errors.
+
+## Post-execution verification (independent)
+
+| Check | Result |
+|---|---|
+| V1a/b Both function bodies contain NO max_available_lesson / level gates | ? |
+| V1c/d Function privileges: authenticated ? execute; PUBLIC revoked ?; `anon` retains a legacy explicit EXECUTE grant — **pre-existing on BOTH environments (identical ACLs), benign: function returns false for anon (verified live) and attachments_read requires auth.uid()** | ?? noted |
+| V2 Ledger: 20261130000000 / open_all_lessons_to_all_students | ? |
+| V3 Lessons 1,40,41,50,100,101,124,150,175,200 exist ? open-access predicate true for every level | ? |
+| V4 Bucket still PRIVATE; storage.objects policies unchanged (4); attachments_read intact; no duplicate function versions | ? |
+| 5a-5j Data integrity re-run: cur=200 les=200 voc=1818 stu=63 prog=938 hw=98 ex=486; 1-100 hash d83e5d0aa9fda64d; per-lesson vocab == library 100/100; 0 duplicate pairs; 100/100 PDF objects; 1-100 untouched | ? |
+
+**Rollback (prepared, unexercised):** `prod-rollback-open-all-lessons-PRODUCTION.sql` restores the
+exact prior capped function bodies + removes the ledger row, in one transaction.
+
+## Optional hardening (owner decision, NOT executed)
+
+`revoke execute on function public.can_read_lesson_pdf(bigint) from anon;` (and the vocabulary
+twin) — removes the legacy explicit anon grant present on both environments since before 0033.
+No functional impact either way: the function provably returns false for anon.
+
+## State
+
+PDF access for lessons 1-200 is now open to authenticated students per the approved All-Lessons-
+Open feature; progress saving for beyond-cap lessons also unblocked (progress policies gate on
+the same function). Frontend needed no change; nothing deployed; no other objects modified.
