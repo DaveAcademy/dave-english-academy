@@ -406,3 +406,55 @@ students=63, progress=938); zero PDFs uploaded.
 
 **PASS — dry-run complete, zero writes, zero uploads, zero guard failures. The importer is
 ready for `--apply` upon separate owner authorization.**
+
+---
+
+# PRODUCTION CONTENT IMPORT — PARTIAL COMPLETION (2026-12-06, owner-authorized --apply)
+
+**Command:** `node lesson-library/import-lessons-101-200.cjs --ref usqzcsoolkbuxyiiawmx --allow-production --apply`
+**Pre-apply checks:** 9/9 PASS (ref, health, ledger, zero 101-200 lesson rows, importer source
+sha256-16 `c4a43ccb63ce9353` unmodified, assets 100/100/100 + 880 vocab, 1-100 hash
+`d83e5d0aa9fda64d`, baseline data intact, importer verified delete-free).
+**Result:** lessons + PDFs complete; **vocabulary PARTIAL — network failures (`TypeError: fetch failed`)
+from lesson 124 onward.** Per authorization: STOPPED immediately, no rerun, no manual repair.
+
+## Exactly what succeeded / failed
+
+| Operation | Planned | Succeeded | Failed |
+|---|---|---|---|
+| Lessons rows insert (101-200) | 100 | **100/100** | 0 |
+| PDF uploads (`attachments/lesson-pdfs/{id}/`) | 100 | **100/100** | 0 |
+| Vocabulary rows insert | ~880 | **210** (lessons 101-123) | **670 missing** (lessons 124-200) |
+
+## Post-import verification (actual counts, live)
+
+| Check | Actual | Expected | Status |
+|---|---|---|---|
+| Lessons 101-200 records | 100 | 100 | ? |
+| Lessons 1-100 rows | 100, hash `d83e5d0aa9fda64d` | unchanged | ? |
+| Lesson?curriculum links | 0 topic/title mismatches; no curriculum number with <>1 lesson | 0 | ? |
+| Duplicate lessons | none | none | ? |
+| Duplicate (lesson_id, english) vocabulary pairs | 0 | 0 | ? |
+| PDFs in storage | 100/100 objects present, path pattern valid | 100 | ? |
+| PDF downloads (sampled L101/L151/L200) | OK (1455/1384/848 KB) | downloadable | ? |
+| lesson_vocabulary total | **1148** (938 old + 210 new) | 1818 | ?? 670 missing |
+| Vocabulary rows linked to 1-100 | 938 (untouched) | 938 | ? |
+| Students / progress / homework / exam_scores | 63 / 938 / 98 / 486 | unchanged | ? |
+
+## Vocabulary state detail
+
+- WITH vocabulary (23 lessons): 101-123 — 210 rows.
+- MISSING vocabulary (77 lessons): 124-200 (list: 124,125,...,200).
+- Failure mode: `TypeError: fetch failed` (network-level, undici) on consecutive Supabase REST
+  calls after ~200 rows / 100+ uploads in one session; NOT a data or constraint error.
+- No partial batches corrupt state: inserts are per-lesson batches; 1-100 data and all lesson/PDF
+  rows are complete and consistent. Only gap = 670 vocabulary rows for 77 lessons.
+
+## Recovery path (requires separate owner authorization)
+
+The importer has a purpose-built resume mode that adopts existing lesson ids and backfills ONLY
+missing vocabulary (never rewrites existing rows):
+`node lesson-library/import-lessons-101-200.cjs --ref usqzcsoolkbuxyiiawmx --allow-production --apply --resume`
+It re-reads live state, skips the 100 existing lesson rows and 23 already-vocabularized lessons, and
+inserts only the 670 missing rows (77 lessons). Verified dry-run behavior: "existing rows will be
+SKIPPED by --apply (never overwritten)".
