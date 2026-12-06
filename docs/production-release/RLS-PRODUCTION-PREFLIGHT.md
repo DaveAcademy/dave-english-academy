@@ -458,3 +458,53 @@ missing vocabulary (never rewrites existing rows):
 It re-reads live state, skips the 100 existing lesson rows and 23 already-vocabularized lessons, and
 inserts only the 670 missing rows (77 lessons). Verified dry-run behavior: "existing rows will be
 SKIPPED by --apply (never overwritten)".
+
+---
+
+# PRODUCTION VOCABULARY RECOVERY EXECUTED & VERIFIED (2026-12-06, owner-authorized)
+
+**Command:** `node lesson-library/import-lessons-101-200.cjs --ref usqzcsoolkbuxyiiawmx --allow-production --apply --resume`
+with the reviewed pagination fix (readVocLessonIds .range() loop; 3 hunks, +25/-7; guards unchanged).
+**Result: exactly 670 vocabulary rows inserted across lessons 124-200. Zero failures.**
+
+## Execution log (exact)
+
+```
+[target] PRODUCTION
+[plan] curriculum rows 101-200 present: 100/100, titles match: yes
+[plan] lessons rows already present: 100
+[plan] lessons rows to insert: 0
+[plan] PDFs to upload/backfill: 0
+[plan] lessons needing vocabulary: 77 (rows to insert: ~670)
+[resume] adopted 100 existing lessons rows (ids mapped, never rewritten)
+[ok] PDFs attached: 0/0
+[ok] vocabulary inserted: 670
+```
+
+## Root cause (documented for the record)
+
+The importer's lesson_vocabulary planning reads had no pagination; PostgREST caps responses at
+1000 rows. After the first import the table held 1148 rows, so the resume planning saw only the
+first 1000 (vocab of lessons 101-107) and would have duplicated ~148 rows across lessons 108-123.
+Fixed by readVocLessonIds() .range() pagination in BOTH reads; acceptance-gate dry-run then
+planned exactly 77 lessons / 670 rows (verified independently before the apply).
+
+## Independent post-recovery verification (13/13 PASS, separate read paths)
+
+| Check | Result |
+|---|---|
+| Vocabulary total = 1818 (938 + 880) | ? |
+| Lessons = 200 (0 inserted), curriculum = 200 | ? |
+| Students 63 / progress 938 / homework 98 / exam_scores 486 unchanged | ? |
+| Per-lesson vocab == library for 100/100 lessons; 0 lessons with zero vocab | ? |
+| New-lesson vocab rows = 880 (210 + 670, none lost) | ? |
+| Duplicate (lesson_id, english) pairs = 0 (full 1818-row paginated scan) | ? |
+| 1-100 vocabulary = 938 rows; curriculum 1-100 hash d83e5d0aa9fda64d; lessons 1-100 = 100 | ? |
+| Storage untouched: 100/100 PDF objects, 0 new uploads | ? |
+
+## State
+
+Production curriculum 200 lessons; lessons 101-200 complete (100 lessons + 100 PDFs + 880/880
+vocabulary). Student data untouched. DB work for Lessons 101-200 is COMPLETE.
+Remaining: commit/push (this commit), then deploy + post-deploy verification under separate
+authorization.

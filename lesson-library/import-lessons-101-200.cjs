@@ -69,6 +69,22 @@ function pdfFor(n) {
 
 function fetchServiceRole() { return resolveServiceKey(REF).then(r => r.key); }
 
+// PostgREST caps responses at 1000 rows (server max-rows). lesson_vocabulary
+// exceeded that once the first import landed (>1000), which silently truncated
+// the vocabulary-planning reads below. Read fully via .range() pagination.
+async function readVocLessonIds(sb) {
+  const all = [];
+  const page = 1000;
+  for (let from = 0; ; from += page) {
+    const { data, error } = await sb.from('lesson_vocabulary').select('lesson_id').range(from, from + page - 1);
+    if (error) throw new Error('vocab read: ' + error.message);
+    if (!data || data.length === 0) break;
+    all.push(...data);
+    if (data.length < page) break;
+  }
+  return all;
+}
+
 const scopeTag = REF === PROD_REF ? 'PRODUCTION' : `staging ${REF}`;
 console.log(`[target] ${scopeTag}`);
 
@@ -119,14 +135,15 @@ console.log(`[target] ${scopeTag}`);
   const pdfPathById = new Map(lesRows.map(r => [r.id, r.pdf_path]));
   const needPdf = lessons.filter(l => existing.includes(l) ? !pdfPathById.get(lesByCur.get(curIdByNum.get(l.n)).id) : true);
   console.log(`[plan] PDFs to upload/backfill: ${needPdf.length}`);
-  const { data: vocExistingAll } = await sb.from('lesson_vocabulary').select('lesson_id');
+  const vocExistingAll = await readVocLessonIds(sb);
   const vocCountMap = new Map();
-  for (const v of vocExistingAll || []) vocCountMap.set(v.lesson_id, (vocCountMap.get(v.lesson_id) || 0) + 1);
-  const needVocCount = lessons.filter(l => {
+  for (const v of vocExistingAll) vocCountMap.set(v.lesson_id, (vocCountMap.get(v.lesson_id) || 0) + 1);
+  const needVocLessons = lessons.filter(l => {
     const lid = existing.includes(l) ? lesByCur.get(curIdByNum.get(l.n)).id : null;
     return lid ? !vocCountMap.get(lid) : true;
-  }).length;
-  const vocabTotal = lessons.filter(l => needVocCount).reduce((s, l) => s + l.vocab.length, 0);
+  });
+  const needVocCount = needVocLessons.length;
+  const vocabTotal = needVocLessons.reduce((s, l) => s + l.vocab.length, 0);
   console.log(`[plan] lessons needing vocabulary: ${needVocCount} (rows to insert: ~${vocabTotal})`);
   console.log('[plan] scope guard: only curriculum numbers 101-200 are touched; lessons 1-100 are never modified.');
 
@@ -180,8 +197,9 @@ console.log(`[target] ${scopeTag}`);
   console.log(`[ok] PDFs attached: ${up}/${needPdfApply.length}${upFail.length ? ' | failures: ' + upFail.join('; ') : ''}`);
 
   // ---- 3. vocabulary (insert only for lessons with zero rows) ----
-  const { data: vocExisting, error: e5 } = await sb.from('lesson_vocabulary').select('lesson_id');
-  if (e5) { console.error('[fatal] vocab read:', e5.message); process.exit(1); }
+  let vocExisting;
+  try { vocExisting = await readVocLessonIds(sb); }
+  catch (e) { console.error('[fatal] vocab read:', e.message); process.exit(1); }
   const vocCount = new Map();
   for (const v of vocExisting) vocCount.set(v.lesson_id, (vocCount.get(v.lesson_id) || 0) + 1);
   const needVoc = lessons.filter(l => !vocCount.get(lessonIdByNum.get(l.n)));
