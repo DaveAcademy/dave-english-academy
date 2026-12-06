@@ -7,7 +7,7 @@
 import * as React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LayoutDashboard, TrendingUp, FileCheck2, BookOpen, BookOpenText, Library, Award, Trophy, Settings, MessageSquare, Languages, Gamepad2, Sparkles, PawPrint, Shirt, ClipboardList, Brain, ListChecks } from 'lucide-react';
+import { LayoutDashboard, TrendingUp, FileCheck2, BookOpen, BookOpenText, Library, Award, Trophy, Settings, MessageSquare, Languages, Gamepad2, Sparkles, PawPrint, Shirt, ClipboardList, ListChecks } from 'lucide-react';
 import { useAuth } from '../../lib/AuthContext';
 import { useAcademy } from '../../lib/AcademyDataContext';
 
@@ -43,7 +43,6 @@ const PORTAL_NAV_ITEMS = [
   ...(READING_PREVIEW ? [{ to: '/reading', label: 'readingFull', shortLabel: 'readingShort', Icon: BookOpenText }] : []),
   { to: '/online-tests', label: 'onlineTestsFull', shortLabel: 'onlineTestsShort', Icon: ClipboardList },
   { to: '/placement', label: 'placementFull', shortLabel: 'placementShort', Icon: ListChecks },
-  { to: '/iq-brain', label: 'iqBrainFull', shortLabel: 'iqBrainShort', Icon: Brain },
   { to: '/dictionary', label: 'dictionary', shortLabel: 'dictionaryShort', Icon: Languages },
   { to: '/games', label: 'gameCenterFull', shortLabel: 'gameCenterShort', Icon: Gamepad2 },
   // Avatar temporarily hidden (unfinished) - page, components, RPCs, tables

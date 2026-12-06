@@ -92,7 +92,7 @@ for (const f of ['PlacementTest.jsx', 'PlacementRunner.jsx', 'PlacementReview.js
 
 // Regression: pre-existing routes are untouched
 for (const route of [
-  '"/online-tests"', '"/online-tests/:testId"', '"/iq-brain"', '"/iq-brain/:attemptId"',
+  '"/online-tests"', '"/online-tests/:testId"',
   '"/my-homework"', '"/my-exams"', '"/my-lessons"', '"/dictionary"', '"/games"',
   '"/hangman"', '"/word-scramble"', '"/geography"', '"/pet-collection"', '"/my-certificates"',
   '"/my-ranking"', '"/settings"', '"/progress"', '"/my-vocabulary"',

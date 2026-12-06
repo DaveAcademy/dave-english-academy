@@ -41,8 +41,6 @@ import enPayments from '../locales/en/payments.json';
 import uzPayments from '../locales/uz/payments.json';
 import enOnlineTest from '../locales/en/onlineTest.json';
 import uzOnlineTest from '../locales/uz/onlineTest.json';
-import enIqbrain from '../locales/en/iqbrain.json';
-import uzIqbrain from '../locales/uz/iqbrain.json';
 import enReading from '../locales/en/reading.json';
 import uzReading from '../locales/uz/reading.json';
 import enPlacement from '../locales/en/placement.json';
@@ -82,7 +80,6 @@ i18n.use(initReactI18next).init({
       groups: enGroups,
       payments: enPayments,
       onlineTest: enOnlineTest,
-      iqbrain: enIqbrain,
       reading: enReading,
       placement: enPlacement,
     },
@@ -104,7 +101,6 @@ i18n.use(initReactI18next).init({
       groups: uzGroups,
       payments: uzPayments,
       onlineTest: uzOnlineTest,
-      iqbrain: uzIqbrain,
       reading: uzReading,
       placement: uzPlacement,
     },

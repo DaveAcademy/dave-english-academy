@@ -58,9 +58,6 @@ const MyRanking = lazy(() => import('./features/rankings/pages/MyRanking'));
 const OnlineTests = lazy(() => import('./features/onlineTests/pages/OnlineTests'));
 const OnlineTestRunner = lazy(() => import('./features/onlineTests/pages/OnlineTestRunner'));
 const AdminOnlineTestAnalytics = lazy(() => import('./features/onlineTests/pages/AdminOnlineTestAnalytics'));
-const IqBrainHub = lazy(() => import('./features/iqbrain/pages/IqBrainHub'));
-const IqChallengeRunner = lazy(() => import('./features/iqbrain/pages/IqChallengeRunner'));
-const IqHistory = lazy(() => import('./features/iqbrain/pages/IqHistory'));
 // Reading ships feature-flagged (same pattern as Vocabulary Library): the
 // reading_* migrations are already in production, but the module's own
 // release review concluded NO-GO — so it stays out of the production UI until
@@ -190,9 +187,9 @@ function RoutedContent({ isStudent }) {
             <Route path="/online-tests/:testId" element={<OnlineTestRunner />} />
             <Route path="/placement" element={<PlacementTest />} />
             <Route path="/placement/attempt/:attemptId" element={<PlacementRunner />} />
-            <Route path="/iq-brain" element={<IqBrainHub />} />
-            <Route path="/iq-brain/history" element={<IqHistory />} />
-            <Route path="/iq-brain/:attemptId" element={<IqChallengeRunner />} />
+            {/* IQ & Brain removed - stale links and bookmarks land on the
+                portal home; page, RPCs, tables and data kept intact in DB. */}
+            <Route path="/iq-brain/*" element={<Navigate to="/" replace />} />
             {READING_PREVIEW && <Route path="/reading" element={<ReadingLibrary />} />}
             {READING_PREVIEW && <Route path="/reading/:exerciseId" element={<ReadingExercise />} />}
             <Route path="/my-homework" element={<MyHomework />} />

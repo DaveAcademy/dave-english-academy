@@ -13,7 +13,7 @@ import {
   CheckCircle2, Clock, XCircle, CalendarCheck, FileCheck2, BookOpen,
   GraduationCap, Trophy, Flame, Target, Languages, Gamepad2,
   Sparkles, TrendingUp, TrendingDown, Minus, Zap, Crown, Star, Layers, ArrowRight,
-  BookMarked, PenLine, MessagesSquare, Timer, Puzzle, Brain,
+  BookMarked, PenLine, MessagesSquare, Timer, Puzzle,
 } from 'lucide-react';
 import { useAcademy } from '../../lib/AcademyDataContext';
 import { levelToken } from '../../lib/levels';
