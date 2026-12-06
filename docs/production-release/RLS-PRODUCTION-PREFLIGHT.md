@@ -221,3 +221,85 @@ instantly. No data is involved in either direction.
 | Zero console errors on key pages | ✅ automated |
 
 **Production RLS remediation verdict: PASS — hardened, verified, zero functional breakage.**
+
+---
+
+# PRODUCTION ROLLOUT READINESS ASSESSMENT — Lessons 101-200 (2026-12-03)
+
+## Executive summary
+
+The staging API-key migration is **COMPLETE** (commit `c379d5d` + `56deea5` + D2/D4/D5).
+The RLS security remediation is **COMPLETE** on both environments.
+The 200-lesson curriculum expansion is **COMPLETE on staging** but **NOT on Production**.
+The production API-key migration is **NOT STARTED** (production legacy keys still active).
+The current deployment branch is 45 commits ahead of `release/dashboard-redesign`.
+
+## Verified current state
+
+| Component | Staging | Production | Gap |
+|---|---|---|---|
+| Curriculum lessons | 200 (migration applied) | 100 (hash `d83e5d0aa9fda64d` unchanged) | Migration `20261130000001` pending on Production |
+| Lessons 101-200 content | 100/100 authored, built, PDFs generated | 0 imported | Production import pending |
+| Lesson vocabulary (101-200) | 880/880 | 0 | Production import pending |
+| RLS hardening (game tables) | enabled+forced | enabled+forced | **Complete** |
+| Open-access policy (all lessons readable) | applied | applied | **Complete** |
+| Legacy API keys | Deactivated (both) | Active (both) | Production API-key migration pending |
+| New-format API keys | Publishable+secret active | Publishable+secret exist (not wired to frontend) | Vercel Production env swap pending |
+| Vocabulary Library tables | Created (staging migration) | Not created | Migration pending |
+| IQ & Brain removal | Removed (commit 5273b94) | Not removed (still on release branch) | Deployment includes removal |
+| Dedicated staging admin | `staging.admin@example.com` (verified) | N/A (production admin accounts exist) | None |
+
+## Production rollout plan (ordered)
+
+### Phase A — Pre-deployment (owner)
+
+1. **Review and approve the 45-commit merge** from `feature/vocabulary-library-owner-review` into `release/dashboard-redesign`. This includes: Vocabulary Library, all-lessons-open access, Lessons 101-200 content, RLS security remediation, API-key migration prep, and IQ & Brain removal.
+2. **Vercel Production env**: add `VITE_VOCAB_LIBRARY_PREVIEW=true` and `VITE_READING_PREVIEW=true` (or leave unset to hide these features initially).
+3. **Verify the latest Production backup** in Dashboard → Database → Backups.
+
+### Phase B — Database migration (owner-authorized)
+
+4. Apply `supabase/migrations/20261130000001_curriculum_lessons_101_200.sql` (widens checks to 1..200, inserts 100 curriculum rows).
+5. Apply `supabase/migrations/20261126000001_vocab_library_c1_topics_and_links.sql` (creates Vocabulary Library tables).
+
+### Phase C — Content import (operator)
+
+6. Run `node lesson-library/import-lessons-101-200.cjs --ref usqzcsoolkbuxyiiawmx --allow-production --apply`
+   - Imports 100 lessons rows, uploads 100 PDFs, inserts 880 vocabulary rows.
+   - Dry-run first (omit --apply).
+
+### Phase D — Vocabulary Library content (operator)
+
+7. Run the Vocabulary Library content import (565 entries via `docs/vocabulary-library/c2-c3-import-sql-template.sql`).
+
+### Phase E — Deploy (operator)
+
+8. Merge `feature/vocabulary-library-owner-review` → `release/dashboard-redesign`.
+9. Run `npm run deploy:production` from `release/dashboard-redesign`.
+
+### Phase F — Post-deployment verification (owner + operator)
+
+10. Student login → 200 lessons visible → L101 detail → PDF download.
+11. Vocabulary Library visible and functional.
+12. Homework, Exams, Rankings, Games all functional.
+13. Production student data intact (61+ students, 938+ progress rows).
+
+## Rollback plan
+
+| Component | Rollback |
+|---|---|
+| Frontend deploy | Vercel → promote previous production deployment (instant) |
+| RLS migration | `rollback-rls-harden-game-forensic-PRODUCTION.sql` (disables RLS, re-grants) |
+| Curriculum migration | Delete 101-200 rows; restore checks to 1..120/1..12 |
+| Lessons 101-200 import | Delete vocab + lessons rows by curriculum ids; delete storage folders |
+| All rollbacks | No data is deleted by any forward step; rollback restores access rules only |
+
+## Blockers and risks
+
+| # | Risk | Severity | Mitigation |
+|---|---|---|---|
+| R1 | Production anon exposure on game tables | **HIGH** (pre-existing, unchanged) | Closed by the RLS hardening (already applied to Production) |
+| R2 | 200-lesson curriculum migration has not been tested on Production schema | Medium | Staging-validated; preflight confirmed identical schema |
+| R3 | Lessons 101-200 import relies on the importer's row-count guards | Low | Refuses if pre-existing rows found; dry-run available |
+| R4 | Vercel Production env must be updated for Vocabulary Library visibility | Low | Single env var addition; no code change |
+| R5 | IQ & Brain removal is included in the merge | Low | The feature code is preserved (flag-gated) for future restore |
