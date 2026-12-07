@@ -17,6 +17,7 @@
   "clearSearch": "Clear search",
   "searching": "Searching...",
   "resultsCount": "{{count}} results",
+  "resultsCountOver": "20+ results",
   "noResults": "No results found",
   "noResultsHint": "Check the spelling or try a different word.",
   "typeToSearch": "Start typing to search the dictionary.",

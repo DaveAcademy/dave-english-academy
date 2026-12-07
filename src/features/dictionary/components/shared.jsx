@@ -174,10 +174,19 @@ export function EmptyState({ Icon = BookOpen, title, hint }) {
   );
 }
 
-export function ErrorBanner() {
+export function ErrorBanner({ onRetry }) {
   return (
     <div className="flex flex-col items-center gap-2 rounded-xl border border-ink/[0.06] bg-white p-8 text-center shadow-card">
       <span className="text-sm text-ink/60">Something went wrong. Please try again.</span>
+      {onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-2 rounded-xl border border-ink/[0.06] bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-50 transition-colors"
+        >
+          Try again
+        </button>
+      )}
     </div>
   );
 }
