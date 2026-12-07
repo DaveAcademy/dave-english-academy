@@ -297,15 +297,6 @@ export async function removeTeacherGroupAssignment(id) {
   if (error) throw error;
 }
 
-// The student's own ledger, newest first - category name/icon already
-// resolved server-side (see migration 0023) since a student's RLS-scoped
-// reads can't join point_categories themselves.
-export async function getMyPointHistory() {
-  const { data, error } = await supabase.rpc('get_my_point_history');
-  if (error) throw error;
-  return data;
-}
-
 // Finalized (not superseded) recognition awards for one student - the
 // table is readable by any signed-in user (see migration 0022), so this
 // is a plain filtered select rather than an RPC.
@@ -2034,14 +2025,6 @@ export async function getMyGamePoints() {
   return data;
 }
 
-// Student's own Game Points transaction log (newest first) — feeds the
-// Game Points Log below the Pet Ranking table. Game rows only by
-// construction (see migration 20261013000004); never Lesson/Class Points.
-export async function getMyGamePointHistory() {
-  const { data, error } = await supabase.rpc('get_my_game_point_history');
-  if (error) throw error;
-  return data;
-}
 
 export async function getOwlProgress() {
   const { data, error } = await supabase.rpc('get_owl_progress');
