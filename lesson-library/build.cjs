@@ -29,6 +29,10 @@
 //   quiz     [str, ...]
 //   homework str
 //   teacher  [str, ...]                  teacher notes (last page)
+//   review   {en, uz}                    (optional) Quick Review card on the last vocab page
+//   detective{words:[...], grid:[rows]}  (optional) Word Detective letter-grid page
+//   tf       {items:[...]}               (optional) True/False items (rendered under the grid)
+//   challenge{en, uz}                    (optional) Challenge Zone card on the reading page
 
 const fs = require('fs');
 const path = require('path');
@@ -43,9 +47,9 @@ const BAND_META = {
   b1:         { pill: 'LEVEL C', label: 'Beginning B1' },
   b1cons:     { pill: 'LEVEL C', label: 'Consolidating B1' },
   b1strong:   { pill: 'LEVEL C', label: 'Strong B1' },
-  b2bridge:   { pill: 'LEVEL D', label: 'B2 Bridge' },
-  b2found:    { pill: 'LEVEL D', label: 'B2 Foundation' },
-  b2conf:     { pill: 'LEVEL D', label: 'B2 Confidence' },
+  b2bridge:   { pill: 'LEVEL C', label: 'B2 Bridge' },
+  b2found:    { pill: 'LEVEL C', label: 'B2 Foundation' },
+  b2conf:     { pill: 'LEVEL C', label: 'B2 Confidence' },
 };
 
 // Bands where normal lessons require the full four-skill set (reading,
@@ -134,6 +138,27 @@ function renderVocabChunk(l, chunk, chunkNo, total, wash) {
   }).join('\n');
   const inner = [head('&#128218;', 'New Words', `Yangi so'zlar (${chunkNo}/${total})`)];
   inner.push(rows);
+  if (l.review && chunkNo === total) {
+    inner.push(`<div class="act-card" style="background:#e3f2fd;"><div class="act-title">&#128257; ${l.review.title || 'Quick Review'} <span class="uz" style="font-weight:400;">(Takrorlash)</span></div>` +
+      `<p style="margin:2px 0 2px;">${md(l.review.en)}</p><span class="uz">${md(l.review.uz || '')}</span></div>`);
+  }
+  return page(l.n, l.pageNo, wash, inner.join('\n'));
+}
+
+function renderDetective(l, wash) {
+  const d = l.detective;
+  const grid = (d.grid || []).map((row) =>
+    `<div style="font-family:monospace;font-size:11pt;line-height:1.5;">${esc(row.split('').join(' '))}</div>`).join('\n');
+  const inner = [
+    head('&#128269;', "Word Detective!", "O'zingiz o'ynang"),
+    actCard((d.title || 'Find the hidden words') + ` (${(d.words || []).length} ta so'zni toping)`,
+      'yon tomonga yoki pastga',
+      `<div style="font-weight:600;margin:2px 0 6px;">${(d.words || []).map(md).join(' &middot; ')}</div>\n${grid}`),
+  ];
+  if (l.tf && l.tf.items && l.tf.items.length) {
+    const items = l.tf.items.map((s) => `<li>${md(s)}</li>`).join('\n');
+    inner.push(actCard('&#9989; ' + (l.tf.title || 'True or False?'), "To'g'ri/noto'g'ri", `<ol class="tasks">\n${items}\n</ol>`));
+  }
   return page(l.n, l.pageNo, wash, inner.join('\n'));
 }
 
@@ -180,6 +205,10 @@ function renderReading(l, wash, badge) {
     `<div class="act-card"><div class="act-title">&#10067; Comprehension Questions <span class="uz" style="font-weight:400;">(Matn savollari)</span></div>` +
       `<ol class="tasks">\n${qs}\n</ol></div>`,
   ];
+  if (l.challenge) {
+    inner.push(`<div class="act-card" style="background:#fff3e0;"><div class="act-title" style="color:#e65100;">&#11088; ${l.challenge.title || 'Challenge Zone'} <span class="uz" style="font-weight:400;">(Kuchli o'quvchilar uchun)</span></div>` +
+      `<p style="margin:2px 0 2px;">${md(l.challenge.en)}</p><span class="uz">${md(l.challenge.uz || '')}</span></div>`);
+  }
   return page(l.n, l.pageNo, wash, inner.join('\n'));
 }
 
@@ -221,7 +250,11 @@ function renderSpeaking(l, wash) {
 
 function renderQuizHw(l, wash) {
   const qs = l.quiz.map((s) => `<li>${md(s)}</li>`).join('\n');
-  const checks = l.goals.map(([en]) => `<li>${md(en)}</li>`).join('\n');
+  const checks = (l.checks || l.goals).map((pair) => {
+    const en = pair[0];
+    const uz = l.checks ? pair[1] : null;
+    return `<li>${md(en)}${uzLine(en, uz)}</li>`;
+  }).join('\n');
   const inner = [
     head('&#127942;', 'Quiz &amp; Homework', 'Test va uy vazifasi'),
     actCard('&#10067; Mini Quiz', '', `<ol class="tasks">\n${qs}\n</ol>`),
@@ -287,6 +320,10 @@ function buildLesson(l) {
           `<div class="uzw">${md(v.u)}</div>` +
           `<div class="ex">${md(v.x[0])}<span class="uz">${md(v.x[1])}</span></div></div></div>`;
       }).join('\n'));
+      if (l.review && i === chunks.length - 1) {
+        inner.push(`<div class="act-card" style="background:#e3f2fd;"><div class="act-title">&#128257; ${l.review.title || 'Quick Review'} <span class="uz" style="font-weight:400;">(Takrorlash)</span></div>` +
+          `<p style="margin:2px 0 2px;">${md(l.review.en)}</p><span class="uz">${md(l.review.uz || '')}</span></div>`);
+      }
       pages.push(page(l.n, pageNo, wash(), inner.join('\n')));
       pageNo += 1;
     });
@@ -301,6 +338,9 @@ function buildLesson(l) {
 
   // reading
   if (l.reading) push(renderReading, isNewBand ? { text: 'READ', cls: 'pill-purple' } : undefined);
+
+  // word detective (+ true/false)
+  if (l.detective) push(renderDetective);
 
   // listening
   if (l.listening) push(renderListening, { text: 'NEW', cls: 'pill-purple' });

@@ -1,115 +1,289 @@
 {
-  "lessons": [
+ "lessons": [
+  {
+   "n": 104,
+   "title": "Consumer Rights",
+   "sub": "104-dars: Iste'molchi huquqlari",
+   "icon": "🛡️",
+   "accent": "00897b",
+   "band": "b1cons",
+   "type": "normal",
+   "goals": [
+    [
+     "🛡️ Explain what shoppers can expect",
+     "Xaridorlarga nima tegishli ekanini tushuntirish"
+    ],
+    [
+     "0️⃣ Use the zero conditional (If + present, present)",
+     "Zero conditional'ni ishlatish (If + hozirgi, hozirgi)"
+    ],
+    [
+     "⚖️ Talk about rules with confidence",
+     "Qoidalarni ishonch bilan muhokama qilish"
+    ]
+   ],
+   "warmup": [
+    [
+     "🧠 True or false?",
+     "In your opinion: must shops accept returns without a receipt? / Sizningcha, do'konlar cheksiz qaytarishni qabul qilishishi kerakmi?"
+    ],
+    [
+     "🔍 Find the rule",
+     "What happens in our country if a product breaks in the first month? / Mahsulot birinchi oyda buzilsa, nima bo'ladi?"
+    ]
+   ],
+   "vocab": [
     {
-      "n": 104,
-      "title": "Consumer Rights",
-      "sub": "104-dars: Iste'molchi huquqlari",
-      "icon": "🛡️",
-      "accent": "00897b",
-      "band": "b1cons",
-      "type": "normal",
-      "goals": [
-        ["🛡️ Explain what shoppers can expect", "Xaridorlarga nima tegishli ekanini tushuntirish"],
-        ["0️⃣ Use the zero conditional (If + present, present)", "Zero conditional'ni ishlatish (If + hozirgi, hozirgi)"],
-        ["⚖️ Talk about rules with confidence", "Qoidalarni ishonch bilan muhokama qilish"]
-      ],
-      "warmup": [
-        ["🧠 True or false?", "In your opinion: must shops accept returns without a receipt? / Sizningcha, do'konlar cheksiz qaytarishni qabul qilishishi kerakmi?"],
-        ["🔍 Find the rule", "What happens in our country if a product breaks in the first month? / Mahsulot birinchi oyda buzilsa, nima bo'ladi?"]
-      ],
-      "vocab": [
-        {"w": "consumer", "p": "/kon-SYOO-mer/", "u": "iste'molchi", "i": "🧍", "x": ["Consumers have rights too.", "Iste'molchilarning ham huquqlari bor."]},
-        {"w": "rights", "p": "/rayts/", "u": "huquqlar", "i": "⚖️", "x": ["Know your rights before you argue.", "Bahslashishdan oldin huquqlaringizni bilib oling."]},
-        {"w": "guarantee", "p": "/GAR-en-tee/", "u": "kafolat", "i": "📜", "x": ["The laptop has a two-year guarantee.", "Noutbukda ikki yillik kafolat bor."]},
-        {"w": "faulty", "p": "/FOL-tee/", "u": "nuqsonli", "i": "🔩", "x": ["A faulty charger is dangerous.", "Nuqsonli zaryadlash moslamasi xavfli."]},
-        {"w": "proof", "p": "/proof/", "u": "isbot", "i": "🧾", "x": ["A receipt is your proof of purchase.", "Chek — xaridingizning isboti."]},
-        {"w": "claim", "p": "/klaym/", "u": "da'vo qilmoq", "i": "📣", "x": ["You can claim a repair under the guarantee.", "Kafolat bo'yicha ta'mir talab qilishingiz mumkin."]},
-        {"w": "damaged", "p": "/DAM-ijd/", "u": "shikastlangan", "i": "💔", "x": ["Report damaged goods on the same day.", "Shikastlangan tovarni shu kuni ma'lum qiling."]},
-        {"w": "legal", "p": "/LEE-gel/", "u": "qonuniy", "i": "🏛️", "x": ["It is a legal requirement to give a receipt.", "Chek berish qonuniy talab."]},
-        {"w": "protection", "p": "/pro-TEK-shen/", "u": "himoya", "i": "🛡️", "x": ["Consumer protection laws help buyers.", "Iste'molchini himoya qiluvchi qonunlar xaridorga yordam beradi."]},
-        {"w": "complain", "p": "/kom-PLAYN/", "u": "shikoyat qilmoq", "i": "📢", "x": ["If you are not happy, complain politely.", "Agar xohlamasangiz, muloyimlik bilan shikoyat qiling."]}
-      ],
-      "grammar": {
-        "rule": "Zero conditional = general truth or rule: **If + present simple, present simple**. *If you have a receipt, you get a refund.* It can also start with the 'if' clause second: *You get a refund if you have a receipt.*",
-        "uz": "Zero conditional — umumiy qoida yoki haqiqat: 'If + hozirgi zamon, hozirgi zamon'. Natija har doim shunday bo'ladi.",
-        "ex": [
-          ["**If** the product is faulty, the shop **exchanges** it.", "Agar mahsulot nuqsonli bo'lsa, do'kon uni almashtiradi."],
-          ["**If** you keep the receipt, you **have** proof.", "Agar chekni saqlasangiz, isbotingiz bo'ladi."],
-          ["Customers **don't pay** **if** the item arrives damaged.", "Agar tovar shikastlangan kelsa, xaridor pul to'lamaydi."]
-        ],
-        "mistake": ["Wrong: *If you will have a receipt, you will get a refund.*", "Right: *If you have a receipt, you get a refund.*", "Zero conditional'da 'if' qismida 'will' ishlatilmaydi."]
-      },
-      "practice": [
-        {"t": "fill", "title": "Complete the Rule", "items": [
-          "If you ___ (keep) the box, returns are easier.",
-          "If a product is faulty, the shop ___ (exchange) it.",
-          "If you ___ (not/have) a receipt, some shops refuse refunds.",
-          "Water ___ (boil) if you heat it to 100 degrees."
-        ]},
-        {"t": "match", "title": "Match the Pairs", "pairs": [
-          ["Guarantee", "Kafolat"],
-          ["Consumer", "Iste'molchi"],
-          ["Proof", "Isbot"],
-          ["Rights", "Huquqlar"],
-          ["Protection", "Himoya"]
-        ]},
-        {"t": "circle", "title": "Circle the Answer", "items": [
-          "The paper that proves you bought something: → a) guarantee b) receipt c) policy"
-        ]},
-        {"t": "order", "title": "Build the Sentence", "items": [
-          "receipt / get / you / if / a refund / a / have / you / .",
-          "is / exchanges / the shop / faulty / if / it / ."
-        ]}
-      ],
-      "reading": {
-        "title": "Know Before You Buy",
-        "passage": "Consumer protection exists in most countries, and the rules are simple. If you buy something faulty, the seller must repair it, replace it or give your money back. If a shop doesn't give you a receipt, it is breaking the law. If a product has a guarantee, keep the guarantee card — it is proof. But buyers have duties too: if you break something yourself, you cannot claim. If you wait too long to complain, the shop may refuse. Smart shoppers read the return policy first, keep their receipts, and complain politely but quickly.",
-        "qs": [
-          "What three things must a seller do for a faulty product?",
-          "What happens if a shop doesn't give a receipt?",
-          "Why should you keep the guarantee card?",
-          "When can a shop refuse a claim?"
-        ]
-      },
-      "listening": {
-        "title": "Radio Advice: Shopping Smart",
-        "qs": [
-          "1. What does the speaker say to do before paying?",
-          "2. What do you check if the box is open?",
-          "3. How long do you have to report a problem?",
-          "4. Who helps if the shop says 'no'?",
-          "5. What is the last piece of advice?"
-        ],
-        "script": "Presenter: Here is today's shopping advice. First: if you pay by card, you always get a record, so check it. If the box is open, look inside before you leave the shop. Report any problem within three days — if you wait a week, it is harder to prove. If the shop says 'no', consumer protection offices help for free. And finally: if you don't know your rights, nobody can protect them for you."
-      },
-      "writing": {
-        "title": "Our Shop Rules",
-        "task": "Write 60–80 words: five rules for shoppers in your town, using 'if' in every rule. Example: 'If you buy electronics, keep the box.'",
-        "uz": "60-80 so'z: shahringizdagi xaridorlar uchun besh qoida yozing, har birida 'if' bo'lsin."
-      },
-      "speaking": [
-        {"t": "partner", "title": "Rights Quiz", "table": [
-          ["What happens if you lose your receipt?", "If you lose it, ..."],
-          ["What happens if the guarantee ends?", "If it ends, ..."],
-          ["What happens if you complain politely?", "If you complain politely, ..."],
-          ["What happens if you break it yourself?", "If you break it, ..."]
-        ]},
-        {"t": "mission", "title": "Real-Life Mission", "body": "Ask a shop assistant one question about returns or guarantee in English (or prepare it for next visit). Report to the class. / Do'kon xodimidan bitta savol bering va sinfga xabar qiling."}
-      ],
-      "quiz": [
-        "If you ___ (heat) ice, it melts.",
-        "If a shop breaks the law, consumers ___ (can / must) complain.",
-        "A written promise to repair is a: a) guarantee b) policy c) proof",
-        "Order: faulty / exchanges / if / the shop / it / is / .",
-        "True or false: in zero conditional, the result always happens."
-      ],
-      "homework": "Learn the 10 new words. Write 5 zero-conditional rules for an imaginary shop. / 10 ta so'zni o'rganing. Tasavvuriy do'kon uchun 5 ta zero-conditional qoida yozing.",
-      "teacher": [
-        "Answer key — fill: 1 keep, 2 exchanges, 3 don't have, 4 boils | circle: b | order: If you have a receipt, you get a refund. / If it is faulty, the shop exchanges it.",
-        "Quiz answers: 1 heat, 2 can, 3 a, 4 If it is faulty, the shop exchanges it., 5 True.",
-        "Contrast with Lesson 86 first conditional briefly — same 'if', but no 'will' here because it is a rule, not a prediction.",
-        "Bring a real guarantee card or receipt as a prop if possible."
-      ]
+     "w": "consumer",
+     "p": "/kon-SYOO-mer/",
+     "u": "iste'molchi",
+     "i": "🧍",
+     "x": [
+      "Consumers have rights too.",
+      "Iste'molchilarning ham huquqlari bor."
+     ]
+    },
+    {
+     "w": "rights",
+     "p": "/rayts/",
+     "u": "huquqlar",
+     "i": "⚖️",
+     "x": [
+      "Know your rights before you argue.",
+      "Bahslashishdan oldin huquqlaringizni bilib oling."
+     ]
+    },
+    {
+     "w": "guarantee",
+     "p": "/GAR-en-tee/",
+     "u": "kafolat",
+     "i": "📜",
+     "x": [
+      "The laptop has a two-year guarantee.",
+      "Noutbukda ikki yillik kafolat bor."
+     ]
+    },
+    {
+     "w": "faulty",
+     "p": "/FOL-tee/",
+     "u": "nuqsonli",
+     "i": "🔩",
+     "x": [
+      "A faulty charger is dangerous.",
+      "Nuqsonli zaryadlash moslamasi xavfli."
+     ]
+    },
+    {
+     "w": "proof",
+     "p": "/proof/",
+     "u": "isbot",
+     "i": "🧾",
+     "x": [
+      "A receipt is your proof of purchase.",
+      "Chek — xaridingizning isboti."
+     ]
+    },
+    {
+     "w": "claim",
+     "p": "/klaym/",
+     "u": "da'vo qilmoq",
+     "i": "📣",
+     "x": [
+      "You can claim a repair under the guarantee.",
+      "Kafolat bo'yicha ta'mir talab qilishingiz mumkin."
+     ]
+    },
+    {
+     "w": "damaged",
+     "p": "/DAM-ijd/",
+     "u": "shikastlangan",
+     "i": "💔",
+     "x": [
+      "Report damaged goods on the same day.",
+      "Shikastlangan tovarni shu kuni ma'lum qiling."
+     ]
+    },
+    {
+     "w": "legal",
+     "p": "/LEE-gel/",
+     "u": "qonuniy",
+     "i": "🏛️",
+     "x": [
+      "It is a legal requirement to give a receipt.",
+      "Chek berish qonuniy talab."
+     ]
+    },
+    {
+     "w": "protection",
+     "p": "/pro-TEK-shen/",
+     "u": "himoya",
+     "i": "🛡️",
+     "x": [
+      "Consumer protection laws help buyers.",
+      "Iste'molchini himoya qiluvchi qonunlar xaridorga yordam beradi."
+     ]
+    },
+    {
+     "w": "complain",
+     "p": "/kom-PLAYN/",
+     "u": "shikoyat qilmoq",
+     "i": "📢",
+     "x": [
+      "If you are not happy, complain politely.",
+      "Agar xohlamasangiz, muloyimlik bilan shikoyat qiling."
+     ]
     }
-  ]
+   ],
+   "grammar": {
+    "rule": "Zero conditional = general truth or rule: **If + present simple, present simple**. *If you have a receipt, you get a refund.* It can also start with the 'if' clause second: *You get a refund if you have a receipt.* **Zero vs First (L86):** zero = the result ALWAYS happens (a rule of the world); first = one real future possibility (*If it rains tomorrow, we'll cancel the trip.*). Both use present simple in the 'if' clause — neither allows *will* there.",
+    "uz": "Zero conditional — umumiy qoida yoki haqiqat: 'If + hozirgi zamon, hozirgi zamon'. Natija har doim shunday bo'ladi.",
+    "ex": [
+     [
+      "**If** the product is faulty, the shop **exchanges** it.",
+      "Agar mahsulot nuqsonli bo'lsa, do'kon uni almashtiradi."
+     ],
+     [
+      "**If** you keep the receipt, you **have** proof.",
+      "Agar chekni saqlasangiz, isbotingiz bo'ladi."
+     ],
+     [
+      "Customers **don't pay** **if** the item arrives damaged.",
+      "Agar tovar shikastlangan kelsa, xaridor pul to'lamaydi."
+     ],
+     [
+      "**Zero:** If you heat ice, it melts. (always) **First:** If it rains tomorrow, we'll cancel the trip. (one future)",
+      "**Zero:** muz isitsangiz eriydi (doim). **First:** ertaga yomg'ir yog'sa, sayohatni bekor qilamiz (bitta kelajak)."
+     ]
+    ],
+    "mistake": [
+     "Wrong: *If you will have a receipt, you will get a refund.*",
+     "Right: *If you have a receipt, you get a refund.*",
+     "Zero conditional'da 'if' qismida 'will' ishlatilmaydi."
+    ]
+   },
+   "practice": [
+    {
+     "t": "fill",
+     "title": "Complete the Rule",
+     "items": [
+      "If you ___ (keep) the box, returns are easier.",
+      "If a product is faulty, the shop ___ (exchange) it.",
+      "If you ___ (not/have) a receipt, some shops refuse refunds.",
+      "Water ___ (boil) if you heat it to 100 degrees."
+     ]
+    },
+    {
+     "t": "match",
+     "title": "Match the Pairs",
+     "pairs": [
+      [
+       "Guarantee",
+       "Kafolat"
+      ],
+      [
+       "Consumer",
+       "Iste'molchi"
+      ],
+      [
+       "Proof",
+       "Isbot"
+      ],
+      [
+       "Rights",
+       "Huquqlar"
+      ],
+      [
+       "Protection",
+       "Himoya"
+      ]
+     ]
+    },
+    {
+     "t": "circle",
+     "title": "Circle the Answer",
+     "items": [
+      "The paper that proves you bought something: → a) guarantee b) receipt c) policy"
+     ]
+    },
+    {
+     "t": "order",
+     "title": "Build the Sentence",
+     "items": [
+      "receipt / get / you / if / a refund / a / have / you / .",
+      "is / exchanges / the shop / faulty / if / it / ."
+     ]
+    }
+   ],
+   "reading": {
+    "title": "Know Before You Buy",
+    "passage": "Consumer protection exists in most countries, and the rules are simple. If you buy something faulty, the seller must repair it, replace it or give your money back. If a shop doesn't give you a receipt, it is breaking the law. If a product has a guarantee, keep the guarantee card — it is proof. But buyers have duties too: if you break something yourself, you cannot claim. If you wait too long to complain, the shop may refuse. Smart shoppers read the return policy first, keep their receipts, and complain politely but quickly.",
+    "qs": [
+     "What three things must a seller do for a faulty product?",
+     "What happens if a shop doesn't give a receipt?",
+     "Why should you keep the guarantee card?",
+     "When can a shop refuse a claim?"
+    ]
+   },
+   "listening": {
+    "title": "Radio Advice: Shopping Smart",
+    "qs": [
+     "1. What does the speaker say to do before paying?",
+     "2. What do you check if the box is open?",
+     "3. How long do you have to report a problem?",
+     "4. Who helps if the shop says 'no'?",
+     "5. What is the last piece of advice?"
+    ],
+    "script": "Presenter: Here is today's shopping advice. First: if you pay by card, you always get a record, so check it. If the box is open, look inside before you leave the shop. Report any problem within three days — if you wait a week, it is harder to prove. If the shop says 'no', consumer protection offices help for free. And finally: if you don't know your rights, nobody can protect them for you."
+   },
+   "writing": {
+    "title": "Our Shop Rules",
+    "task": "Write 60–80 words: five rules for shoppers in your town, using 'if' in every rule. Example: 'If you buy electronics, keep the box.'",
+    "uz": "60-80 so'z: shahringizdagi xaridorlar uchun besh qoida yozing, har birida 'if' bo'lsin."
+   },
+   "speaking": [
+    {
+     "t": "partner",
+     "title": "Rights Quiz",
+     "table": [
+      [
+       "What happens if you lose your receipt?",
+       "If you lose it, ..."
+      ],
+      [
+       "What happens if the guarantee ends?",
+       "If it ends, ..."
+      ],
+      [
+       "What happens if you complain politely?",
+       "If you complain politely, ..."
+      ],
+      [
+       "What happens if you break it yourself?",
+       "If you break it, ..."
+      ]
+     ]
+    },
+    {
+     "t": "mission",
+     "title": "Real-Life Mission",
+     "body": "Ask a shop assistant one question about returns or guarantee in English (or prepare it for next visit). Report to the class. / Do'kon xodimidan bitta savol bering va sinfga xabar qiling."
+    }
+   ],
+   "quiz": [
+    "If you ___ (heat) ice, it melts.",
+    "If a shop breaks the law, consumers ___ (can / must) complain.",
+    "A written promise to repair is a: a) guarantee b) policy c) proof",
+    "Order: faulty / exchanges / if / the shop / it / is / .",
+    "True or false: in zero conditional, the result always happens.",
+    "Fill and name the type: 'If you ___ (press) this button, the machine starts.' — zero or first?"
+   ],
+   "homework": "Learn the 10 new words. Write 5 zero-conditional rules for an imaginary shop. / 10 ta so'zni o'rganing. Tasavvuriy do'kon uchun 5 ta zero-conditional qoida yozing.",
+   "teacher": [
+    "Answer key — fill: 1 keep, 2 exchanges, 3 don't have, 4 boils | circle: b | order: If you have a receipt, you get a refund. / If it is faulty, the shop exchanges it.",
+    "Quiz answers: 1 heat, 2 can, 3 a, 4 If it is faulty, the shop exchanges it., 5 True.",
+    "Contrast with Lesson 86 first conditional briefly — same 'if', but no 'will' here because it is a rule, not a prediction.",
+    "Bring a real guarantee card or receipt as a prop if possible."
+   ]
+  }
+ ]
 }

@@ -1,0 +1,576 @@
+{
+ "generatedAt": "2026-12-06T14:44:15.039Z",
+ "purpose": "Production Storage upload manifest — curriculum label + grammar corrections (task 7; SEPARATE AUTHORIZATION REQUIRED)",
+ "project": "usqzcsoolkbuxyiiawmx",
+ "bucket": "attachments",
+ "uploadCount": 63,
+ "uploads": [
+  {
+   "lesson": 13,
+   "localFile": "lesson-library/pdf/Lesson_013_Have_Has_Describing_Possessions.pdf",
+   "storagePath": "lesson-pdfs/52/1785941563243-y1jl66i2si.pdf",
+   "pdfName": "Lesson_013_Have_Has_Describing_Possessions.pdf",
+   "sha256": "b5e9287dbeaf227717cd6b0a405f10ba61b2b559c719868be8342ddea44073a4",
+   "bytes": 1667143,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 97,
+   "localFile": "lesson-library/pdf/Lesson_097_Giving_Advice.pdf",
+   "storagePath": "lesson-pdfs/147/Lesson_097_Giving_Advice.pdf",
+   "pdfName": "Lesson_097_Giving_Advice.pdf",
+   "sha256": "b57cb0d2cb1456c6bf15c72ea7cb117a2fb9decf2cc53d04970d85183a05abb0",
+   "bytes": 1206623,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 104,
+   "localFile": "lesson-library/pdf/Lesson_104_Consumer_Rights.pdf",
+   "storagePath": "lesson-pdfs/156/Lesson_104_Consumer_Rights.pdf",
+   "pdfName": "Lesson_104_Consumer_Rights.pdf",
+   "sha256": "25120f2b93ca3bf494451bb8ae26045c1aa55449a1eaa0ac30b9539013fe4614",
+   "bytes": 1455181,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 141,
+   "localFile": "lesson-library/pdf/Lesson_141_Advertising_and_Brands.pdf",
+   "storagePath": "lesson-pdfs/193/Lesson_141_Advertising_and_Brands.pdf",
+   "pdfName": "Lesson_141_Advertising_and_Brands.pdf",
+   "sha256": "b742b3ced7d5a8eec5e7621eb95617b7d904ce71d73ee32cca9310087ea8d857",
+   "bytes": 1257791,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 142,
+   "localFile": "lesson-library/pdf/Lesson_142_Business_and_Start_ups.pdf",
+   "storagePath": "lesson-pdfs/194/Lesson_142_Business_and_Start_ups.pdf",
+   "pdfName": "Lesson_142_Business_and_Start_ups.pdf",
+   "sha256": "f5e0a0c4b7f715f69316865526c350bf91dce592e95fb4b093b02613c3e5ea22",
+   "bytes": 1494488,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 143,
+   "localFile": "lesson-library/pdf/Lesson_143_Budgets_and_Saving.pdf",
+   "storagePath": "lesson-pdfs/195/Lesson_143_Budgets_and_Saving.pdf",
+   "pdfName": "Lesson_143_Budgets_and_Saving.pdf",
+   "sha256": "7c48eb2b7783e9f860bfafc0374a9f988719c698800022517a26711a1cf4479b",
+   "bytes": 1745083,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 144,
+   "localFile": "lesson-library/pdf/Lesson_144_Renting_a_Home.pdf",
+   "storagePath": "lesson-pdfs/196/Lesson_144_Renting_a_Home.pdf",
+   "pdfName": "Lesson_144_Renting_a_Home.pdf",
+   "sha256": "f3c706353aebdf13bb516916b1fda83067e212cb00eb3aff74d8963376f0eadb",
+   "bytes": 1706796,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 145,
+   "localFile": "lesson-library/pdf/Lesson_145_House_Repairs_and_DIY.pdf",
+   "storagePath": "lesson-pdfs/197/Lesson_145_House_Repairs_and_DIY.pdf",
+   "pdfName": "Lesson_145_House_Repairs_and_DIY.pdf",
+   "sha256": "f00bfa44e1b523d0f0357468cb9fec03fd4dbf7b18f609f9e9bddf870bf65bbc",
+   "bytes": 1747756,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 146,
+   "localFile": "lesson-library/pdf/Lesson_146_Negotiation_Workshop.pdf",
+   "storagePath": "lesson-pdfs/198/Lesson_146_Negotiation_Workshop.pdf",
+   "pdfName": "Lesson_146_Negotiation_Workshop.pdf",
+   "sha256": "44291a11b528a002d4cd07e2ecb04f3fabac8c53c2dd04e22c0b2a6706d5f5e1",
+   "bytes": 1087787,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 147,
+   "localFile": "lesson-library/pdf/Lesson_147_Speaking_Circle_Money_Talks.pdf",
+   "storagePath": "lesson-pdfs/199/Lesson_147_Speaking_Circle_Money_Talks.pdf",
+   "pdfName": "Lesson_147_Speaking_Circle_Money_Talks.pdf",
+   "sha256": "e8aa7593bc7b6053c08e107e54f816804b3b941d932bc3a1c7a272acde0685f5",
+   "bytes": 1004912,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 148,
+   "localFile": "lesson-library/pdf/Lesson_148_Remote_Work.pdf",
+   "storagePath": "lesson-pdfs/200/Lesson_148_Remote_Work.pdf",
+   "pdfName": "Lesson_148_Remote_Work.pdf",
+   "sha256": "bc6a31073b1a9c0bc1beccd39046e448041fa5bc48e5d5f3476ea1ae0fb8e824",
+   "bytes": 1628386,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 149,
+   "localFile": "lesson-library/pdf/Lesson_149_Teamwork_and_Leadership.pdf",
+   "storagePath": "lesson-pdfs/201/Lesson_149_Teamwork_and_Leadership.pdf",
+   "pdfName": "Lesson_149_Teamwork_and_Leadership.pdf",
+   "sha256": "3b94e2bca975d8c6c8858cab022a881f8ace39d95d5d37276ce3582ae885897f",
+   "bytes": 1419375,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 150,
+   "localFile": "lesson-library/pdf/Lesson_150_Presentations_and_Public_Speaking.pdf",
+   "storagePath": "lesson-pdfs/202/Lesson_150_Presentations_and_Public_Speaking.pdf",
+   "pdfName": "Lesson_150_Presentations_and_Public_Speaking.pdf",
+   "sha256": "2378b668df2eebe45c2b9c4dcff7621d71cb95e95fb4a9f61f75250553a4563a",
+   "bytes": 1352563,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 151,
+   "localFile": "lesson-library/pdf/Lesson_151_Describing_Trends.pdf",
+   "storagePath": "lesson-pdfs/203/Lesson_151_Describing_Trends.pdf",
+   "pdfName": "Lesson_151_Describing_Trends.pdf",
+   "sha256": "0f91e4c5ca190bc2ea23d2b7ece9a67cac9bf3db132a17fda6c19dd8b671214b",
+   "bytes": 1416934,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 152,
+   "localFile": "lesson-library/pdf/Lesson_152_Statistics_and_Surveys.pdf",
+   "storagePath": "lesson-pdfs/204/Lesson_152_Statistics_and_Surveys.pdf",
+   "pdfName": "Lesson_152_Statistics_and_Surveys.pdf",
+   "sha256": "abcab2b7afbe55fa11c0d2424d82804fe744c5b68cb532e79292835b1f7d3d32",
+   "bytes": 1455412,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 153,
+   "localFile": "lesson-library/pdf/Lesson_153_Data_Story_Workshop.pdf",
+   "storagePath": "lesson-pdfs/205/Lesson_153_Data_Story_Workshop.pdf",
+   "pdfName": "Lesson_153_Data_Story_Workshop.pdf",
+   "sha256": "a8569e69d67bced41277081dafef4417f9ce61ea40c45d961fa7e0efe75d9206",
+   "bytes": 930491,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 154,
+   "localFile": "lesson-library/pdf/Lesson_154_Speaking_Circle_Numbers_and_Trends.pdf",
+   "storagePath": "lesson-pdfs/206/Lesson_154_Speaking_Circle_Numbers_and_Trends.pdf",
+   "pdfName": "Lesson_154_Speaking_Circle_Numbers_and_Trends.pdf",
+   "sha256": "d2f30a0d0090ef1274feabb4db49a93099cbe87cfe50975157a5df35b03688dc",
+   "bytes": 881638,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 155,
+   "localFile": "lesson-library/pdf/Lesson_155_Travel_and_Tourism.pdf",
+   "storagePath": "lesson-pdfs/207/Lesson_155_Travel_and_Tourism.pdf",
+   "pdfName": "Lesson_155_Travel_and_Tourism.pdf",
+   "sha256": "446acde44113642891dcdfe4551b53bf80956a0c9e09db602c952e7e1e76cf5b",
+   "bytes": 1590585,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 156,
+   "localFile": "lesson-library/pdf/Lesson_156_Cultural_Heritage.pdf",
+   "storagePath": "lesson-pdfs/208/Lesson_156_Cultural_Heritage.pdf",
+   "pdfName": "Lesson_156_Cultural_Heritage.pdf",
+   "sha256": "a428611cf9e0e0f5bc3a5bc8a2834a657603696d67e38db3d8c8b2fb0744d64f",
+   "bytes": 1587893,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 157,
+   "localFile": "lesson-library/pdf/Lesson_157_Sustainable_Living.pdf",
+   "storagePath": "lesson-pdfs/209/Lesson_157_Sustainable_Living.pdf",
+   "pdfName": "Lesson_157_Sustainable_Living.pdf",
+   "sha256": "59aa1e8fbf645601e924aacaa577dc57407b90e7be15f47a51817183f90c4675",
+   "bytes": 1470255,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 158,
+   "localFile": "lesson-library/pdf/Lesson_158_Cities_of_Tomorrow.pdf",
+   "storagePath": "lesson-pdfs/210/Lesson_158_Cities_of_Tomorrow.pdf",
+   "pdfName": "Lesson_158_Cities_of_Tomorrow.pdf",
+   "sha256": "aab309c67d4b08dcba53183d83f8539d9260a3fdbd97e85f4b5574df8f7dc0f7",
+   "bytes": 1528679,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 159,
+   "localFile": "lesson-library/pdf/Lesson_159_City_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/211/Lesson_159_City_Project_Workshop.pdf",
+   "pdfName": "Lesson_159_City_Project_Workshop.pdf",
+   "sha256": "12bbf585c7f8fc08b042e27c7d6997a0fbe08021ccc81d72b031b902ec930cbe",
+   "bytes": 967587,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 160,
+   "localFile": "lesson-library/pdf/Lesson_160_Speaking_Circle_B2_Bridge_Review.pdf",
+   "storagePath": "lesson-pdfs/212/Lesson_160_Speaking_Circle_B2_Bridge_Review.pdf",
+   "pdfName": "Lesson_160_Speaking_Circle_B2_Bridge_Review.pdf",
+   "sha256": "f926e463bc6073b83af62f5bc38f5458bbacf54aa864ab7690b049462dfeb845",
+   "bytes": 807908,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 161,
+   "localFile": "lesson-library/pdf/Lesson_161_Technology_and_AI.pdf",
+   "storagePath": "lesson-pdfs/213/Lesson_161_Technology_and_AI.pdf",
+   "pdfName": "Lesson_161_Technology_and_AI.pdf",
+   "sha256": "5e32f452938a0501ab022dc7da6132284e7cf44e9f7f81807c7adaeb0f1278db",
+   "bytes": 1692098,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 162,
+   "localFile": "lesson-library/pdf/Lesson_162_Digital_Privacy.pdf",
+   "storagePath": "lesson-pdfs/214/Lesson_162_Digital_Privacy.pdf",
+   "pdfName": "Lesson_162_Digital_Privacy.pdf",
+   "sha256": "1eb511f27a9edf9b9db6f73c4d10db121b13020ea106813fc74d90bde0f2178f",
+   "bytes": 1356813,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 163,
+   "localFile": "lesson-library/pdf/Lesson_163_Media_Literacy.pdf",
+   "storagePath": "lesson-pdfs/215/Lesson_163_Media_Literacy.pdf",
+   "pdfName": "Lesson_163_Media_Literacy.pdf",
+   "sha256": "560ff8632bdd19b389bcb56c809139eef2d9e5ade5aca9d6a566ba291f6e5318",
+   "bytes": 1354925,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 164,
+   "localFile": "lesson-library/pdf/Lesson_164_Law_and_Justice.pdf",
+   "storagePath": "lesson-pdfs/216/Lesson_164_Law_and_Justice.pdf",
+   "pdfName": "Lesson_164_Law_and_Justice.pdf",
+   "sha256": "f42cb6eb3a696aeef5b4dd7b8a47272475ff67af6d7d8ef7848970f6e91e8604",
+   "bytes": 1642096,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 165,
+   "localFile": "lesson-library/pdf/Lesson_165_Global_Issues_Inequality.pdf",
+   "storagePath": "lesson-pdfs/217/Lesson_165_Global_Issues_Inequality.pdf",
+   "pdfName": "Lesson_165_Global_Issues_Inequality.pdf",
+   "sha256": "d892e84b9cd95d58f801ba6a8a06abcc4dd551229ee5a3d8ffed370df8714fcc",
+   "bytes": 1485118,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 166,
+   "localFile": "lesson-library/pdf/Lesson_166_Volunteering_and_Community.pdf",
+   "storagePath": "lesson-pdfs/218/Lesson_166_Volunteering_and_Community.pdf",
+   "pdfName": "Lesson_166_Volunteering_and_Community.pdf",
+   "sha256": "5982d1a3211563d641d6d61a3b167b6546f68a69b0dab3cbd4bd4c476894acf1",
+   "bytes": 1641319,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 167,
+   "localFile": "lesson-library/pdf/Lesson_167_Charity_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/219/Lesson_167_Charity_Project_Workshop.pdf",
+   "pdfName": "Lesson_167_Charity_Project_Workshop.pdf",
+   "sha256": "72c796f7bb657e5421ae556fb7ae6ecd650b06de5d27d79e5197aac37177fb41",
+   "bytes": 969295,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 168,
+   "localFile": "lesson-library/pdf/Lesson_168_Speaking_Circle_Global_Citizens.pdf",
+   "storagePath": "lesson-pdfs/220/Lesson_168_Speaking_Circle_Global_Citizens.pdf",
+   "pdfName": "Lesson_168_Speaking_Circle_Global_Citizens.pdf",
+   "sha256": "e1758e9576fb3422b8f2caf9a0a4579f4423a47794824ff760a06770c89a1dad",
+   "bytes": 949753,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 169,
+   "localFile": "lesson-library/pdf/Lesson_169_Memory_and_Learning.pdf",
+   "storagePath": "lesson-pdfs/221/Lesson_169_Memory_and_Learning.pdf",
+   "pdfName": "Lesson_169_Memory_and_Learning.pdf",
+   "sha256": "109ab33b69f6d759269fa765fcc6fb24a78c1e256f182a8ac72feb45b2698bb1",
+   "bytes": 1323916,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 170,
+   "localFile": "lesson-library/pdf/Lesson_170_Body_Language.pdf",
+   "storagePath": "lesson-pdfs/222/Lesson_170_Body_Language.pdf",
+   "pdfName": "Lesson_170_Body_Language.pdf",
+   "sha256": "4bf42f3674b1156b80a1554556d9dcbe8501eec4b0b9cdf6ebe63343bb6ab389",
+   "bytes": 1388180,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 171,
+   "localFile": "lesson-library/pdf/Lesson_171_Collocations_with_Get_Take_Make.pdf",
+   "storagePath": "lesson-pdfs/223/Lesson_171_Collocations_with_Get_Take_Make.pdf",
+   "pdfName": "Lesson_171_Collocations_with_Get_Take_Make.pdf",
+   "sha256": "1b19283fb583a48dc095cb1a7a83897bbc52a456112af93dd331587f6110a9e8",
+   "bytes": 1601021,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 172,
+   "localFile": "lesson-library/pdf/Lesson_172_Idioms_and_Informal_English.pdf",
+   "storagePath": "lesson-pdfs/224/Lesson_172_Idioms_and_Informal_English.pdf",
+   "pdfName": "Lesson_172_Idioms_and_Informal_English.pdf",
+   "sha256": "1560fbb7b0e296277d1824bde9894ba23e54b16f417c4afb2c57434712ea921c",
+   "bytes": 1520072,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 173,
+   "localFile": "lesson-library/pdf/Lesson_173_Comedy_Sketch_Workshop.pdf",
+   "storagePath": "lesson-pdfs/225/Lesson_173_Comedy_Sketch_Workshop.pdf",
+   "pdfName": "Lesson_173_Comedy_Sketch_Workshop.pdf",
+   "sha256": "e57e4d7747743550fe8e2858aa46e39ebe544e48511c65a44dcb384a8b495b23",
+   "bytes": 893696,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 174,
+   "localFile": "lesson-library/pdf/Lesson_174_Speaking_Circle_Language_and_Culture.pdf",
+   "storagePath": "lesson-pdfs/226/Lesson_174_Speaking_Circle_Language_and_Culture.pdf",
+   "pdfName": "Lesson_174_Speaking_Circle_Language_and_Culture.pdf",
+   "sha256": "620d22995aff84650a9ce03e91214867ce0be61ef888a0efcd809f851eec7547",
+   "bytes": 956052,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 175,
+   "localFile": "lesson-library/pdf/Lesson_175_Natural_Wonders.pdf",
+   "storagePath": "lesson-pdfs/227/Lesson_175_Natural_Wonders.pdf",
+   "pdfName": "Lesson_175_Natural_Wonders.pdf",
+   "sha256": "2ad4a9c39c9f45eabf2e2513e8678cfca281294e1d5f0098cb1d16db214ecd0d",
+   "bytes": 1582389,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 176,
+   "localFile": "lesson-library/pdf/Lesson_176_Moments_in_History.pdf",
+   "storagePath": "lesson-pdfs/228/Lesson_176_Moments_in_History.pdf",
+   "pdfName": "Lesson_176_Moments_in_History.pdf",
+   "sha256": "82eb2839a3421ee7626c66c0b6b8f15eac7b30341b57c222a96080d13639f5f5",
+   "bytes": 1388126,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 177,
+   "localFile": "lesson-library/pdf/Lesson_177_Turning_Points_and_Regrets.pdf",
+   "storagePath": "lesson-pdfs/229/Lesson_177_Turning_Points_and_Regrets.pdf",
+   "pdfName": "Lesson_177_Turning_Points_and_Regrets.pdf",
+   "sha256": "8668011149fc3e290c08a6834a8719f7e389a014ecab34722317d5d959f100f2",
+   "bytes": 1458226,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 178,
+   "localFile": "lesson-library/pdf/Lesson_178_Research_and_Reports.pdf",
+   "storagePath": "lesson-pdfs/230/Lesson_178_Research_and_Reports.pdf",
+   "pdfName": "Lesson_178_Research_and_Reports.pdf",
+   "sha256": "ad7b3d684dbd9d79911839bfa2f8af93c403c72fb335d428b01aa0291a292709",
+   "bytes": 1763484,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 179,
+   "localFile": "lesson-library/pdf/Lesson_179_Research_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/231/Lesson_179_Research_Project_Workshop.pdf",
+   "pdfName": "Lesson_179_Research_Project_Workshop.pdf",
+   "sha256": "7a5fa9bdfacb2fb17a6084370daacd5f162a7e936c9bc5e47adcb91a7ac2cbe2",
+   "bytes": 980187,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 180,
+   "localFile": "lesson-library/pdf/Lesson_180_Speaking_Circle_B2_Foundation_Review.pdf",
+   "storagePath": "lesson-pdfs/232/Lesson_180_Speaking_Circle_B2_Foundation_Review.pdf",
+   "pdfName": "Lesson_180_Speaking_Circle_B2_Foundation_Review.pdf",
+   "sha256": "3442e3aee421a57d1a5ca28311ac1f47e383569a15154438ba935463e9099ab5",
+   "bytes": 821734,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 181,
+   "localFile": "lesson-library/pdf/Lesson_181_Life_Plans_and_Milestones.pdf",
+   "storagePath": "lesson-pdfs/233/Lesson_181_Life_Plans_and_Milestones.pdf",
+   "pdfName": "Lesson_181_Life_Plans_and_Milestones.pdf",
+   "sha256": "2d557e888625d49f68b7d97cae0833a20abd8258724b7d976d8a34bbd8410aef",
+   "bytes": 1539329,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 182,
+   "localFile": "lesson-library/pdf/Lesson_182_Dreams_and_Ambitions.pdf",
+   "storagePath": "lesson-pdfs/234/Lesson_182_Dreams_and_Ambitions.pdf",
+   "pdfName": "Lesson_182_Dreams_and_Ambitions.pdf",
+   "sha256": "083b62c51351078a7af79b1906b68a35a32a51f4d0de9c6f1d51e525b9262ecc",
+   "bytes": 1529167,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 183,
+   "localFile": "lesson-library/pdf/Lesson_183_Careers_of_the_Future.pdf",
+   "storagePath": "lesson-pdfs/235/Lesson_183_Careers_of_the_Future.pdf",
+   "pdfName": "Lesson_183_Careers_of_the_Future.pdf",
+   "sha256": "b87e88186b3e6bb1b0467c4cae94c0621d6dcd073661bf80d9f0f23932af7ffc",
+   "bytes": 1503808,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 184,
+   "localFile": "lesson-library/pdf/Lesson_184_Ethics_and_Decisions.pdf",
+   "storagePath": "lesson-pdfs/236/Lesson_184_Ethics_and_Decisions.pdf",
+   "pdfName": "Lesson_184_Ethics_and_Decisions.pdf",
+   "sha256": "e6df5a3cceb36e40ccc7143446e5bdbeef131aff3df1f8e957b9b508b1a4c5ec",
+   "bytes": 1409148,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 185,
+   "localFile": "lesson-library/pdf/Lesson_185_Writing_a_Blog.pdf",
+   "storagePath": "lesson-pdfs/237/Lesson_185_Writing_a_Blog.pdf",
+   "pdfName": "Lesson_185_Writing_a_Blog.pdf",
+   "sha256": "b47b44cc2a649fc545bda739e0c50899ac142d20942057b6a7a7d2ad48e4e462",
+   "bytes": 1449313,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 186,
+   "localFile": "lesson-library/pdf/Lesson_186_Creative_Writing_Short_Stories.pdf",
+   "storagePath": "lesson-pdfs/238/Lesson_186_Creative_Writing_Short_Stories.pdf",
+   "pdfName": "Lesson_186_Creative_Writing_Short_Stories.pdf",
+   "sha256": "d2323f4ca4ad41ca24a66a3f438159df52bf4c19559025ff9baa8a0cd2c09848",
+   "bytes": 1377699,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 187,
+   "localFile": "lesson-library/pdf/Lesson_187_Debate_Championship_Workshop.pdf",
+   "storagePath": "lesson-pdfs/239/Lesson_187_Debate_Championship_Workshop.pdf",
+   "pdfName": "Lesson_187_Debate_Championship_Workshop.pdf",
+   "sha256": "2e8ec6d2f0459fbb295ffba92b5fa57ca60514304e7e05b30ae733ac2e88166e",
+   "bytes": 885313,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 188,
+   "localFile": "lesson-library/pdf/Lesson_188_Speaking_Circle_Big_Questions.pdf",
+   "storagePath": "lesson-pdfs/240/Lesson_188_Speaking_Circle_Big_Questions.pdf",
+   "pdfName": "Lesson_188_Speaking_Circle_Big_Questions.pdf",
+   "sha256": "234bdbe5da6c4656555f6c234fca0cf9f8b09951ee695ba5eef7582b519ca293",
+   "bytes": 937726,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 189,
+   "localFile": "lesson-library/pdf/Lesson_189_Plans_That_Changed.pdf",
+   "storagePath": "lesson-pdfs/241/Lesson_189_Plans_That_Changed.pdf",
+   "pdfName": "Lesson_189_Plans_That_Changed.pdf",
+   "sha256": "44cb65ceb2db6998fba51d28614dbfc3fc57508d7967fe318a67f99afb1977ac",
+   "bytes": 1140927,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 190,
+   "localFile": "lesson-library/pdf/Lesson_190_Travel_Writing.pdf",
+   "storagePath": "lesson-pdfs/242/Lesson_190_Travel_Writing.pdf",
+   "pdfName": "Lesson_190_Travel_Writing.pdf",
+   "sha256": "7fa83346a6aeaeec680637bd50463730de7a1d39ad2c760df0b03c0fa34c6232",
+   "bytes": 1565621,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 191,
+   "localFile": "lesson-library/pdf/Lesson_191_Emails_Masterclass.pdf",
+   "storagePath": "lesson-pdfs/243/Lesson_191_Emails_Masterclass.pdf",
+   "pdfName": "Lesson_191_Emails_Masterclass.pdf",
+   "sha256": "4720cbbf1192b5d905fb943e2099d383f6b946cdb421d4c8d38be7deb6679650",
+   "bytes": 1316057,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 192,
+   "localFile": "lesson-library/pdf/Lesson_192_Cross_Cultural_Communication.pdf",
+   "storagePath": "lesson-pdfs/244/Lesson_192_Cross_Cultural_Communication.pdf",
+   "pdfName": "Lesson_192_Cross_Cultural_Communication.pdf",
+   "sha256": "3c15b1bccaf52e28ab5196430289c6ad3c052688e4493174e0e69b88d8dd7749",
+   "bytes": 1493886,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 193,
+   "localFile": "lesson-library/pdf/Lesson_193_Capstone_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/245/Lesson_193_Capstone_Project_Workshop.pdf",
+   "pdfName": "Lesson_193_Capstone_Project_Workshop.pdf",
+   "sha256": "520b04cc2ea4fc9703ecd471058eba9882d02969225752088acebf36495577d7",
+   "bytes": 910523,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 194,
+   "localFile": "lesson-library/pdf/Lesson_194_Speaking_Circle_My_Learning_Journey.pdf",
+   "storagePath": "lesson-pdfs/246/Lesson_194_Speaking_Circle_My_Learning_Journey.pdf",
+   "pdfName": "Lesson_194_Speaking_Circle_My_Learning_Journey.pdf",
+   "sha256": "d3af403925eaa3e764d7b3f82bb7bb10815759dbe2fe06f513945ae76e78a0f5",
+   "bytes": 814909,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 195,
+   "localFile": "lesson-library/pdf/Lesson_195_Interview_Masterclass.pdf",
+   "storagePath": "lesson-pdfs/247/Lesson_195_Interview_Masterclass.pdf",
+   "pdfName": "Lesson_195_Interview_Masterclass.pdf",
+   "sha256": "4beb07eb8e84d415c003c4ded01708df8f6e1b4dac83fe5ff8071e7d361ec9ad",
+   "bytes": 1566260,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 196,
+   "localFile": "lesson-library/pdf/Lesson_196_The_Final_Portfolio.pdf",
+   "storagePath": "lesson-pdfs/248/Lesson_196_The_Final_Portfolio.pdf",
+   "pdfName": "Lesson_196_The_Final_Portfolio.pdf",
+   "sha256": "6e029b1338f44e8362fc5d5e3997ed6a703144d59eec5241e40db16cf0d6e88e",
+   "bytes": 1424265,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 197,
+   "localFile": "lesson-library/pdf/Lesson_197_Mock_Exam_and_Feedback_Workshop.pdf",
+   "storagePath": "lesson-pdfs/249/Lesson_197_Mock_Exam_and_Feedback_Workshop.pdf",
+   "pdfName": "Lesson_197_Mock_Exam_and_Feedback_Workshop.pdf",
+   "sha256": "7df3f855bf7446931609f93d24ec88b2829089c0d4164bc94af4d8c78b691741",
+   "bytes": 1007517,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 198,
+   "localFile": "lesson-library/pdf/Lesson_198_Speaking_Circle_Gratitude_and_Goals.pdf",
+   "storagePath": "lesson-pdfs/250/Lesson_198_Speaking_Circle_Gratitude_and_Goals.pdf",
+   "pdfName": "Lesson_198_Speaking_Circle_Gratitude_and_Goals.pdf",
+   "sha256": "8f2b9dae4ee2e7649b899541ed9301d4882b38169be8dfa9cba7ca7bcf1df5eb",
+   "bytes": 977203,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 199,
+   "localFile": "lesson-library/pdf/Lesson_199_Graduation_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/251/Lesson_199_Graduation_Project_Workshop.pdf",
+   "pdfName": "Lesson_199_Graduation_Project_Workshop.pdf",
+   "sha256": "398b529b487cabe858b5ebb8bfbdb4fa09ad27360a5c62bca09b9165add7c378",
+   "bytes": 989876,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  },
+  {
+   "lesson": 200,
+   "localFile": "lesson-library/pdf/Lesson_200_Final_Presentations_and_Next_Steps.pdf",
+   "storagePath": "lesson-pdfs/252/Lesson_200_Final_Presentations_and_Next_Steps.pdf",
+   "pdfName": "Lesson_200_Final_Presentations_and_Next_Steps.pdf",
+   "sha256": "f9b7c79560a536a08d71646966e7b508970d2cf124e9cce0b5f2a072440b17fa",
+   "bytes": 868299,
+   "method": "service-key upload(path, bytes, { upsert: true, contentType: 'application/pdf' }) — object name unchanged, bytes replaced"
+  }
+ ]
+}
