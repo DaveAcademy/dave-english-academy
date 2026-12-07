@@ -196,7 +196,7 @@ const topics = [...topicMap.values()].map((t) => ({
   subtopics: [...t.subtopics.values()].map((s) => ({ ...s, name_uz: SUBTOPIC_UZ[s.slug] || s.name, topic: t.slug })),
 })).sort((a, b) => a.name_en.localeCompare(b.name_en));
 
-const content = { revision: 'R1-2026-11-25-proposed', status: 'PROPOSED - GATED PREVIEW', entryCount: entries.length, topics, entries };
+const content = { revision: 'R1-2026-11-25', status: 'APPROVED', entryCount: entries.length, topics, entries };
 mkdirSync(resolve(OUT, '..'), { recursive: true });
 writeFileSync(OUT, JSON.stringify(content, null, 1), 'utf8');
 
