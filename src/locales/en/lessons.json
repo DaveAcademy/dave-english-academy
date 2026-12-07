@@ -1,7 +1,8 @@
 {
   "title": "Lessons",
-  "subtitle": "Lessons and materials for your level.",
+  "subtitle": "All lessons and materials — study in any order.",
   "searchPlaceholder": "Search by title or number...",
+  "resultCount": "{{count}} lessons",
   "allMonths": "All months",
   "monthN": "Month {{n}}",
   "otherLessons": "Other lessons",
@@ -54,8 +55,10 @@
   "hubNext": "Next",
   "hubPdfTitle": "PDF",
   "hubOpenPdf": "Open PDF",
+  "hubResumePage": "Resume at page {{page}}",
   "hubNoPdf": "No PDF uploaded yet.",
   "hubPracticeTitle": "Practice / Submit Your Work",
+  "hubPracticeEmpty": "No practice submitted yet.",
   "hubLoading": "Loading...",
   "hubStatusLabel": "Status:",
   "hubStatusReviewed": "Reviewed",
@@ -94,6 +97,8 @@
   "pdfPageNumber": "Page number",
   "pdfZoomOut": "Zoom out",
   "pdfZoomIn": "Zoom in",
+  "pdfOpenInNewTab": "Open in new tab",
+  "pdfDownload": "Download",
   "pdfClose": "Close PDF",
   "pdfLoading": "Loading PDF…"
 }

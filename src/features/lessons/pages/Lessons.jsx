@@ -277,7 +277,7 @@ export default function Lessons() {
                 <div key={row.key} className="flex items-center justify-between rounded-xl border-2 border-dashed border-ink/10 bg-white/60 p-3">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-ink/50">
-                      <span className="opacity-70">#{cl.lesson_number} -+ </span>
+                      <span className="opacity-70">#{cl.lesson_number} · </span>
                       {cl.title}
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs opacity-80">
@@ -310,7 +310,7 @@ export default function Lessons() {
             >
               <Link to={`/lessons/${l.id}`} className="min-w-0 flex-1" title="Open Lesson Hub">
                 <p className="font-semibold hover:underline">
-                  {l.curriculum_lessons && <span className="opacity-70">#{l.curriculum_lessons.lesson_number} -+ </span>}
+                  {l.curriculum_lessons && <span className="opacity-70">#{l.curriculum_lessons.lesson_number} · </span>}
                   {l.topic}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-xs opacity-80">
@@ -323,11 +323,11 @@ export default function Lessons() {
                   {l.level && <LevelBadge level={l.level} />}
                   {l.discussion_enabled && <span className="rounded-full bg-active/20 px-1.5 py-0.5 text-[10px] font-bold">Discussion on</span>}
                   {l.pdf_path ? (
-                    <span className="rounded-full bg-active/20 px-1.5 py-0.5 text-[10px] font-bold">=��� PDF attached</span>
+                    <span className="rounded-full bg-active/20 px-1.5 py-0.5 text-[10px] font-bold">PDF attached</span>
                   ) : (
-                    <span className="rounded-full bg-inactive/20 px-1.5 py-0.5 text-[10px] font-bold">G��n+� No PDF</span>
+                    <span className="rounded-full bg-inactive/20 px-1.5 py-0.5 text-[10px] font-bold">No PDF</span>
                   )}
-                  <span className="rounded-full bg-ink/10 px-1.5 py-0.5 text-[10px] font-bold">=��� {l.vocabulary_count} words</span>
+                  <span className="rounded-full bg-ink/10 px-1.5 py-0.5 text-[10px] font-bold">{l.vocabulary_count} words</span>
                 </div>
               </Link>
               <div className="flex flex-shrink-0 items-center gap-1">

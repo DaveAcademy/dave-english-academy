@@ -27,6 +27,24 @@ body {
   @apply w-full rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm text-ink shadow-sm focus:border-brand-500;
 }
 
+/* Lessons filter toolbar: selects sit inline next to the search field
+   (scoped override of .input's w-full - global .input stays untouched). */
+.lessons-toolbar .input {
+  width: auto;
+}
+
+/* Sticky translucent surface for the lessons list month headers and the
+   lesson-page nav bar. Kept as plain CSS (not Tailwind bg-paper/95) so the
+   dark theme can remap it - generated dark rules only cover specific
+   utilities, and bg-paper/95 would stay light-on-light in dark mode. */
+.sticky-blur {
+  background-color: rgb(245 246 248 / 0.92);
+  backdrop-filter: blur(6px);
+}
+[data-theme="dark"] .sticky-blur {
+  background-color: rgb(11 18 32 / 0.92);
+}
+
 @keyframes shake {
   10%, 90% { transform: translateX(-1px); }
   20%, 80% { transform: translateX(2px); }

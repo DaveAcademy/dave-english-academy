@@ -5,19 +5,20 @@
 // lesson - shared, own level/group, and every other level's - in any order,
 // with no lock states and no waiting for the class schedule. Built as a
 // real learning surface: a Continue Learning banner pointing at the next
-// unfinished lesson, a progress bar with headline stats, search +
-// level/month/status filters, month grouping, and status on every card
-// (not started / in progress / completed). All status logic comes from
-// lessonLogic.js so MyLessons, LessonHub and the portal home derive the
-// same answers from the same rules.
+// unfinished lesson, a progress bar with headline stats, a compact filter
+// toolbar (search + status chips + level/month selects), collapsible month
+// groups with sticky headers, per-month progress and jump chips, and
+// status on every card (not started / in progress / completed). All status
+// logic comes from lessonLogic.js so MyLessons, LessonHub and the portal
+// home derive the same answers from the same rules.
 //
 // PDF access is enforced server-side by can_read_lesson_pdf (migration
 // 20261130000000), which grants the same open access.
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, RotateCcw, Search, Sparkles, X } from 'lucide-react';
+import { ArrowRight, BookOpen, PartyPopper, RotateCcw, Search, Sparkles, X } from 'lucide-react';
 import { useAcademy } from '../../../lib/AcademyDataContext';
 import LessonCard from '../components/LessonCard';
 import LessonStatsBar from '../components/LessonStatsBar';
@@ -151,8 +152,50 @@ export default function MyLessons() {
         month,
         label: month === 'other' ? t('otherLessons') : t('monthN', { n: month }),
         items,
+        done: items.filter((l) => statusByLesson.get(l.id) === LESSON_STATUS.COMPLETED).length,
       }));
-  }, [filtered, t]);
+  }, [filtered, statusByLesson, t]);
+
+  // --- Collapsible month groups -----------------------------------------
+  // Open state is lifted here so the jump chips can expand + scroll to a
+  // section. Seeded once with the month of the student's next unfinished
+  // lesson, so the page opens focused on "where you are" instead of every
+  // group stretched out end-to-end.
+  const [openMonths, setOpenMonths] = useState(() => new Set());
+  const seededRef = useRef(false);
+  useEffect(() => {
+    if (seededRef.current || groups.length === 0) return;
+    seededRef.current = true;
+    const anchor = next?.curriculum_lessons?.month;
+    const seed = anchor != null && groups.some((g) => g.month === anchor) ? anchor : groups[0].month;
+    setOpenMonths(new Set([seed]));
+  }, [groups, next]);
+
+  const toggleMonth = (m) =>
+    setOpenMonths((prev) => {
+      const nextSet = new Set(prev);
+      if (nextSet.has(m)) nextSet.delete(m);
+      else nextSet.add(m);
+      return nextSet;
+    });
+
+  const jumpToMonth = (m) => {
+    setOpenMonths((prev) => new Set(prev).add(m));
+    window.setTimeout(() => {
+      document.getElementById(`month-group-${m}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  // Status chip counts (over the unfiltered list, so they stay stable while
+  // the student filters).
+  const statusCounts = useMemo(() => {
+    const counts = { all: myLessons.length, [LESSON_STATUS.COMPLETED]: 0, [LESSON_STATUS.IN_PROGRESS]: 0, [LESSON_STATUS.NOT_STARTED]: 0 };
+    for (const l of myLessons) {
+      const s = statusByLesson.get(l.id);
+      if (counts[s] != null) counts[s] += 1;
+    }
+    return counts;
+  }, [myLessons, statusByLesson]);
 
   if (!me) {
     return (
@@ -177,8 +220,8 @@ export default function MyLessons() {
           to={`/my-lessons/${next.id}`}
           className="group mb-4 flex items-center gap-4 rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 p-3 shadow-card transition-transform hover:scale-[1.01] sm:mb-5 sm:p-5"
         >
-          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-white/15 text-2xl" aria-hidden="true">
-            =���
+          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white" aria-hidden="true">
+            <BookOpen size={26} aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-bold uppercase tracking-wide text-white/70">{t('continueLearning')}</span>
@@ -195,7 +238,9 @@ export default function MyLessons() {
         </Link>
       ) : myLessons.length > 0 ? (
         <div className="mb-4 flex items-center gap-3 rounded-2xl border border-active/20 bg-active/5 p-3 shadow-card sm:mb-5 sm:p-5">
-          <span className="text-2xl" aria-hidden="true">=���</span>
+          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-active/10 text-active" aria-hidden="true">
+            <PartyPopper size={22} />
+          </span>
           <div>
             <p className="font-display text-base font-bold text-ink">{t('allCaughtUp')}</p>
             <p className="text-xs text-ink/60">{t('allCaughtUpSub')}</p>
@@ -218,10 +263,10 @@ export default function MyLessons() {
             vocabCount={stats.vocabCount}
           />
 
-          {/* Search + filters */}
-          <div className="mt-4 rounded-xl border border-ink/[0.06] bg-white p-3 shadow-card">
+          {/* Search + filter toolbar (compact, one card) */}
+          <div className="lessons-toolbar mt-4 rounded-xl border border-ink/[0.06] bg-white p-3 shadow-card">
             <div className="flex flex-wrap items-center gap-2">
-              <label className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-ink/10 bg-ink/[0.02] px-3 py-2">
+              <label className="flex min-w-[10rem] flex-1 items-center gap-2 rounded-lg border border-ink/10 bg-ink/[0.02] px-3 py-2">
                 <Search size={15} className="flex-shrink-0 text-ink/40" aria-hidden="true" />
                 <input
                   type="search"
@@ -252,13 +297,6 @@ export default function MyLessons() {
                 ))}
               </select>
 
-              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('common:allStatuses')}>
-                <option value="all">{t('common:allStatuses')}</option>
-                {STATUS_OPTIONS.map(({ value, key }) => (
-                  <option key={value} value={value}>{t(key)}</option>
-                ))}
-              </select>
-
               {filtersActive && (
                 <button
                   type="button"
@@ -269,7 +307,52 @@ export default function MyLessons() {
                 </button>
               )}
             </div>
+
+            {/* Status chips + result count */}
+            <div className="mt-2 flex items-center gap-2">
+              <div className="flex flex-1 gap-1 overflow-x-auto pb-0.5" role="group" aria-label={t('common:allStatuses')}>
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter('all')}
+                  className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    statusFilter === 'all' ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:bg-ink/10'
+                  }`}
+                >
+                  {t('common:allStatuses')} ({statusCounts.all})
+                </button>
+                {STATUS_OPTIONS.map(({ value, key }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setStatusFilter(value)}
+                    className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      statusFilter === value ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:bg-ink/10'
+                    }`}
+                  >
+                    {t(key)} ({statusCounts[value] ?? 0})
+                  </button>
+                ))}
+              </div>
+              <span className="flex-shrink-0 text-xs font-medium text-ink/50">{t('resultCount', { count: filtered.length })}</span>
+            </div>
           </div>
+
+          {/* Month jump chips */}
+          {groups.length > 1 && (
+            <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1" role="navigation" aria-label={t('allMonths')}>
+              {groups.map((g) => (
+                <button
+                  key={g.month}
+                  type="button"
+                  onClick={() => jumpToMonth(g.month)}
+                  className="flex flex-shrink-0 items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3 py-1.5 text-xs font-semibold text-ink/70 shadow-sm transition-colors hover:border-brand-400 hover:text-brand-600"
+                >
+                  {g.label}
+                  {g.done > 0 && <span className="text-active">{g.done}/{g.items.length}</span>}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Month-grouped lesson list */}
           {filtered.length === 0 ? (
@@ -285,7 +368,16 @@ export default function MyLessons() {
           ) : (
             <div className="mt-4 space-y-3 sm:space-y-4">
               {groups.map((group) => (
-                <MonthGroup key={group.month} label={group.label} count={group.items.length} forceOpen={filtersActive}>
+                <MonthGroup
+                  key={group.month}
+                  id={`month-group-${group.month}`}
+                  label={group.label}
+                  count={group.items.length}
+                  done={group.done}
+                  open={openMonths.has(group.month)}
+                  onToggle={() => toggleMonth(group.month)}
+                  forceOpen={filtersActive}
+                >
                   {group.items.map((l) => (
                     <LessonCard
                       key={l.id}

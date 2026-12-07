@@ -15,7 +15,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  AlertTriangle, ChevronLeft, ChevronRight, FileText, Loader2,
+  AlertTriangle, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, Loader2,
   ZoomIn, ZoomOut, X,
 } from 'lucide-react';
 import { getAttachmentBlob } from '../lib/db';
@@ -46,6 +46,9 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const renderTaskRef = useRef(null);
+  // Object URL of the loaded blob - powers "open in new tab" and "download"
+  // in the toolbar. Revoked when the viewer unmounts or the path changes.
+  const [fileUrl, setFileUrl] = useState(null);
 
   // --- Load the document once, resume at initialPage ---------------------
   useEffect(() => {
@@ -66,6 +69,10 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
         setLoadError(null);
         const pdfjs = await getPdfjs();
         const blob = await getAttachmentBlob(path);
+        setFileUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return URL.createObjectURL(blob);
+        });
         const buffer = await blob.arrayBuffer();
         const loaded = await pdfjs.getDocument({ data: buffer }).promise;
         if (cancelled) {
@@ -99,6 +106,10 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
     return () => {
       cancelled = true;
       if (loadedDoc) loadedDoc.destroy();
+      setFileUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return null;
+      });
     };
   }, [path]); // initialPage is only read at open time, not a dependency
 
@@ -202,6 +213,30 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
                   className="rounded-lg p-1.5 text-ink/60 hover:bg-ink/5" aria-label={t('pdfZoomIn')}>
                   <ZoomIn size={15} />
                 </button>
+                {fileUrl && (
+                  <>
+                    <span className="mx-1 h-5 w-px bg-ink/10" />
+                    <a
+                      href={fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg p-1.5 text-ink/60 hover:bg-ink/5 hover:text-ink"
+                      aria-label={t('pdfOpenInNewTab')}
+                      title={t('pdfOpenInNewTab')}
+                    >
+                      <ExternalLink size={15} />
+                    </a>
+                    <a
+                      href={fileUrl}
+                      download={fileName || 'lesson.pdf'}
+                      className="rounded-lg p-1.5 text-ink/60 hover:bg-ink/5 hover:text-ink"
+                      aria-label={t('pdfDownload')}
+                      title={t('pdfDownload')}
+                    >
+                      <Download size={15} />
+                    </a>
+                  </>
+                )}
               </>
             )}
             <button type="button" onClick={close}

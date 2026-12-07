@@ -23,8 +23,8 @@ import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Download, FileCheck2,
-  FileText, Languages, List, BookOpen, Image as ImageIcon, Pencil, PlayCircle, Plus, RotateCcw,
+  ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, ChevronUp, Download, FileCheck2,
+  FileText, Languages, BookOpen, Image as ImageIcon, Pencil, PlayCircle, Plus, RotateCcw,
   StickyNote, Trash2, X,
 } from 'lucide-react';
 import {
@@ -35,6 +35,7 @@ import { useAcademy } from '../../../lib/AcademyDataContext';
 import { LevelBadge } from '../../../components/Badge';
 import ConfirmDialog from '../../../components/ConfirmDialog';
 import PdfViewer from '../../../components/PdfViewer';
+import LessonJumpMenu from '../components/LessonJumpMenu';
 import {
   getAttachmentUrl, listLessonVocabulary,
   getMyLessonWorkSubmission, listLessonWorkSubmissionFiles,
@@ -69,9 +70,9 @@ const gradeT = (key, opts) => {
 };
 const HW_STATUS_LABELS = { Assigned: 'Assigned', Submitted: 'Submitted', Graded: 'Graded' };
 
-function HubCard({ icon: Icon, title, action, children }) {
+function HubCard({ icon: Icon, title, action, className = '', children }) {
   return (
-    <section className="rounded-xl bg-white p-4 shadow-card">
+    <section className={`rounded-xl bg-white p-4 shadow-card ${className}`}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 font-display text-base font-bold text-ink">
           <Icon size={18} className="text-brand-500" /> {title}
@@ -80,6 +81,16 @@ function HubCard({ icon: Icon, title, action, children }) {
       </div>
       {children}
     </section>
+  );
+}
+
+// Quiet single-line placeholder that replaces an empty HubCard (student
+// view) so a typical lesson isn't a wall of "nothing here yet" boxes.
+function EmptyHint({ icon: Icon, text, className = '' }) {
+  return (
+    <div className={`flex items-center gap-2.5 rounded-xl border border-dashed border-ink/10 bg-ink/[0.03] px-4 py-3 text-sm text-ink/40 ${className}`}>
+      <Icon size={16} className="flex-shrink-0 text-ink/30" aria-hidden="true" /> {text}
+    </div>
   );
 }
 
@@ -130,6 +141,9 @@ export default function LessonHub() {
   const prevLesson = navIndex > 0 ? navLessons[navIndex - 1] : null;
   const nextLesson = navIndex >= 0 && navIndex < navLessons.length - 1 ? navLessons[navIndex + 1] : null;
   const goToLesson = (l) => navigate(isStudent ? `/my-lessons/${l.id}` : `/lessons/${l.id}`);
+  const lessonTitleOf = (l) => translatedLessonTitle(t, l?.curriculum_lessons?.lesson_number, l?.topic || l?.curriculum_lessons?.title);
+  const prevLabel = prevLesson ? `#${prevLesson.curriculum_lessons?.lesson_number ?? ''} ${lessonTitleOf(prevLesson)}` : '';
+  const nextLabel = nextLesson ? `#${nextLesson.curriculum_lessons?.lesson_number ?? ''} ${lessonTitleOf(nextLesson)}` : '';
 
   // --- PDF (viewing only) ---
   const [viewPdf, setViewPdf] = useState(null);
@@ -471,10 +485,12 @@ export default function LessonHub() {
   }
 
   return (
-    <div className="space-y-4">
+    // Student view: two-zone layout on desktop (material column + info
+    // rail). Teacher view: the original single column, untouched.
+    <div className={isStudent ? 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start' : 'space-y-4'}>
       {justCompleted && (
         <div className="flex items-center gap-3 rounded-xl border border-active/20 bg-active/5 p-4 shadow-card">
-          <span className="text-2xl" aria-hidden="true">=���</span>
+          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-active/10 text-active" aria-hidden="true"><CheckCircle2 size={22} /></span>
           <div>
             <p className="font-display text-base font-bold text-ink">{t('hubJustCompletedTitle')}</p>
             <p className="text-xs text-ink/60">{t('hubJustCompletedSub')}</p>
@@ -488,30 +504,13 @@ export default function LessonHub() {
             <ArrowLeft size={13} /> {t('hubBackToLessons')}
           </Link>
           {navLessons.length > 1 && (
-            <label className="flex items-center gap-1.5 text-xs font-semibold text-ink/60">
-              <List size={13} className="text-brand-500" aria-hidden="true" />
-              <select
-                value={lesson.id}
-                onChange={(e) => {
-                  const target = navLessons.find((l) => l.id === Number(e.target.value));
-                  if (target) goToLesson(target);
-                }}
-                className="input max-w-[220px] w-auto py-1 text-xs"
-                aria-label={t('hubJumpToLesson')}
-              >
-                {navLessons.map((l) => (
-                  <option key={l.id} value={l.id}>
-                    {l.curriculum_lessons?.lesson_number != null ? `#${l.curriculum_lessons.lesson_number} -+ ` : ''}{translatedLessonTitle(t, l.curriculum_lessons?.lesson_number, l.topic)}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <LessonJumpMenu lessons={navLessons} currentId={lesson.id} onNavigate={goToLesson} />
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="font-display text-2xl font-bold text-ink">
-            {lessonNumber != null && <span className="text-ink/40">#{lessonNumber} -+ </span>}
+            {lessonNumber != null && <span className="text-ink/40">#{lessonNumber} · </span>}
             {translatedLessonTitle(t, lessonNumber, lesson.topic)}
           </h1>
           {lesson.level && <LevelBadge level={lesson.level} />}
@@ -553,48 +552,98 @@ export default function LessonHub() {
           </div>
         )}
 
+        {/* Sticky lesson nav: always-reachable prev/next while scrolling,
+            a PDF shortcut on mobile, and a second jump entry point. */}
         {navLessons.length > 1 && (
-          <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-white p-2 shadow-card">
+          <div className="sticky-blur sticky top-0 z-20 -mx-4 mt-4 flex items-center justify-between gap-2 border-b border-ink/[0.06] px-4 py-2 sm:-mx-6 sm:px-6">
             {prevLesson ? (
-              <button onClick={() => goToLesson(prevLesson)} className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-ink/70 hover:bg-ink/5">
-                <ChevronLeft size={15} /> {t('hubPrevious')}
+              <button
+                onClick={() => goToLesson(prevLesson)}
+                title={prevLabel}
+                className="flex min-w-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-ink/70 hover:bg-ink/5"
+              >
+                <ChevronLeft size={15} />
+                <span className="hidden sm:inline">{t('hubPrevious')}</span>
+                <span className="text-ink/40">#{prevLesson.curriculum_lessons?.lesson_number ?? ''}</span>
               </button>
             ) : <span className="px-2" />}
-            <span className="text-xs font-semibold text-ink/40">
+            <span className="flex flex-shrink-0 items-center gap-2 text-xs font-semibold text-ink/40">
               {navIndex + 1} / {navLessons.length}
+              {lesson.curriculum_lessons?.month != null && (
+                <span className="hidden rounded-full bg-ink/5 px-2 py-0.5 text-[11px] md:inline">
+                  {t('monthN', { n: lesson.curriculum_lessons.month })}
+                </span>
+              )}
             </span>
-            {nextLesson ? (
-              <button onClick={() => goToLesson(nextLesson)} className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-brand-600 hover:bg-brand-50">
-                {t('hubNext')} <ChevronRight size={15} />
-              </button>
-            ) : <span className="px-2" />}
+            <span className="flex items-center gap-1">
+              {lesson.pdf_path && (
+                <button
+                  onClick={handleOpenPdf}
+                  className="flex h-11 w-11 items-center justify-center rounded-lg text-brand-600 hover:bg-brand-50 sm:hidden"
+                  aria-label={t('hubOpenPdf')}
+                  title={t('hubOpenPdf')}
+                >
+                  <FileText size={16} />
+                </button>
+              )}
+              {navLessons.length > 1 && (
+                <span className="sm:hidden">
+                  <LessonJumpMenu lessons={navLessons} currentId={lesson.id} onNavigate={goToLesson} />
+                </span>
+              )}
+              {nextLesson ? (
+                <button
+                  onClick={() => goToLesson(nextLesson)}
+                  title={nextLabel}
+                  className="flex min-w-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-brand-600 hover:bg-brand-50"
+                >
+                  <span className="text-ink/40">#{nextLesson.curriculum_lessons?.lesson_number ?? ''}</span>
+                  <span className="hidden sm:inline">{t('hubNext')}</span>
+                  <ChevronRight size={15} />
+                </button>
+              ) : <span className="px-2" />}
+            </span>
           </div>
         )}
       </header>
 
-      {/* PDF */}
-      <HubCard icon={FileText} title={t('hubPdfTitle')}>
-        <div className="flex flex-wrap items-center gap-2">
-          {lesson.pdf_path ? (
+      {/* PDF - the core learning material, always first and prominent */}
+      <section className="rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 p-4 shadow-card sm:p-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white" aria-hidden="true">
+            <FileText size={24} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold uppercase tracking-wide text-white/70">{t('hubPdfTitle')}</p>
+            <p className="mt-0.5 truncate font-display text-base font-bold text-white">
+              {lesson.pdf_path ? lesson.pdf_name || t('hubOpenPdf') : t('hubNoPdf')}
+            </p>
+            {isStudent && me && lesson.pdf_path && progressByNum[lessonNumber]?.last_page > 1 && (
+              <p className="mt-0.5 text-xs text-white/80">{t('hubResumePage', { page: progressByNum[lessonNumber].last_page })}</p>
+            )}
+          </div>
+          {lesson.pdf_path && (
             <button
               onClick={handleOpenPdf}
-              className="flex items-center gap-1.5 rounded-lg border border-brand-500 px-3 py-1.5 text-sm font-semibold text-brand-600 hover:bg-brand-50"
+              className="flex flex-shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-50"
             >
-              <Download size={14} /> {lesson.pdf_name || t('hubOpenPdf')}
+              <Download size={16} /> {t('hubOpenPdf')}
             </button>
-          ) : (
-            <p className="text-sm text-ink/40">{t('hubNoPdf')}</p>
           )}
           {!isStudent && lesson.pdf_path && (
-            <button onClick={handlePdfRemove} className="flex items-center gap-1 text-xs font-semibold text-inactive hover:underline">
+            <button onClick={handlePdfRemove} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-2 text-xs font-semibold text-white hover:bg-white/20">
               <X size={13} /> Remove
             </button>
           )}
         </div>
-      </HubCard>
+      </section>
 
-      {/* Practice / Submit Your Work (Phase 1 foundation) */}
+      {/* Practice / Submit Your Work (Phase 1 foundation) - collapsed to a
+          quiet hint until the student actually has a submission */}
       {isStudent && me && (
+        !workLoading && !workSubmission && workFiles.length === 0 ? (
+          <EmptyHint icon={ImageIcon} text={t('hubPracticeEmpty')} />
+        ) : (
         <HubCard icon={ImageIcon} title={t('hubPracticeTitle')}>
           {workError && <p className="mb-2 text-xs font-semibold text-inactive">{workError}</p>}
           {workLoading ? (
@@ -650,13 +699,14 @@ export default function LessonHub() {
             </>
           )}
         </HubCard>
+        )
       )}
 
       {/* Lesson Practice review (teacher/admin, Phase 2) */}
       {!isStudent && (
         <HubCard
           icon={ImageIcon}
-          title={`Lesson Practice${workSubmissions.length > 0 ? ` -+ ${workSubmissions.length}/${lessonRoster.length} submissions` : ''}`}
+          title={`Lesson Practice${workSubmissions.length > 0 ? ` · ${workSubmissions.length}/${lessonRoster.length} submissions` : ''}`}
           action={
             <button
               onClick={() => setWorkReviewExpanded((v) => !v)}
@@ -685,7 +735,10 @@ export default function LessonHub() {
         </HubCard>
       )}
 
-      {/* Homework */}
+      {/* Homework - full card only when there is something in it */}
+      {isStudent && lessonHomework.length === 0 ? (
+        <EmptyHint icon={BookOpen} text={t('hubNoHomework')} />
+      ) : (
       <HubCard
         icon={BookOpen}
         title={t('hubHomeworkTitle')}
@@ -765,7 +818,7 @@ export default function LessonHub() {
                     className="flex w-full items-center justify-between rounded-lg px-1 py-1 text-xs font-semibold text-ink/60 hover:text-ink"
                   >
                     <span>{h.title} &middot; {hwSubmittedCount(h.id)}/{lessonRoster.length} submissions</span>
-                    <span className="text-brand-600">{expanded ? 'Hide grading G��' : 'Grade G�+'}</span>
+                    <span className="flex items-center gap-0.5 text-brand-600">{expanded ? (<><ChevronUp size={12} /> Hide grading</>) : (<><ChevronDown size={12} /> Grade</>)}</span>
                   </button>
                   {expanded && (
                     <div className="mt-2">
@@ -787,9 +840,14 @@ export default function LessonHub() {
           </div>
         )}
       </HubCard>
+      )}
 
-      {/* Vocabulary */}
+      {/* Vocabulary - right rail on desktop (student view) */}
+      {isStudent && !vocabLoading && vocabWords.length === 0 ? (
+        <EmptyHint icon={Languages} text={t('hubNoVocabulary')} className="lg:col-start-2 lg:row-start-1" />
+      ) : (
       <HubCard
+        className={isStudent ? 'lg:col-start-2 lg:row-start-1' : ''}
         icon={Languages}
         title={vocabWords.length ? t('hubVocabularyTitleCount', { count: vocabWords.length }) : t('hubVocabularyTitle')}
         action={
@@ -806,17 +864,21 @@ export default function LessonHub() {
         ) : vocabWords.length === 0 ? (
           <p className="text-sm text-ink/40">{t('hubNoVocabulary')}</p>
         ) : (
-          <ul className="grid gap-1 sm:grid-cols-2">
-            {vocabWords.slice(0, 6).map((w) => (
+          <ul className="grid max-h-72 gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
+            {vocabWords.map((w) => (
               <li key={w.id} className="truncate text-sm text-ink/70">
-                <span className="font-semibold text-ink">{w.english}</span> G�� {w.uzbek}
+                <span className="font-semibold text-ink">{w.english}</span> <span aria-hidden="true">→</span> {w.uzbek}
               </li>
             ))}
           </ul>
         )}
       </HubCard>
+      )}
 
-      {/* Quiz */}
+      {/* Quiz - full card only when there is something in it */}
+      {isStudent && lessonQuizzes.length === 0 ? (
+        <EmptyHint icon={FileCheck2} text={t('hubNoQuiz')} />
+      ) : (
       <HubCard
         icon={FileCheck2}
         title={t('hubQuizTitle')}
@@ -900,7 +962,7 @@ export default function LessonHub() {
                     className="flex w-full items-center justify-between rounded-lg px-1 py-1 text-xs font-semibold text-ink/60 hover:text-ink"
                   >
                     <span>{ex.title} &middot; {examSubmittedCount(ex.id)}/{lessonRoster.length} submissions</span>
-                    <span className="text-brand-600">{expanded ? 'Hide grading G��' : 'Grade G�+'}</span>
+                    <span className="flex items-center gap-0.5 text-brand-600">{expanded ? (<><ChevronUp size={12} /> Hide grading</>) : (<><ChevronDown size={12} /> Grade</>)}</span>
                   </button>
                   {expanded && (
                     <div className="mt-2">
@@ -920,9 +982,14 @@ export default function LessonHub() {
           </div>
         )}
       </HubCard>
+      )}
 
-      {/* Notes */}
+      {/* Notes - right rail on desktop (student view) */}
+      {isStudent && !lesson.notes ? (
+        <EmptyHint icon={StickyNote} text={t('hubNoNotes')} className="lg:col-start-2 lg:row-start-2" />
+      ) : (
       <HubCard
+        className={isStudent ? 'lg:col-start-2 lg:row-start-2' : ''}
         icon={StickyNote}
         title={t('hubNotesTitle')}
         action={
@@ -955,6 +1022,7 @@ export default function LessonHub() {
           <p className="text-sm text-ink/40">{t('hubNoNotes')}</p>
         )}
       </HubCard>
+      )}
 
       {deletingHomework && (
         <ConfirmDialog
