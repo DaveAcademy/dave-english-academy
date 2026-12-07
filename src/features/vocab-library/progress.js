@@ -102,3 +102,20 @@ export function appendRetry(queue, failedId) {
   const entry = queue.find((q) => q.id === failedId)?.entry ?? null;
   return [...queue, { id: failedId, kind: 'retry', entry }];
 }
+
+// Merge local (device cache) and remote (database) progress records.
+// Newest `last` study date wins per word; on an exact date tie the higher
+// streak wins (two devices studied the same word the same day — take the
+// stronger recall). Pure so node tests exercise every rule.
+export function mergeProgress(local = {}, remote = {}) {
+  const out = { ...remote };
+  for (const [id, rec] of Object.entries(local)) {
+    const r = out[id];
+    if (!r) { out[id] = rec; continue; }
+    const lLast = rec.last || '';
+    const rLast = r.last || '';
+    if (lLast > rLast) out[id] = rec;
+    else if (lLast === rLast && (rec.streak || 0) > (r.streak || 0)) out[id] = rec;
+  }
+  return out;
+}

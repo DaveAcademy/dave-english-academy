@@ -1,4 +1,4 @@
-﻿// Phase 1.15: learning-state model + scheduler + session queue â€” every rule tested.
+// Phase 1.15: learning-state model + scheduler + session queue â€” every rule tested.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { newRecord, grade, isDue, buildSessionQueue, summarize, appendRetry, STATES, INTERVALS_DAYS, MASTER_STREAK } from '../src/features/vocab-library/progress.js';
@@ -109,4 +109,103 @@ test('summarize: honest counts, never inflated', () => {
     c: { state: 'lapsed', due: '2026-11-19' },
   });
   assert.equal(s.learning, 1); assert.equal(s.mastered, 1); assert.equal(s.lapsed, 1); assert.equal(s.due, 2); assert.equal(s.studied, 3);
+});
+
+// ---------- Phase 2.0: cross-device merge (device cache vs database) ----------
+import { mergeProgress } from '../src/features/vocab-library/progress.js';
+import { hydrateProgress, pushProgress, loadProgress, saveProgress } from '../src/features/vocab-library/progressStore.js';
+
+test('mergeProgress: remote wins when newer, local wins when newer', () => {
+  const local = { w1: { state: 'review', streak: 2, due: '2026-12-01', last: '2026-11-28' } };
+  const remote = { w1: { state: 'learning', streak: 1, due: '2026-11-26', last: '2026-11-27' } };
+  assert.equal(mergeProgress(local, remote).w1.streak, 2, 'local studied later → local wins');
+  const local2 = { w1: { state: 'learning', streak: 1, due: '2026-11-26', last: '2026-11-26' } };
+  const remote2 = { w1: { state: 'review', streak: 2, due: '2026-12-01', last: '2026-11-28' } };
+  assert.equal(mergeProgress(local2, remote2).w1.streak, 2, 'remote studied later → remote wins');
+});
+
+test('mergeProgress: same-day conflict resolves to the higher streak', () => {
+  const local = { w1: { state: 'learning', streak: 1, due: '2026-11-28', last: '2026-11-28' } };
+  const remote = { w1: { state: 'review', streak: 2, due: '2026-11-29', last: '2026-11-28' } };
+  assert.equal(mergeProgress(local, remote).w1.streak, 2);
+});
+
+test('mergeProgress: union of disjoint word sets, no data lost', () => {
+  const merged = mergeProgress(
+    { a: { state: 'learning', streak: 1, due: '2026-11-28', last: '2026-11-28' } },
+    { b: { state: 'review', streak: 2, due: '2026-11-29', last: '2026-11-27' } },
+  );
+  assert.ok(merged.a && merged.b, 'both words survive');
+  assert.equal(Object.keys(merged).length, 2);
+});
+
+test('mergeProgress: empty layers tolerated', () => {
+  assert.deepEqual(mergeProgress({}, {}), {});
+  const onlyLocal = { a: { state: 'new', streak: 0, due: '2026-11-28', last: '2026-11-28' } };
+  assert.equal(mergeProgress(onlyLocal, {}).a.state, 'new');
+  assert.equal(mergeProgress({}, onlyLocal).a.state, 'new');
+});
+
+// ---------- Phase 2.0: store hydration against a mock Supabase client ----------
+function mockSupabase(rows, opts = {}) {
+  const calls = { selected: 0, upserts: [] };
+  const builder = () => ({
+    select: () => ({
+      then: (res, rej) => {
+        calls.selected++;
+        if (opts.failRead) { rej(new Error('network down')); return; }
+        res({ data: rows, error: null });
+      },
+    }),
+    upsert: (payload) => ({ then: (res) => { calls.upserts.push(payload); return Promise.resolve({ error: null }).then(res); } }),
+  });
+  return { from: builder, calls };
+}
+
+test('hydrateProgress: merges device cache with database rows and pushes locally-newer rows', async () => {
+  globalThis.localStorage = {
+    store: {},
+    getItem(k) { return this.store[k] ?? null; },
+    setItem(k, v) { this.store[k] = v; },
+    removeItem(k) { delete this.store[k]; },
+  };
+  saveProgress({ w1: { state: 'review', streak: 3, due: '2026-12-02', last: '2026-11-29' }, w2: { state: 'learning', streak: 1, due: '2026-11-30', last: '2026-11-29' } });
+  const rows = [
+    { entry_id: 'w1', state: 'learning', streak: 1, lapses: 0, due: '2026-11-27', last: '2026-11-27' }, // device newer
+    { entry_id: 'w3', state: 'review', streak: 2, lapses: 0, due: '2026-11-28', last: '2026-11-28' },   // db-only
+  ];
+  const db = mockSupabase(rows);
+  const merged = await hydrateProgress(db);
+  assert.equal(merged.w1.streak, 3, 'newer device record wins');
+  assert.equal(merged.w3.streak, 2, 'database-only record hydrated');
+  assert.equal(merged.w2.streak, 1, 'local-only record kept');
+  const pushed = db.calls.upserts[0];
+  const pushedIds = pushed.map((r) => r.entry_id).sort();
+  assert.deepEqual(pushedIds, ['w1', 'w2'], 'locally-newer and local-only rows pushed to DB');
+  assert.equal(JSON.parse(localStorage.getItem('vocab-library-progress-v1')).w1.streak, 3, 'merged result cached on device');
+});
+
+test('hydrateProgress: database failure falls back to the device cache (study never blocked)', async () => {
+  globalThis.localStorage = {
+    store: {},
+    getItem(k) { return this.store[k] ?? null; },
+    setItem(k, v) { this.store[k] = v; },
+    removeItem(k) { delete this.store[k]; },
+  };
+  saveProgress({ w1: { state: 'learning', streak: 1, due: '2026-11-28', last: '2026-11-28' } });
+  const merged = await hydrateProgress(mockSupabase([], { failRead: true }));
+  assert.equal(merged.w1.streak, 1, 'device cache served when DB is unreachable');
+});
+
+test('pushProgress: never throws, upserts the graded word', async () => {
+  globalThis.localStorage = { store: {}, getItem: () => null, setItem() {}, removeItem() {} };
+  const db = mockSupabase([]);
+  pushProgress(db, 'w9', { state: 'review', streak: 2, lapses: 0, due: '2026-12-05', last: '2026-11-29' });
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(db.calls.upserts.length, 1);
+  assert.equal(db.calls.upserts[0].entry_id, 'w9');
+  pushProgress(null, 'w9', {}); // null client tolerated
+  pushProgress(db, null, null); // null record tolerated
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(db.calls.upserts.length, 1, 'invalid calls are no-ops');
 });

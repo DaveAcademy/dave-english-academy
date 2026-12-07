@@ -14,11 +14,12 @@
 // - Learning only: no quizzes, no challenges, no gamification — recall
 //   practice is self-graded, progress is honest, nothing competitive.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookOpen, ChevronLeft, Volume2, Search, GraduationCap } from 'lucide-react';
 import { topics, findTopic, findSubtopic, entriesFor, findEntry, neighbours, allEntries, CONTENT_REVISION, CONTENT_STATUS } from './content';
 import { newRecord, grade, isDue, buildSessionQueue, summarize, appendRetry } from './progress';
-import { loadProgress, saveProgress } from './progressStore';
+import { loadProgress, saveProgress, hydrateProgress, pushProgress } from './progressStore';
+import { supabase } from '../../lib/supabaseClient';
 import { speak, showSpeechFallback } from '../dictionary/components/shared';
 
 function Pill({ children, tone = 'slate' }) {
@@ -226,10 +227,20 @@ export default function VocabLibraryPage() {
   const [view, setView] = useState({ level: 'home' });
   const summary = summarize(records);
 
+  // Hydrate from the student's durable database progress (merged with this
+  // device's cache) so progress follows the student across devices/logins.
+  useEffect(() => {
+    let alive = true;
+    hydrateProgress(supabase).then((merged) => { if (alive) setRecords(merged); });
+    return () => { alive = false; };
+  }, []);
+
   const applyGrade = (entry, g) => {
     const updated = grade(records[entry.id] || newRecord(), g);
     const next = { ...records, [entry.id]: updated };
-    setRecords(next); saveProgress(next);
+    setRecords(next);
+    saveProgress(next);            // instant device cache
+    pushProgress(supabase, entry.id, updated); // durable per-student storage
   };
 
   // Session over ALL entries (learning order decides which words appear).
