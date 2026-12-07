@@ -1,5 +1,5 @@
 // MyRanking.jsx — Premium game-style Student Gaming Ranking
-// Hierarchy: HERO (YOUR RANK) → TOP 3 PODIUM → LEADERBOARD → YOUR POINTS LOG
+// Hierarchy: HERO (YOUR RANK) → TOP 3 PODIUM → LEADERBOARD
 // Ranking data unchanged: same RPCs, same calculations, same rank logic.
 // Design overhaul only — premium game leaderboard feel.
 
@@ -12,13 +12,12 @@ import {
   getGroupLeaderboard,
   getRecognitionAwards,
   getStudentRankingSummary,
-  getMyPointHistory,
   listClassGroups,
   getWeeklyClassLeaderboard,
   getMonthlyClassLeaderboard,
 } from '../../../lib/db';
 import { formatMonthDay } from '../../../utils/date';
-import { SkeletonList, SkeletonCard } from '../../../shared/components/Skeleton';
+import { SkeletonCard } from '../../../shared/components/Skeleton';
 
 const PERIODS = ['week', 'month', 'all_time'];
 
@@ -36,9 +35,6 @@ const PERIOD_POINTS_KEY = {
 
 const LEVEL_COLORS = { A: 'bg-levelA', A1: 'bg-levelA1', B: 'bg-levelB', C: 'bg-levelC' };
 
-// Compact history window: display latest 12 Lesson/Class Point actions only.
-// Totals/balances and DB records unchanged — display slice only.
-const LESSON_HISTORY_LIMIT = 12;
 
 const AWARD_TYPE_INFO = {
   student_of_week: { icon: '⭐', key: 'awardStudentOfWeek' },
@@ -145,8 +141,6 @@ export default function MyRanking() {
   const [refreshKey, setRefreshKey] = useState(0);
   const [awards, setAwards] = useState(null);
   const [summary, setSummary] = useState(null);
-  const [pointHistory, setPointHistory] = useState(null);
-  const [pointHistoryError, setPointHistoryError] = useState(false);
 
   useEffect(() => {
     if (!me?.id) return undefined;
@@ -223,16 +217,6 @@ export default function MyRanking() {
     return () => { cancelled = true; };
   }, [me]);
 
-  useEffect(() => {
-    if (!me?.id) return undefined;
-    let cancelled = false;
-    setPointHistory(null);
-    setPointHistoryError(false);
-    getMyPointHistory()
-      .then((rows) => { if (!cancelled) setPointHistory(rows || []); })
-      .catch(() => { if (!cancelled) { setPointHistory([]); setPointHistoryError(true); } });
-    return () => { cancelled = true; };
-  }, [me?.id]);
 
   const myRow = useMemo(() => {
     if (!leaderboard || !me?.id) return null;
@@ -494,67 +478,6 @@ export default function MyRanking() {
                 );
               })}
             </ol>
-          )}
-        </div>
-      </section>
-
-      {/* ── YOUR POINTS LOG ─────────────────────────────────── */}
-      <section aria-labelledby="lesson-points-heading" className="mb-4 sm:mb-6">
-        <h2 id="lesson-points-heading" className="mb-2 font-display text-sm font-bold tracking-tight text-ink">
-          {t('portal:yourLessonPointsTitle', { defaultValue: 'Your Points Log' })}
-        </h2>
-        <div className="overflow-hidden rounded-2xl border border-ink/[0.06] bg-white shadow-card">
-          {pointHistory === null ? (
-            <div className="p-4"><SkeletonList count={4} lines={1} /></div>
-          ) : pointHistoryError ? (
-            <div className="px-5 py-8 text-center">
-              <AlertCircle className="mx-auto text-inactive/60" size={20} aria-hidden="true" />
-              <p className="mt-2 text-sm font-semibold text-ink">{t('portal:lessonPointsFailed', { defaultValue: 'Could not load lesson points.' })}</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setPointHistory(null);
-                  setPointHistoryError(false);
-                  getMyPointHistory()
-                    .then((rows) => setPointHistory(rows || []))
-                    .catch(() => { setPointHistory([]); setPointHistoryError(true); });
-                }}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-ink ring-1 ring-ink/10 hover:bg-paper"
-              >
-                <RefreshCw size={12} aria-hidden="true" /> {t('common:tryAgain')}
-              </button>
-            </div>
-          ) : pointHistory.length === 0 ? (
-            <div className="px-5 py-10 text-center">
-              <p className="text-sm font-semibold text-ink">{t('portal:pointHistoryEmpty')}</p>
-              <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-ink/50">{t('portal:lessonPointsEmptyHint', { defaultValue: 'Points from class scores will appear here after your teacher records them.' })}</p>
-            </div>
-          ) : (
-            <ul className="divide-y divide-ink/[0.04]">
-              {pointHistory.slice(0, LESSON_HISTORY_LIMIT).map((row, idx) => {
-                const pts = Number(row.points);
-                const isNeg = pts < 0;
-                return (
-                  <li key={`${row.lesson_date}-${row.reason}-${idx}`} className="flex items-center gap-3 px-4 py-3 sm:px-5">
-                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-paper text-xs" aria-hidden="true">{row.category_icon || '•'}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-ink">{row.reason || row.category_name || t('portal:categoryOther')}</span>
-                      <span className="block text-xs text-ink/45">
-                        {row.lesson_date ? formatMonthDay(new Date(row.lesson_date), dateLocale) : ''}
-                        {row.lesson_date && row.category_name ? ' · ' : ''}{row.category_name || ''}
-                        {row.is_correction ? ` · ${t('portal:correctionLabel', { defaultValue: 'correction' })}` : ''}
-                      </span>
-                    </span>
-                    <span className={`flex-shrink-0 rounded-full px-2.5 py-1 text-xs font-bold tabular-nums ${isNeg ? 'bg-inactive/10 text-inactive' : 'bg-active/10 text-active'}`}>
-                      {pts > 0 ? `+${formatPoints(pts)}` : formatPoints(pts)}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          {pointHistory && pointHistory.length > LESSON_HISTORY_LIMIT && (
-            <p className="mt-2 px-1 text-xs text-ink/35">{t('portal:lessonPointsMore', { count: pointHistory.length - LESSON_HISTORY_LIMIT, defaultValue: `+{{count}} more in full history` })}</p>
           )}
         </div>
       </section>
