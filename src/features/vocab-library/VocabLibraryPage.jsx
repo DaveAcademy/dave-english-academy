@@ -16,7 +16,7 @@
 
 import { useEffect, useState } from 'react';
 import { BookOpen, ChevronLeft, Volume2, Search, GraduationCap } from 'lucide-react';
-import { topics, findTopic, findSubtopic, entriesFor, findEntry, neighbours, allEntries, CONTENT_REVISION, CONTENT_STATUS } from './content';
+import { topics, findTopic, findSubtopic, entriesFor, findEntry, neighbours, allEntries, CONTENT_REVISION, CONTENT_STATUS, typeCounts, entriesForType, TYPE_GROUPS, LEVELS, filterByLevel } from './content';
 import { newRecord, grade, isDue, buildSessionQueue, summarize, appendRetry } from './progress';
 import { loadProgress, saveProgress, hydrateProgress, pushProgress } from './progressStore';
 import { supabase } from '../../lib/supabaseClient';
@@ -48,6 +48,19 @@ function EntryCard({ entry, onOpen }) {
       </div>
       <p className="mt-1 break-words text-xs text-ink/50">{entry.example_en}</p>
     </button>
+  );
+}
+
+function LevelChips({ level, setLevel }) {
+  return (
+    <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by level">
+      {LEVELS.map((l) => (
+        <button key={l.key} type="button" onClick={() => setLevel(l.key)}
+          className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${level === l.key ? 'bg-brand-600 text-white shadow-sm' : 'bg-white text-ink/60 ring-1 ring-ink/10 hover:bg-brand-50'}`}>
+          {l.en}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -225,6 +238,7 @@ function SearchView({ onOpen }) {
 export default function VocabLibraryPage() {
   const [records, setRecords] = useState(() => loadProgress());
   const [view, setView] = useState({ level: 'home' });
+  const [level, setLevel] = useState('all');
   const summary = summarize(records);
 
   // Hydrate from the student's durable database progress (merged with this
@@ -255,12 +269,13 @@ export default function VocabLibraryPage() {
   if (view.level === 'entry') {
     const entry = findEntry(view.id);
     if (!entry) return <p className="p-4 text-sm text-ink/50">Entry not found.</p>;
-    return <EntryDetail entry={entry} onBack={() => setView({ level: 'subtopic', topic: view.topic, subtopic: view.subtopic })} onOpen={(id) => setView({ ...view, id })} />;
+    const back = view.back || { level: 'subtopic', topic: view.topic, subtopic: view.subtopic };
+    return <EntryDetail entry={entry} onBack={() => setView(back)} onOpen={(id) => setView({ ...view, id })} />;
   }
   if (view.level === 'subtopic') {
     const topic = findTopic(view.topic);
     const sub = findSubtopic(view.topic, view.subtopic);
-    const list = entriesFor(view.topic, view.subtopic);
+    const list = filterByLevel(entriesFor(view.topic, view.subtopic), level);
     return (
       <div className="space-y-3">
         <button type="button" onClick={() => setView({ level: 'topic', slug: view.topic })} className="inline-flex items-center gap-1 text-xs font-semibold text-ink/50 hover:text-ink">
@@ -271,8 +286,55 @@ export default function VocabLibraryPage() {
           <p className="text-xs font-semibold text-brand-700" lang="uz">{sub.name_uz}</p>
           <p className="text-xs text-ink/50">{list.length} vocabulary entries</p>
         </div>
+        <LevelChips level={level} setLevel={setLevel} />
         <div className="space-y-2">
           {list.map((e) => <EntryCard key={e.id} entry={e} onOpen={(id) => setView({ level: 'entry', topic: view.topic, subtopic: view.subtopic, id })} />)}
+        </div>
+      </div>
+    );
+  }
+  if (view.level === 'type') {
+    const g = TYPE_GROUPS.find((x) => x.key === view.key);
+    const list = filterByLevel(entriesForType(view.key), level);
+    return (
+      <div className="space-y-3">
+        <button type="button" onClick={() => setView({ level: 'types' })} className="inline-flex items-center gap-1 text-xs font-semibold text-ink/50 hover:text-ink">
+          <ChevronLeft size={14} /> Word types
+        </button>
+        <div>
+          <h1 className="font-display text-xl font-bold capitalize text-ink">{g.en}</h1>
+          <p className="text-xs font-semibold text-brand-700" lang="uz">{g.uz}</p>
+          <p className="text-xs text-ink/50">{list.length} vocabulary entries</p>
+        </div>
+        <LevelChips level={level} setLevel={setLevel} />
+        <div className="space-y-2">
+          {list.map((e) => <EntryCard key={e.id} entry={e} onOpen={(id) => setView({ level: 'entry', key: view.key, back: { level: 'type', key: view.key }, id })} />)}
+        </div>
+      </div>
+    );
+  }
+  if (view.level === 'types') {
+    const counts = typeCounts();
+    return (
+      <div className="space-y-3">
+        <button type="button" onClick={() => setView({ level: 'home' })} className="inline-flex items-center gap-1 text-xs font-semibold text-ink/50 hover:text-ink">
+          <ChevronLeft size={14} /> All topics
+        </button>
+        <div>
+          <h1 className="font-display text-xl font-bold text-ink">Word types</h1>
+          <p className="text-xs font-semibold text-brand-700" lang="uz">Soʻz turlari</p>
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {counts.map((g) => (
+            <button key={g.key} type="button" onClick={() => setView({ level: 'type', key: g.key })}
+              className="rounded-2xl border border-ink/[0.06] bg-white p-4 text-left shadow-card transition-colors hover:bg-brand-50/50">
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-display text-base font-bold text-ink">{g.en}</p>
+                <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">{g.count}</span>
+              </div>
+              <p className="mt-0.5 text-xs font-semibold text-brand-700" lang="uz">{g.uz}</p>
+            </button>
+          ))}
         </div>
       </div>
     );
@@ -339,6 +401,16 @@ export default function VocabLibraryPage() {
         className="flex w-full items-center gap-2 rounded-xl border border-ink/[0.06] bg-white px-4 py-3 text-left text-sm text-ink/50 shadow-card hover:bg-brand-50/50">
         <Search size={16} /> Search English or Oʻzbekcha…
       </button>
+
+      <div className="flex gap-2" role="group" aria-label="Browse mode">
+        <button type="button" className="flex-1 rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white shadow-sm">
+          <BookOpen size={15} className="mr-1.5 inline" /> Topics
+        </button>
+        <button type="button" onClick={() => setView({ level: 'types' })}
+          className="flex-1 rounded-xl bg-white py-2.5 text-sm font-semibold text-ink/70 ring-1 ring-ink/10 hover:bg-brand-50">
+          <GraduationCap size={15} className="mr-1.5 inline" /> Word types
+        </button>
+      </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {topics.map((t) => (

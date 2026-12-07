@@ -49,6 +49,12 @@ const TOPIC_META = {
   'thinking-learning': { name_en: 'Thinking & Learning', name_uz: 'Fikrlash va o\u2018rganish', description: 'Mind, memory, ideas and problem-solving.', description_uz: 'Xotira, fikrlash, gʻoyalar va muammo yechish.' },
   'culture-traditions': { name_en: 'Culture & Traditions', name_uz: 'Madaniyat va an\u2019analar', description: 'Uzbek and world culture, festivals, customs.', description_uz: 'Oʻzbek va jahon madaniyati, bayramlar, anʼanalar.' },
   'media-arts': { name_en: 'Media & Arts', name_uz: 'Media va san\u2019at', description: 'Films, music, books and art.', description_uz: 'Film, musiqa, kitob va sanʼat soʻzlari.' },
+  'work-careers': { name_en: 'Work & Careers', name_uz: 'Ish va kasblar', description: 'Jobs, workplaces, careers and job hunting.', description_uz: 'Kasblar, ish joyi, karyera va ish izlash.' },
+  'travel-transport': { name_en: 'Travel & Transport', name_uz: 'Sayohat va transport', description: 'Vehicles, trips, airports and hotels.', description_uz: 'Transport vositalari, sayohat, aeroport va mehmonxonalar.' },
+  'technology': { name_en: 'Technology', name_uz: 'Texnologiya', description: 'Devices, internet, apps and digital life.', description_uz: 'Qurilmalar, internet, ilovalar va raqamli hayot.' },
+  'environment': { name_en: 'Environment', name_uz: 'Atrof-muhit', description: 'Nature, weather, animals and protecting the planet.', description_uz: 'Tabiat, ob-havo, hayvonlar va sayyorani muhofaza qilish.' },
+  'business-finance': { name_en: 'Business & Finance', name_uz: 'Biznes va moliya', description: 'Business, offices, banks and the economy.', description_uz: 'Biznes, ofislar, banklar va iqtisodiyot.' },
+  'communication': { name_en: 'Communication', name_uz: 'Muloqot', description: 'Phones, messages, social media and talking to people.', description_uz: 'Telefon, xabarlar, ijtimoiy tarmoqlar va suhbat.' },
 };
 
 // Uzbek names for the 42 subtopics (beginners navigate by Uzbek).
@@ -65,6 +71,13 @@ const SUBTOPIC_UZ = {
   'school-life': 'Maktab hayoti', 'studying': 'Oʻqish', 'exams-grades': 'Imtihonlar va baholar',
   'feelings': 'His-tuygʻular', 'opinions-agreement': 'Fikr va rozilik',
   'mind-memory': 'Xotira va fikrlash', 'problem-solving': 'Muammo yechish', 'ideas-imagination': 'Gʻoyalar va tasavvur',
+  'weather': 'Ob-havo',
+  'jobs': 'Kasblar', 'workplace': 'Ish joyi', 'job-search': 'Ish izlash',
+  'vehicles': 'Transport vositalari', 'travel-planning': 'Sayohat rejalari', 'accommodation': 'Turar joy',
+  'devices': 'Qurilmalar', 'devices-internet': 'Qurilmalar va internet', 'digital-life': 'Raqamli hayot',
+  'nature': 'Tabiat', 'environment-protection': 'Ekologiya',
+  'business-basics': 'Biznes asoslari', 'office-work': 'Ofis ishlari',
+  'phone-messages': 'Telefon va xabarlar', 'social-media': 'Ijtimoiy tarmoqlar',
 };
 
 // Polysemy overrides: clean student-facing senses for high-value multi-sense
@@ -130,12 +143,12 @@ function parseSenses(senseInfo) {
 // topic progression that puts everyday survival vocabulary (daily life,
 // family, food, home) before broader themes, then the pedagogical sequence
 // the batches were authored in. No hidden numbers — this is the order.
-const TOPIC_ORDER = ['daily-life', 'family-relationships', 'food-drink', 'home-furniture', 'people-appearance', 'time-dates', 'city-places', 'shopping-money', 'health-body', 'education-school', 'emotions-opinions', 'thinking-learning', 'culture-traditions', 'media-arts'];
-// ---------- load the six proposed datasets ----------
+const TOPIC_ORDER = ['daily-life', 'family-relationships', 'food-drink', 'home-furniture', 'people-appearance', 'time-dates', 'city-places', 'shopping-money', 'health-body', 'education-school', 'emotions-opinions', 'thinking-learning', 'work-careers', 'travel-transport', 'technology', 'environment', 'business-finance', 'communication', 'culture-traditions', 'media-arts'];
+// ---------- load the proposed datasets (original six + expansion batches) ----------
 const entries = [];
 let seq = 0;
 const batches = [];
-for (const n of [1, 2, 3, 4, 5, 6]) {
+for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) {
   const file = `${root}/docs/vocabulary-library/batch-${n}-dataset.csv`;
   const rows = parseCsv(file);
   for (const r of rows) {
@@ -165,7 +178,7 @@ for (const n of [1, 2, 3, 4, 5, 6]) {
 
 // ---------- validate ----------
 const problems = [];
-if (entries.length !== 565) problems.push(`expected 565 entries, got ${entries.length}`);
+if (entries.length < 1600) problems.push(`expected at least 1600 entries, got ${entries.length}`);
 const seen = new Map();
 for (const e of entries) {
   const k = e.english.toLowerCase().trim();

@@ -10,9 +10,9 @@ const read = (p) => readFileSync(`${root}/${p}`, 'utf8');
 
 test('content.json: 565 entries, 12 topics, all refs valid, no editorial leakage', () => {
   const c = JSON.parse(read('src/features/vocab-library/content.json'));
-  assert.equal(c.entryCount, 565);
-  assert.equal(c.topics.length, 12);
-  assert.equal(c.entries.length, 565);
+  assert.equal(c.entryCount, 1678);
+  assert.equal(c.topics.length, 19);
+  assert.equal(c.entries.length, 1678);
   const topicSlugs = new Set(c.topics.map((t) => t.slug));
   let subtopicCount = 0;
   for (const t of c.topics) {
@@ -20,7 +20,7 @@ test('content.json: 565 entries, 12 topics, all refs valid, no editorial leakage
     subtopicCount += t.subtopics.length;
     for (const s of t.subtopics) assert.equal(s.topic, t.slug);
   }
-  assert.equal(subtopicCount, 42);
+  assert.equal(subtopicCount, 59);
   const seen = new Set();
   for (const e of c.entries) {
     assert.ok(topicSlugs.has(e.topic), `${e.id}: unknown topic`);

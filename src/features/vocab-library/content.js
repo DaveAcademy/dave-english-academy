@@ -41,3 +41,52 @@ export function neighbours(entry) {
   const i = list.findIndex((e) => e.id === entry.id);
   return { prev: i > 0 ? list[i - 1] : null, next: i >= 0 && i < list.length - 1 ? list[i + 1] : null };
 }
+
+// ---------- browse by word type ----------
+// Display groups map one or more grammar `pos` values to a student-facing
+// word type. Counts derive from the loaded content, so the view always
+// reflects the real dataset.
+export const TYPE_GROUPS = [
+  { key: 'nouns', en: 'Nouns', uz: 'Ot', pos: ['noun'] },
+  { key: 'verbs', en: 'Verbs', uz: 'Fe\u02BCl', pos: ['verb'] },
+  { key: 'adjectives', en: 'Adjectives', uz: 'Sifat', pos: ['adjective'] },
+  { key: 'adverbs', en: 'Adverbs', uz: 'Ravish', pos: ['adverb'] },
+  { key: 'pronouns', en: 'Pronouns', uz: 'Olmosh', pos: ['pronoun', 'question-word'] },
+  { key: 'determiners', en: 'Determiners', uz: 'Aniqlovchi', pos: ['determiner'] },
+  { key: 'prepositions', en: 'Prepositions', uz: 'Jo\u02BBnalish', pos: ['preposition'] },
+  { key: 'conjunctions', en: 'Conjunctions', uz: 'Bog\u02BClovchi', pos: ['conjunction'] },
+  { key: 'modal-verbs', en: 'Modal verbs', uz: 'Modal fe\u02BCllar', pos: ['modal verb'] },
+  { key: 'phrasal-verbs', en: 'Phrasal verbs', uz: 'Frazal fe\u02BCllar', pos: ['phrasal verb'] },
+  { key: 'collocations', en: 'Collocations', uz: 'So\u02BBz birikmalari', pos: ['collocation'] },
+  { key: 'expressions', en: 'Expressions', uz: 'Iboralar', pos: ['expression', 'phrase'] },
+];
+
+export function typeCounts() {
+  return TYPE_GROUPS.map((g) => ({
+    ...g,
+    count: allEntries.filter((e) => g.pos.includes(e.pos)).length,
+  })).filter((g) => g.count > 0);
+}
+
+export function entriesForType(key) {
+  const g = TYPE_GROUPS.find((x) => x.key === key);
+  if (!g) return [];
+  return allEntries
+    .filter((e) => g.pos.includes(e.pos))
+    .sort((a, b) => a.learningOrder - b.learningOrder);
+}
+
+// ---------- level filter (academy levels D/A/B/C over CEFR bands) ----------
+export const LEVELS = [
+  { key: 'all', cefr: null, en: 'All levels', uz: 'Barcha darajalar' },
+  { key: 'D', cefr: 'A1', en: 'D (A1)', uz: 'D (A1)' },
+  { key: 'A', cefr: 'A2', en: 'A (A2)', uz: 'A (A2)' },
+  { key: 'B', cefr: 'B1', en: 'B (B1)', uz: 'B (B1)' },
+  { key: 'C', cefr: 'B2', en: 'C (B2)', uz: 'C (B2)' },
+];
+
+export function filterByLevel(list, levelKey) {
+  const lv = LEVELS.find((l) => l.key === levelKey);
+  if (!lv || !lv.cefr) return list;
+  return list.filter((e) => e.cefr === lv.cefr);
+}
