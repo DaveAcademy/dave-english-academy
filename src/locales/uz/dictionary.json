@@ -17,6 +17,7 @@
   "clearSearch": "Tozalash",
   "searching": "Qidirilmoqda...",
   "resultsCount": "{{count}} ta natija",
+  "resultsCountOver": "20+ ta natija",
   "noResults": "Hech narsa topilmadi",
   "noResultsHint": "Imloni tekshiring yoki boshqa so'z bilan urinib ko'ring.",
   "typeToSearch": "Lug'atda qidirish uchun yozishni boshlang.",
