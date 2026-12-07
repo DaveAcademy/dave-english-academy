@@ -44,9 +44,12 @@ export async function hydrateProgress(supabase) {
   const local = loadProgress();
   if (!supabase) return local;
   try {
+    const uid = await currentUserId(supabase);
+    if (!uid) return local; // not signed in: device cache only
     const { data, error } = await supabase
       .from('vocabulary_progress')
-      .select('entry_id,state,streak,lapses,due,last');
+      .select('entry_id,state,streak,lapses,due,last')
+      .eq('user_id', uid);
     if (error) throw error;
     const remote = {};
     for (const row of data || []) {
@@ -61,7 +64,7 @@ export async function hydrateProgress(supabase) {
         const r = remote[id];
         return !r || rec.last > r.last || (rec.last === r.last && rec.streak > r.streak);
       })
-      .map(([id, rec]) => ({ entry_id: id, state: rec.state, streak: rec.streak, lapses: rec.lapses ?? 0, due: rec.due, last: rec.last }));
+      .map(([id, rec]) => ({ user_id: uid, entry_id: id, state: rec.state, streak: rec.streak, lapses: rec.lapses ?? 0, due: rec.due, last: rec.last }));
     if (toPush.length > 0) {
       const { error: upsertError } = await supabase.from('vocabulary_progress').upsert(toPush);
       if (upsertError) throw upsertError;
@@ -75,16 +78,29 @@ export async function hydrateProgress(supabase) {
 // Upsert a single graded word to the database (fire-and-forget safe).
 export function pushProgress(supabase, entryId, record) {
   if (!supabase || !entryId || !record) return;
-  supabase
-    .from('vocabulary_progress')
-    .upsert({ entry_id: entryId, state: record.state, streak: record.streak, lapses: record.lapses ?? 0, due: record.due, last: record.last })
-    .then(({ error }) => { if (error) { /* device cache still holds the record */ } })
-    .catch(() => { /* offline: caught up on next hydrate */ });
+  (async () => {
+    const uid = await currentUserId(supabase);
+    if (!uid) return; // anonymous: device cache only
+    const row = { user_id: uid, entry_id: entryId, state: record.state, streak: record.streak, lapses: record.lapses ?? 0, due: record.due, last: record.last };
+    const { error } = await supabase.from('vocabulary_progress').upsert(row);
+    if (error) { /* device cache still holds the record */ }
+  })().catch(() => { /* offline: caught up on next hydrate */ });
+}
+
+async function currentUserId(supabase) {
+  try {
+    const { data } = await supabase.auth.getUser();
+    return data?.user?.id ?? null;
+  } catch { return null; }
 }
 
 // Remove the word from both layers (device + database).
 export async function clearProgressEverywhere(supabase) {
   clearProgress();
   if (!supabase) return;
-  try { await supabase.from('vocabulary_progress').delete().neq('entry_id', ''); } catch { /* ignore */ }
+  try {
+    const uid = await currentUserId(supabase);
+    if (!uid) return;
+    await supabase.from('vocabulary_progress').delete().eq('user_id', uid);
+  } catch { /* ignore */ }
 }

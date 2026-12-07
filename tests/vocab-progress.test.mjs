@@ -147,19 +147,21 @@ test('mergeProgress: empty layers tolerated', () => {
 });
 
 // ---------- Phase 2.0: store hydration against a mock Supabase client ----------
+const MOCK_USER = '11111111-1111-1111-1111-111111111111';
 function mockSupabase(rows, opts = {}) {
   const calls = { selected: 0, upserts: [] };
+  const thenable = () => ({
+    then: (res, rej) => {
+      calls.selected++;
+      if (opts.failRead) { rej(new Error('network down')); return; }
+      res({ data: rows, error: null });
+    },
+  });
   const builder = () => ({
-    select: () => ({
-      then: (res, rej) => {
-        calls.selected++;
-        if (opts.failRead) { rej(new Error('network down')); return; }
-        res({ data: rows, error: null });
-      },
-    }),
+    select: () => ({ eq: () => thenable(), then: thenable().then }),
     upsert: (payload) => ({ then: (res) => { calls.upserts.push(payload); return Promise.resolve({ error: null }).then(res); } }),
   });
-  return { from: builder, calls };
+  return { from: builder, auth: { getUser: async () => ({ data: { user: { id: MOCK_USER } } }) }, calls };
 }
 
 test('hydrateProgress: merges device cache with database rows and pushes locally-newer rows', async () => {
