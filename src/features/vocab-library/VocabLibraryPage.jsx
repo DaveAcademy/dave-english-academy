@@ -308,7 +308,7 @@ export default function VocabLibraryPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="font-display text-xl font-bold text-ink">Vocabulary Library</h1>
+        <h1 className="font-display text-xl font-bold text-ink">Vocabulary</h1>
         <p className="mt-0.5 text-xs text-ink/50">Learn English by topic · {CONTENT_STATUS.toLowerCase()} · {CONTENT_REVISION}</p>
       </div>
 
