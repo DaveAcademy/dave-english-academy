@@ -816,7 +816,7 @@ export function SearchTab({ me, t }) {
           enterKeyHint="search"
           autoComplete="off"
           spellCheck={false}
-          className="input w-full py-3 pl-11 pr-11 text-base"
+          className="input dictionary-search-input w-full py-3.5 pl-11 pr-11 text-base shadow-sm"
         />
         {query && (
           <button
@@ -841,6 +841,7 @@ export function SearchTab({ me, t }) {
       )}
       {!loading && results.length > 0 && (
         <div className="space-y-3">
+          <p className="px-1 text-xs font-medium text-ink/40">{t('resultsCount', { count: results.length })}</p>
           {results.map((entry) => {
             const isEntry = entry.source_type === 'dictionary_entries';
             const started = isEntry

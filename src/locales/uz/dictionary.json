@@ -1,6 +1,6 @@
 {
-  "title": "Lug'at",
-  "subtitleV1": "Yangi so'zlarni o'rganing, ularni o'z vaqtida takrorlang va lug'atingizni kengaytiring.",
+  "title": "Lugʻat",
+  "subtitleReference": "Inglizcha soʻzlarning ma'nosini tez toping.",
   "tab_learn": "O'rganish",
   "tab_review": "Takrorlash",
   "tab_challenge": "Sinov",
@@ -16,6 +16,7 @@
   "searchPlaceholder": "So'z izlash...",
   "clearSearch": "Tozalash",
   "searching": "Qidirilmoqda...",
+  "resultsCount": "{{count}} ta natija",
   "noResults": "Hech narsa topilmadi",
   "noResultsHint": "Imloni tekshiring yoki boshqa so'z bilan urinib ko'ring.",
   "typeToSearch": "Lug'atda qidirish uchun yozishni boshlang.",
