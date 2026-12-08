@@ -60,13 +60,18 @@ export function levenshtein(a, b) {
 }
 // A typed answer matches when it equals the target after normalization,
 // or is a single-character typo of it (only for targets of 4+ characters —
-// short words must be typed exactly).
-export function matchesTyped(target, given) {
+// short words must be typed exactly). `rejectSet` (optional) holds the
+// normalized forms of OTHER real words: a 1-typo match that would spell a
+// different valid word is rejected (bormoq vs kormoq must not pass).
+export function matchesTyped(target, given, rejectSet = null) {
   const t = normalizeUz(target);
   const g = normalizeUz(given);
   if (!g) return false;
   if (t === g) return true;
-  if (t.length >= 4 && levenshtein(t, g) <= 1) return true;
+  if (t.length >= 4 && levenshtein(t, g) <= 1) {
+    if (rejectSet && rejectSet.has(g)) return false;
+    return true;
+  }
   return false;
 }
 // Strip a trailing parenthetical ("dori ichmoq (take medicine)" → "dori ichmoq")
@@ -87,13 +92,40 @@ export function acceptedMeanings(entry) {
 }
 
 // ---------- word forms for Sentence Building (stem-tolerant usage check) ----------
+// Common irregular English forms: base word → irregular realizations (both
+// directions accepted during the usage check).
+const IRREGULAR_FORMS = {
+  go: ['went', 'gone', 'goes'], see: ['saw', 'seen', 'sees'], take: ['took', 'taken', 'takes'],
+  make: ['made', 'makes'], come: ['came', 'comes'], get: ['got', 'gets'],
+  give: ['gave', 'given', 'gives'], find: ['found', 'finds'], think: ['thought', 'thinks'],
+  tell: ['told', 'tells'], feel: ['felt', 'feels'], leave: ['left', 'leaves'],
+  keep: ['kept', 'keeps'], hold: ['held', 'holds'], write: ['wrote', 'written', 'writes'],
+  speak: ['spoke', 'spoken', 'speaks'], eat: ['ate', 'eaten', 'eats'], drink: ['drank', 'drunk', 'drinks'],
+  run: ['ran', 'runs'], swim: ['swam', 'swum', 'swims'], buy: ['bought', 'buys'],
+  bring: ['brought', 'brings'], teach: ['taught', 'teaches'], catch: ['caught', 'catches'],
+  build: ['built', 'builds'], sit: ['sat', 'sits'], stand: ['stood', 'stands'],
+  understand: ['understood', 'understands'], become: ['became', 'becomes'],
+  begin: ['began', 'begun', 'begins'], break: ['broke', 'broken', 'breaks'],
+  choose: ['chose', 'chosen', 'chooses'], drive: ['drove', 'driven', 'drives'],
+  fall: ['fell', 'fallen', 'falls'], fly: ['flew', 'flown', 'flies'],
+  grow: ['grew', 'grown', 'grows'], hear: ['heard', 'hears'], know: ['knew', 'known', 'knows'],
+  lose: ['lost', 'loses'], meet: ['met', 'meets'], pay: ['paid', 'pays'],
+  say: ['said', 'says'], sell: ['sold', 'sells'], send: ['sent', 'sends'],
+  sleep: ['slept', 'sleeps'], spend: ['spent', 'spends'], throw: ['threw', 'thrown', 'throws'],
+  wear: ['wore', 'worn', 'wears'], win: ['won', 'wins'], be: ['was', 'were', 'been'],
+  have: ['had', 'has'], do: ['did', 'done', 'does'],
+};
 export function wordForms(word) {
   const w = word.toLowerCase().trim();
   const forms = new Set([w]);
+  if (IRREGULAR_FORMS[w]) for (const f of IRREGULAR_FORMS[w]) forms.add(f);
+  for (const [base, list] of Object.entries(IRREGULAR_FORMS)) {
+    if (list.includes(w)) { forms.add(base); for (const f of list) forms.add(f); }
+  }
   forms.add(w + 's');
   if (w.endsWith('y') && w.length > 2) { forms.add(w.slice(0, -1) + 'ies'); forms.add(w.slice(0, -1) + 'i'); }
   if (w.endsWith('e')) { forms.add(w + 'd'); forms.add(w.slice(0, -1) + 'ing'); }
-  else { forms.add(w + 'ed'); if (w.endsWith('d')) forms.add(w + 'ed'); forms.add(w + 'ing'); }
+  else { forms.add(w + 'ed'); forms.add(w + 'ing'); }
   if (/[bcdfgklmnprstz]$/.test(w) && w.length >= 3) { forms.add(w + w.slice(-1) + 'ing'); forms.add(w + w.slice(-1) + 'ed'); }
   if (w.endsWith('s')) forms.add(w.slice(0, -1));
   return forms;
@@ -107,7 +139,11 @@ function validateSentence(entry, sentence, level = 'B') {
   if (!text) return { pass: false, reason: 'empty' };
   const stripped = text.replace(/[.!?]+$/, '');
   if (stripped.length === 0) return { pass: false, reason: 'empty' };
-  if (/[.!?].*[.!?]/.test(text)) return { pass: false, reason: 'single-sentence' };
+  // strip common abbreviations so their internal periods are not mistaken
+  // for sentence ends ("Dr. Smith" is one sentence)
+  const abbrevStripped = text.replace(/\b(Dr|Mr|Mrs|Ms|St|vs|etc|e\.g|i\.e|Inc|Ltd|Co)\./gi, '$1');
+  // a mid-text sentence ender (followed by more text) = multiple sentences
+  if (/([.!?])\s*\S/.test(abbrevStripped.replace(/[.!?]+\s*$/, ''))) return { pass: false, reason: 'single-sentence' };
   const words = stripped.toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length < minWords) return { pass: false, reason: 'too-short' };
   // must use a form of the target word (stem-tolerant)
@@ -153,7 +189,7 @@ export function shuffle(arr, rng) {
 // ---------- mask helper (Fill in the Blank) ----------
 export function maskWord(sentence, word) {
   const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp('\\b' + esc + '\\b', 'i');
+  const re = new RegExp('\\b' + esc + '\\b', 'gi'); // global: EVERY occurrence is masked
   if (!re.test(sentence)) return null;
   return sentence.replace(re, '_____');
 }
@@ -167,9 +203,16 @@ export function hintFor(level, word) {
 }
 
 // ---------- Mode 1: Meaning Recall (EN → typed UZ) ----------
-export function generateMeaningRecall(entry, level = 'B') {
+export function generateMeaningRecall(entry, level = 'B', pool = []) {
   if (!entry.uzbek) return null;
   const hint = hintFor(level, entry.english);
+  // reject set: other entries' uzbek answers — a 1-typo that spells a
+  // different real word is rejected (bormoq vs kormoq)
+  const reject = new Set();
+  for (const p of pool) {
+    if (p.english === entry.english) continue;
+    for (const a of acceptedMeanings(p)) { const n = normalizeUz(a); if (n.length >= 4) reject.add(n); }
+  }
   return {
     mode: 'meaning-recall',
     entryId: entry.id,
@@ -179,24 +222,38 @@ export function generateMeaningRecall(entry, level = 'B') {
     accepted: acceptedMeanings(entry),
     choices: [],
     hintLevel: hint,
+    reject: [...reject],
     explain: `${entry.english} — ${entry.uzbek}. ${entry.example_en} → ${entry.example_uz}`,
     level,
   };
 }
-// Typed-answer checker for Meaning Recall (normalizer + typo tolerance).
-export function checkMeaningRecall(exercise, given) {
+// Typed-answer checker for Meaning Recall (normalizer + typo tolerance +
+// optional reject set of other real words).
+export function checkMeaningRecall(exercise, given, rejectSet = null) {
   if (!given || !String(given).trim()) return { pass: false, reason: 'empty' };
   for (const a of exercise.accepted) {
-    if (matchesTyped(a, given)) return { pass: true, reason: normalizeUz(a) === normalizeUz(given) ? 'exact' : 'typo-tolerated' };
+    if (matchesTyped(a, given, rejectSet)) return { pass: true, reason: normalizeUz(a) === normalizeUz(given) ? 'exact' : 'typo-tolerated' };
   }
   return { pass: false, reason: 'wrong' };
 }
 
 // ---------- Mode 2: Listening (audio → typed EN, or MCQ for D/A) ----------
+// Reject set: other headwords (normalized) — a 1-typo that spells a different
+// real word is rejected by the typed checker.
+export function rejectEnglish(pool, entry) {
+  const set = new Set();
+  for (const p of pool) {
+    if (p.english === entry.english) continue;
+    const n = String(p.english ?? '').trim().toLowerCase();
+    if (n.length >= 4) set.add(n);
+  }
+  return set;
+}
 export function generateListening(entry, level = 'B', pool = [], rng = null) {
   const r = rng || rngFor(entry.id, 'listening');
   const choicesCount = choiceCountFor(level);
   if (!entry.english) return null;
+  const reject = [...rejectEnglish(pool, entry)];
   if (choicesCount > 0) {
     const distractors = pickDistractors(entry, pool, choicesCount - 1, 'english', r);
     if (distractors.length < Math.min(2, choicesCount - 1)) return null; // not enough distinct distractors
@@ -205,7 +262,8 @@ export function generateListening(entry, level = 'B', pool = [], rng = null) {
       mode: 'listening', entryId: entry.id,
       prompt: { playText: entry.english }, promptSub: null,
       answer: entry.english, accepted: [entry.english], choices,
-      hintLevel: '', explain: `${entry.english} — ${entry.uzbek}`,
+      hintLevel: '', reject,
+      explain: `${entry.english} — ${entry.uzbek}`,
       level,
     };
   }
@@ -213,13 +271,14 @@ export function generateListening(entry, level = 'B', pool = [], rng = null) {
     mode: 'listening', entryId: entry.id,
     prompt: { playText: entry.english }, promptSub: null,
     answer: entry.english, accepted: [entry.english], choices: [],
-    hintLevel: level === 'D' ? '' : (level === 'B' ? 'first-letter' : ''),
+    hintLevel: '', reject,
     explain: `${entry.english} — ${entry.uzbek}`,
     level,
   };
 }
-// Typed checker for listening (exact English, case-insensitive, 1-typo tolerance).
-export function checkListening(exercise, given) {
+// Typed checker for listening (exact English, case-insensitive, 1-typo tolerance
+// with a reject set of other real headwords).
+export function checkListening(exercise, given, rejectSet = null) {
   if (exercise.choices.length > 0) {
     return given === exercise.answer ? { pass: true, reason: 'exact' } : { pass: false, reason: 'wrong-choice' };
   }
@@ -227,7 +286,10 @@ export function checkListening(exercise, given) {
   const t = exercise.answer.toLowerCase();
   const g = String(given).trim().toLowerCase();
   if (t === g) return { pass: true, reason: 'exact' };
-  if (t.length >= 4 && levenshtein(t, g) <= 1) return { pass: true, reason: 'typo-tolerated' };
+  if (t.length >= 4 && levenshtein(t, g) <= 1) {
+    if (rejectSet && rejectSet.has(g)) return { pass: false, reason: 'word-conflict' };
+    return { pass: true, reason: 'typo-tolerated' };
+  }
   return { pass: false, reason: 'wrong' };
 }
 
@@ -239,6 +301,7 @@ export function generateFillBlank(entry, level = 'B', pool = [], rng = null) {
   if (!entry.example_en || !entry.english) return null;
   const masked = maskWord(entry.example_en, entry.english);
   if (masked === null) return null;
+  const reject = [...rejectEnglish(pool, entry)];
   const choicesCount = choiceCountFor(level);
   if (choicesCount > 0) {
     const distractors = pickDistractors(entry, pool, choicesCount - 1, 'english', r);
@@ -248,7 +311,8 @@ export function generateFillBlank(entry, level = 'B', pool = [], rng = null) {
       mode: 'fill-blank', entryId: entry.id,
       prompt: masked, promptSub: entry.example_uz ? `(${entry.example_uz})` : null,
       answer: entry.english, accepted: [entry.english], choices,
-      hintLevel: '', explain: `${entry.example_en} → ${entry.example_uz}`,
+      hintLevel: '', reject,
+      explain: `${entry.example_en} → ${entry.example_uz}`,
       level,
     };
   }
@@ -256,13 +320,14 @@ export function generateFillBlank(entry, level = 'B', pool = [], rng = null) {
     mode: 'fill-blank', entryId: entry.id,
     prompt: masked, promptSub: entry.example_uz ? `(${entry.example_uz})` : null,
     answer: entry.english, accepted: [entry.english], choices: [],
-    hintLevel: level === 'C' ? 'first-letter' : '',
+    hintLevel: level === 'C' ? 'first-letter' : '', reject,
     explain: `${entry.example_en} → ${entry.example_uz}`,
     level,
   };
 }
-// Typed checker for fill-blank (exact English, case-insensitive, 1-typo).
-export function checkFillBlank(exercise, given) {
+// Typed checker for fill-blank (exact English, case-insensitive, 1-typo
+// tolerance with a reject set of other real headwords).
+export function checkFillBlank(exercise, given, rejectSet = null) {
   if (exercise.choices.length > 0) {
     return given === exercise.answer ? { pass: true, reason: 'exact' } : { pass: false, reason: 'wrong-choice' };
   }
@@ -270,7 +335,10 @@ export function checkFillBlank(exercise, given) {
   const t = exercise.answer.toLowerCase();
   const g = String(given).trim().toLowerCase();
   if (t === g) return { pass: true, reason: 'exact' };
-  if (t.length >= 4 && levenshtein(t, g) <= 1) return { pass: true, reason: 'typo-tolerated' };
+  if (t.length >= 4 && levenshtein(t, g) <= 1) {
+    if (rejectSet && rejectSet.has(g)) return { pass: false, reason: 'word-conflict' };
+    return { pass: true, reason: 'typo-tolerated' };
+  }
   return { pass: false, reason: 'wrong' };
 }
 

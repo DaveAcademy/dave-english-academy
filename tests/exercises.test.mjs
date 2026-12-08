@@ -287,3 +287,66 @@ test('prompts never visually leak the expected answer', () => {
     assert.equal(typeof l.prompt.playText, 'string', 'audio prompt present');
   }
 });
+
+
+// ---------- Stage 1 corrections (review B1-B4, D1) ----------
+
+test('B1 CORRECTED: repeated headword fully masked — no answer leak', () => {
+  const bank = { id: 'T/T-001', english: 'bank', uzbek: 'bank', pos: 'noun', cefr: 'A1', example_en: 'The bank is next to the bank branch.', example_uz: 'x', senses: [] };
+  const ex = generateFillBlank(bank, 'B', POOL);
+  assert.ok(ex.prompt.includes('_____'));
+  assert.equal(ex.prompt.includes('bank'), false, 'no headword substring anywhere in the prompt');
+  assert.equal(ex.prompt.split('_____').length - 1, 2, 'both occurrences masked');
+});
+test('B1 regression: single-occurrence masking unchanged', () => {
+  const ex = generateFillBlank(POOL[0], 'B', POOL);
+  assert.equal(ex.prompt, 'My _____ is very important to me.');
+});
+
+test('B2 CORRECTED: 1-typo that spells another real word is rejected', () => {
+  const bormoq = { id: 'T/T-010', english: 'carry', uzbek: 'bormoq', pos: 'verb', cefr: 'B1', example_en: 'We go by bus.', example_uz: 'x', senses: [] };
+  const kormoq = { id: 'T/T-011', english: 'see', uzbek: 'kormoq', pos: 'verb', cefr: 'B1', example_en: 'I see you.', example_uz: 'x', senses: [] };
+  const ex = generateMeaningRecall(bormoq, 'B', [bormoq, kormoq]);
+  assert.equal(ex.reject.includes(normalizeUz('kormoq')), true, 'reject set carries the other word');
+  assert.equal(checkMeaningRecall(ex, 'kormoq', new Set(ex.reject)).pass, false, '1-typo spelling another word rejected');
+  assert.equal(checkMeaningRecall(ex, 'bormoq', new Set(ex.reject)).pass, true, 'exact answer still passes');
+});
+test('B2 backward: without a reject set the old tolerance holds', () => {
+  const bormoq = { id: 'T/T-010', english: 'carry', uzbek: 'bormoq', pos: 'verb', cefr: 'B1', example_en: 'We go by bus.', example_uz: 'x', senses: [] };
+  const ex = generateMeaningRecall(bormoq, 'B', []);
+  assert.equal(checkMeaningRecall(ex, 'kormoq').pass, true);
+});
+test('B2 CORRECTED: listening typed checker honors the reject set', () => {
+  const ex = generateListening(POOL[0], 'C', POOL); // family
+  assert.equal(checkListening(ex, 'famili').pass, true, 'plain 1-typo ok without a reject set');
+  assert.equal(checkListening(ex, 'famili', new Set(['famili'])).pass, false, 'typo that spells a rejected word blocked');
+  assert.equal(checkListening(ex, 'family').pass, true, 'exact answer unaffected');
+});
+test('B3 CORRECTED: irregular past forms accepted', () => {
+  const go = { english: 'go', example_en: 'x', uzbek: 'bormoq', senses: [] };
+  assert.equal(validateSentence(go, 'Yesterday I went to the market with my brother', 'B').pass, true);
+  const see = { english: 'see', example_en: 'x', uzbek: 'koʻrmoq', senses: [] };
+  assert.equal(validateSentence(see, 'I saw him there yesterday', 'B').pass, true);
+  const take = { english: 'take', example_en: 'x', uzbek: 'olmoq', senses: [] };
+  assert.equal(validateSentence(take, 'She took the last train home last night', 'B').pass, true);
+});
+test('B3 regression: regular forms still accepted', () => {
+  const e = { english: 'bake', example_en: 'x', uzbek: 'x', senses: [] };
+  assert.equal(validateSentence(e, 'She bakes cakes every Sunday morning', 'B').pass, true);
+});
+
+test('B4 CORRECTED: mid-sentence abbreviation is one sentence', () => {
+  const e = { english: 'bake', example_en: 'x', uzbek: 'x', senses: [] };
+  assert.equal(validateSentence(e, 'I bake bread for Dr. Smith every day.', 'B').pass, true);
+  assert.equal(validateSentence(e, 'Mr. Brown and I bake bread together on weekends.', 'B').pass, true);
+});
+test('B4 regression: two real sentences still rejected', () => {
+  const e = { english: 'bake', example_en: 'x', uzbek: 'x', senses: [] };
+  assert.equal(validateSentence(e, 'I bake bread. She cooks soup.', 'B').pass, false);
+});
+
+test('D1 CORRECTED: level B listening has no first-letter hint', () => {
+  const ex = generateListening(POOL[1], 'B', POOL);
+  assert.equal(ex.hintLevel, '');
+  assert.equal(ex.choices.length, 0, 'B stays typed-primary');
+});
