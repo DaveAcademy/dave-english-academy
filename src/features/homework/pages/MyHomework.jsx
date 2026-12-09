@@ -27,9 +27,15 @@ import { getAttachmentUrl } from '../../../lib/db';
 import LessonSectionTabs from '../../../components/lesson/LessonSectionTabs';
 import HomeworkStages from '../components/HomeworkStages';
 import { HOMEWORK_PAGE_SIZE, paginate, pageRangeLabel } from '../homeworkListPaging';
-import StatusPill from '../../../components/StatusPill';
+import StatusPill from '../../../shared/components/StatusPill';
 import ErrorBanner from '../../../components/ErrorBanner';
 import { SkeletonList } from '../../../components/Skeleton';
+import HomeworkCard from '../components/HomeworkCard';
+import HomeworkFilters from '../components/HomeworkFilters';
+import HomeworkEmptyState from '../components/HomeworkEmptyState';
+import HomeworkDeadlinePill from '../components/HomeworkDeadlinePill';
+import HomeworkSubmissionBadge from '../components/HomeworkSubmissionBadge';
+import StageProgressDots from '../components/StageProgressDots';
 
 const PILL_TONE = { graded: 'brand', awaitingGrading: 'success', notSubmitted: 'neutral' };
 
@@ -83,6 +89,13 @@ export default function MyHomework() {
   // Per-lesson four-stage progress summaries (read-only prefetch so cards
   // show overall progress without expanding every accordion).
   const [lessonStageProgress, setLessonStageProgress] = useState({});
+
+  // Filter state (must be at top level for hooks rules)
+  const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [levelFilter, setLevelFilter] = useState('all');
+  const [typeFilter, setTypeFilter] = useState('all');
+  const [sortBy, setSortBy] = useState('dueDate');
 
   // Teacher-assigned rows only: standard lesson-homework rows carry a
   // lesson_id and live in the lesson-hub section (never duplicated here).
@@ -293,6 +306,132 @@ export default function MyHomework() {
     );
   }
 
+  // Unified items: combine lesson homework hubs and teacher assignments
+  const unifiedItems = useMemo(() => {
+    const lessonHubs = lessonItems.map((l) => {
+      const hw = standardHomeworkFor(l.id);
+      const lst = lessonHwStatus(l);
+      const locked = lst === 'locked';
+      const vocabCount = vocabCountOf(l);
+      const prog = hw ? lessonStageProgress[hw.id] : null;
+      return {
+        type: 'lesson',
+        id: l.id,
+        title: lessonTitleOf(l),
+        lessonNumber: l.curriculum_lessons?.lesson_number,
+        lessonTitle: lessonTitleOf(l),
+        lessonId: l.id,
+        lessonHomeworkId: hw?.id,
+        lessonStatus: lst,
+        lessonStatusKey: lst,
+        vocabCount,
+        stageProgress: prog,
+        deadline: null,
+        level: l.level || (me?.level || ''),
+        lesson: l,
+      };
+    });
+
+    const teacherAssignments = myHomework.map((h) => {
+      const status = statusFor(h.id) || { status: 'Assigned' };
+      const graded = status.score != null;
+      const submittedFiles = submittedFilesFor(h.id);
+      const hasSubmission = submittedFiles.length > 0 || Boolean(status.answer_file_url);
+      const journey = deriveJourney(status, hasSubmission, graded);
+      const overdue = isOverdue(h.due_date);
+      const lesson = lessonOf(h.lesson_id);
+      return {
+        type: 'teacher',
+        id: h.id,
+        title: h.title,
+        deadline: h.due_date,
+        status,
+        journey,
+        overdue,
+        graded,
+        score: status.score,
+        feedback: status.feedback,
+        lesson,
+        level: h.level,
+        submittedFiles,
+        file_url: h.file_url,
+        file_name: h.file_name,
+      };
+    });
+
+    return [...lessonHubs, ...teacherAssignments];
+  }, [lessonItems, myHomework, lessonStageProgress, me, homeworkStatus, homeworkSubmissionFiles, lessons]);
+
+  const filteredItems = useMemo(() => {
+    let items = unifiedItems;
+
+    // Search
+    if (query.trim()) {
+      const q = query.trim().toLowerCase();
+      items = items.filter((item) =>
+        item.title.toLowerCase().includes(q) ||
+        (item.lessonNumber != null && String(item.lessonNumber).includes(q)) ||
+        (item.lesson?.topic?.toLowerCase().includes(q)) ||
+        (item.title?.toLowerCase().includes(q))
+      );
+    }
+
+    // Type filter
+    if (typeFilter !== 'all') {
+      items = items.filter((item) => item.type === typeFilter);
+    }
+
+    // Status filter
+    if (statusFilter !== 'all') {
+      if (statusFilter === 'overdue') {
+        items = items.filter((item) => item.overdue === true);
+      } else if (statusFilter === 'notSubmitted') {
+        items = items.filter((item) => item.type === 'teacher' && item.journey?.key === 'notSubmitted');
+      } else if (statusFilter === 'submitted') {
+        items = items.filter((item) => item.type === 'teacher' && ['submitted', 'underReview'].includes(item.journey?.key));
+      } else if (statusFilter === 'inProgress') {
+        items = items.filter((item) => item.type === 'lesson' && item.lessonStatus === 'in_progress');
+      } else if (statusFilter === 'graded') {
+        items = items.filter((item) => item.type === 'teacher' && item.graded);
+      }
+    }
+
+    // Level filter
+    if (levelFilter !== 'all') {
+      items = items.filter((item) => item.level === levelFilter);
+    }
+
+    // Sorting
+    if (sortBy === 'dueDate') {
+      items.sort((a, b) => {
+        const da = a.deadline ? new Date(a.deadline) : new Date(0);
+        const db = b.deadline ? new Date(b.deadline) : new Date(0);
+        return da - db;
+      });
+    } else if (sortBy === 'title') {
+      items.sort((a, b) => a.title.localeCompare(b.title));
+    } else if (sortBy === 'status') {
+      const statusOrder = { overdue: 0, needsCorrection: 1, underReview: 2, submitted: 3, notSubmitted: 4, in_progress: 5, completed: 6, approved: 7, not_started: 8, locked: 9 };
+      items.sort((a, b) => {
+        const oa = a.type === 'teacher' ? a.journey?.key : a.lessonStatus;
+        const ob = b.type === 'teacher' ? b.journey?.key : b.lessonStatus;
+        return (statusOrder[oa] ?? 99) - (statusOrder[ob] ?? 99);
+      });
+    }
+
+    return items;
+  }, [unifiedItems, query, statusFilter, levelFilter, typeFilter, sortBy]);
+
+  const filtersActive = query.trim() !== '' || statusFilter !== 'all' || levelFilter !== 'all' || typeFilter !== 'all';
+
+  const resetFilters = () => {
+    setQuery('');
+    setStatusFilter('all');
+    setLevelFilter('all');
+    setTypeFilter('all');
+    setSortBy('dueDate');
+  };
+
   return (
     <div className="mx-auto w-full max-w-6xl min-w-0">
       <header className="mb-6">
@@ -326,6 +465,22 @@ export default function MyHomework() {
 
       <LessonSectionTabs />
       <ErrorBanner>{actionError}</ErrorBanner>
+
+      <HomeworkFilters
+        query={query}
+        setQuery={setQuery}
+        statusFilter={statusFilter}
+        setStatusFilter={setStatusFilter}
+        levelFilter={levelFilter}
+        setLevelFilter={setLevelFilter}
+        typeFilter={typeFilter}
+        setTypeFilter={setTypeFilter}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
+        resultCount={filteredItems.length}
+        onReset={resetFilters}
+        filtersActive={filtersActive}
+      />
 
       {(
         <>
@@ -575,255 +730,40 @@ export default function MyHomework() {
             </p>
           </div>
           <div className="space-y-3">
-            {myHomework.map((h, idx) => {
-              const status = statusFor(h.id) || { status: 'Assigned' };
-              const graded = status.score != null;
-              const pill = pillOf(status, h.id);
-              const overdue = isOverdue(h.due_date);
-              const lesson = lessonOf(h.lesson_id);
-              const submittedFiles = submittedFilesFor(h.id);
-              const hasSubmission = submittedFiles.length > 0 || Boolean(status.answer_file_url);
-              const journey = deriveJourney(status, hasSubmission, graded);
-              // Primary CTA label from journey state: Start (nothing yet),
-              // Continue (work in flight or needs correction), Review (graded).
-              const ctaLabel = journey.key === 'notSubmitted' ? t('ctaStart') : journey.key === 'needsCorrection' ? t('ctaContinue') : graded ? t('ctaReview') : t('ctaContinue');
-              const flowOpen = teacherFlowHwId === h.id;
-              const detailsOpen = teacherDetailsHwId === h.id;
-              const isValidSubmission = hasSubmission && submittedFiles.length > 0;
-              const isInvalidSubmission = hasSubmission && submittedFiles.length === 0 && Boolean(status.answer_file_url);
-
-              return (
-                <article
-                  key={h.id}
-                  className={`group min-w-0 overflow-hidden rounded-2xl border bg-white shadow-card transition-shadow hover:shadow-[0_4px_24px_rgba(27,36,48,0.08)] ${overdue && !graded ? 'border-inactive/20' : 'border-ink/[0.06]'}`}
-                  style={cardAnimation(idx)}
-                >
-                  {/* top accent for overdue/graded */}
-                  <div className={`h-1 w-full ${graded ? 'bg-brand-500' : hasSubmission ? 'bg-active' : overdue ? 'bg-inactive' : 'bg-ink/5'}`} />
-
-                  <div className="p-3 sm:p-4">
-                    {/* header row */}
-                    <div className="flex items-start gap-3">
-                      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ${graded ? 'bg-brand-50 text-brand-600 ring-brand-100' : hasSubmission ? 'bg-emerald-50 text-emerald-600 ring-emerald-100' : 'bg-paper text-ink/40 ring-ink/5'}`}>
-                        {graded ? <Award size={18} aria-hidden="true" /> : hasSubmission ? <CheckCircle2 size={18} aria-hidden="true" /> : <BookOpen size={18} aria-hidden="true" />}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <h3 className="break-words font-display text-[15px] font-bold leading-tight text-ink sm:text-base">{h.title}</h3>
-                          {/* prominent status badge using granular journey status */}
-                          <StatusPill tone={journey.tone}>
-                            {journey.key === 'notSubmitted' ? t('portal:mpNotSubmitted') :
-                             journey.key === 'submitted' ? t('portal:mpFilterSubmitted') :
-                             journey.key === 'underReview' ? t('portal:mpJourneyReviewing') :
-                             journey.key === 'needsCorrection' ? t('portal:mpJourneyNeedsCorrection') :
-                             journey.key === 'approved' ? t('portal:mpJourneyGreatWork') :
-                             t('portal:mpJourneyCompleted')}
-                          </StatusPill>
-                          {graded && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700 ring-1 ring-brand-100">
-                              <Award size={10} /> {t('scoreOutOf', { score: status.score })}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink/50">
-                          <span className="inline-flex items-center gap-1">
-                            <Clock size={12} className="text-ink/30" aria-hidden="true" />
-                            {overdue ? (
-                              <span className="font-semibold text-inactive">{t('dueDateOverdue', { date: h.due_date })}</span>
-                            ) : (
-                              <span>{t('due', { date: h.due_date })}</span>
-                            )}
-                          </span>
-                          {lesson ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-paper px-2 py-0.5 font-medium text-ink/60">
-                              <FileText size={11} aria-hidden="true" /> {t('portal:mpLessonShort', { number: lesson.curriculum_lessons?.lesson_number ?? '·', topic: lesson.topic })}
-                            </span>
-                          ) : h.lesson_id ? (
-                            <span className="text-ink/30">{t('noLinkedLesson')}</span>
-                          ) : null}
-                          {h.level && <span className="rounded-full bg-ink px-1.5 py-0.5 text-[10px] font-bold text-white">{levelToken(h.level)}</span>}
-                        </div>
-
-                        {/* lesson PDF meta */}
-                        {lesson?.pdf_path && (
-                          <p className="mt-1 text-xs text-ink/40">{t('portal:mpLessonPdfHint', { topic: lesson.topic })}</p>
-                        )}
-                      </div>
-                    </div>
-
-                      {/* requirement (details only) */}
-                      {detailsOpen && h.description && (
-                       <div className="mt-3 rounded-xl border border-ink/[0.06] bg-paper/60 px-3 py-2.5">
-                         <p className="text-[11px] font-bold uppercase tracking-wide text-ink/40">What to do</p>
-                         <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-ink/75">{h.description}</p>
-                       </div>
-                     )}
-                      {/* Lesson PDF hint — make action explicit (details only) */}
-                       {detailsOpen && lesson?.pdf_path && !graded && (
-                        <div className="mt-3 flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50 px-3 py-2.5">
-                          <FileText size={14} className="shrink-0 text-brand-600" />
-                          <p className="text-xs font-medium leading-relaxed text-brand-800">{t('portal:mpLessonPdfHint', { topic: lesson.topic })} — download the PDF and complete it by hand.</p>
-                        </div>
-                      )}
-
-                    {/* slim stage progress (lazy counts only) + primary CTA */}
-                    {(() => {
-                      const prog = teacherSummary[h.id];
-                      if (!prog || !prog.total) return null;
-                      const complete = prog.done >= prog.total;
-                      return (
-                        <div
-                          className="mt-1.5 flex items-center gap-1.5"
-                          role="img"
-                          aria-label={t('stagesProgressLabel', { done: prog.done, total: prog.total })}
-                        >
-                          <span className="flex items-center gap-1" aria-hidden="true">
-                            {Array.from({ length: prog.total }).map((_, i) => (
-                              <span
-                                key={i}
-                                className={`h-1.5 rounded-full ${i < prog.done ? 'w-5 bg-brand-500' : 'w-1.5 bg-ink/10'}`}
-                              />
-                            ))}
-                          </span>
-                          <span className={`text-[11px] font-bold tabular-nums ${complete ? 'text-active' : 'text-ink/45'}`}>
-                            {prog.done}/{prog.total}
-                          </span>
-                        </div>
-                      );
-                    })()}
-
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const open = !flowOpen;
-                          setTeacherFlowHwId(open ? h.id : null);
-                          if (open) ensureTeacherSummary(h.id);
-                        }}
-                        aria-expanded={flowOpen}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                      >
-                        {flowOpen ? t('lhHideQA') : ctaLabel}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const open = !detailsOpen;
-                          setTeacherDetailsHwId(open ? h.id : null);
-                          if (open) ensureTeacherSummary(h.id);
-                        }}
-                        aria-expanded={detailsOpen}
-                        className="inline-flex min-h-[44px] items-center rounded-xl border border-ink/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-ink/70 shadow-sm transition-colors hover:bg-ink/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                      >
-                        {detailsOpen ? t('detailsHide') : t('detailsShow')}
-                      </button>
-                      <Link
-                        to={`/chat?type=homework&id=${h.id}`}
-                        className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-ink/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-ink/70 shadow-sm transition-colors hover:bg-ink/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                      >
-                        <MessageSquare size={14} aria-hidden="true" /> {t('discuss')}
-                      </Link>
-                    </div>
-
-                    {/* interactive stage flow - mounts on open and loads its
-                        own questions; Vocabulary → Sentences → Tests → Review
-                        with existing locking and auto-advance. Opening it is
-                        the Submit action: nothing is finalized here. */}
-                    {flowOpen && (
-                      <div className="mt-3 border-t border-ink/5 pt-3">
-                        <HomeworkStages
-                          homeworkId={h.id}
-                          studentId={me?.id}
-                          onFinalized={() => { refreshHomeworkStatus?.(); }}
-                          contextTitle={h.title}
-                        />
-                      </div>
-                    )}
-
-                  {/* stage content lives in the interactive flow above (mounted on open) - no read-only duplicate here */}
-
-                  {detailsOpen && (
-                  <>
-                   {/* submission summary + valid/invalid */}
-                  <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                       <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold ring-1 ${hasSubmission ? (isValidSubmission ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-amber-50 text-amber-700 ring-amber-200') : 'bg-ink/5 text-ink/50 ring-ink/10'}`}>
-                         {hasSubmission ? <CheckCircle2 size={12} /> : <AlertCircle size={12} />}
-                         {hasSubmission ? (submittedFiles.length > 0 ? t('portal:mpImagesSubmitted', { count: submittedFiles.length }) : t('portal:mpSubmissionOnFile')) : t('portal:mpNoSubmissionYet')}
-                         {isInvalidSubmission && t('portal:mpLegacyFileOnly')}
-                       </span>
-                       {status.submitted_at && <span className="text-ink/40">{t('portal:mpSubmittedOn', { date: new Date(status.submitted_at).toLocaleDateString() })}</span>}
-                       {hasSubmission && !graded && <span className="font-medium text-amber-700">{t('portal:mpJourneyReceived')}</span>}
-                       {hasSubmission && graded && <span className="text-ink/30">{t('portal:mpValidSubmission')}</span>}
-                       {!hasSubmission && overdue && <span className="font-semibold text-inactive">{t('portal:mpDeadlinePassedInline')}</span>}
-                     </div>
-                      {/* teacher feedback */}
-                    {graded && status.feedback && (
-                      <div className="mt-3 rounded-xl border border-brand-100 bg-brand-50 px-3 py-3">
-                        <p className="text-[11px] font-bold uppercase tracking-wide text-brand-700/70">{t('portal:teacherFeedbackLabel')}</p>
-                        <p className="mt-1 text-sm leading-relaxed text-brand-800">{status.feedback}</p>
-                        <p className="mt-2 text-[11px] font-medium text-brand-600/70">{t('portal:mpTeacherFeedbackHint')}</p>
-                      </div>
-                    )}
-
-                    {overdue && !graded && (
-                      <p className="mt-3 rounded-lg bg-inactive/5 px-3 py-2 text-xs font-semibold leading-relaxed text-inactive ring-1 ring-inactive/10">{t('deadlinePassedWarning')}</p>
-                    )}
-
-                    {submittedFiles.length > 0 && (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {submittedFiles.map((f, i) => (
-                          <span key={f.id} className="inline-flex items-center gap-1 rounded-xl border border-ink/10 bg-white px-2.5 py-1.5 text-xs font-medium text-ink/70 shadow-sm">
-                            <button onClick={() => handleOpenFile(f.file_url)} className="inline-flex items-center gap-1 hover:text-brand-600 hover:underline">
-                              <ImageIcon size={12} /> {t('imageN', { n: i + 1 })}
-                            </button>
-                            {!graded && (
-                              <button onClick={() => handleRemoveSubmitted(f.id)} aria-label={t('removeImage')} className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-ink/40 hover:bg-ink/5 hover:text-inactive">
-                                <X size={12} />
-                              </button>
-                            )}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                    )}
-
-                    {/* quiet secondary actions (details only) */}
-                    {detailsOpen && (
-                      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink/5 pt-3">
-                        {h.file_url && (
-                          <button
-                            onClick={() => handleOpenFile(h.file_url)}
-                            className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-brand-700 shadow-sm transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                          >
-                            <Download size={14} className="shrink-0" aria-hidden="true" /> <span className="min-w-0 max-w-[52vw] truncate sm:max-w-[240px]">{h.file_name || t('homeworkFileDefault')}</span>
-                          </button>
-                        )}
-                        {status.answer_file_url && (
-                          <button onClick={() => handleOpenFile(status.answer_file_url)} className="inline-flex min-h-[44px] items-center rounded-md px-3 py-2.5 text-xs font-medium text-ink/50 hover:text-brand-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-1">
-                            {t('viewMySubmission')}
-                          </button>
-                        )}
-                        {lesson && (
-                          <Link
-                            to={`/my-lessons/${lesson.id}`}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-ink/60 transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                          >
-                            <BookOpen size={14} aria-hidden="true" /> {t('homework:openLesson')}
-                          </Link>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+            {filteredItems.filter(item => item.type === 'teacher').map((h, idx) => (
+              <HomeworkCard
+                key={h.id}
+                type="teacher"
+                title={h.title}
+                deadline={h.deadline}
+                homeworkId={h.id}
+                lessonId={h.lesson?.id}
+                lesson={h.lesson}
+                level={h.level}
+                teacherJourney={h.journey}
+                teacherSubmissionFiles={h.submittedFiles}
+                teacherGraded={h.graded}
+                teacherScore={h.status?.score}
+                teacherFeedback={h.status?.feedback}
+                assignmentFileUrl={h.file_url}
+                assignmentFileName={h.file_name}
+                onOpenFlow={(id) => {
+                  const open = teacherFlowHwId !== id;
+                  setTeacherFlowHwId(open ? id : null);
+                  if (open) ensureTeacherSummary(id);
+                }}
+                onOpenDetails={(id) => {
+                  const open = teacherDetailsHwId !== id;
+                  setTeacherDetailsHwId(open ? id : null);
+                  if (open) ensureTeacherSummary(id);
+                }}
+              />
+            ))}
           </div>
         </>
-            )}
-          </>
-        )}
-    </div>
+      )}
+    </>
+  )}
+</div>
   );
 }
