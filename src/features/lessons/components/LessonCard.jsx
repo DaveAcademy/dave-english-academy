@@ -3,14 +3,12 @@
 // needs to pick their next lesson at a glance: number, title, level/type,
 // vocabulary count and PDF availability, plus the student's own status
 // (not started / in progress / completed). The whole main row is a link to
-// the lesson page; compact quick actions on the right (desktop only) open
-// the PDF and vocabulary directly. Status is computed by the parent (via
-// lessonLogic.js) and passed in - this card never re-derives rules, so
-// MyLessons and LessonHub stay consistent. Open access (20261130000000):
-// no lock states exist anymore.
+// the lesson page. Status is computed by the parent (via lessonLogic.js)
+// and passed in - this card never re-derives rules, so MyLessons and
+// LessonHub stay consistent. Open access (20261130000000): no lock states.
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { BookOpen, Check, ChevronRight, FileText, Languages, MessageSquare, Play, Circle } from 'lucide-react';
+import { BookOpen, Check, FileText, Languages, Play, Circle } from 'lucide-react';
 import { LevelBadge } from '../../../components/Badge';
 import { translatedLessonTitle } from '../../../lib/lessonLogic';
 
@@ -20,8 +18,8 @@ const STATUS_STYLES = {
   not_started: 'bg-ink/5 text-ink/60',
 };
 
-// Number chip carries the status color, so the number itself doubles as
-// the status indicator (check/play glyphs layered on top where they fit).
+// Number chip carries the status color; the number itself is the status
+// indicator (check/play glyphs layered on top for completed/in-progress).
 const NUMBER_STYLES = {
   completed: 'bg-active text-white',
   in_progress: 'bg-brand-600 text-white',
@@ -57,7 +55,7 @@ export default function LessonCard({ lesson, status, openHref, onViewPdf, vocabH
         className="flex min-w-0 flex-1 items-center gap-3 p-3"
         aria-label={t('openLesson') + ': ' + title}
       >
-        {/* Number chip doubles as the status indicator */}
+        {/* Number chip doubles as the status indicator — 44px touch target */}
         <span className={`relative flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold ${chipStyle}`}>
           {number != null ? number : <BookOpen size={16} />}
           {status === 'completed' && (
@@ -68,6 +66,7 @@ export default function LessonCard({ lesson, status, openHref, onViewPdf, vocabH
         </span>
 
         <span className="min-w-0 flex-1">
+          {/* Title only — no duplicate number prefix */}
           <span className="block truncate font-semibold text-ink">{title}</span>
           <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-ink/50">
             {lesson.level && <LevelBadge level={lesson.level} />}
@@ -92,18 +91,15 @@ export default function LessonCard({ lesson, status, openHref, onViewPdf, vocabH
           </span>
         </span>
 
-        {/* Status pill - icon-only on small screens, label from md up */}
+        {/* Status pill — icon-only on small screens, label from md up */}
         <span className={`flex flex-shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold ${STATUS_STYLES[status] || STATUS_STYLES.not_started}`}>
           <StatusIcon status={status} />
           <span className="hidden md:inline"><StatusLabel status={status} /></span>
         </span>
-
-        <ChevronRight size={16} className="flex-shrink-0 text-ink/40" aria-hidden="true" />
       </Link>
 
-      {/* Quick actions - desktop only; on mobile the same actions live on
-          the lesson page, keeping the row comfortable on narrow screens.
-          Siblings to the Link, so no interactive-inside-a. */}
+      {/* Quick actions — desktop only (44px targets). On mobile, actions
+          live on the lesson detail page to keep the row comfortable. */}
       <div className="hidden flex-shrink-0 flex-col justify-center gap-1 border-l border-ink/5 px-2 sm:flex">
         {lesson.pdf_path && onViewPdf && (
           <button
@@ -111,9 +107,9 @@ export default function LessonCard({ lesson, status, openHref, onViewPdf, vocabH
             onClick={() => onViewPdf(lesson)}
             title={t('viewPdf')}
             aria-label={t('viewPdf')}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 text-ink/60 hover:bg-brand-50 hover:text-brand-600"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-ink/10 text-ink/60 hover:bg-brand-50 hover:text-brand-600"
           >
-            <FileText size={16} />
+            <FileText size={18} />
           </button>
         )}
         {vocabHref && (
@@ -121,9 +117,9 @@ export default function LessonCard({ lesson, status, openHref, onViewPdf, vocabH
             to={vocabHref}
             title={t('vocabulary')}
             aria-label={t('vocabulary')}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 text-ink/60 hover:bg-brand-50 hover:text-brand-600"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-ink/10 text-ink/60 hover:bg-brand-50 hover:text-brand-600"
           >
-            <Languages size={16} />
+            <Languages size={18} />
           </Link>
         )}
         {discussHref && (
@@ -131,9 +127,9 @@ export default function LessonCard({ lesson, status, openHref, onViewPdf, vocabH
             to={discussHref}
             title={t('discuss')}
             aria-label={t('discuss')}
-            className="hidden h-10 w-10 items-center justify-center rounded-lg border border-ink/10 text-ink/60 hover:bg-brand-50 hover:text-brand-600 lg:flex"
+            className="hidden h-11 w-11 items-center justify-center rounded-lg border border-ink/10 text-ink/60 hover:bg-brand-50 hover:text-brand-600 lg:flex"
           >
-            <MessageSquare size={16} />
+            <MessageSquare size={18} />
           </Link>
         )}
       </div>

@@ -314,7 +314,7 @@ export default function MyLessons() {
                 <button
                   type="button"
                   onClick={() => setStatusFilter('all')}
-                  className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                     statusFilter === 'all' ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:bg-ink/10'
                   }`}
                 >
@@ -325,7 +325,7 @@ export default function MyLessons() {
                     key={value}
                     type="button"
                     onClick={() => setStatusFilter(value)}
-                    className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                       statusFilter === value ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:bg-ink/10'
                     }`}
                   >
@@ -345,7 +345,7 @@ export default function MyLessons() {
                   key={g.month}
                   type="button"
                   onClick={() => jumpToMonth(g.month)}
-                  className="flex flex-shrink-0 items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3 py-1.5 text-xs font-semibold text-ink/70 shadow-sm transition-colors hover:border-brand-400 hover:text-brand-600"
+                  className="flex flex-shrink-0 items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3 py-1.5 text-xs font-semibold text-ink/70 shadow-sm transition-colors hover:border-brand-400 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                 >
                   {g.label}
                   {g.done > 0 && <span className="text-active">{g.done}/{g.items.length}</span>}

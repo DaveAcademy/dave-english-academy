@@ -10,6 +10,9 @@
 // (student_lesson_progress). The parent passes initialPage to resume where
 // the student left off.
 //
+// Mobile UX: fit-width default scale, larger tap targets, page counter
+// prominently shown, open-in-new-tab + download always available.
+//
 // pdf.js is imported lazily (dynamic import) so the ~1MB library only loads
 // the first time a PDF is actually opened, keeping the main bundle lean.
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -49,6 +52,7 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
   // Object URL of the loaded blob - powers "open in new tab" and "download"
   // in the toolbar. Revoked when the viewer unmounts or the path changes.
   const [fileUrl, setFileUrl] = useState(null);
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
 
   // --- Load the document once, resume at initialPage ---------------------
   useEffect(() => {
@@ -87,8 +91,10 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
         // resume at the remembered page.
         const p1 = await loaded.getPage(1);
         const v1 = p1.getViewport({ scale: 1 });
-        const width = containerRef.current?.clientWidth || 700;
-        setScale(Math.max(0.5, (width - 16) / v1.width));
+        const width = containerRef.current?.clientWidth || (isMobile ? 360 : 700);
+        // On mobile, default to fit-width for readability
+        const initialScale = isMobile ? Math.max(0.7, (width - 16) / v1.width) : Math.max(0.5, (width - 16) / v1.width);
+        setScale(initialScale);
         const start = Math.min(Math.max(1, Number(initialPage) || 1), loaded.numPages);
         setPageNum(start);
       } catch (e) {
@@ -183,65 +189,65 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
           <div className="flex items-center gap-1">
             {doc && (
               <>
+                {/* Page counter - prominent */}
+                <span className="flex items-center gap-1.5 text-sm font-semibold text-ink hidden sm:inline-flex">
+                  <span className="bg-brand-50 px-2 py-0.5 rounded text-brand-700">{pageNum}</span>
+                  <span className="text-ink/40">/ {doc.numPages}</span>
+                </span>
+                
                 <button type="button" onClick={() => goTo(pageNum - 1)} disabled={pageNum <= 1}
-                  className="flex items-center gap-0.5 rounded-lg px-2 py-1 text-xs font-semibold text-ink/60 hover:bg-ink/5 disabled:opacity-40" aria-label={t('pdfPreviousPage')}>
-                  <ChevronLeft size={15} />
+                  className="flex items-center gap-0.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-ink/60 hover:bg-ink/5 disabled:opacity-40" aria-label={t('pdfPreviousPage')}>
+                  <ChevronLeft size={18} />
+                  <span className="hidden sm:inline">{t('pdfPreviousPage')}</span>
                 </button>
-                <span className="flex items-center gap-1 text-xs font-medium text-ink/60">
-                  <input
-                    type="number"
-                    min={1}
-                    max={doc.numPages}
-                    value={pageNum}
-                    onChange={(e) => goTo(Number(e.target.value))}
-                    className="w-12 rounded border border-ink/15 px-1 py-0.5 text-center text-xs font-semibold text-ink"
-                    aria-label={t('pdfPageNumber')}
-                  />
-                  <span>/ {doc.numPages}</span>
+                <span className="flex items-center gap-1 text-sm font-medium text-ink/60 sm:hidden">
+                  <span className="bg-brand-50 px-2 py-0.5 rounded text-brand-700">{pageNum}</span>
+                  <span className="text-ink/40">/ {doc.numPages}</span>
                 </span>
                 <button type="button" onClick={() => goTo(pageNum + 1)} disabled={pageNum >= doc.numPages}
-                  className="flex items-center gap-0.5 rounded-lg px-2 py-1 text-xs font-semibold text-ink/60 hover:bg-ink/5 disabled:opacity-40" aria-label={t('pdfNextPage')}>
-                  <ChevronRight size={15} />
+                  className="flex items-center gap-0.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-ink/60 hover:bg-ink/5 disabled:opacity-40" aria-label={t('pdfNextPage')}>
+                  <span className="hidden sm:inline">{t('pdfNextPage')}</span>
+                  <ChevronRight size={18} />
                 </button>
-                <span className="mx-1 h-5 w-px bg-ink/10" />
+                <span className="mx-1 h-6 w-px bg-ink/10" />
                 <button type="button" onClick={() => setScale((s) => Math.max(0.5, +(s - 0.25).toFixed(2)))}
-                  className="rounded-lg p-1.5 text-ink/60 hover:bg-ink/5" aria-label={t('pdfZoomOut')}>
-                  <ZoomOut size={15} />
+                  className="rounded-lg p-2 text-ink/60 hover:bg-ink/5" aria-label={t('pdfZoomOut')}>
+                  <ZoomOut size={18} />
                 </button>
-                <span className="w-10 text-center text-xs font-semibold text-ink/60">{Math.round(scale * 100)}%</span>
+                <span className="w-14 text-center text-sm font-semibold text-ink/60">{Math.round(scale * 100)}%</span>
                 <button type="button" onClick={() => setScale((s) => Math.min(4, +(s + 0.25).toFixed(2)))}
-                  className="rounded-lg p-1.5 text-ink/60 hover:bg-ink/5" aria-label={t('pdfZoomIn')}>
-                  <ZoomIn size={15} />
+                  className="rounded-lg p-2 text-ink/60 hover:bg-ink/5" aria-label={t('pdfZoomIn')}>
+                  <ZoomIn size={18} />
                 </button>
                 {fileUrl && (
                   <>
-                    <span className="mx-1 h-5 w-px bg-ink/10" />
+                    <span className="mx-1 h-6 w-px bg-ink/10" />
                     <a
                       href={fileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-lg p-1.5 text-ink/60 hover:bg-ink/5 hover:text-ink"
+                      className="rounded-lg p-2 text-ink/60 hover:bg-ink/5 hover:text-ink"
                       aria-label={t('pdfOpenInNewTab')}
                       title={t('pdfOpenInNewTab')}
                     >
-                      <ExternalLink size={15} />
+                      <ExternalLink size={18} />
                     </a>
                     <a
                       href={fileUrl}
                       download={fileName || 'lesson.pdf'}
-                      className="rounded-lg p-1.5 text-ink/60 hover:bg-ink/5 hover:text-ink"
+                      className="rounded-lg p-2 text-ink/60 hover:bg-ink/5 hover:text-ink"
                       aria-label={t('pdfDownload')}
                       title={t('pdfDownload')}
                     >
-                      <Download size={15} />
+                      <Download size={18} />
                     </a>
                   </>
                 )}
               </>
             )}
             <button type="button" onClick={close}
-              className="ml-1 flex-shrink-0 rounded-lg p-1.5 text-ink/60 hover:bg-ink/5 hover:text-ink" aria-label={t('pdfClose')}>
-              <X size={18} />
+              className="ml-1 flex-shrink-0 rounded-lg p-2 text-ink/60 hover:bg-ink/5 hover:text-ink" aria-label={t('pdfClose')}>
+              <X size={20} />
             </button>
           </div>
         </header>

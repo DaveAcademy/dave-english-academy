@@ -18,6 +18,9 @@
 //   see MyLessons.jsx).
 // - Quiz uses the exams table + its lesson_id column (migration 0051)
 //   instead of a separate quiz table - no new schema beyond that link.
+//
+// Student view redesign (2026-12): two-zone layout on desktop with sticky
+// header, hero PDF card, collapsed empty states, right rail for vocab/notes.
 
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
@@ -120,6 +123,7 @@ export default function LessonHub() {
   const progressByNum = useMemo(() => progressByLessonNumber(lessonProgress, lessons), [lessonProgress, lessons]);
   const lessonStatus = isStudent && me && lesson ? lessonStatusFor(lesson, undefined, progressByNum, undefined) : null;
   const lessonNumber = lesson?.curriculum_lessons?.lesson_number;
+  const lessonMonth = lesson?.curriculum_lessons?.month;
 
   // --- In-lesson navigation (prev / next / jump) ------------------------
   // Same curriculum ordering the list page uses; open access means students
@@ -484,12 +488,12 @@ export default function LessonHub() {
     );
   }
 
+  // Student view: two-zone layout on desktop (material column + info rail).
+  // Teacher view: single column, untouched.
   return (
-    // Student view: two-zone layout on desktop (material column + info
-    // rail). Teacher view: the original single column, untouched.
     <div className={isStudent ? 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start' : 'space-y-4'}>
-      {justCompleted && (
-        <div className="flex items-center gap-3 rounded-xl border border-active/20 bg-active/5 p-4 shadow-card">
+        {justCompleted && (
+          <div className={isStudent ? 'lg:col-span-2 flex items-center gap-3 rounded-xl border border-active/20 bg-active/5 p-4 shadow-card' : 'flex items-center gap-3 rounded-xl border border-active/20 bg-active/5 p-4 shadow-card'}>
           <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-active/10 text-active" aria-hidden="true"><CheckCircle2 size={22} /></span>
           <div>
             <p className="font-display text-base font-bold text-ink">{t('hubJustCompletedTitle')}</p>
@@ -498,7 +502,8 @@ export default function LessonHub() {
         </div>
       )}
 
-      <header>
+      {/* Sticky compact header */}
+      <header className={isStudent ? 'lg:col-span-2 sticky top-0 z-20 bg-paper/95 backdrop-blur-sm border-b border-ink/5 -mx-4 mb-4 px-4 py-3 sm:-mx-6 sm:px-6' : ''}>
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <Link to={backHref} className="flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">
             <ArrowLeft size={13} /> {t('hubBackToLessons')}
@@ -569,9 +574,9 @@ export default function LessonHub() {
             ) : <span className="px-2" />}
             <span className="flex flex-shrink-0 items-center gap-2 text-xs font-semibold text-ink/40">
               {navIndex + 1} / {navLessons.length}
-              {lesson.curriculum_lessons?.month != null && (
+              {lessonMonth != null && (
                 <span className="hidden rounded-full bg-ink/5 px-2 py-0.5 text-[11px] md:inline">
-                  {t('monthN', { n: lesson.curriculum_lessons.month })}
+                  {t('monthN', { n: lessonMonth })}
                 </span>
               )}
             </span>
@@ -607,422 +612,425 @@ export default function LessonHub() {
         )}
       </header>
 
-      {/* PDF - the core learning material, always first and prominent */}
-      <section className="rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 p-4 shadow-card sm:p-5">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white" aria-hidden="true">
-            <FileText size={24} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-wide text-white/70">{t('hubPdfTitle')}</p>
-            <p className="mt-0.5 truncate font-display text-base font-bold text-white">
-              {lesson.pdf_path ? lesson.pdf_name || t('hubOpenPdf') : t('hubNoPdf')}
-            </p>
-            {isStudent && me && lesson.pdf_path && progressByNum[lessonNumber]?.last_page > 1 && (
-              <p className="mt-0.5 text-xs text-white/80">{t('hubResumePage', { page: progressByNum[lessonNumber].last_page })}</p>
+      {/* PDF - the core learning material, always first and prominent (hero card) */}
+      <section className={isStudent ? 'lg:col-span-1' : ''}>
+        <div className="rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 p-4 shadow-card sm:p-5">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white" aria-hidden="true">
+              <FileText size={24} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-bold uppercase tracking-wide text-white/70">{t('hubPdfTitle')}</p>
+              <p className="mt-0.5 truncate font-display text-base font-bold text-white">
+                {lesson.pdf_path ? lesson.pdf_name || t('hubOpenPdf') : t('hubNoPdf')}
+              </p>
+              {isStudent && me && lesson.pdf_path && progressByNum[lessonNumber]?.last_page > 1 && (
+                <p className="mt-0.5 text-xs text-white/80">{t('hubResumePage', { page: progressByNum[lessonNumber].last_page })}</p>
+              )}
+            </div>
+            {lesson.pdf_path && (
+              <button
+                onClick={handleOpenPdf}
+                className="flex flex-shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-50"
+              >
+                <Download size={16} /> {t('hubOpenPdf')}
+              </button>
+            )}
+            {!isStudent && lesson.pdf_path && (
+              <button onClick={handlePdfRemove} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-2 text-xs font-semibold text-white hover:bg-white/20">
+                <X size={13} /> Remove
+              </button>
             )}
           </div>
-          {lesson.pdf_path && (
-            <button
-              onClick={handleOpenPdf}
-              className="flex flex-shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-50"
-            >
-              <Download size={16} /> {t('hubOpenPdf')}
-            </button>
-          )}
-          {!isStudent && lesson.pdf_path && (
-            <button onClick={handlePdfRemove} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-2 text-xs font-semibold text-white hover:bg-white/20">
-              <X size={13} /> Remove
-            </button>
-          )}
         </div>
-      </section>
 
-      {/* Practice / Submit Your Work (Phase 1 foundation) - collapsed to a
-          quiet hint until the student actually has a submission */}
-      {isStudent && me && (
-        !workLoading && !workSubmission && workFiles.length === 0 ? (
-          <EmptyHint icon={ImageIcon} text={t('hubPracticeEmpty')} />
-        ) : (
-        <HubCard icon={ImageIcon} title={t('hubPracticeTitle')}>
-          {workError && <p className="mb-2 text-xs font-semibold text-inactive">{workError}</p>}
-          {workLoading ? (
-            <p className="text-sm text-ink/40">{t('hubLoading')}</p>
+        {/* Practice / Submit Your Work (Phase 1 foundation) - collapsed to a
+            quiet hint until the student actually has a submission */}
+        {isStudent && me && (
+          !workLoading && !workSubmission && workFiles.length === 0 ? (
+            <EmptyHint icon={ImageIcon} text={t('hubPracticeEmpty')} />
           ) : (
-            <>
-              <p className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-ink/60">
-                <span>
-                  {t('hubStatusLabel')}{' '}
-                  {workSubmission?.status === 'reviewed'
-                    ? t('hubStatusReviewed')
-                    : workSubmission && workFiles.length > 0
-                    ? t('hubStatusSubmitted')
-                    : t('hubStatusNotSubmitted')}
-                </span>
-                {workSubmission?.points_awarded != null && (
-                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600">
-                    {t('hubPointsAwarded', { points: workSubmission.points_awarded })}
+          <HubCard icon={ImageIcon} title={t('hubPracticeTitle')}>
+            {workError && <p className="mb-2 text-xs font-semibold text-inactive">{workError}</p>}
+            {workLoading ? (
+              <p className="text-sm text-ink/40">{t('hubLoading')}</p>
+            ) : (
+              <>
+                <p className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-ink/60">
+                  <span>
+                    {t('hubStatusLabel')}{' '}
+                    {workSubmission?.status === 'reviewed'
+                      ? t('hubStatusReviewed')
+                      : workSubmission && workFiles.length > 0
+                      ? t('hubStatusSubmitted')
+                      : t('hubStatusNotSubmitted')}
                   </span>
+                  {workSubmission?.points_awarded != null && (
+                    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600">
+                      {t('hubPointsAwarded', { points: workSubmission.points_awarded })}
+                    </span>
+                  )}
+                </p>
+                {workSubmission?.feedback && (
+                  <p className="mb-2 text-xs text-ink/50">{t('hubFeedback', { feedback: workSubmission.feedback })}</p>
                 )}
-              </p>
-              {workSubmission?.feedback && (
-                <p className="mb-2 text-xs text-ink/50">{t('hubFeedback', { feedback: workSubmission.feedback })}</p>
-              )}
 
-              {workFiles.length > 0 && (
-                <div className="mb-3 flex flex-wrap gap-2">
-                  {workFiles.map((f) => (
-                    <div key={f.id} className="group relative h-20 w-20 overflow-hidden rounded-lg border border-ink/10 bg-ink/5">
-                      <button
-                        onClick={async () => {
-                          const url = await getAttachmentUrl(f.file_url);
-                          if (url) window.open(url, '_blank', 'noopener');
-                        }}
-                        className="flex h-full w-full items-center justify-center"
-                        aria-label={f.file_name || t('hubViewImage')}
-                      >
-                        <ImageIcon size={20} className="text-ink/40" />
-                      </button>
-                      {workSubmission?.status !== 'reviewed' && (
+                {workFiles.length > 0 && (
+                  <div className="mb-3 flex flex-wrap gap-2">
+                    {workFiles.map((f) => (
+                      <div key={f.id} className="group relative h-20 w-20 overflow-hidden rounded-lg border border-ink/10 bg-ink/5">
                         <button
-                          onClick={() => handleRemoveWorkFile(f.id)}
-                          className="absolute right-0.5 top-0.5 rounded bg-white/90 p-0.5 text-inactive opacity-0 group-hover:opacity-100"
-                          aria-label={t('hubRemoveImage')}
+                          onClick={async () => {
+                            const url = await getAttachmentUrl(f.file_url);
+                            if (url) window.open(url, '_blank', 'noopener');
+                          }}
+                          className="flex h-full w-full items-center justify-center"
+                          aria-label={f.file_name || t('hubViewImage')}
                         >
-                          <X size={12} />
+                          <ImageIcon size={20} className="text-ink/40" />
                         </button>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
-        </HubCard>
-        )
-      )}
+                        {workSubmission?.status !== 'reviewed' && (
+                          <button
+                            onClick={() => handleRemoveWorkFile(f.id)}
+                            className="absolute right-0.5 top-0.5 rounded bg-white/90 p-0.5 text-inactive opacity-0 group-hover:opacity-100"
+                            aria-label={t('hubRemoveImage')}
+                          >
+                            <X size={12} />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </HubCard>
+          )
+        )}
 
-      {/* Lesson Practice review (teacher/admin, Phase 2) */}
-      {!isStudent && (
+        {/* Lesson Practice review (teacher/admin, Phase 2) */}
+        {!isStudent && (
+          <HubCard
+            icon={ImageIcon}
+            title={`Lesson Practice${workSubmissions.length > 0 ? ` · ${workSubmissions.length}/${lessonRoster.length} submissions` : ''}`}
+            action={
+              <button
+                onClick={() => setWorkReviewExpanded((v) => !v)}
+                className="text-xs font-semibold text-brand-600 hover:underline"
+              >
+                {workReviewExpanded ? 'Hide' : 'Review'}
+              </button>
+            }
+          >
+            {reviewMessage && <p className="mb-2 text-xs font-semibold text-ink/60">{reviewMessage}</p>}
+            {workReviewExpanded ? (
+              <LessonWorkReviewRoster
+                students={lessonRoster}
+                submissionOf={workSubmissionOf}
+                filesOf={workFilesOf}
+                onOpenFile={handleOpenAnswerFile}
+                onMarkReviewed={handleMarkLessonWorkReviewed}
+                onAwardPoints={handleAwardLessonWorkPoints}
+                defaultPoints={lessonWorkCategory?.default_points ?? 5}
+              />
+            ) : (
+              <p className="text-sm text-ink/40">
+                {workSubmissions.length === 0 ? 'No submissions yet.' : 'Click Review to see student photos and award points.'}
+              </p>
+            )}
+          </HubCard>
+        )}
+
+        {/* Homework - full card only when there is something in it */}
+        {isStudent && lessonHomework.length === 0 ? (
+          <EmptyHint icon={BookOpen} text={t('hubNoHomework')} />
+        ) : (
         <HubCard
-          icon={ImageIcon}
-          title={`Lesson Practice${workSubmissions.length > 0 ? ` · ${workSubmissions.length}/${lessonRoster.length} submissions` : ''}`}
+          icon={BookOpen}
+          title={t('hubHomeworkTitle')}
           action={
-            <button
-              onClick={() => setWorkReviewExpanded((v) => !v)}
-              className="text-xs font-semibold text-brand-600 hover:underline"
-            >
-              {workReviewExpanded ? 'Hide' : 'Review'}
-            </button>
+            !isStudent && (
+              <button
+                onClick={() => (hwFormOpen ? resetHwForm() : setHwFormOpen(true))}
+                className="flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
+              >
+                <Plus size={13} /> Add homework
+              </button>
+            )
           }
         >
-          {reviewMessage && <p className="mb-2 text-xs font-semibold text-ink/60">{reviewMessage}</p>}
-          {workReviewExpanded ? (
-            <LessonWorkReviewRoster
-              students={lessonRoster}
-              submissionOf={workSubmissionOf}
-              filesOf={workFilesOf}
-              onOpenFile={handleOpenAnswerFile}
-              onMarkReviewed={handleMarkLessonWorkReviewed}
-              onAwardPoints={handleAwardLessonWorkPoints}
-              defaultPoints={lessonWorkCategory?.default_points ?? 5}
-            />
+          {hwFormOpen && (
+            <form onSubmit={handleHwSubmit} className="mb-3 grid gap-2 rounded-lg border border-ink/10 p-3 sm:grid-cols-2">
+              <input required placeholder="Title" value={hwForm.title} onChange={(e) => setHwForm({ ...hwForm, title: e.target.value })} className="input sm:col-span-2" />
+              <textarea placeholder="Description (optional)" rows={2} value={hwForm.description} onChange={(e) => setHwForm({ ...hwForm, description: e.target.value })} className="input sm:col-span-2" />
+              <input required type="date" value={hwForm.due_date} onChange={(e) => setHwForm({ ...hwForm, due_date: e.target.value })} className="input" />
+              <div className="flex gap-2">
+                <button type="submit" disabled={hwSaving} className="flex-1 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
+                  {hwSaving ? 'Saving...' : hwEditingId ? 'Save changes' : 'Add'}
+                </button>
+                {hwEditingId && (
+                  <button type="button" onClick={resetHwForm} className="rounded-lg border border-ink/15 px-3 py-2 text-sm font-semibold text-ink/60">Cancel</button>
+                )}
+              </div>
+            </form>
+          )}
+
+          {lessonHomework.length === 0 ? (
+            <p className="text-sm text-ink/40">{t('hubNoHomework')}</p>
           ) : (
-            <p className="text-sm text-ink/40">
-              {workSubmissions.length === 0 ? 'No submissions yet.' : 'Click Review to see student photos and award points.'}
-            </p>
+            <div className="space-y-2">
+              {lessonHomework.map((h) => {
+                const status = isStudent ? myHwStatus(h.id) : null;
+                const graded = status?.score != null;
+                return (
+                  <div key={h.id} className="rounded-lg border border-ink/10 p-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-ink">{h.title}</p>
+                        <p className="text-xs text-ink/50">{t('hubDue', { date: h.due_date })}</p>
+                        {h.description && <p className="mt-1 whitespace-pre-wrap text-sm text-ink/70">{h.description}</p>}
+                      </div>
+                      {!isStudent ? (
+                        <div className="flex flex-shrink-0 items-center gap-1">
+                          <button onClick={() => startHwEdit(h)} className="rounded p-1 text-brand-600 hover:bg-brand-50" aria-label="Edit homework"><Pencil size={14} /></button>
+                          <button onClick={() => setDeletingHomework(h)} className="rounded p-1 text-inactive hover:bg-inactive/10" aria-label="Delete homework"><Trash2 size={14} /></button>
+                        </div>
+                      ) : (
+                        graded && <p className="flex-shrink-0 text-sm font-bold text-brand-600">{status.score}/100</p>
+                      )}
+                    </div>
+                    {isStudent && (
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/40">
+                          {graded ? t('hubHwGraded') : myHwFilesCount(h.id) > 0 ? t('hubHwAwaitingGrading') : t('hubHwNotSubmitted')}
+                        </span>
+                        {status?.feedback && <span className="text-xs text-ink/60">{status.feedback}</span>}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {!isStudent && lessonHomework.length > 0 && (
+            <div className="mt-3 space-y-2 border-t border-ink/10 pt-3">
+              {lessonHomework.map((h) => {
+                const key = `hw-${h.id}`;
+                const expanded = !!expandedGrading[key];
+                return (
+                  <div key={key}>
+                    <button
+                      onClick={() => toggleGrading(key)}
+                      className="flex w-full items-center justify-between rounded-lg px-1 py-1 text-xs font-semibold text-ink/60 hover:text-ink"
+                    >
+                      <span>{h.title} &middot; {hwSubmittedCount(h.id)}/{lessonRoster.length} submissions</span>
+                      <span className="flex items-center gap-0.5 text-brand-600">{expanded ? (<><ChevronUp size={12} /> Hide grading</>) : (<><ChevronDown size={12} /> Grade</>)}</span>
+                    </button>
+                    {expanded && (
+                      <div className="mt-2">
+                        <HomeworkGradingRoster
+                          students={lessonRoster}
+                          statusOf={(studentId) => hwStatusOf(h.id, studentId)}
+                          filesOf={(studentId) => hwFilesOf(h.id, studentId)}
+                          gradingStateOf={(studentId) => hwGradingStateOf(h.id, studentId)}
+                          onOpenFile={handleOpenAnswerFile}
+                          onSetStatus={(studentId, status, score, feedback) => setHomeworkStatusForStudent(h.id, studentId, status, score, feedback)}
+                          statusLabels={HW_STATUS_LABELS}
+                          t={gradeT}
+                        />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           )}
         </HubCard>
-      )}
-
-      {/* Homework - full card only when there is something in it */}
-      {isStudent && lessonHomework.length === 0 ? (
-        <EmptyHint icon={BookOpen} text={t('hubNoHomework')} />
-      ) : (
-      <HubCard
-        icon={BookOpen}
-        title={t('hubHomeworkTitle')}
-        action={
-          !isStudent && (
-            <button
-              onClick={() => (hwFormOpen ? resetHwForm() : setHwFormOpen(true))}
-              className="flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
-            >
-              <Plus size={13} /> Add homework
-            </button>
-          )
-        }
-      >
-        {hwFormOpen && (
-          <form onSubmit={handleHwSubmit} className="mb-3 grid gap-2 rounded-lg border border-ink/10 p-3 sm:grid-cols-2">
-            <input required placeholder="Title" value={hwForm.title} onChange={(e) => setHwForm({ ...hwForm, title: e.target.value })} className="input sm:col-span-2" />
-            <textarea placeholder="Description (optional)" rows={2} value={hwForm.description} onChange={(e) => setHwForm({ ...hwForm, description: e.target.value })} className="input sm:col-span-2" />
-            <input required type="date" value={hwForm.due_date} onChange={(e) => setHwForm({ ...hwForm, due_date: e.target.value })} className="input" />
-            <div className="flex gap-2">
-              <button type="submit" disabled={hwSaving} className="flex-1 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
-                {hwSaving ? 'Saving...' : hwEditingId ? 'Save changes' : 'Add'}
-              </button>
-              {hwEditingId && (
-                <button type="button" onClick={resetHwForm} className="rounded-lg border border-ink/15 px-3 py-2 text-sm font-semibold text-ink/60">Cancel</button>
-              )}
-            </div>
-          </form>
         )}
 
-        {lessonHomework.length === 0 ? (
-          <p className="text-sm text-ink/40">{t('hubNoHomework')}</p>
+        {/* Quiz - full card only when there is something in it */}
+        {isStudent && lessonQuizzes.length === 0 ? (
+          <EmptyHint icon={FileCheck2} text={t('hubNoQuiz')} />
         ) : (
-          <div className="space-y-2">
-            {lessonHomework.map((h) => {
-              const status = isStudent ? myHwStatus(h.id) : null;
-              const graded = status?.score != null;
-              return (
-                <div key={h.id} className="rounded-lg border border-ink/10 p-3">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="font-semibold text-ink">{h.title}</p>
-                      <p className="text-xs text-ink/50">{t('hubDue', { date: h.due_date })}</p>
-                      {h.description && <p className="mt-1 whitespace-pre-wrap text-sm text-ink/70">{h.description}</p>}
-                    </div>
-                    {!isStudent ? (
-                      <div className="flex flex-shrink-0 items-center gap-1">
-                        <button onClick={() => startHwEdit(h)} className="rounded p-1 text-brand-600 hover:bg-brand-50" aria-label="Edit homework"><Pencil size={14} /></button>
-                        <button onClick={() => setDeletingHomework(h)} className="rounded p-1 text-inactive hover:bg-inactive/10" aria-label="Delete homework"><Trash2 size={14} /></button>
+        <HubCard
+          icon={FileCheck2}
+          title={t('hubQuizTitle')}
+          action={
+            !isStudent && (
+              <button
+                onClick={() => (quizFormOpen ? resetQuizForm() : setQuizFormOpen(true))}
+                className="flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
+              >
+                <Plus size={13} /> Add quiz
+              </button>
+            )
+          }
+        >
+          {quizFormOpen && (
+            <form onSubmit={handleQuizSubmit} className="mb-3 grid gap-2 rounded-lg border border-ink/10 p-3 sm:grid-cols-2">
+              <input required placeholder="Title" value={quizForm.title} onChange={(e) => setQuizForm({ ...quizForm, title: e.target.value })} className="input sm:col-span-2" />
+              <textarea placeholder="Description (optional)" rows={2} value={quizForm.description} onChange={(e) => setQuizForm({ ...quizForm, description: e.target.value })} className="input sm:col-span-2" />
+              <input required type="date" value={quizForm.exam_date} onChange={(e) => setQuizForm({ ...quizForm, exam_date: e.target.value })} className="input" />
+              <input required type="number" min="1" placeholder="Max score" value={quizForm.max_score} onChange={(e) => setQuizForm({ ...quizForm, max_score: e.target.value })} className="input" />
+              <div className="flex gap-2 sm:col-span-2">
+                <button type="submit" disabled={quizSaving} className="flex-1 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
+                  {quizSaving ? 'Saving...' : quizEditingId ? 'Save changes' : 'Add'}
+                </button>
+                {quizEditingId && (
+                  <button type="button" onClick={resetQuizForm} className="rounded-lg border border-ink/15 px-3 py-2 text-sm font-semibold text-ink/60">Cancel</button>
+                )}
+              </div>
+            </form>
+          )}
+
+          {lessonQuizzes.length === 0 ? (
+            <p className="text-sm text-ink/40">{t('hubNoQuiz')}</p>
+          ) : (
+            <div className="space-y-2">
+              {lessonQuizzes.map((ex) => {
+                const result = isStudent ? myQuizScore(ex.id) : null;
+                const graded = result?.score != null;
+                return (
+                  <div key={ex.id} className="rounded-lg border border-ink/10 p-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-ink">
+                          {(ex.exam_type === 'Written' || ex.exam_type === 'Oral') && `${examTypeIcon(ex.exam_type)} `}
+                          {ex.title}
+                        </p>
+                        <p className="text-xs text-ink/50">{t('hubQuizMeta', { date: ex.exam_date, max: ex.max_score })}</p>
+                        {ex.description && <p className="mt-1 whitespace-pre-wrap text-sm text-ink/70">{ex.description}</p>}
                       </div>
-                    ) : (
-                      graded && <p className="flex-shrink-0 text-sm font-bold text-brand-600">{status.score}/100</p>
+                      {!isStudent ? (
+                        <div className="flex flex-shrink-0 items-center gap-1">
+                          <button onClick={() => startQuizEdit(ex)} className="rounded p-1 text-brand-600 hover:bg-brand-50" aria-label="Edit quiz"><Pencil size={14} /></button>
+                          <button onClick={() => setDeletingQuiz(ex)} className="rounded p-1 text-inactive hover:bg-inactive/10" aria-label="Delete quiz"><Trash2 size={14} /></button>
+                        </div>
+                      ) : (
+                        graded && <p className="flex-shrink-0 text-sm font-bold text-brand-600">{result.score}/{ex.max_score}</p>
+                      )}
+                    </div>
+                    {isStudent && (
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/40">
+                          {graded ? t('hubQuizCompleted') : t('hubQuizAvailable')}
+                        </span>
+                        {result?.feedback && <span className="text-xs text-ink/60">{result.feedback}</span>}
+                      </div>
                     )}
                   </div>
-                  {isStudent && (
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/40">
-                        {graded ? t('hubHwGraded') : myHwFilesCount(h.id) > 0 ? t('hubHwAwaitingGrading') : t('hubHwNotSubmitted')}
-                      </span>
-                      {status?.feedback && <span className="text-xs text-ink/60">{status.feedback}</span>}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-        {!isStudent && lessonHomework.length > 0 && (
-          <div className="mt-3 space-y-2 border-t border-ink/10 pt-3">
-            {lessonHomework.map((h) => {
-              const key = `hw-${h.id}`;
-              const expanded = !!expandedGrading[key];
-              return (
-                <div key={key}>
-                  <button
-                    onClick={() => toggleGrading(key)}
-                    className="flex w-full items-center justify-between rounded-lg px-1 py-1 text-xs font-semibold text-ink/60 hover:text-ink"
-                  >
-                    <span>{h.title} &middot; {hwSubmittedCount(h.id)}/{lessonRoster.length} submissions</span>
-                    <span className="flex items-center gap-0.5 text-brand-600">{expanded ? (<><ChevronUp size={12} /> Hide grading</>) : (<><ChevronDown size={12} /> Grade</>)}</span>
-                  </button>
-                  {expanded && (
-                    <div className="mt-2">
-                      <HomeworkGradingRoster
-                        students={lessonRoster}
-                        statusOf={(studentId) => hwStatusOf(h.id, studentId)}
-                        filesOf={(studentId) => hwFilesOf(h.id, studentId)}
-                        gradingStateOf={(studentId) => hwGradingStateOf(h.id, studentId)}
-                        onOpenFile={handleOpenAnswerFile}
-                        onSetStatus={(studentId, status, score, feedback) => setHomeworkStatusForStudent(h.id, studentId, status, score, feedback)}
-                        statusLabels={HW_STATUS_LABELS}
-                        t={gradeT}
-                      />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </HubCard>
-      )}
-
-      {/* Vocabulary - right rail on desktop (student view) */}
-      {isStudent && !vocabLoading && vocabWords.length === 0 ? (
-        <EmptyHint icon={Languages} text={t('hubNoVocabulary')} className="lg:col-start-2 lg:row-start-1" />
-      ) : (
-      <HubCard
-        className={isStudent ? 'lg:col-start-2 lg:row-start-1' : ''}
-        icon={Languages}
-        title={vocabWords.length ? t('hubVocabularyTitleCount', { count: vocabWords.length }) : t('hubVocabularyTitle')}
-        action={
-          <Link
-            to={isStudent ? `/my-vocabulary?lesson=${lessonId}` : '/vocabulary'}
-            className="flex items-center gap-1 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5"
-          >
-            {isStudent ? t('hubStudyVocabulary') : t('hubManageVocabulary')}
-          </Link>
-        }
-      >
-        {vocabLoading ? (
-          <p className="text-sm text-ink/40">{t('hubLoading')}</p>
-        ) : vocabWords.length === 0 ? (
-          <p className="text-sm text-ink/40">{t('hubNoVocabulary')}</p>
-        ) : (
-          <ul className="grid max-h-72 gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
-            {vocabWords.map((w) => (
-              <li key={w.id} className="truncate text-sm text-ink/70">
-                <span className="font-semibold text-ink">{w.english}</span> <span aria-hidden="true">→</span> {w.uzbek}
-              </li>
-            ))}
-          </ul>
-        )}
-      </HubCard>
-      )}
-
-      {/* Quiz - full card only when there is something in it */}
-      {isStudent && lessonQuizzes.length === 0 ? (
-        <EmptyHint icon={FileCheck2} text={t('hubNoQuiz')} />
-      ) : (
-      <HubCard
-        icon={FileCheck2}
-        title={t('hubQuizTitle')}
-        action={
-          !isStudent && (
-            <button
-              onClick={() => (quizFormOpen ? resetQuizForm() : setQuizFormOpen(true))}
-              className="flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
-            >
-              <Plus size={13} /> Add quiz
-            </button>
-          )
-        }
-      >
-        {quizFormOpen && (
-          <form onSubmit={handleQuizSubmit} className="mb-3 grid gap-2 rounded-lg border border-ink/10 p-3 sm:grid-cols-2">
-            <input required placeholder="Title" value={quizForm.title} onChange={(e) => setQuizForm({ ...quizForm, title: e.target.value })} className="input sm:col-span-2" />
-            <textarea placeholder="Description (optional)" rows={2} value={quizForm.description} onChange={(e) => setQuizForm({ ...quizForm, description: e.target.value })} className="input sm:col-span-2" />
-            <input required type="date" value={quizForm.exam_date} onChange={(e) => setQuizForm({ ...quizForm, exam_date: e.target.value })} className="input" />
-            <input required type="number" min="1" placeholder="Max score" value={quizForm.max_score} onChange={(e) => setQuizForm({ ...quizForm, max_score: e.target.value })} className="input" />
-            <div className="flex gap-2 sm:col-span-2">
-              <button type="submit" disabled={quizSaving} className="flex-1 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
-                {quizSaving ? 'Saving...' : quizEditingId ? 'Save changes' : 'Add'}
-              </button>
-              {quizEditingId && (
-                <button type="button" onClick={resetQuizForm} className="rounded-lg border border-ink/15 px-3 py-2 text-sm font-semibold text-ink/60">Cancel</button>
-              )}
+                );
+              })}
             </div>
-          </form>
-        )}
-
-        {lessonQuizzes.length === 0 ? (
-          <p className="text-sm text-ink/40">{t('hubNoQuiz')}</p>
-        ) : (
-          <div className="space-y-2">
-            {lessonQuizzes.map((ex) => {
-              const result = isStudent ? myQuizScore(ex.id) : null;
-              const graded = result?.score != null;
-              return (
-                <div key={ex.id} className="rounded-lg border border-ink/10 p-3">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="font-semibold text-ink">
-                        {(ex.exam_type === 'Written' || ex.exam_type === 'Oral') && `${examTypeIcon(ex.exam_type)} `}
-                        {ex.title}
-                      </p>
-                      <p className="text-xs text-ink/50">{t('hubQuizMeta', { date: ex.exam_date, max: ex.max_score })}</p>
-                      {ex.description && <p className="mt-1 whitespace-pre-wrap text-sm text-ink/70">{ex.description}</p>}
-                    </div>
-                    {!isStudent ? (
-                      <div className="flex flex-shrink-0 items-center gap-1">
-                        <button onClick={() => startQuizEdit(ex)} className="rounded p-1 text-brand-600 hover:bg-brand-50" aria-label="Edit quiz"><Pencil size={14} /></button>
-                        <button onClick={() => setDeletingQuiz(ex)} className="rounded p-1 text-inactive hover:bg-inactive/10" aria-label="Delete quiz"><Trash2 size={14} /></button>
+          )}
+          {!isStudent && lessonQuizzes.length > 0 && (
+            <div className="mt-3 space-y-2 border-t border-ink/10 pt-3">
+              {lessonQuizzes.map((ex) => {
+                const key = `ex-${ex.id}`;
+                const expanded = !!expandedGrading[key];
+                return (
+                  <div key={key}>
+                    <button
+                      onClick={() => toggleGrading(key)}
+                      className="flex w-full items-center justify-between rounded-lg px-1 py-1 text-xs font-semibold text-ink/60 hover:text-ink"
+                    >
+                      <span>{ex.title} &middot; {examSubmittedCount(ex.id)}/{lessonRoster.length} submissions</span>
+                      <span className="flex items-center gap-0.5 text-brand-600">{expanded ? (<><ChevronUp size={12} /> Hide grading</>) : (<><ChevronDown size={12} /> Grade</>)}</span>
+                    </button>
+                    {expanded && (
+                      <div className="mt-2">
+                        <ExamGradingRoster
+                          examMaxScore={ex.max_score}
+                          students={lessonRoster}
+                          answerOf={(studentId) => examAnswerOf(ex.id, studentId)}
+                          onOpenFile={handleOpenAnswerFile}
+                          onSetScore={(studentId, score, feedback) => setExamScoreForStudent(ex.id, studentId, score, feedback)}
+                          t={gradeT}
+                        />
                       </div>
-                    ) : (
-                      graded && <p className="flex-shrink-0 text-sm font-bold text-brand-600">{result.score}/{ex.max_score}</p>
                     )}
                   </div>
-                  {isStudent && (
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/40">
-                        {graded ? t('hubQuizCompleted') : t('hubQuizAvailable')}
-                      </span>
-                      {result?.feedback && <span className="text-xs text-ink/60">{result.feedback}</span>}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-        {!isStudent && lessonQuizzes.length > 0 && (
-          <div className="mt-3 space-y-2 border-t border-ink/10 pt-3">
-            {lessonQuizzes.map((ex) => {
-              const key = `ex-${ex.id}`;
-              const expanded = !!expandedGrading[key];
-              return (
-                <div key={key}>
-                  <button
-                    onClick={() => toggleGrading(key)}
-                    className="flex w-full items-center justify-between rounded-lg px-1 py-1 text-xs font-semibold text-ink/60 hover:text-ink"
-                  >
-                    <span>{ex.title} &middot; {examSubmittedCount(ex.id)}/{lessonRoster.length} submissions</span>
-                    <span className="flex items-center gap-0.5 text-brand-600">{expanded ? (<><ChevronUp size={12} /> Hide grading</>) : (<><ChevronDown size={12} /> Grade</>)}</span>
-                  </button>
-                  {expanded && (
-                    <div className="mt-2">
-                      <ExamGradingRoster
-                        examMaxScore={ex.max_score}
-                        students={lessonRoster}
-                        answerOf={(studentId) => examAnswerOf(ex.id, studentId)}
-                        onOpenFile={handleOpenAnswerFile}
-                        onSetScore={(studentId, score, feedback) => setExamScoreForStudent(ex.id, studentId, score, feedback)}
-                        t={gradeT}
-                      />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </HubCard>
-      )}
-
-      {/* Notes - right rail on desktop (student view) */}
-      {isStudent && !lesson.notes ? (
-        <EmptyHint icon={StickyNote} text={t('hubNoNotes')} className="lg:col-start-2 lg:row-start-2" />
-      ) : (
-      <HubCard
-        className={isStudent ? 'lg:col-start-2 lg:row-start-2' : ''}
-        icon={StickyNote}
-        title={t('hubNotesTitle')}
-        action={
-          !isStudent && !notesEditing && (
-            <button onClick={startNotesEdit} className="flex items-center gap-1 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5">
-              <Pencil size={13} /> Edit
-            </button>
-          )
-        }
-      >
-        {notesEditing ? (
-          <div>
-            <textarea
-              value={notesDraft}
-              onChange={(e) => setNotesDraft(e.target.value)}
-              rows={5}
-              placeholder="Lesson summary, teacher notes, extra resources..."
-              className="input w-full"
-            />
-            <div className="mt-2 flex gap-2">
-              <button onClick={handleNotesSave} disabled={notesSaving} className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
-                {notesSaving ? 'Saving...' : 'Save'}
-              </button>
-              <button onClick={() => setNotesEditing(false)} className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-semibold text-ink/60">Cancel</button>
+                );
+              })}
             </div>
-          </div>
-        ) : lesson.notes ? (
-          <p className="whitespace-pre-wrap text-sm text-ink/70">{lesson.notes}</p>
-        ) : (
-          <p className="text-sm text-ink/40">{t('hubNoNotes')}</p>
+          )}
+        </HubCard>
         )}
-      </HubCard>
-      )}
+      </section>
+
+      {/* Right rail on desktop (student view): Vocabulary + Notes */}
+      <aside className={isStudent ? 'lg:col-start-2 lg:row-start-1 lg:self-start space-y-4' : 'space-y-4'}>
+        {/* Vocabulary - full list, not truncated */}
+        {isStudent && !vocabLoading && vocabWords.length === 0 ? (
+          <EmptyHint icon={Languages} text={t('hubNoVocabulary')} />
+        ) : (
+        <HubCard
+          icon={Languages}
+          title={vocabWords.length ? t('hubVocabularyTitleCount', { count: vocabWords.length }) : t('hubVocabularyTitle')}
+          action={
+            <Link
+              to={isStudent ? `/my-vocabulary?lesson=${lessonId}` : '/vocabulary'}
+              className="flex items-center gap-1 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5"
+            >
+              {isStudent ? t('hubStudyVocabulary') : t('hubManageVocabulary')}
+            </Link>
+          }
+        >
+          {vocabLoading ? (
+            <p className="text-sm text-ink/40">{t('hubLoading')}</p>
+          ) : vocabWords.length === 0 ? (
+            <p className="text-sm text-ink/40">{t('hubNoVocabulary')}</p>
+          ) : (
+            <ul className="grid max-h-96 gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
+              {vocabWords.map((w) => (
+                <li key={w.id} className="truncate text-sm text-ink/70">
+                  <span className="font-semibold text-ink">{w.english}</span> <span aria-hidden="true">·</span> {w.uzbek}
+                </li>
+              ))}
+            </ul>
+          )}
+        </HubCard>
+        )}
+
+        {/* Notes */}
+        {isStudent && !lesson.notes ? (
+          <EmptyHint icon={StickyNote} text={t('hubNoNotes')} />
+        ) : (
+        <HubCard
+          icon={StickyNote}
+          title={t('hubNotesTitle')}
+          action={
+            !isStudent && !notesEditing && (
+              <button onClick={startNotesEdit} className="flex items-center gap-1 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5">
+                <Pencil size={13} /> Edit
+              </button>
+            )
+          }
+        >
+          {notesEditing ? (
+            <div>
+              <textarea
+                value={notesDraft}
+                onChange={(e) => setNotesDraft(e.target.value)}
+                rows={5}
+                placeholder="Lesson summary, teacher notes, extra resources..."
+                className="input w-full"
+              />
+              <div className="mt-2 flex gap-2">
+                <button onClick={handleNotesSave} disabled={notesSaving} className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
+                  {notesSaving ? 'Saving...' : 'Save'}
+                </button>
+                <button onClick={() => setNotesEditing(false)} className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-semibold text-ink/60">Cancel</button>
+              </div>
+            </div>
+          ) : lesson.notes ? (
+            <p className="whitespace-pre-wrap text-sm text-ink/70">{lesson.notes}</p>
+          ) : (
+            <p className="text-sm text-ink/40">{t('hubNoNotes')}</p>
+          )}
+        </HubCard>
+        )}
+      </aside>
 
       {deletingHomework && (
         <ConfirmDialog
