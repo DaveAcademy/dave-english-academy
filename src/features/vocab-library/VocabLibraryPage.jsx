@@ -19,6 +19,7 @@ import { BookOpen, ChevronLeft, Volume2, Search, GraduationCap } from 'lucide-re
 import { topics, findTopic, findSubtopic, entriesFor, findEntry, neighbours, allEntries, CONTENT_REVISION, CONTENT_STATUS, typeCounts, entriesForType, TYPE_GROUPS, LEVELS, filterByLevel } from './content';
 import { newRecord, grade, isDue, buildSessionQueue, summarize, appendRetry } from './progress';
 import { loadProgress, saveProgress, hydrateProgress, pushProgress } from './progressStore';
+import PracticePage from './PracticePage';
 import { supabase } from '../../lib/supabaseClient';
 import { speak, showSpeechFallback } from '../dictionary/components/shared';
 
@@ -260,6 +261,9 @@ export default function VocabLibraryPage() {
   // Session over ALL entries (learning order decides which words appear).
   const startSession = () => setView({ level: 'session', queue: buildSessionQueue(allEntries, records, 10) });
 
+  if (view.level === 'practice') {
+    return <PracticePage onExit={() => setView({ level: 'home' })} />;
+  }
   if (view.level === 'session') {
     return <StudySession queue={view.queue} records={records} onGrade={applyGrade} onExit={() => setView({ level: 'home' })} />;
   }
@@ -408,9 +412,13 @@ export default function VocabLibraryPage() {
         </button>
         <button type="button" onClick={() => setView({ level: 'types' })}
           className="flex-1 rounded-xl bg-white py-2.5 text-sm font-semibold text-ink/70 ring-1 ring-ink/10 hover:bg-brand-50">
-          <GraduationCap size={15} className="mr-1.5 inline" /> Word types
-        </button>
-      </div>
+            <GraduationCap size={15} className="mr-1.5 inline" /> Word types
+          </button>
+          <button type="button" onClick={() => setView({ level: 'practice' })}
+            className="flex-1 rounded-xl bg-white py-2.5 text-sm font-semibold text-ink/70 ring-1 ring-ink/10 hover:bg-brand-50">
+            <GraduationCap size={15} className="mr-1.5 inline" /> Practice
+          </button>
+        </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {topics.map((t) => (
