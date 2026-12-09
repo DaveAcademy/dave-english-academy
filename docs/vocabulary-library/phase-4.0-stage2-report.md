@@ -6,13 +6,13 @@
 
 ## 1. Migration (staging only — never Production)
 
-`supabase/migrations/20261210000001_vocabulary_practice_table.sql` — applied to staging **twice** (idempotency proven: second apply → 200, no errors, no duplicates). Exact SQL as approved in the Stage 2 plan (table + composite PK + mode/counter CHECKs + `(user_id, mode, last)` index + `updated_at` trigger + 4 own-rows RLS policies + authenticated grants).
+`supabase/migrations/20261209000001_vocabulary_practice_table.sql` — applied to staging **twice** (idempotency proven: second apply → 200, no errors, no duplicates). Exact SQL as approved in the Stage 2 plan (table + composite PK + mode/counter CHECKs + `(user_id, mode, last)` index + `updated_at` trigger + 4 own-rows RLS policies + authenticated grants).
 
 ## 2. Changed files
 
 | File | Change |
 |---|---|
-| `supabase/migrations/20261210000001_vocabulary_practice_table.sql` | new |
+| `supabase/migrations/20261209000001_vocabulary_practice_table.sql` | new |
 | `src/features/vocab-library/practiceStore.js` | new — per-mode persistence (device cache + DB, counter computation, merge per mode, offline catch-up, honest `persisted` flag) |
 | `tests/practice-store.test.mjs` | new — 11 tests |
 

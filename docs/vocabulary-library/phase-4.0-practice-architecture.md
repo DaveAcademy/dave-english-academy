@@ -95,7 +95,7 @@ Pick mode → optional level chip → N exercises (default 10) → one exercise 
 
 ## Part D — Database changes (genuinely necessary: yes — one additive table)
 
-- **One new migration:** `20261210000001_vocabulary_practice_table.sql` — CREATE TABLE + index + trigger + 4 RLS policies + grants. Additive, reversible (`DROP TABLE`), house pattern identical to `20261201000001`.
+- **One new migration:** `20261209000001_vocabulary_practice_table.sql` — CREATE TABLE + index + trigger + 4 RLS policies + grants. Additive, reversible (`DROP TABLE`), house pattern identical to `20261201000001`.
 - No columns added to existing tables; no Dictionary V1 tables touched; no data backfill needed.
 - Considered and rejected: extending `vocabulary_progress` with mode columns (overloads the recall SRS semantics and risks the existing state machine); localStorage-only persistence (breaks the established cross-device guarantee students now have).
 
