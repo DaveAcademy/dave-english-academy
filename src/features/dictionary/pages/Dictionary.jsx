@@ -1,5 +1,6 @@
-// Dictionary.jsx - Dictionary V1: Learn / Review / Challenge / Progress /
-// Leaderboard / Search. Server-authoritative SRS (migrations 0181-0185):
+// Dictionary.jsx - Dictionary V1: Search (quick English-to-Uzbek
+// reference, the landing tab) plus Learn / Review / Challenge / Progress /
+// Leaderboard. Server-authoritative SRS (migrations 0181-0185):
 // every state change flows through schedule_dictionary_review() on the
 // server; this UI never computes intervals or states client-side. The
 // daily new-word limit is enforced server-side too (start_dictionary_words
@@ -23,12 +24,14 @@ import {
   ChallengeTab, ProgressTab, LeaderboardTab, KnowledgeRankingTab, SearchTab, WordsTab,
 } from '../components/DictionaryTabs';
 
-const TABS = ['learn', 'review', 'challenge', 'progress', 'leaderboard', 'knowledge', 'words', 'search'];
+// Search first: the Dictionary is a quick reference, so word lookup is the
+// landing experience. All course tabs stay intact below it.
+const TABS = ['search', 'learn', 'review', 'challenge', 'progress', 'leaderboard', 'knowledge', 'words'];
 
 export default function Dictionary() {
   const { t } = useTranslation('dictionary');
   const { me, students } = useAcademy();
-  const [tab, setTab] = useState('learn');
+  const [tab, setTab] = useState('search');
   // Scoped action set: { tab: 'learn'|'review', state, rows|null }.
   // Temporary UI state only - cleared on manual tab navigation, so a
   // stale scope can never leak into normal Learn/Review.
@@ -57,7 +60,7 @@ export default function Dictionary() {
     <div className="space-y-4">
       <header>
         <h1 className="font-display text-2xl font-bold text-ink">{t('title')}</h1>
-        <p className="mt-1 text-sm text-ink/50">{t('subtitleV1')}</p>
+        <p className="mt-1 text-sm text-ink/50">{t('subtitleReference')}</p>
       </header>
 
       <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">

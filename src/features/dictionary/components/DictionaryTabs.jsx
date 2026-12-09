@@ -676,6 +676,14 @@ export function KnowledgeRankingTab({ me, t }) {
 // student_vocabulary_favorites table. General entries need the post-P0
 // RPC fields (entry_id); when the backend predates them, Add/Save stay
 // hidden for those rows instead of pretending to work.
+
+// Normalize apostrophe variants (straight ', curly ’, okina ʻ, modifier ʼ)
+// to the canonical okina ʻ (U+02BB) used in the DB for Uzbek headwords.
+// Improves exact/prefix matches when students type straight apostrophes.
+function normalizeApostrophes(s) {
+  return s.replace(/['\u2019\u02BB\u02BC]/g, '\u02BB');
+}
+
 export function SearchTab({ me, t }) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
@@ -720,11 +728,13 @@ export function SearchTab({ me, t }) {
       setError(false);
       return;
     }
+    // Normalize apostrophes for better Uzbek exact/prefix matching.
+    const normalized = normalizeApostrophes(q);
     setLoading(true);
     setError(false);
     const handle = setTimeout(async () => {
       try {
-        setResults(await searchUnified(q));
+        setResults(await searchUnified(normalized));
         setSearched(true);
       } catch {
         setError(true);
@@ -816,7 +826,7 @@ export function SearchTab({ me, t }) {
           enterKeyHint="search"
           autoComplete="off"
           spellCheck={false}
-          className="input w-full py-3 pl-11 pr-11 text-base"
+          className="input dictionary-search-input w-full py-3.5 pl-11 pr-11 text-base shadow-sm"
         />
         {query && (
           <button
@@ -835,12 +845,17 @@ export function SearchTab({ me, t }) {
       {loading && (
         <p className="p-4 text-center text-sm text-ink/40">{t('searching')}</p>
       )}
-      {!loading && error && <ErrorBanner />}
+      {!loading && error && <ErrorBanner onRetry={() => setQuery(query)} />}
       {!loading && !error && searched && results.length === 0 && (
         <EmptyState Icon={SearchIcon} title={t('noResults')} hint={t('noResultsHint')} />
       )}
       {!loading && results.length > 0 && (
         <div className="space-y-3">
+          <p className="px-1 text-xs font-medium text-ink/40">
+            {results.length >= 20
+              ? t('resultsCountOver')
+              : t('resultsCount', { count: results.length })}
+          </p>
           {results.map((entry) => {
             const isEntry = entry.source_type === 'dictionary_entries';
             const started = isEntry

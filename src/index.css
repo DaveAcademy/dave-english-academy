@@ -27,6 +27,17 @@ body {
   @apply w-full rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm text-ink shadow-sm focus:border-brand-500;
 }
 
+/* Dictionary search field: plain-CSS .input above wins the cascade over
+   padding and font-size utilities, so the magnifier icon ends up under the
+   typed text. This scoped class restores the icon inset and the larger
+   reference type (same override pattern as .lessons-toolbar .input below). */
+.dictionary-search-input {
+  padding-left: 2.75rem;
+  padding-right: 2.75rem;
+  font-size: 1rem;
+  border-radius: 0.75rem;
+}
+
 /* Lessons filter toolbar: selects sit inline next to the search field
    (scoped override of .input's w-full - global .input stays untouched). */
 .lessons-toolbar .input {

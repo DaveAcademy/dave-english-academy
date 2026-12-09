@@ -1,6 +1,6 @@
 {
   "title": "Dictionary",
-  "subtitleV1": "Learn new words, review them at the right time, and grow your vocabulary.",
+  "subtitleReference": "Quickly find the meaning of English words.",
   "tab_learn": "Learn",
   "tab_review": "Review",
   "tab_challenge": "Challenge",
@@ -16,6 +16,8 @@
   "searchPlaceholder": "Search a word...",
   "clearSearch": "Clear search",
   "searching": "Searching...",
+  "resultsCount": "{{count}} results",
+  "resultsCountOver": "20+ results",
   "noResults": "No results found",
   "noResultsHint": "Check the spelling or try a different word.",
   "typeToSearch": "Start typing to search the dictionary.",
