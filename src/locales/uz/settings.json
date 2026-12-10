@@ -18,5 +18,17 @@
   "aboutAccountsDesc": "Administratorlar hamma narsani ko'rishi va tahrirlashi mumkin. O'qituvchilar o'quvchilarni ko'rishi, davomatni belgilashi va to'lovlarni ko'rishi mumkin. O'quvchilar faqat o'zlarining ma'lumotlarini ko'radi. Administrator yuqorida o'qituvchi va o'quvchi hisoblarini yaratishi mumkin.",
   "backupDownloaded": "Zaxira yuklab olindi. Faylni Google Drive kabi xavfsiz joyda saqlang.",
   "backupRestored": "Zaxira muvaffaqiyatli tiklandi.",
-  "couldNotRestore": "Faylni tiklab bo'lmadi."
+  "couldNotRestore": "Faylni tiklab bo'lmadi.",
+
+  "seasonalTheme": "Faslviy mavzu",
+  "seasonalThemeDesc": "Fasllar o'zgarishiga qarab o'zgaruvchi bayramiy bezaklarni yoqing. \"Yangi yil\" bezaklari 25-dekabr – 10-yanvar oralig'ida ko'rinadi.",
+  "seasonalMode": "Mavzu rejimi",
+  "seasonalModeAuto": "Avtomatik (kalendarga qarab)",
+  "seasonalModeManual": "Qo'lda tanlash",
+  "seasonalModeDisabled": "O'chirilgan",
+  "seasonalManualTheme": "Qo'lda tanlangan mavzu",
+  "seasonalThemeWinter": "Qish",
+  "seasonalThemeSpring": "Bahor",
+  "seasonalThemeSummer": "Yoz",
+  "seasonalThemeAutumn": "Kuz"
 }

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Download, Upload, Database, Info, LogOut, Globe } from 'lucide-react';
+import { Download, Upload, Database, Info, LogOut, Globe, CloudSnow, Sun, Flower, Leaf } from 'lucide-react';
 import { useAcademy } from '../lib/AcademyDataContext';
 import { downloadBackup, restoreFromFile, getAutoBackupTimestamp } from '../lib/backup';
 import { useAuth } from '../lib/AuthContext';
@@ -11,11 +11,13 @@ import { setLanguage } from '../i18n';
 import CreateUserForm from '../components/admin/CreateUserForm';
 import BulkCreateStudentAccounts from '../components/admin/BulkCreateStudentAccounts';
 import TeacherGroupAssignments from '../components/admin/TeacherGroupAssignments';
+import { useSeasonalTheme } from '../components/SeasonalThemeProvider';
 
 export default function Settings() {
   const { reloadAll } = useAcademy();
   const { profile, role } = useAuth();
   const { t, i18n } = useTranslation(['common', 'settings']);
+  const { mode, manualTheme, availableThemes, setThemeMode } = useSeasonalTheme();
   const isAdmin = role === 'administrator';
   // Backup/restore and the storage explainer are data-management/admin
   // concepts - not appropriate for the student portal. Gated on role, not
@@ -28,6 +30,16 @@ export default function Settings() {
   const [message, setMessage] = useState('');
   const [autoBackupTime, setAutoBackupTime] = useState(null);
   const fileInputRef = useRef(null);
+
+  const getThemeIcon = (theme) => {
+    switch (theme) {
+      case 'winter': return <CloudSnow size={16} className="text-blue-500" />;
+      case 'spring': return <Flower size={16} className="text-green-500" />;
+      case 'summer': return <Sun size={16} className="text-yellow-500" />;
+      case 'autumn': return <Leaf size={16} className="text-orange-500" />;
+      default: return <Sun size={16} className="text-gray-500" />;
+    }
+  };
 
   useEffect(() => {
     setAutoBackupTime(getAutoBackupTimestamp());
@@ -102,6 +114,63 @@ export default function Settings() {
           <BulkCreateStudentAccounts />
           <TeacherGroupAssignments />
         </div>
+      )}
+
+      {isAdmin && (
+        <section className="mb-4 rounded-xl bg-white p-5 shadow-card">
+          <div className="mb-3 flex items-center gap-2">
+            <CloudSnow size={18} className="text-brand-500" />
+            <h2 className="font-display text-base font-bold text-ink">{t('settings:seasonalTheme')}</h2>
+          </div>
+          <p className="mb-4 text-sm text-ink/60">{t('settings:seasonalThemeDesc')}</p>
+
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-ink/70 mb-2">{t('settings:seasonalMode')}</label>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { value: 'auto', label: t('settings:seasonalModeAuto') },
+                  { value: 'manual', label: t('settings:seasonalModeManual') },
+                  { value: 'disabled', label: t('settings:seasonalModeDisabled') },
+                ].map((opt) => (
+                  <button
+                    key={opt.value}
+                    onClick={() => setThemeMode(opt.value)}
+                    className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      mode === opt.value
+                        ? 'bg-brand-500 text-white shadow-md'
+                        : 'bg-ink/5 text-ink/70 hover:bg-ink/10'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {mode === 'manual' && (
+              <div>
+                <label className="block text-sm font-medium text-ink/70 mb-2">{t('settings:seasonalManualTheme')}</label>
+                <div className="flex flex-wrap gap-2">
+                  {availableThemes.map((theme) => (
+                    <button
+                      key={theme.value}
+                      onClick={() => setThemeMode('manual', theme.value)}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        manualTheme === theme.value
+                          ? 'bg-brand-500 text-white shadow-md'
+                          : 'bg-ink/5 text-ink/70 hover:bg-ink/10'
+                      }`}
+                    >
+                      {getThemeIcon(theme.value)}
+                      {theme.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
       )}
 
       {!isStudent && (

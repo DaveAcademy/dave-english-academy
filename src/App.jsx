@@ -9,6 +9,8 @@ import { AcademyDataProvider } from './lib/AcademyDataContext';
 import { AuthProvider, useAuth } from './lib/AuthContext';
 import AuthGate from './components/auth/AuthGate';
 import { syncLanguageForRole } from './i18n';
+import { SeasonalThemeProvider } from './components/SeasonalThemeProvider';
+import SeasonalDecorations from './components/SeasonalDecorations';
 
 // Route-level code splitting - each page is its own chunk, loaded on
 // first visit rather than all bundled into one file up front. This
@@ -37,11 +39,14 @@ const MyRanking = lazy(() => import('./pages/portal/MyRanking'));
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AuthGate>
-        <AppShell />
-      </AuthGate>
-    </AuthProvider>
+    <SeasonalThemeProvider>
+      <AuthProvider>
+        <AuthGate>
+          <AppShell />
+        </AuthGate>
+      </AuthProvider>
+      <SeasonalDecorations />
+    </SeasonalThemeProvider>
   );
 }
 
