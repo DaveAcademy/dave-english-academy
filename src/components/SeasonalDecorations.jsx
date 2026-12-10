@@ -1,14 +1,14 @@
 // SeasonalDecorations.jsx
-// Renders seasonal visual decorations based on current theme
+// Self-contained decorative overlay - NO global styles, NO documentElement classes
 
 import { useSeasonalTheme } from './SeasonalThemeProvider';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useMemo } from 'react';
 
 const SNOWFLAKE_CHARS = ['❄', '❅', '❆', '•', '⋆', '*'];
-const SNOWFLAKE_COUNT = 30;
-const PETAL_COUNT = 15;
-const LEAF_COUNT = 20;
-const RAY_COUNT = 12;
+const SNOWFLAKE_COUNT = 20;
+const PETAL_COUNT = 10;
+const LEAF_COUNT = 12;
+const RAY_COUNT = 8;
 
 function createSnowflakes(count) {
   const flakes = [];
@@ -17,10 +17,10 @@ function createSnowflakes(count) {
       id: i,
       char: SNOWFLAKE_CHARS[Math.floor(Math.random() * SNOWFLAKE_CHARS.length)],
       left: Math.random() * 100,
-      size: 8 + Math.random() * 16,
-      duration: 15 + Math.random() * 15,
+      size: 10 + Math.random() * 14,
+      duration: 18 + Math.random() * 12,
       delay: Math.random() * 5,
-      opacity: 0.4 + Math.random() * 0.4,
+      opacity: 0.3 + Math.random() * 0.3,
     });
   }
   return flakes;
@@ -34,9 +34,9 @@ function createPetals(count) {
       id: i,
       left: 5 + Math.random() * 90,
       color: colors[Math.floor(Math.random() * colors.length)],
-      duration: 12 + Math.random() * 10,
+      duration: 14 + Math.random() * 10,
       delay: Math.random() * 5,
-      size: 6 + Math.random() * 8,
+      size: 8 + Math.random() * 8,
     });
   }
   return petals;
@@ -50,14 +50,27 @@ function createLeaves(count) {
       id: i,
       left: 5 + Math.random() * 90,
       color: colors[Math.floor(Math.random() * colors.length)],
-      duration: 15 + Math.random() * 10,
+      duration: 18 + Math.random() * 12,
       delay: Math.random() * 5,
-      size: 10 + Math.random() * 8,
-      rotation: Math.random() * 360,
+      size: 12 + Math.random() * 10,
     });
   }
   return leaves;
 }
+
+const overlayStyles = {
+  position: 'fixed',
+  inset: 0,
+  pointerEvents: 'none',
+  zIndex: 9999,
+  overflow: 'hidden',
+};
+
+const reducedMotionStyles = {
+  animationDuration: '0.01ms !important',
+  animationIterationCount: '1 !important',
+  transitionDuration: '0.01ms !important',
+};
 
 function SeasonalDecorations() {
   const { season, isNewYear, isDisabled, reducedMotion } = useSeasonalTheme();
@@ -65,7 +78,6 @@ function SeasonalDecorations() {
   const petalsRef = useRef([]);
   const leavesRef = useRef([]);
 
-  // Initialize particle arrays
   useEffect(() => {
     snowflakesRef.current = createSnowflakes(SNOWFLAKE_COUNT);
     petalsRef.current = createPetals(PETAL_COUNT);
@@ -74,31 +86,27 @@ function SeasonalDecorations() {
 
   if (isDisabled || season === 'none') return null;
 
-  const overlayStyle = {
-    position: 'fixed',
-    inset: 0,
-    pointerEvents: 'none',
-    zIndex: 1000,
-    overflow: 'hidden',
-  };
+  const baseStyle = reducedMotion ? { ...overlayStyles, ...reducedMotionStyles } : overlayStyles;
 
-  const reducedMotionAttr = reducedMotion ? { 'data-reduced-motion': 'true' } : {};
-
-  // Winter - Snowfall
+  // Winter - Snowfall + Festive Lights
   if (season === 'winter') {
     return (
-      <div className="seasonal-overlay" style={overlayStyle} {...reducedMotionAttr}>
+      <div className="seasonal-overlay" style={baseStyle} aria-hidden="true">
         {/* Snowflakes */}
         {!reducedMotion && snowflakesRef.current.map((flake) => (
           <span
             key={flake.id}
-            className="snowflake"
             style={{
+              position: 'absolute',
+              top: '-10px',
               left: `${flake.left}%`,
               fontSize: `${flake.size}px`,
-              animationDuration: `${flake.duration}s`,
-              animationDelay: `${flake.delay}s`,
+              color: '#ffffff',
               opacity: flake.opacity,
+              animation: `snowfall-${flake.id} ${flake.duration}s linear infinite`,
+              animationDelay: `${flake.delay}s`,
+              userSelect: 'none',
+              pointerEvents: 'none',
             }}
             aria-hidden="true"
           >
@@ -106,18 +114,105 @@ function SeasonalDecorations() {
           </span>
         ))}
 
-        {/* Festive Lights */}
-        <div className="festive-lights" aria-hidden="true">
-          <div className="light-wire" />
-          <div className="light-string">
-            {[...Array(10)].map((_, i) => (
-              <span key={i} className="light-bulb" aria-hidden="true" />
+        {/* Festive Lights at top */}
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '50px',
+          pointerEvents: 'none',
+          zIndex: 10000,
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'flex-start',
+          paddingTop: '8px',
+        }} aria-hidden="true">
+          <div style={{
+            display: 'flex',
+            gap: '20px',
+            filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))',
+          }}>
+            {[...Array(8)].map((_, i) => (
+              <span
+                key={i}
+                style={{
+                  width: '12px',
+                  height: '12px',
+                  borderRadius: '50%',
+                  boxShadow: '0 0 8px currentColor, 0 0 16px currentColor, inset 0 -2px 4px rgba(0,0,0,0.2)',
+                  animation: `lightTwinkle${i} 3s ease-in-out infinite`,
+                  animationDelay: `${i * 0.3}s`,
+                }}
+                aria-hidden="true"
+              />
             ))}
           </div>
+          <div style={{
+            position: 'absolute',
+            top: '16px',
+            left: '10%',
+            right: '10%',
+            height: '2px',
+            background: 'linear-gradient(90deg, transparent 0%, #cbd5e1 10%, #cbd5e1 90%, transparent 100%)',
+            borderRadius: '50px',
+          }} />
         </div>
 
         {/* New Year Banner */}
-        {isNewYear && <NewYearBanner />}
+        {isNewYear && (
+          <div style={{
+            position: 'fixed',
+            top: '60px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 10001,
+            pointerEvents: 'auto',
+            animation: 'bannerSlideDown 0.5s ease-out',
+          }} role="status" aria-live="polite">
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '8px 16px',
+              background: 'linear-gradient(135deg, #1e3a5f 0%, #2d5a8a 100%)',
+              borderRadius: '10px',
+              boxShadow: '0 4px 20px rgba(30, 58, 95, 0.3)',
+              border: '1px solid rgba(255, 215, 66, 0.3)',
+            }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5d742" strokeWidth="2" aria-hidden="true">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+              </svg>
+              <span style={{
+                color: '#ffffff',
+                fontSize: '13px',
+                fontWeight: 500,
+                lineHeight: 1.4,
+                whiteSpace: 'nowrap',
+              }}>
+                Happy New Year! Wishing you a year full of learning and success!
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Inline keyframes for winter */}
+        <style jsx global>{`
+          @keyframes bannerSlideDown {
+            from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+          }
+          ${[...Array(8)].map((_, i) => `
+          @keyframes lightTwinkle${i} {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+          }`).join('')}
+          ${snowflakesRef.current.map((flake, idx) => `
+          @keyframes snowfall-${flake.id} {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: ${flake.opacity}; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+          }`).join('')}
+        `}</style>
       </div>
     );
   }
@@ -125,22 +220,34 @@ function SeasonalDecorations() {
   // Spring - Petals
   if (season === 'spring') {
     return (
-      <div className="seasonal-overlay" style={overlayStyle} {...reducedMotionAttr}>
+      <div className="seasonal-overlay" style={baseStyle} aria-hidden="true">
         {!reducedMotion && petalsRef.current.map((petal) => (
           <div
             key={petal.id}
-            className="spring-petal"
             style={{
+              position: 'absolute',
+              top: '-15px',
               left: `${petal.left}%`,
-              background: petal.color,
               width: `${petal.size}px`,
               height: `${petal.size * 1.25}px`,
-              animationDuration: `${petal.duration}s`,
+              background: petal.color,
+              borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
+              opacity: 0.25,
+              animation: `petalFloat${petal.id} ${petal.duration}s ease-in-out infinite`,
               animationDelay: `${petal.delay}s`,
+              pointerEvents: 'none',
             }}
             aria-hidden="true"
           />
         ))}
+        <style jsx global>{`
+          ${petalsRef.current.map((petal) => `
+          @keyframes petalFloat${petal.id} {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.25; }
+            50% { transform: translateY(-20vh) rotate(180deg) scale(1.2); opacity: 0.4; }
+            100% { transform: translateY(-40vh) rotate(360deg) scale(1); opacity: 0; }
+          }`).join('')}
+        `}</style>
       </div>
     );
   }
@@ -148,18 +255,34 @@ function SeasonalDecorations() {
   // Summer - Sun rays
   if (season === 'summer') {
     return (
-      <div className="seasonal-overlay" style={overlayStyle} {...reducedMotionAttr}>
+      <div className="seasonal-overlay" style={baseStyle} aria-hidden="true">
         {!reducedMotion && [...Array(RAY_COUNT)].map((_, i) => (
           <div
             key={i}
-            className="summer-ray"
             style={{
-              transform: `rotate(${i * 30}deg)`,
-              animationDelay: `${i * 2.5}s`,
+              position: 'absolute',
+              top: '5%',
+              left: '50%',
+              width: '2px',
+              height: '60px',
+              background: 'linear-gradient(to bottom, #fbbf24, transparent)',
+              transformOrigin: 'top center',
+              transform: `rotate(${i * 45}deg)`,
+              opacity: 0.15,
+              animation: `rayRotate${i} 30s linear infinite`,
+              animationDelay: `${i * 3}s`,
+              pointerEvents: 'none',
             }}
             aria-hidden="true"
           />
         ))}
+        <style jsx global>{`
+          ${[...Array(RAY_COUNT)].map((_, i) => `
+          @keyframes rayRotate${i} {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.2; }
+          }`).join('')}
+        `}</style>
       </div>
     );
   }
@@ -167,59 +290,41 @@ function SeasonalDecorations() {
   // Autumn - Falling leaves
   if (season === 'autumn') {
     return (
-      <div className="seasonal-overlay" style={overlayStyle} {...reducedMotionAttr}>
+      <div className="seasonal-overlay" style={baseStyle} aria-hidden="true">
         {!reducedMotion && leavesRef.current.map((leaf) => (
           <div
             key={leaf.id}
-            className="autumn-leaf"
             style={{
+              position: 'absolute',
+              top: '-20px',
               left: `${leaf.left}%`,
-              background: leaf.color,
               width: `${leaf.size}px`,
               height: `${leaf.size * 0.7}px`,
-              animationDuration: `${leaf.duration}s`,
+              background: leaf.color,
+              borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
+              opacity: 0.35,
+              animation: `leafFall${leaf.id} ${leaf.duration}s ease-in-out infinite`,
               animationDelay: `${leaf.delay}s`,
+              pointerEvents: 'none',
             }}
             aria-hidden="true"
           />
         ))}
+        <style jsx global>{`
+          ${leavesRef.current.map((leaf) => `
+          @keyframes leafFall${leaf.id} {
+            0% { transform: translateY(-10vh) rotate(0deg) scale(1); opacity: 0.35; }
+            25% { transform: translateY(20vh) rotate(90deg) scale(1.1); opacity: 0.45; }
+            50% { transform: translateY(50vh) rotate(180deg) scale(1); opacity: 0.35; }
+            75% { transform: translateY(80vh) rotate(270deg) scale(0.9); opacity: 0.25; }
+            100% { transform: translateY(110vh) rotate(360deg) scale(0.8); opacity: 0; }
+          }`).join('')}
+        `}</style>
       </div>
     );
   }
 
   return null;
-}
-
-function NewYearBanner() {
-  const { t } = useSeasonalTheme() || { t: (k) => k }; // Fallback
-  // We'll use a simple approach - the banner text will be passed via props or context
-  // For now, render with data attributes for translation
-  return (
-    <div className="new-year-banner" role="status" aria-live="polite">
-      <div className="banner-content">
-        <svg className="banner-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-        </svg>
-        <span className="banner-text" data-i18n-key="seasonal:newYearGreeting">
-          Happy New Year! Wishing you a year full of learning and success!
-        </span>
-        <button 
-          className="banner-close" 
-          onClick={() => {
-            const banner = document.querySelector('.new-year-banner');
-            if (banner) banner.style.display = 'none';
-            sessionStorage.setItem('dave-ny-banner-dismissed', 'true');
-          }}
-          aria-label="Dismiss"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  );
 }
 
 export default SeasonalDecorations;

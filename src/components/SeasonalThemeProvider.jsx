@@ -1,5 +1,5 @@
 // SeasonalThemeProvider.jsx
-// Provides seasonal theme context and applies CSS classes to document
+// Provides seasonal theme context ONLY - no DOM manipulation
 
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { getActiveTheme, setThemeMode, getAvailableThemes, prefersReducedMotion } from '../utils/seasonalTheme';
@@ -17,20 +17,6 @@ export function useSeasonalTheme() {
 export function SeasonalThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => getActiveTheme());
   const [reducedMotion, setReducedMotion] = useState(false);
-
-  // Apply theme class to document element
-  useEffect(() => {
-    const root = document.documentElement;
-    // Remove all season classes
-    root.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-new-year');
-    
-    if (!theme.isDisabled && theme.season !== 'none') {
-      root.classList.add(`season-${theme.season}`);
-      if (theme.isNewYear) {
-        root.classList.add('season-new-year');
-      }
-    }
-  }, [theme]);
 
   // Listen for storage changes (admin changes in another tab)
   useEffect(() => {
@@ -56,13 +42,10 @@ export function SeasonalThemeProvider({ children }) {
   useEffect(() => {
     const checkSeason = () => {
       const newTheme = getActiveTheme();
-      // Only update if season actually changed (not just mode)
       if (newTheme.season !== theme.season || newTheme.isNewYear !== theme.isNewYear) {
         setTheme(newTheme);
       }
     };
-    
-    // Check once per hour
     const interval = setInterval(checkSeason, 60 * 60 * 1000);
     return () => clearInterval(interval);
   }, [theme.season, theme.isNewYear]);

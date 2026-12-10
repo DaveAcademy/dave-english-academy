@@ -11,7 +11,6 @@ import AuthGate from './components/auth/AuthGate';
 import { syncLanguageForRole } from './i18n';
 import { SeasonalThemeProvider } from './components/SeasonalThemeProvider';
 import SeasonalDecorations from './components/SeasonalDecorations';
-import './styles/seasonal.css';
 
 // Route-level code splitting - each page is its own chunk, loaded on
 // first visit rather than all bundled into one file up front. This

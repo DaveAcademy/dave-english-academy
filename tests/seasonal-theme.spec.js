@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PREVIEW_URL = 'https://dave-english-academy-1stxiys8t-student-management-system2.vercel.app';
+const PREVIEW_URL = 'https://dave-english-academy-lasjl8653-student-management-system2.vercel.app';
 
 test.describe('Seasonal Theme System', () => {
   test.beforeEach(async ({ page }) => {
