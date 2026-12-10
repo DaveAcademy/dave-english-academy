@@ -1,4 +1,4 @@
-// Supabase-backed implementation of the storage contract src/lib/db.js
+﻿// Supabase-backed implementation of the storage contract src/lib/db.js
 // exposes. Same function names and return shapes as the localStorage
 // version, so useAcademyData.js and every page need zero changes.
 
@@ -506,6 +506,16 @@ export async function submitHomeworkAnswer(homeworkId, studentId, { fileUrl, fil
   return listHomeworkStatus();
 }
 
+// ---------- Homework completion (student dashboard count) ----------
+// Read-only server-side completion per assignment: all visible stages
+// completed (authoritative stage progress) or a Submitted/Graded status
+// row (manual/photo flow). One row per homework - duplicates impossible.
+export async function getMyHomeworkCompletion() {
+  const { data, error } = await supabase.rpc('get_my_homework_completion');
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+}
+
 // ---------- Certificates ----------
 
 export async function listCertificates() {
@@ -707,3 +717,4 @@ export async function deleteFileRecord(id) {
   assertRows(rows, 'delete this file');
   return true;
 }
+
