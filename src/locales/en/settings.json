@@ -18,5 +18,17 @@
   "aboutAccountsDesc": "Administrators can see and edit everything. Teachers can view students, mark attendance, and view payments. Students only see their own information. An administrator can create teacher and student accounts above.",
   "backupDownloaded": "Backup downloaded. Save that file somewhere safe, like Google Drive.",
   "backupRestored": "Backup restored successfully.",
-  "couldNotRestore": "Could not restore that file."
+  "couldNotRestore": "Could not restore that file.",
+
+  "seasonalTheme": "Seasonal Theme",
+  "seasonalThemeDesc": "Enable festive decorations that change with the seasons. New Year decorations appear Dec 25 – Jan 10.",
+  "seasonalMode": "Theme mode",
+  "seasonalModeAuto": "Automatic (follows calendar)",
+  "seasonalModeManual": "Manual selection",
+  "seasonalModeDisabled": "Disabled",
+  "seasonalManualTheme": "Manual theme",
+  "seasonalThemeWinter": "Winter",
+  "seasonalThemeSpring": "Spring",
+  "seasonalThemeSummer": "Summer",
+  "seasonalThemeAutumn": "Autumn"
 }

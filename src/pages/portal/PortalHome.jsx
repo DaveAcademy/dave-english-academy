@@ -26,7 +26,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CalendarClock, CalendarCheck, MessageSquare, Award, Trophy, Star, BookOpen, FileCheck2, Flame, ArrowRight } from 'lucide-react';
+import { CalendarClock, CalendarCheck, MessageSquare, Award, Trophy, Star, BookOpen, FileCheck2, Flame, ArrowRight, Sparkles } from 'lucide-react';
 import { useAcademy } from '../../lib/AcademyDataContext';
 import { getLeaderboard } from '../../lib/db';
 import Panel from '../../components/Panel';
@@ -36,6 +36,7 @@ import QuickActions from '../../components/QuickActions';
 import SectionLabel from '../../components/SectionLabel';
 import { attendanceRate, filterByYearMonth } from '../../utils/attendance';
 import { currentAndPreviousMonth, trendFrom, formatWeekdayDate, formatDateTime } from '../../utils/date';
+import { useSeasonalTheme } from '../../components/SeasonalThemeProvider';
 
 function ProgressBar({ value, color = 'bg-brand-500' }) {
   const pct = Math.max(0, Math.min(100, value));
@@ -62,11 +63,16 @@ function currentPresentStreak(records) {
 
 export default function PortalHome() {
   const { t, i18n } = useTranslation(['dashboard', 'nav']);
+  const { isNewYear, isDisabled } = useSeasonalTheme();
   const dateLocale = i18n.language === 'uz' ? 'uz' : 'en-US';
   const { students, lessons, attendance, homework, homeworkStatus, examScores, certificates } = useAcademy();
   const me = students[0];
   const [leaderboard, setLeaderboard] = useState(null);
   const { current, previous } = useMemo(() => currentAndPreviousMonth(), []);
+  
+  const newYearGreeting = i18n.language === 'uz' 
+    ? t('newYearGreetingUz') 
+    : t('newYearGreeting');
 
   useEffect(() => {
     let cancelled = false;
@@ -186,6 +192,15 @@ export default function PortalHome() {
           ) : null
         }
       />
+
+      {!isDisabled && isNewYear && (
+        <div className="mb-6 flex items-center gap-3 rounded-xl bg-gradient-to-r from-brand-600 to-brand-700 px-4 py-3 text-white shadow-card animate-pulse-subtle" role="status" aria-live="polite">
+          <div className="flex-shrink-0 p-2 rounded-full bg-white/20">
+            <Sparkles size={20} aria-hidden="true" />
+          </div>
+          <p className="text-sm font-medium">{newYearGreeting}</p>
+        </div>
+      )}
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard label={t('myPoints')} value={points} tone="brand" icon={Star} />

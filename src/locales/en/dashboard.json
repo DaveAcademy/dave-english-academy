@@ -125,5 +125,8 @@
   "qaAddHomework": "Add Homework",
   "qaOpenExams": "Open Exams",
   "qaViewStudents": "View Students",
-  "qaViewLessons": "View Lessons"
+  "qaViewLessons": "View Lessons",
+
+  "newYearGreeting": "Happy New Year! Wishing you a year full of learning and success!",
+  "newYearGreetingUz": "Yangi yilingiz bilan! Yangi yil bilim va muvaffaqiyatlarga boy bo'lsin!"
 }
