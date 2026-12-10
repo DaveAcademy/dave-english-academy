@@ -27,21 +27,21 @@ export default function StatCard({ label, value, hint, tone = 'brand', icon: Ico
   const t = TONE[tone] || TONE.brand;
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card transition-shadow hover:shadow-md sm:p-5">
+    <div className="group relative overflow-hidden rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card transition-shadow hover:shadow-md sm:p-5 card-elev-2">
       <span className={`absolute left-0 top-0 h-full w-1 ${t.bar}`} />
       <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-medium text-ink/60 sm:text-sm">{label}</p>
+        <p className="text-label">{label}</p>
         {Icon && (
           <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg ${t.soft} ${t.text}`}>
             <Icon size={16} aria-hidden="true" />
           </span>
         )}
       </div>
-      <div className="mt-1 flex items-baseline gap-2 sm:mt-2">
-        <p className="font-display text-2xl font-bold text-ink sm:text-3xl">{loading ? '—' : value}</p>
+      <div className="mt-1 flex flex-wrap items-baseline gap-2 sm:mt-2">
+        <p className="font-display text-value font-bold text-ink">{loading ? '—' : value}</p>
         {!loading && <TrendBadge trend={trend} />}
       </div>
-      {hint && !loading && <p className="mt-1 text-xs text-ink/40">{hint}</p>}
+      {hint && !loading && <p className="mt-1 text-body-sm text-ink/40">{hint}</p>}
     </div>
   );
 }
