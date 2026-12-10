@@ -40,11 +40,14 @@ const MyRanking = lazy(() => import('./pages/portal/MyRanking'));
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AuthGate>
-        <AppShell />
-      </AuthGate>
-    </AuthProvider>
+    <SeasonalThemeProvider>
+      <AuthProvider>
+        <AuthGate>
+          <AppShell />
+        </AuthGate>
+      </AuthProvider>
+      <SeasonalDecorations />
+    </SeasonalThemeProvider>
   );
 }
 
@@ -60,53 +63,50 @@ function AppShell() {
   }, [role]);
 
   return (
-    <SeasonalThemeProvider>
-      <AcademyDataProvider key={session.user.id}>
-        <BrowserRouter>
-          <div className="flex min-h-screen bg-paper">
-            <SeasonalDecorations />
-            {isStudent ? <PortalSidebar /> : <Sidebar />}
-            <div className="flex-1">
-              <MobileHeader />
-              <main className="mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6 md:pb-8">
-                <Suspense fallback={<PageLoading />}>
-                  {isStudent ? (
-                    <Routes>
-                      <Route path="/" element={<PortalHome />} />
-                      <Route path="/progress" element={<MyProgress />} />
-                      <Route path="/my-exams" element={<MyExams />} />
-                      <Route path="/my-homework" element={<MyHomework />} />
-                      <Route path="/my-certificates" element={<MyCertificates />} />
-                      <Route path="/my-ranking" element={<MyRanking />} />
-                      <Route path="/chat" element={<Chat />} />
-                      <Route path="/settings" element={<Settings />} />
-                    </Routes>
-                  ) : (
-                    <Routes>
-                      <Route path="/" element={<Dashboard />} />
-                      <Route path="/students" element={<Students />} />
-                      <Route path="/payments" element={<Payments />} />
-                      <Route path="/attendance" element={<Attendance />} />
-                      <Route path="/lessons" element={<Lessons />} />
-                      <Route path="/exams" element={<Exams />} />
-                      <Route path="/homework" element={<Homework />} />
-                      <Route path="/certificates" element={<Certificates />} />
-                      <Route path="/rankings" element={<Rankings />} />
-                      <Route path="/recognition" element={<Recognition />} />
-                      <Route path="/reports" element={<Reports />} />
-                      <Route path="/chat" element={<Chat />} />
-                      <Route path="/files" element={<FileManager />} />
-                      <Route path="/settings" element={<Settings />} />
-                    </Routes>
-                  )}
-                </Suspense>
-              </main>
-            </div>
-            {isStudent ? <PortalBottomNav /> : <BottomNav />}
+    <AcademyDataProvider key={session.user.id}>
+      <BrowserRouter>
+        <div className="flex min-h-screen bg-paper">
+          {isStudent ? <PortalSidebar /> : <Sidebar />}
+          <div className="flex-1">
+            <MobileHeader />
+            <main className="mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6 md:pb-8">
+              <Suspense fallback={<PageLoading />}>
+                {isStudent ? (
+                  <Routes>
+                    <Route path="/" element={<PortalHome />} />
+                    <Route path="/progress" element={<MyProgress />} />
+                    <Route path="/my-exams" element={<MyExams />} />
+                    <Route path="/my-homework" element={<MyHomework />} />
+                    <Route path="/my-certificates" element={<MyCertificates />} />
+                    <Route path="/my-ranking" element={<MyRanking />} />
+                    <Route path="/chat" element={<Chat />} />
+                    <Route path="/settings" element={<Settings />} />
+                  </Routes>
+                ) : (
+                  <Routes>
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/students" element={<Students />} />
+                    <Route path="/payments" element={<Payments />} />
+                    <Route path="/attendance" element={<Attendance />} />
+                    <Route path="/lessons" element={<Lessons />} />
+                    <Route path="/exams" element={<Exams />} />
+                    <Route path="/homework" element={<Homework />} />
+                    <Route path="/certificates" element={<Certificates />} />
+                    <Route path="/rankings" element={<Rankings />} />
+                    <Route path="/recognition" element={<Recognition />} />
+                    <Route path="/reports" element={<Reports />} />
+                    <Route path="/chat" element={<Chat />} />
+                    <Route path="/files" element={<FileManager />} />
+                    <Route path="/settings" element={<Settings />} />
+                  </Routes>
+                )}
+              </Suspense>
+            </main>
           </div>
-        </BrowserRouter>
-      </AcademyDataProvider>
-    </SeasonalThemeProvider>
+          {isStudent ? <PortalBottomNav /> : <BottomNav />}
+        </div>
+      </BrowserRouter>
+    </AcademyDataProvider>
   );
 }
 
