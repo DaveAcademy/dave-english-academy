@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 142,
+      "title": "Business and Start-ups",
+      "sub": "142-dars: Biznes va startaplar",
+      "icon": "🚀",
+      "accent": "00897b",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["🚀 Talk about starting a business", "Biznes boshlash haqida gapirish"],
+        ["📅 Predict achievements with the Future Perfect", "Future Perfect bilan kelajak yutuqlarini bashorat qilish"],
+        ["💡 Pitch a simple business idea", "Oddiy biznes g'oyasini taqdim etish"]
+      ],
+      "warmup": [
+        ["💡 Idea storm", "A business our city needs. Name it in one sentence. / Shahrimizga kerak biznes — bitta gapda ayting."],
+        ["🚀 By 2035...", "Finish: 'By 2035, I will have...' / Gapni to'ldiring."]
+      ],
+      "vocab": [
+        {"w": "start-up", "p": "/START-up/", "u": "yangi boshlanuvchi kompaniya", "i": "🚀", "x": ["Their start-up employs twelve people.", "Ularning kompaniyasida o'n ikki kishi ishlaydi."]},
+        {"w": "invest", "p": "/in-VEST/", "u": "sarmoya kiritmoq", "i": "💰", "x": ["An investor invested 50,000 dollars.", "Investor 50 ming dollar sarmoya kiritdi."]},
+        {"w": "profit", "p": "/PRO-fit/", "u": "foyda", "i": "📈", "x": ["The shop made a profit in year two.", "Do'kon ikkinchi yilda foyda qildi."]},
+        {"w": "pitch", "p": "/pich/", "u": "taqdimot (g'oyani sotish)", "i": "🎤", "x": ["Her pitch convinced the investors.", "Uning taqdimoti investatorlarni ishontirdi."]},
+        {"w": "founder", "p": "/FOWN-der/", "u": "asoschi", "i": "🧑‍💼", "x": ["The founder is only twenty-two.", "Asoschi atigi yigirma ikki yoshda."]},
+        {"w": "launch", "p": "/lonch/", "u": "ishga tushirmoq", "i": "🛫", "x": ["They will have launched by June.", "Iyunlargа ishga tushirgan bo'lishadi."]},
+        {"w": "expand", "p": "/eks-PAND/", "u": "kengaytirmoq", "i": "🌐", "x": ["The café expanded to three cities.", "Kafe uch shaharga kengaydi."]},
+        {"w": "investor", "p": "/in-VES-ter/", "u": "investor", "i": "🤵", "x": ["Investors asked hard questions.", "Investorlar qattiq savollar berdi."]},
+        {"w": "risk", "p": "/risk/", "u": "xavf", "i": "⚠️", "x": ["Every start-up carries risk.", "Har startap xavf olib yuradi."]},
+        {"w": "business plan", "p": "/BIZ-nes plan/", "u": "biznes reja", "i": "🗒️", "x": ["The plan convinced the bank to lend.", "Reja bankni pul berishga ishontirdi."]}
+      ],
+      "grammar": {
+        "rule": "**Future Perfect** = completed by a future time: **will have + V3**. *By 2030, they **will have opened** ten cafés.* Often with **by + time**.",
+        "uz": "Future Perfect — kelajakdagi bir vaqtga qadar tugagan harakat: 'will have + V3', ko'pincha 'by ...' bilan.",
+        "ex": [
+          ["**By** June, they **will have launched** the app.", "Iyungа kelib ilovani ishga tushirgan bo'lishadi."],
+          ["She **will have graduated** **by** 2030.", "U 2030-yilgа tamomlagan bo'ladi."],
+          ["**By** next year, the start-up **will have employed** fifty people.", "Kelasi yilgа kompaniya ellik kishini ishga olgan bo'ladi."]
+        ],
+        "mistake": ["Wrong: *By June they will launch it already.*", "Right: *By June they will have launched it.*", "'By + vaqt' bilan Future Perfect kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Future Perfect", "items": [
+          "By 2035, she ___ (open) her third shop.",
+          "They ___ (finish) the business plan by Friday.",
+          "By next month, we ___ (launch) the website.",
+          "He ___ (not/earn) a profit by winter, I'm afraid."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Start-up", "Startap"],
+          ["Invest", "Sarmoya kiritmoq"],
+          ["Profit", "Foyda"],
+          ["Founder", "Asoschi"],
+          ["Business plan", "Biznes reja"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A short talk to convince investors: → a) pitch b) risk c) launch"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "have / By June / they / launched / the app / will / .",
+          "will / By 2030 / have / she / graduated / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Cake That Became a Company",
+        "passage": "Two years ago, Sevara baked cakes for neighbours. Today, her start-up delivers 200 desserts a week, and by next spring it will have expanded to two more cities. The pitch that convinced investors lasted exactly three minutes: one problem (good cakes are hard to order), one solution (a photo-based app), one number (40% monthly growth). 'I will have employed thirty people by 2028,' she told them. Not everyone believed her — one investor refused immediately. But the founder whose plan won the competition never doubted the maths. Her advice for young entrepreneurs: 'Write the business plan yourself. If someone else writes your dream, they will have changed it before you launch.'",
+        "qs": [
+          "What will the business have done by next spring?",
+          "How long was the pitch?",
+          "Which investor refused?",
+          "What is Sevara's advice?"
+        ]
+      },
+      "listening": {
+        "title": "Investor Questions",
+        "qs": [
+          "1. What will the team have built by September?",
+          "2. How many users will they have attracted by then?",
+          "3. What worried the investor most?",
+          "4. What did the founder promise?",
+          "5. What will have happened by the end of the year?"
+        ],
+        "script": "Investor: By September, what will you have built? Founder: The full app — and we will have attracted ten thousand test users. Investor: And the risk? Founder: Real. But we will have tested the market before we spend the main budget. Investor: Promises are cheap. Founder: Then judge me by December — by then we will have proved it or closed honestly."
+      },
+      "writing": {
+        "title": "My 2030 Vision",
+        "task": "Write 80–100 words about your life or a business by 2030. Use the Future Perfect at least three times with 'by'.",
+        "uz": "80-100 so'z: 2030-yilgа hayotingiz yoki biznesingiz. 'by' bilan Future Perfect'ni kamida uch marta ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "The Pitch", "table": [
+          ["Founder: pitch your idea in 60 seconds (problem, solution, number)", "Investor: ask one hard question"],
+          ["Investor: 'What will you have achieved by next year?'", "Founder: answer with Future Perfect"],
+          ["Investor: invest or refuse — give your reason", "Founder: respond professionally"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one Uzbek start-up story online. Report two facts and one 'will have' prediction about it. / O'zbek startapi haqida ikki fakt va bitta bashorat aytib bering."}
+      ],
+      "quiz": [
+        "By July, we ___ (open) the second branch.",
+        "Money invested in a young company: a) risk b) investment c) profit",
+        "She ___ (write) the whole plan by tomorrow evening.",
+        "Order: have / By 2035 / they / expanded / to Bukhara / will / .",
+        "Correct: 'By Friday they will finished it.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 Future Perfect sentences about your class by the end of the year. / 10 ta so'zni o'rganing. Sinfga oid 3 ta Future Perfect gapini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 will have opened, 2 will have finished, 3 will have launched, 4 won't have earned | circle: a | order: By June they will have launched the app. / By 2030 she will have graduated.",
+        "Quiz answers: 1 will have opened, 2 b, 3 will have written, 4 By 2035 they will have expanded to Bukhara., 5 By Friday they will have finished it.",
+        "Future Perfect pairs with 'by + time' — ban 'already' in these sentences for now to keep the pattern clean.",
+        "The pitch task recycles L141 persuade/convince — require one such sentence per pitch."
+      ]
+    }
+  ]
+}

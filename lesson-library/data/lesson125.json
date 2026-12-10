@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 125,
+      "title": "Wildlife and Conservation",
+      "sub": "125-dars: Yovvoyi tabiat va muhofaza",
+      "icon": "🐅",
+      "accent": "2e7d32",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🐅 Talk about endangered animals", "Yo'qolib borayotgan hayvonlar haqida gapirish"],
+        ["🛡️ Use the Present Simple passive (is/are + V3)", "Passiv nishatni ishlatish (is/are + V3)"],
+        ["🏞️ Propose one protection action for your area", "Hududingiz uchun himoya chorasi taklif qilish"]
+      ],
+      "warmup": [
+        ["🐅 Local wildlife", "Which wild animals live in our region? Which are in danger? / Hududimizda qanday yovvoyi hayvonlar yashaydi?"],
+        ["🛡️ Who protects?", "Who protects nature in our country — name the people and places. / Tabiatni kim muhofaza qiladi?"]
+      ],
+      "vocab": [
+        {"w": "endangered", "p": "/en-DAYN-jerd/", "u": "yo'qolib borayotgan", "i": "⚠️", "x": ["The snow leopard is endangered.", "Irbis yo'qolib borayotgan tur."]},
+        {"w": "species", "p": "/SPEE-sheez/", "u": "tur (biologik)", "i": "🐾", "x": ["This lake has fifty fish species.", "Bu ko'lda ellik baliq turi bor."]},
+        {"w": "habitat", "p": "/HAB-e-tat/", "u": "yashash muhiti", "i": "🌲", "x": ["Farms are destroying their habitat.", "Fermerlar yashash muhitini yo'q qilmoqda."]},
+        {"w": "protect", "p": "/pro-TEKT/", "u": "himoya qilmoq", "i": "🛡️", "x": ["These animals are protected by law.", "Bu hayvonlar qonun bilan himoya qilinadi."]},
+        {"w": "hunt", "p": "/hant/", "u": "ov qilmoq", "i": "🏹", "x": ["Tigers were hunted for their skins.", "Yo'lbarslar terisi uchun ovlangan."]},
+        {"w": "reserve", "p": "/ri-ZERV/", "u": "qo'riqxona", "i": "🏞️", "x": ["A new reserve was opened last year.", "O'tgan yili yangi qo'riqxona ochildi."]},
+        {"w": "poaching", "p": "/POH-ching/", "u": "noqonuniy ov", "i": "🚫", "x": ["Poaching is punished heavily.", "Noqonuniy ov og'ir jazolanadi."]},
+        {"w": "survive", "p": "/ser-VYV/", "u": "tirik qolmoq", "i": "💚", "x": ["Only a few hundred survive in the wild.", "Yovvoyi tabiatda bir necha yuztasi qolgan."]},
+        {"w": "ranger", "p": "/RAYN-jer/", "u": "qo'riqchi (tabiat)", "i": "🧑‍🌾", "x": ["Rangers patrol the reserve every night.", "Qo'riqchilar har kechqurun patrul qiladi."]},
+        {"w": "release", "p": "/ri-LEES/", "u": "qo'yib yubormoq", "i": "🕊️", "x": ["The falcons were released into the mountains.", "Lochinlar tog'larga qo'yib yuborildi."]}
+      ],
+      "grammar": {
+        "rule": "**Present Simple Passive** = is/are + V3, when the action matters more than the doer: *Snow leopards **are protected** by law.* *The eggs **are counted** every spring.*",
+        "uz": "Hozirgi oddiy passiv — is/are + 3-shakl; kim qilgani muhim emas, o'zi muhim: 'Irbislar qonun bilan himoya qilinadi'.",
+        "ex": [
+          ["Endangered animals **are protected** in the reserve.", "Qo'riqxonda yo'qolib borayotgan hayvonlar himoya qilinadi."],
+          ["The tickets **are checked** at the gate.", "Chiptalar darvozada tekshiriladi."],
+          ["Baby turtles **are released** every summer.", "Har yozda yosh toshbaqalar qo'yib yuboriladi."]
+        ],
+        "mistake": ["Wrong: *The leopards protects by law.*", "Right: *The leopards are protected by law.*", "Passivda 'are + V3' kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Make It Passive", "items": [
+          "Rangers ___ (train) at a special centre.",
+          "Visitors ___ (not/allow) to feed the animals.",
+          "The eagle nests ___ (count) every spring.",
+          "Plastic bags ___ (ban) in the reserve."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Endangered", "Yo'qolib borayotgan"],
+          ["Habitat", "Yashash muhiti"],
+          ["Reserve", "Qo'riqxona"],
+          ["Poaching", "Noqonuniy ov"],
+          ["Ranger", "Tabiat qo'riqchisi"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Illegal hunting is called: → a) poaching b) patrolling c) releasing"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "protected / is / snow leopard / The / by law / .",
+          "are / counted / The nests / every spring / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Valley of the Snow Leopard",
+        "passage": "High in the Tien Shan mountains, a quiet success story is being written. Snow leopards are protected in a reserve where hunting has been banned since 2018. Every autumn, the animals are counted by camera traps, and the numbers are published for everyone to see. Ten years ago, only eleven leopards were known here; today, rangers say the population is almost thirty. Local shepherds are trained as rangers, and schoolchildren are invited to the valley every spring. 'The leopards are not protected only by law,' the head ranger says. 'They are protected by the people who live beside them.'",
+        "qs": [
+          "Since when has hunting been banned?",
+          "How are the leopards counted?",
+          "How did the population change in ten years?",
+          "Who else protects the leopards, besides the law?"
+        ]
+      },
+      "listening": {
+        "title": "Reserve Radio",
+        "qs": [
+          "1. What are the visitors told at the gate?",
+          "2. Where are the cameras placed?",
+          "3. What is forbidden in the reserve?",
+          "4. What are injured birds given?",
+          "5. When are the falcons released?"
+        ],
+        "script": "Ranger: Welcome! Tickets are checked here, and bags are inspected. Cameras are placed along the river — please don't touch them. Feeding animals is forbidden. If you find an injured bird, it is taken to our centre, where it is treated and fed. In October, healthy falcons are released back into the mountains. Enjoy the valley — and take only photos!"
+      },
+      "writing": {
+        "title": "Reserve Poster",
+        "task": "Write 70–90 words: rules and facts for a nature reserve poster. Use the passive in at least four sentences (is/are + V3).",
+        "uz": "70-90 so'z: qo'riqxona posteri uchun qoidalar va faktlar. Kamida to'rtta passiv gap ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Reserve Meeting", "table": [
+          ["Chair: 'What is done to protect animals here?'", "Ranger: answer with three passives"],
+          ["Chair: 'What is forbidden?'", "Ranger: give two rules with passives"],
+          ["Chair: 'What will be celebrated next month?'", "Ranger: announce the event"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Choose one local animal. Find one fact about how it is protected and share it in two sentences. / Bitta mahalliy hayvon tanlab, uni qanday himoya qilinishi haqida ikki gap aytib bering."}
+      ],
+      "quiz": [
+        "The lake ___ (clean) by volunteers every month.",
+        "Cameras ___ (place) along the river.",
+        "The place where animals are protected: a) habitat b) reserve c) border",
+        "Order: protected / are / Tigers / by law / .",
+        "Change to passive: 'Rangers count the birds.' → '___'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 passive sentences about a real animal protection programme. / 10 ta so'zni o'rganing. Hayvonlarni himoya qilish haqida 4 ta passiv gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 are trained, 2 are not allowed, 3 are counted, 4 are banned | circle: a | order: The snow leopard is protected by law. / The nests are counted every spring.",
+        "Quiz answers: 1 is cleaned, 2 are placed, 3 b, 4 Tigers are protected by law., 5 The birds are counted by rangers.",
+        "Passive clicks fastest when the doer is obvious/unknown — highlight 'by rangers' as optional.",
+        "Recycle L34 prepositions for describing where animals live (in the mountains, near the river)."
+      ]
+    }
+  ]
+}

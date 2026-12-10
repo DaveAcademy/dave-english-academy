@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 186,
+      "title": "Creative Writing: Short Stories",
+      "sub": "186-dars: Ijodiy yozish — qisqa hikoyalar",
+      "icon": "🖋️",
+      "accent": "c2185b",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["🖋️ Write a complete short story", "To'liq qisqa hikoya yozish"],
+        ["🧵 Master narrative tenses and dialogue", "Hikoya zamonlari va dialog"],
+        ["🎬 Build scene, twist and mood", "Sahna, burilish va kayfiyat qurish"]
+      ],
+      "warmup": [
+        ["🖋️ First line duel", "Write the first line of a story with one unusual detail. Best hook wins! / Bitta g'alati detall bilan birinchi qator yozing."],
+        ["🎬 Show, don't tell", "Rewrite 'she was nervous' as an action or object. / 'U asabiy edi'ni harakat bilan yozing."]
+      ],
+      "vocab": [
+        {"w": "setting", "p": "/SET-ing/", "u": "voqea joyi (sanasi)", "i": "🏙️", "x": ["The setting is a rainy bus stop.", "Voqea — yomg'irli avtobus bekati."]},
+        {"w": "character", "p": "/KAR-ek-ter/", "u": "qahramon", "i": "🧑", "x": ["A character wants something badly.", "Qahramon nimani kuchli xohlaydi."]},
+        {"w": "climax", "p": "/KLY-maks/", "u": "eng tarang nuqta", "i": "⚡", "x": ["The climax hides in the last line.", "Eng tarang nuqta oxirgi qatorda."]},
+        {"w": "twist", "p": "/twist/", "u": "kutilmagan burilish", "i": "🌀", "x": ["A twist must be surprising AND fair.", "Burilish hayron qildirsin, lekin halol bo'lsin."]},
+        {"w": "narrator", "p": "/NA-rey-ter/", "u": "hikoyachi", "i": "🎙️", "x": ["The narrator knows more than the characters.", "Hikoyachi qahramonlardan ko'proq biladi."]},
+        {"w": "dialogue", "p": "/DY-e-log/", "u": "dialog", "i": "💬", "x": ["Good dialogue hides information.", "Yaxshi dialog ma'lumotni yashiradi."]},
+        {"w": "mood", "p": "/mood/", "u": "kayfiyat (asarda)", "i": "🌫️", "x": ["Mood comes from details, not adjectives.", "Kayfiyat detallardan, sifatlardan emas."]},
+        {"w": "flashback", "p": "/FLASH-bak/", "u": "orqaga qaytish (xotira)", "i": "⏪", "x": ["One flashback is plenty in 300 words.", "Uch yuz so'zga bitta flashback yetadi."]},
+        {"w": "foreshadow", "p": "/for-SHA-doh/", "u": "oldindan moyil qoldirmoq (ishorа)", "i": "🌤️", "x": ["Foreshadow the twist in line one.", "Burilishni birinchi qatorda ko'rsating."]},
+        {"w": "ending", "p": "/EN-ding/", "u": "yakun", "i": "🏁", "x": ["End one beat after the climax — not two.", "Yakunni cho'qqidan bitta keyin qo'ying."]}
+      ],
+      "grammar": {
+        "rule": "**Narrative toolkit**: past simple for events, past continuous for background (*The rain **was falling** as she waited*), past perfect for earlier (*She **had promised** to call*), and direct speech with clean reporting: *'Wait,' he **said**.* — no adverbs propping weak verbs.",
+        "uz": "Hikoya qurollari: Past Simple — voqealar; Past Continuous — fon; Past Perfect — avvalgi; dialog toza 'said' bilan.",
+        "ex": [
+          ["The market **was closing** when Dilnoza **arrived**.", "Dilnoza kelganda bozor yopilyotgan edi."],
+          ["She **had promised** her brother a kite.", "U akasiga laylak va'da qilgan edi."],
+          ["'I kept it,' the old man **said**, and opened his palm.", "'Saqladim', dedі chol va kaftini ochdi."]
+        ],
+        "mistake": ["Wrong: *'Go away!' he said angrily with an angry voice.*", "Right: *'Go away!' he said.*", "Kuchli fe'l + kontekst holga yetadi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Choose the Tense", "items": [
+          "The lights ___ (flicker) when the door ___ (open).",
+          "She ___ (wait) for twenty minutes; the letter ___ (arrive) that morning.",
+          "While they ___ (argue), the kettle ___ (whistle).",
+          "He ___ (lose) the map before the journey ___ (begin)."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Setting", "Voqea joyi"],
+          ["Climax", "Eng tarang nuqta"],
+          ["Twist", "Burilish"],
+          ["Mood", "Kayfiyat"],
+          ["Foreshadow", "Oldindan ishorа"]
+        ]},
+        {"t": "circle", "title": "Circle the 'Show'", "items": [
+          "→ a) He was very angry. b) He folded the letter twice and left it on the table. c) He felt angry feelings."
+        ]},
+        {"t": "order", "title": "Build the Line", "items": [
+          "was / The rain / falling / as she waited / .",
+          "had / She / promised / to call / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Kite",
+        "passage": "The market was closing when Dilnoza arrived, and the kite-maker was already folding his stall. She had promised her brother a kite — promised it twice, once before the hospital and once after — and the only one left was blue, crooked, and twice the price. 'That's the last one,' the old man said, without looking up. She counted her coins twice; they made exactly half. The rain was starting as she turned to leave, and that was when the old man whistled. 'Your brother — the one in the hospital? He drew the pattern on this kite two years ago. I kept it for him.' He pressed the blue kite into her hands and closed her fingers over the string. 'Tell him the market always keeps its promises.' The crooked kite flew on Sunday. Nobody at the hospital asked what it cost.",
+        "qs": [
+          "Why was Dilnoza at the market?",
+          "What was the only kite left like?",
+          "What did the old man reveal?",
+          "What happened on Sunday?"
+        ]
+      },
+      "listening": {
+        "title": "Writer's Radio",
+        "qs": [
+          "1. Where should the twist be foreshadowed?",
+          "2. What tense carries background?",
+          "3. What must every twist be, besides surprising?",
+          "4. How many flashcards... sorry, flashbacks in 300 words?",
+          "5. What is tomorrow's prompt?"
+        ],
+        "script": "Host: Story clinic! Foreshadow your twist in line one — readers love hunting it. Background lives in the past continuous: 'the rain was falling'. Every twist must be surprising and fair. One flashback per 300 words — two is a maze. Tomorrow's prompt: 'the last ticket'. Send your first lines!"
+      },
+      "writing": {
+        "title": "The 300-Word Story",
+        "task": "Write a 300-word story: clear setting, one want, one climax, one twist foreshadowed early. Use past perfect once and direct speech twice.",
+        "uz": "300 so'zlik hikoya: joy, bir istak, cho'qqi, erta ishorali burilish. Past Perfect bir marta, dialog ikki marta."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Writers' Room", "table": [
+          ["Writer: pitch your story in 30 seconds (no spoilers)", "Editor: 'What does your character want?'"],
+          ["Editor: check the foreshadowing — where is it?", "Writer: point to the line"],
+          ["Editor: 'Read the climax aloud.'", "Writer: perform, then revise one word"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Read one 300-word story in English online. Bring back its twist and one 'show, don't tell' line. / Inglizcha qisqa hikoya o'qib, burilishini olib keling."}
+      ],
+      "quiz": [
+        "The shop ___ (close) when we ___ (arrive).",
+        "She ___ (promise) it twice before the market.",
+        "A surprise that is also fair is a good: a) mood b) twist c) setting",
+        "Order: falling / The rain / was / as we talked / .",
+        "Correct: ''Wait!' he said nervously in a nervous voice.'"
+      ],
+      "homework": "Learn the 10 new words. Finish your 300-word story; the best three are read at the Lesson 200 circle. / 10 ta so'zni o'rganing. Hikoyani yakunlang.",
+      "teacher": [
+        "Answer key — fill: 1 was flickering / opened, 2 had waited / had arrived (was waiting also fine), 3 were arguing / whistled, 4 had lost / began | circle: b | order: The rain was falling as she waited. / She had promised to call.",
+        "Quiz answers: 1 was closing / arrived, 2 had promised, 3 b, 4 The rain was falling as we talked., 5 'Wait!' he said.",
+        "300 words is the discipline: cut backstory, keep one want, end one beat after the climax.",
+        "The twist must be foreshadowed — enforce it in peer review."
+      ]
+    }
+  ]
+}

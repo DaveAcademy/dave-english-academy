@@ -1,0 +1,337 @@
+{
+ "lessons": [
+  {
+   "n": 13,
+   "title": "Have / Has — Describing Possessions",
+   "sub": "13-dars: Ega bo'lishni ifodalash",
+   "icon": "👤🎁",
+   "accent": "42a5f5",
+   "band": "elementary",
+   "type": "normal",
+   "goals": [
+    [
+     "🎁 Talk about what I have",
+     "Nimaga ega ekanligim haqida gapirish"
+    ],
+    [
+     "👤 Describe people using have/has",
+     "have/has bilan odamlarni tasvirlash"
+    ],
+    [
+     "❓ Ask \"Do you have...?\" / \"Does he have...?\"",
+     "Savol berish va javob berish"
+    ],
+    [
+     "❌ Say what someone doesn't have",
+     "Yo'qligini aytish"
+    ]
+   ],
+   "warmup": [
+    [
+     "👜 Show and Tell",
+     "Take out one item from your bag and show a partner. Can you name it in English? / Sumkangizdan bitta narsa oling va sherigingizga ko'rsating. Uni ingliz tilida ayta olasizmi?"
+    ],
+    [
+     "🤔 Think & Talk",
+     "What is your favorite thing that you have? — Sizga eng yoqadigan narsangiz nima? Does anyone in your family have a pet? — Oilangizda uy hayvoni bormi?"
+    ]
+   ],
+   "vocab": [
+    {
+     "w": "bag",
+     "p": "/bag/",
+     "u": "sumka",
+     "i": "👜",
+     "x": [
+      "I have a blue bag.",
+      "Mening ko'k sumkam bor."
+     ]
+    },
+    {
+     "w": "phone",
+     "p": "/fohn/",
+     "u": "telefon",
+     "i": "📱",
+     "x": [
+      "She has a new phone.",
+      "Uning yangi telefoni bor."
+     ]
+    },
+    {
+     "w": "book",
+     "p": "/buk/",
+     "u": "kitob",
+     "i": "📕",
+     "x": [
+      "He has three books.",
+      "Uning uchta kitobi bor."
+     ]
+    },
+    {
+     "w": "ball",
+     "p": "/bawl/",
+     "u": "to'p",
+     "i": "⚽",
+     "x": [
+      "We have a football.",
+      "Bizning futbol to'pimiz bor."
+     ]
+    },
+    {
+     "w": "dog",
+     "p": "/dawg/",
+     "u": "it",
+     "i": "🐕",
+     "x": [
+      "They have a small dog.",
+      "Ularning kichkina iti bor."
+     ]
+    },
+    {
+     "w": "cat",
+     "p": "/kat/",
+     "u": "mushuk",
+     "i": "🐈",
+     "x": [
+      "I have a white cat.",
+      "Mening oq mushugim bor."
+     ]
+    },
+    {
+     "w": "bike",
+     "p": "/bayk/",
+     "u": "velosiped",
+     "i": "🚴",
+     "x": [
+      "He has a red bike.",
+      "Uning qizil velosipedi bor."
+     ]
+    },
+    {
+     "w": "glasses",
+     "p": "/GLAS-iz/",
+     "u": "ko'zoynak",
+     "i": "👓",
+     "x": [
+      "She has new glasses.",
+      "Uning yangi ko'zoynagi bor."
+     ]
+    },
+    {
+     "w": "curly hair",
+     "p": "/KUR-lee hair/",
+     "u": "jingalak soch",
+     "i": "👊",
+     "x": [
+      "My sister has curly hair.",
+      "Opamning sochi jingalak."
+     ]
+    },
+    {
+     "w": "brother",
+     "p": "/BRUH-ther/",
+     "u": "aka/uka",
+     "i": "👨",
+     "x": [
+      "I have one brother.",
+      "Bitta akam/ukam bor."
+     ]
+    },
+    {
+     "w": "sister",
+     "p": "/SIS-ter/",
+     "u": "opa/singil",
+     "i": "👩",
+     "x": [
+      "Do you have a sister?",
+      "Opangiz/singlingiz bormi?"
+     ]
+    },
+    {
+     "w": "don't / doesn't have",
+     "p": "",
+     "u": "yo'q (inkor)",
+     "i": "❌",
+     "x": [
+      "He doesn't have a pet.",
+      "Uning uy hayvoni yo'q."
+     ]
+    }
+   ],
+   "review": {
+    "en": "From Lesson 1: hello, goodbye, my name is, how are you, fine, great.",
+    "uz": "1-darsdan: salom, xayr, mening ismim, qalaysiz, yaxshi, juda yaxshi."
+   },
+   "grammar": {
+    "rule": "**I / You / We / They have ...**  He / She / It **has** ...  Questions: I/you/we/they → **Do** you have...?  he/she/it → **Does** he have...?  Negative: I/you/we/they → **don't have**, he/she/it → **doesn't have**",
+    "uz": "\"have\" va \"has\" ishlatish qoidasi. Savol berish: I/you/we/they → Do, he/she/it → Does. Inkor: I/you/we/they → don't, he/she/it → doesn't",
+    "ex": [
+     [
+      "I have a dog.",
+      "Mening itim bor."
+     ],
+     [
+      "She has curly hair.",
+      "Uning sochi jingalak."
+     ],
+     [
+      "Do you have a bike?",
+      "Sizning velosipedingiz bormi?"
+     ],
+     [
+      "Does she have glasses?",
+      "Uning ko'zoynagi bormi?"
+     ]
+    ],
+    "mistake": [
+     "Wrong: *He have a dog.* → Right: *He has a dog.*",
+     "\"He/she/it\" bilan doim \"has\" ishlatiladi, \"have\" emas."
+    ]
+   },
+   "practice": [
+    {
+     "t": "fill",
+     "title": "Fill in the Gaps",
+     "items": [
+      "I _blank_ a red bike. (have/has)",
+      "She _blank_ a small cat. (have/has)",
+      "_blank_ you have a sister? (Do/Does)"
+     ]
+    },
+    {
+     "t": "match",
+     "title": "Match the Pairs",
+     "pairs": [
+      [
+       "glasses",
+       "jingalak soch"
+      ],
+      [
+       "curly hair",
+       "velosiped"
+      ],
+      [
+       "bike",
+       "ko'zoynak"
+      ]
+     ]
+    },
+    {
+     "t": "circle",
+     "title": "Circle the Answer",
+     "items": [
+      "He ___ a dog.  a) have  b) has",
+      "___ they have a ball?  a) Do  b) Does"
+     ]
+    },
+    {
+     "t": "order",
+     "title": "Build the Sentence",
+     "items": [
+      "bike / a / has / He → _blank_",
+      "have / you / a / dog? / Do → _blank_"
+     ]
+    }
+   ],
+   "reading": {
+    "title": "Read and Answer",
+    "passage": "This is my friend Malika. She has curly hair and glasses. She has a small white cat, but she doesn't have a dog. Malika has two brothers and one sister.",
+    "qs": [
+     "Does Malika have a dog? → _blank_",
+     "How many brothers does she have? → _blank_"
+    ]
+   },
+   "challenge": {
+    "title": "Challenge Zone",
+    "en": "Write 4 sentences describing a family member using have/has (things they own AND how they look).",
+    "uz": "Oila a'zoingiz haqida have/has bilan 4 gap yozing."
+   },
+   "detective": {
+    "title": "Find 6 hidden words: BAG · BOOK · BALL · DOG · CAT · BIKE",
+    "words": [
+     "BAG",
+     "BOOK",
+     "BALL",
+     "DOG",
+     "CAT",
+     "BIKE"
+    ],
+    "grid": [
+     "BAGQWBZQW",
+     "QWXZQWIXZQ",
+     "BOOKWXKZQW",
+     "AZQWXZEQWX",
+     "LQDOGEWXZQ",
+     "LXZQWXZQWX",
+     "QCATTQWXZQ",
+     "WXZQWXZQWX",
+     "ZQWXZQWXZQ",
+     "WXZQWXZQWX"
+    ]
+   },
+   "tf": {
+    "title": "True or False?",
+    "items": [
+     "\"He have a dog\" is correct English.  T / F",
+     "We use \"has\" with he/she/it.  T / F",
+     "\"Do you have a bike?\" is a correct question.  T / F"
+    ]
+   },
+   "speaking": [
+    {
+     "t": "partner",
+     "title": "Talk with a Partner",
+     "table": [
+      [
+       "Do you have a pet?",
+       "Yes, I have a cat. / No, I don't."
+      ],
+      [
+       "Do you have a brother or sister?",
+       "I have one sister."
+      ],
+      [
+       "What do you have in your bag?",
+       "I have a book and a phone."
+      ]
+     ]
+    },
+    {
+     "t": "mission",
+     "title": "Real-life Mission",
+     "body": "Interview 3 classmates: ask \"Do you have...?\" about a pet, a bike, and glasses. Write down their answers! / 3 sinfdoshingizdan uy hayvoni, velosiped va ko'zoynak haqida so'rang va javoblarini yozing!"
+    }
+   ],
+   "quiz": [
+    "She _blank_ a bike. (have/has)",
+    "_blank_ you have a dog? (Do/Does)",
+    "Translate: Uning iti bor. → _blank_",
+    "Translate: Menda velosiped yo'q. → _blank_",
+    "Write 2 sentences about what you have."
+   ],
+   "homework": "Vocabulary: write all 12 words 3× · Grammar: 5 sentences with have/has (positive, question, negative) · Speaking: describe 2 family members to a family member at home, record yourself if possible · Writing: 3–4 sentences about your bag/room and what's in it. / Lug'at: 12 so'zni 3 martadan yozing · Grammatika: 5 gap yozing · Gapirish: 2 oila a'zosini tasvirlang · Yozish: xonangiz haqida 3-4 gap yozing.",
+   "teacher": [
+    "Target grammar: have/has — have with I/you/we/they, has with he/she/it; questions with Do/Does.",
+    "Watch for: \"He have\" — remind students that has follows he/she/it before practising the question and negative forms."
+   ],
+   "checks": [
+    [
+     "I can say what I have.",
+     "Nimaga ega ekanligimni ayta olaman."
+    ],
+    [
+     "I can describe someone using have/has.",
+     "have/has bilan tasvirlay olaman."
+    ],
+    [
+     "I can ask \"Do/Does...have?\"",
+     "Savol bera olaman."
+    ],
+    [
+     "I can say what someone doesn't have.",
+     "Yo'qligini ayta olaman."
+    ]
+   ]
+  }
+ ]
+}

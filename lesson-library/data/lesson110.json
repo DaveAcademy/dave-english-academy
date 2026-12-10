@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 110,
+      "title": "Personality and Character",
+      "sub": "110-dars: Shaxsiyat va xarakter",
+      "icon": "🧠",
+      "accent": "d81b60",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["🧠 Describe people's character, not just looks", "Odamlarning tashqi ko'rinishini emas, xarakterini tasvirlash"],
+        ["🔗 Define people and things with who / which / that", "'who / which / that' bilan ta'riflovchi qurilmalar ishlatish"],
+        ["🤝 Explain who you trust and why", "Kim ko'proq ishonasiz va nima uchun"]
+      ],
+      "warmup": [
+        ["😄 Quick sketch", "Describe your best friend in three adjectives — no appearance words! / Eng yaqin do'stingizni uchta sifat bilan tasvirlang (tashqi ko'rinishsiz)."],
+        ["🤔 Opposites", "Say the opposite: generous, hard-working, patient, cheerful. / Teskarisini ayting."]
+      ],
+      "vocab": [
+        {"w": "generous", "p": "/JEN-e-ros/", "u": "saxiy", "i": "🎁", "x": ["A generous person shares everything.", "Saxiy odam hamma narsasini bo'lishadi."]},
+        {"w": "reliable", "p": "/ri-LAY-e-bel/", "u": "ishonchli", "i": "🤝", "x": ["He is reliable — he never forgets a promise.", "U ishonchli — va'dasini hech qachon unutmadi."]},
+        {"w": "honest", "p": "/ON-ist/", "u": "halol, rostgo'y", "i": "🙂", "x": ["An honest friend tells you the truth.", "Rostgo'y do'st haqiqatni aytadi."]},
+        {"w": "shy", "p": "/shy/", "u": "uyatchan", "i": "🙈", "x": ["She is shy in big groups, but talkative with friends.", "U katta to'dada uyatchan, do'stlari bilan esa gapdexon."]},
+        {"w": "confident", "p": "/KON-fi-dent/", "u": "o'ziga ishongan", "i": "😎", "x": ["Confident people try new things.", "O'ziga ishongan odamlar yangi narsalarni sinab ko'radi."]},
+        {"w": "stubborn", "p": "/STUB-en/", "u": "inatko", "i": "🐐", "x": ["Stubborn people never change their plans.", "Inatko odamlar rejasini hech qachon o'zgartirmaydi."]},
+        {"w": "patient", "p": "/PAY-shent/", "u": "sabrli", "i": "⏳", "x": ["Teachers are patient with beginners.", "O'qituvchilar boshlovchilarga sabrli bo'ladi."]},
+        {"w": "sensible", "p": "/SEN-se-bel/", "u": "oqilona, aqlli", "i": "🧩", "x": ["She made a sensible decision and saved the money.", "U oqilona qaror qildi va pulni tejadi."]},
+        {"w": "cheerful", "p": "/CHEER-ful/", "u": "quvnoq", "i": "😊", "x": ["A cheerful classmate makes lessons better.", "Quvnoq sinfdosh darslarni yaxshilaydi."]},
+        {"w": "lazy", "p": "/LAY-zee/", "u": "dangasa", "i": "🦥", "x": ["He isn't lazy — he is just tired today.", "U dangasa emas — bugun shunchaki charchagan."]}
+      ],
+      "grammar": {
+        "rule": "Define with relative clauses: **who** for people, **which/that** for things. *A **person who** helps others is generous.* *It's a **quality which** I admire.*",
+        "uz": "Ta'riflovchi qurilma: odamlar uchun 'who', narsalar uchun 'which/that'.",
+        "ex": [
+          ["A friend **who** keeps secrets is reliable.", "Sirlarni saqlaydigan do'st ishonchli bo'ladi."],
+          ["Patience is a quality **which** teachers need.", "Sabr — o'qituvchiga kerak bo'lgan sifat."],
+          ["I like people **that** make me laugh.", "Meni kuldiradigan odamlarni yaxshi ko'raman."]
+        ],
+        "mistake": ["Wrong: *The man which lives next door is generous.*", "Right: *The man who lives next door is generous.*", "Odamlar uchun 'who' ishlatiladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "who, which or that?", "items": [
+          "A person ___ tells the truth is honest.",
+          "Stubborn is a word ___ describes my brother!",
+          "I admire people ___ stay calm.",
+          "A friend ___ listens is a treasure."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Generous", "Saxiy"],
+          ["Reliable", "Ishonchli"],
+          ["Honest", "Halol"],
+          ["Stubborn", "Inatko"],
+          ["Cheerful", "Quvnoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "He always does what he promises. He is: → a) lazy b) reliable c) shy"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "person / A / helps / who / others / is / generous / .",
+          "quality / Patience / is / which / a / I admire / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Neighbour Who Never Says No",
+        "passage": "Every street has a person who makes it special. On our street, that is Aunt Rano, a cheerful woman who is nearly seventy. She is the kind of neighbour who notices everything: which family is ill, which child needs help with homework, which garden needs water. She is generous with her time — she spends hours teaching children who want to learn cooking. Some people call her stubborn because she never accepts money. 'Help which comes from the heart cannot be sold,' she says. I want to become a person who is even half as reliable as she is.",
+        "qs": [
+          "Who makes the street special?",
+          "What does she notice?",
+          "Why do some people call her stubborn?",
+          "What does the writer want to become?"
+        ]
+      },
+      "listening": {
+        "title": "The New Classmate",
+        "qs": [
+          "1. When did Dono join the class?",
+          "2. What is she like in big groups?",
+          "3. What did she do when Bobur forgot his lunch?",
+          "4. Which word does Aziza use to describe her?",
+          "5. What does Timur think she is too much of?"
+        ],
+        "script": "Aziza: Have you met Dono? She joined in September. Timur: Yes! She seems shy at first, but she's really talkative once she knows you. Aziza: And so generous — when Bobur forgot his lunch, she shared everything. Timur: True. She's the kind of person who notices things. Aziza: Reliable, I'd say. Timur: Maybe a bit too patient — the boys tease her and she just smiles. Aziza: That's confidence, Timur, not weakness!"
+      },
+      "writing": {
+        "title": "Someone I Trust",
+        "task": "Write 70–90 words about a person you trust or admire. Describe their character with at least two relative clauses (who / which / that).",
+        "uz": "70-90 so'z: ishongan yoki hurmat qilgan odamingiz haqida yozing. Kamida ikkita 'who/which/that' qurilmasini ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Guess the Person", "table": [
+          ["A: 'This is a person who ... (two clues)'", "B: guess the classmate or famous person"],
+          ["A: 'This is a quality which ... '", "B: guess the adjective from our list"],
+          ["A: 'I trust people who ...'", "B: 'Me too / Really? I prefer people who ...'"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Think of a family member. Tell your partner three of their character traits with 'who' clauses. / Oila a'zongizning uchta xarakter sifatini 'who' bilan ayting."}
+      ],
+      "quiz": [
+        "A teacher ___ is patient helps slow students. (who/which)",
+        "Generosity is a quality ___ I admire. (who/which)",
+        "She never changes her mind. She is: a) shy b) stubborn c) cheerful",
+        "Order: people / like / who / I / honest / are / .",
+        "Correct: 'The girl which sits here is very sensible.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences: 'A good friend is someone who...' / 10 ta so'zni o'rganing. 'Yaxshi do'st — kim?' mavzusida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 who, 2 which, 3 who, 4 who/that | circle: b | order: A person who helps others is generous. / Patience is a quality which I admire.",
+        "Quiz answers: 1 who, 2 which, 3 b, 4 I like people who are honest., 5 The girl who sits here is very sensible.",
+        "Relative clauses here are defining-only; save non-defining commas for Lesson 135.",
+        "Recycle L15 adjectives (appearance) and contrast with character words on the board."
+      ]
+    }
+  ]
+}

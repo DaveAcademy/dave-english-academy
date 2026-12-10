@@ -8,3 +8,21 @@ dist/
 .vercel
 .env*
 .claude/scheduled_tasks.lock
+.claude/settings.local.json
+.claude/worktrees/
+graphify-out/
+supabase/.temp/
+supabase/.branches/
+
+.supabase_anon_key
+
+# Deploy worktree
+C:/Dave-Academy-Deploy/
+
+*.local.json
+
+# Production manual backups (never commit)
+lesson-library/production-release/backups/
+
+# Full production data backup (never commit)
+lesson-library/backups/

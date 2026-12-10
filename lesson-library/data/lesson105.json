@@ -1,0 +1,115 @@
+{
+  "lessons": [
+    {
+      "n": 105,
+      "title": "Comparing Products",
+      "sub": "105-dars: Mahsulotlarni taqqoslash",
+      "icon": "⚖️",
+      "accent": "f9a825",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["⚖️ Compare two products in detail", "Ikki mahsulotni batafsil taqqoslash"],
+        ["🔁 Use 'not as ... as', 'the same as', 'too' and 'enough'", "'not as ... as', 'the same as', 'too' va 'enough' ishlatish"],
+        ["🛍️ Choose a product and justify it", "Mahsulot tanlab, tanlovni asoslash"]
+      ],
+      "warmup": [
+        ["📱 Two phones", "Your partner has phone A, you have phone B. What is different? / A va B telefonlari nimasi bilan farq qiladi?"],
+        ["🧮 Worth it?", "Is an expensive brand always better? Why or why not? / Qimmat brend har doim yaxshiroqmi?"]
+      ],
+      "vocab": [
+        {"w": "quality", "p": "/KWOL-e-tee/", "u": "sifat", "i": "✨", "x": ["This bag has excellent quality.", "Bu sumka sifati juda yaxshi."]},
+        {"w": "value", "p": "/VAL-yoo/", "u": "qiymat, foyda", "i": "🧮", "x": ["The cheaper phone is better value.", "Arzonroq telefon foydaliroq."]},
+        {"w": "brand", "p": "/brand/", "u": "brend", "i": "🏷️", "x": ["That brand is popular with teenagers.", "Bu brend o'smirlar orasida mashhur."]},
+        {"w": "compare", "p": "/kom-PAIR/", "u": "taqqosiamoq", "i": "⚖️", "x": ["Compare the two models carefully.", "Ikkala modelni diqqat bilan taqqoslang."]},
+        {"w": "rating", "p": "/RAY-ting/", "u": "reyting", "i": "⭐", "x": ["It has a rating of 4.8 stars.", "Unda 4.8 yulduzli reyting bor."]},
+        {"w": "feature", "p": "/FEE-cher/", "u": "xususiyat", "i": "⚙️", "x": ["My favourite feature is the camera.", "Eng yoqqan xususiyatim — kamera."]},
+        {"w": "worth", "p": "/werth/", "u": "arzimoq", "i": "💎", "x": ["This laptop is worth the price.", "Bu noutbuk o'z narxiga arziydi."]},
+        {"w": "bargain", "p": "/BAR-gen/", "u": "foydali topilma", "i": "🎁", "x": ["Half price? What a bargain!", "Yarim narxmi? Qanday foydali!"]},
+        {"w": "model", "p": "/MOD-el/", "u": "model", "i": "📱", "x": ["This model came out last year.", "Bu model o'tgan yili chiqdi."]},
+        {"w": "battery", "p": "/BAT-e-ree/", "u": "batareya", "i": "🔋", "x": ["The battery lasts two days.", "Batareya ikki kun yetadi."]}
+      ],
+      "grammar": {
+        "rule": "Compare with **not as + adjective + as** (*Phone A is **not as fast as** Phone B*), **the same as** (*Its screen is **the same as** mine*), **too + adjective** (= more than you want) and **adjective + enough** (= OK).",
+        "uz": "Taqqoslash: 'not as + sifat + as' (B unday tez emas), 'the same as' (xuddi shunday), 'too + sifat' (ortiqcha), 'sifat + enough' (yetarli).",
+        "ex": [
+          ["Phone A is **not as expensive as** Phone B.", "A telefon B telefoncha qimmat emas."],
+          ["Its screen is **the same as** mine.", "Ekrani menikiga o'xshash (bir xil)."],
+          ["The battery is **too small**, and the memory isn't **big enough**.", "Batareyasi juda kichik, xotirasi yetarli katta emas."]
+        ],
+        "mistake": ["Wrong: *It is enough big.*", "Right: *It is big enough.*", "'Enough' sifatdan keyin keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Comparison", "items": [
+          "Phone A is ___ fast ___ Phone B. (not as / as)",
+          "This camera is ___ expensive. I can't buy it. (too / enough)",
+          "The screen is big ___ for films. (too / enough)",
+          "Their prices are the ___ as ours. (same / different)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Quality", "Sifat"],
+          ["Rating", "Reyting"],
+          ["Feature", "Xususiyat"],
+          ["Bargain", "Foydali topilma"],
+          ["Battery", "Batareya"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "It costs less but works just as well. It is better: → a) quality b) value c) brand"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "not / This one / as / is / heavy / that one / as / .",
+          "enough / The / is / battery / big / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Two Headphones, One Winner",
+        "passage": "Sardor wanted new headphones, so he compared two models. The SoundMax 5 costs 900,000 sums and has a 4.9-star rating. The AudioLite 2 costs 600,000 sums and has 4.7 stars. The SoundMax is lighter, and its battery is not as small — it lasts thirty hours. But the AudioLite's sound quality is almost the same as the SoundMax's, and it is comfortable enough for long trips. The SoundMax's extra features are cool, but Sardor thinks they are not worth 300,000 sums more. He chose the AudioLite. 'Better value,' he says, 'and the sound is good enough for me.'",
+        "qs": [
+          "Which headphones cost more?",
+          "Which battery is bigger?",
+          "Why did Sardor choose the AudioLite?",
+          "What does he say about the sound?"
+        ]
+      },
+      "listening": {
+        "title": "In the Electronics Shop",
+        "qs": [
+          "1. Which two products does the customer compare?",
+          "2. What is the same about them?",
+          "3. Why is the cheaper one 'too heavy' for her?",
+          "4. What does the assistant say about the price?",
+          "5. Which one does she take?"
+        ],
+        "script": "Assistant: These two blenders are very popular. Customer: They look the same size. Assistant: Yes, but this one is metal and that one is plastic. Customer: The metal one is too heavy for me — I carry it to the office. Assistant: The plastic one is lighter, and it's 200,000 sums cheaper. Customer: Is it strong enough? Assistant: For smoothies, absolutely. Customer: OK, I'll take the plastic one."
+      },
+      "writing": {
+        "title": "Which One and Why?",
+        "task": "Write 70–90 words comparing two real products you know (phones, bikes, snacks...). Use 'not as ... as', 'the same as', 'too' or 'enough' at least three times. Say which you would buy and why.",
+        "uz": "70-90 so'z: ikki real mahsulotni taqqoslang. Uch marotaba yangi tuzilmalarni ishlating va qaysi birini olishingizni asoslang."
+      },
+      "speaking": [
+        {"t": "partner", "title": "A or B?", "table": [
+          ["A is more expensive. Is it worth it?", "Yes, because... / No, because..."],
+          ["B is not as popular. Why?", "Maybe because..."],
+          ["Which feature matters most to you?", "The most important feature is..."],
+          ["Which one should we buy?", "I think we should buy... because..."]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Compare two real products online with your partner and agree on one. Present your choice in 30 seconds. / Ikki mahsulotni taqqoslab, bittasiga kelishib oling va 30 soniyada taqdim eting."}
+      ],
+      "quiz": [
+        "Phone B is not ___ fast ___ Phone A.",
+        "The bag is ___ heavy — I can't lift it. (too/enough)",
+        "The screen is big ___ to watch films. (too/enough)",
+        "Better price for the same quality = better: a) brand b) value c) model",
+        "Order: as / isn't / It / warm / mine / ."
+      ],
+      "homework": "Learn the 10 new words. Write a 5-line comparison of two things in your room. / 10 ta so'zni o'rganing. Xonangizdagi ikki narsani 5 qatorda taqqoslang.",
+      "teacher": [
+        "Answer key — fill: 1 not as / as, 2 too, 3 enough, 4 same | circle: b | order: This one is not as heavy as that one. / The battery is big enough.",
+        "Quiz answers: 1 as / as, 2 too, 3 enough, 4 b, 5 It isn't as warm as mine.",
+        "Recycle Lesson 51 comparatives briefly, then extend — students often overuse 'more' instead of these patterns.",
+        "Bring two real objects (pens, bottles) for a live 'A or B' drill."
+      ]
+    }
+  ]
+}

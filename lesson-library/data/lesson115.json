@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 115,
+      "title": "Everyday Phrasal Verbs",
+      "sub": "115-dars: Kundalik phrasal fe'llar",
+      "icon": "🧩",
+      "accent": "7cb342",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["🧩 Understand and use 8 everyday phrasal verbs", "8 ta kundalik phrasal fe'lni tushunish va ishlatish"],
+        ["🔀 Separate separable phrasal verbs correctly", "Aralashadigan phrasal fe'llarni to'g'ri ishlatish"],
+        ["💬 Retell a small story using phrasal verbs", "Phrasal fe'llar bilan kichik hikoyani aytish"]
+      ],
+      "warmup": [
+        ["🧩 Puzzle start", "What do 'give up smoking' and 'give up maths' have in common? / 'give up smoking' va 'give up maths' nimasi bilan o'xshash?"],
+        ["⚡ Speed drill", "Act it out: turn down the volume, run out of paper, come across a coin. / Harakat bilan ko'rsating."]
+      ],
+      "vocab": [
+        {"w": "find out", "p": "/faynd owt/", "u": "ma'lum qilib bilmoq", "i": "🔎", "x": ["I found out the answer on the internet.", "Javobni internetdan topdim."]},
+        {"w": "give up", "p": "/giv up/", "u": "tashlamoq (odatni), voz kechmoq", "i": "🚭", "x": ["He gave up sugar last year.", "U o'tgan yili shakarni tashladi."]},
+        {"w": "look after", "p": "/look AF-ter/", "u": "parvarish qilmoq, qaramoq", "i": "🧸", "x": ["Can you look after my cat this weekend?", "Shanba-yakshanba mushugimga qaray olasizmi?"]},
+        {"w": "put off", "p": "/poot of/", "u": "kechiktirmoq", "i": "⏭️", "x": ["Never put off homework until Sunday night.", "Uy vazifasini yakshanba kechquruniga qoldirmang."]},
+        {"w": "turn down", "p": "/tern dOwn/", "u": "pastlashtirmoq; rad etmoq", "i": "🔉", "x": ["Please turn down the music.", "Musiqani pastlashtiring."]},
+        {"w": "set up", "p": "/set up/", "u": "tashkil qilmoq, o'rnatmoq", "i": "🏗️", "x": ["They set up a small online shop.", "Ular kichik onlayn do'kon ochdi."]},
+        {"w": "come across", "p": "/kam a-KROS/", "u": "tasodifan uchratmoq", "i": "🍀", "x": ["I came across my old diary yesterday.", "Kecha eski kundaligimni topib qo'ydim."]},
+        {"w": "run out of", "p": "/run owt ov/", "u": "tugamoq (zaxiradan)", "i": "📉", "x": ["We've run out of printer paper.", "Printer qog'ozimiz tugadi."]},
+        {"w": "take up", "p": "/tayk up/", "u": "boshlamoq (yangi mashg'ulot)", "i": "🎾", "x": ["She took up chess this spring.", "U shu bahorda shaxmat bilan shug'ullanishni boshladi."]},
+        {"w": "get along with", "p": "/get e-LONG with/", "u": "yaxshi munosabatda bo'lmoq", "i": "🤝", "x": ["Do you get along with your neighbours?", "Qo'shnilaringiz bilan yaxshi chiqishasizmi?"]}
+      ],
+      "grammar": {
+        "rule": "Separable phrasal verbs: the object can go after or **inside** — *turn **the music** down* / *turn down **the music***. With a **pronoun**, it must go inside: *turn **it** down* (never *turn down it*). Inseparable ones (look after, run out of, come across) keep the object after.",
+        "uz": "Aralashadigan phrasal fe'llarda obyekt ichkariga ham chiqishi mumkin, lekin olmosh doim ichkariga boradi: 'turn it down'. Ayrilmaydiganlar (look after...) obyektdan keyin keladi.",
+        "ex": [
+          ["Turn **the volume** down. / Turn down **the volume**. / Turn **it** down.", "Ovozni pastlashtiring. / Uni pastlashtiring."],
+          ["I **came across** an old photo.", "Eski suratga tasodifan duch keldim."],
+          ["She **looked after** her little brother.", "U ukasiga qaradi."]
+        ],
+        "mistake": ["Wrong: *I gave up it.*", "Right: *I gave it up.*", "Olmosh phrasal fe'l ichiga yoziladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Phrasal Verb", "items": [
+          "Can you ___ ___ my plants while I'm away? (care for)",
+          "We ___ ___ ___ milk, so I'll buy some. (have none left)",
+          "She ___ ___ the invitation because she was ill. (refused)",
+          "I ___ ___ an interesting podcast this morning. (discovered by chance)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Find out", "Bilib olish"],
+          ["Put off", "Kechiktirmoq"],
+          ["Set up", "Tashkil qilmoq"],
+          ["Run out of", "Tugamoq"],
+          ["Take up", "Boshlamoq (mashg'ulot)"]
+        ]},
+        {"t": "circle", "title": "Circle the Correct Sentence", "items": [
+          "→ a) Turn down it. b) Turn it down. c) Turn down of it."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "out / We / paper / ran / of / .",
+          "gave / He / smoking / up / last month / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Broken Bicycle",
+        "passage": "Last month, Bekzod came across his old bicycle in the garage. It had run out of luck: flat tyres, a rusty chain and a broken bell. He didn't want to put off the repair until summer, so he set up a small workspace after school. First he looked after the chain — oil, wipe, turn. Then he took up the harder job of fixing the brakes with his father. It took two weekends, but he never gave up. Now he rides to school every day. 'Don't turn down old things too quickly,' he says. 'Sometimes you just need to look after them for a while.'",
+        "qs": [
+          "Where did Bekzod find the bicycle?",
+          "What was wrong with it?",
+          "Who helped with the brakes?",
+          "What does he say about old things?"
+        ]
+      },
+      "listening": {
+        "title": "Small Favour, Big Help",
+        "qs": [
+          "1. What does Feruza ask her brother to do?",
+          "2. Why can't he help at first?",
+          "3. What has run out of at home?",
+          "4. What time will Feruza come home?",
+          "5. What must he NOT turn down?"
+        ],
+        "script": "Feruza: Would you look after my hamster tonight? Brother: I'd love to, but I'm setting up my desk right now. Feruza: Two minutes! Also we've run out of bread — buy some. Brother: OK, OK. I'll turn down my music and come. Feruza: Thanks! I'm back at nine. Brother: And I'm NOT turning down the last slice of cake — that one's mine!"
+      },
+      "writing": {
+        "title": "A Small Story",
+        "task": "Write 70–90 words about a small problem you solved. Use at least four phrasal verbs from today.",
+        "uz": "70-90 so'z: hal qilgan kichik muammoingiz haqida yozing. Kamida to'rtta phrasal fe'l ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Phrasal Detective", "table": [
+          ["A: mime a phrasal verb", "B: guess and use it in a sentence"],
+          ["A: 'What have you taken up recently?'", "B: answer with detail"],
+          ["A: 'What should people never put off?'", "B: answer and explain"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "During the day, notice ONE phrasal verb in an app, film or song. Write the exact sentence and bring it to class. / Kundalik hayotda bitta phrasal fe'lni topib, aniq jumlani yozib keling."}
+      ],
+      "quiz": [
+        "Give the phrasal verb: 'discover by chance' → ___",
+        "Give the phrasal verb: 'start a new hobby' → ___",
+        "Correct: 'I ran out of of sugar.'",
+        "Order: it / turn / Please / down / .",
+        "Complete: 'Never ___ off until tomorrow what you can do today.'"
+      ],
+      "homework": "Learn the 10 phrasal verbs. Write a 4-line dialogue between you and a family member using three of them. / 10 ta phrasal fe'lni o'rganing. Uchtasi bilan 4 qatorli dialog yozing.",
+      "teacher": [
+        "Answer key — fill: 1 look after, 2 have run out of, 3 turned down, 4 came across | circle: b | order: We ran out of paper. / He gave up smoking last month.",
+        "Quiz answers: 1 come across, 2 take up, 3 I ran out of sugar., 4 Please turn it down., 5 put.",
+        "Drill the pronoun rule hard — it is the single most common error here.",
+        "'Turn down' has two meanings (volume/refuse) — check both in the reading and listening."
+      ]
+    }
+  ]
+}

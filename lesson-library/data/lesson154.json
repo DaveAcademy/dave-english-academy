@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 154,
+      "title": "Speaking Circle: Numbers and Trends",
+      "sub": "154-dars: Gapirish to'garagi — Raqamlar va tendensiyalar",
+      "icon": "🎯",
+      "accent": "f57c00",
+      "band": "b2bridge",
+      "type": "speaking",
+      "goals": [
+        ["🎯 Discuss work and numbers fluently", "Ish va raqamlar haqida ravon gapirish"],
+        ["📊 Support opinions with figures", "Fikrlarni raqamlar bilan asoslash"],
+        ["👂 Question data like a professional", "Ma'lumotni professional kabi so'rang"]
+      ],
+      "warmup": [
+        ["📊 Stat of me", "One statistic about your week (hours, steps, messages). Report it! / Haftangiz haqida bitta statistika."],
+        ["🎯 Would you rather", "Would you rather earn less doing what you love, or more doing what you hate? Numbers on the board! / Tanlov: kam pul + sevimli ish yoki teskarisi?"]
+      ],
+      "vocab": [
+        {"w": "salary", "p": "/SAL-e-ree/", "u": "maosh", "i": "💵", "x": ["The salary rose by ten percent.", "Maosh o'n foizga oshdi."]},
+        {"w": "survey", "p": "/SER-vay/", "u": "so'rov", "i": "📋", "x": ["Our survey covered forty people.", "So'rov qirq kishini qamrab oldi."]},
+        {"w": "double", "p": "/DUB-el/", "u": "ikki barobar oshmoq", "i": "✖️2", "x": ["Costs doubled in two years.", "Xarajatlar ikki yilda ikki barobar o'sdi."]},
+        {"w": "average", "p": "/AV-e-rij/", "u": "o'rtacha", "i": "⚖️", "x": ["The average is misleading here.", "O'rtacha ko'rsatkich bu yerda chalg'itadi."]},
+        {"w": "target", "p": "/TAR-git/", "u": "maqsad (ko'rsatkich)", "i": "🎯", "x": ["We reached the target early.", "Maqsadga erta erishdik."]},
+        {"w": "insight", "p": "/IN-syt/", "u": "chuqur xulosa", "i": "💡", "x": ["The insight changed our plan.", "Xulosa rejani o'zgartirdi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Number Cards", "items": [
+          "Card 1: 'The average salary in our city is...' — discuss what the average hides.",
+          "Card 2: 'A job offer: the salary will double, but the commute will triple.' Decide!",
+          "Card 3: 'Survey one person now: how many hours do you study a day?' Report the class average live."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Salary", "Maosh"],
+          ["Double", "Ikki barobar"],
+          ["Average", "O'rtacha"],
+          ["Target", "Maqsad"],
+          ["Insight", "Xulosa"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "My Number Story", "body": "One minute: tell a story that is really about a number (your steps, your savings, your marks) with one trend verb. / Bir daqiqa: raqam haqidagi hikoya, bitta trend fe'li bilan."},
+        {"t": "partner", "title": "The Panel", "table": [
+          ["A: present a number-based opinion", "B: question the sample ('How many did you ask?')"],
+          ["B: challenge the average", "A: defend with a detail"],
+          ["Both: agree what the number really shows", "Report the insight to the circle"]
+        ]},
+        {"t": "mission", "title": "Live Poll", "body": "Poll the circle: 'How many hours of sleep?' Compute the average aloud and question it together. / Doirada so'roq o'tkazib, o'rtachani hisoblang."}
+      ],
+      "quiz": [
+        "Report one class statistic impersonally.",
+        "Ask the panel one 'sample' question.",
+        "Correct: 'It is believe that the average doubled.'"
+      ],
+      "homework": "Ask five people one number question. Report the average and one weakness of your mini-survey. / Besh kishidan so'rang: o'rtacha va bitta kuchsizlikni yozing.",
+      "teacher": [
+        "Answer key — quiz: 1 e.g. 'It was found that the average sleep is 7 hours.', 2 e.g. 'How many people did you ask?', 3 'It is believed that the average doubled.'",
+        "Questioning data politely is a career skill — model 'Interesting — how was that measured?'",
+        "Recycles L148-153 (work, trends, surveys) — keep pace brisk, grammar target: impersonal passives in speech.",
+        "Watch for the classic: averages without ranges. Reward students who ask 'highest and lowest?'"
+      ]
+    }
+  ]
+}

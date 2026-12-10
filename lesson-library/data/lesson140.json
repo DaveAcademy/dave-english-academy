@@ -1,0 +1,66 @@
+{
+  "lessons": [
+    {
+      "n": 140,
+      "title": "Speaking Circle: Strong B1 Review",
+      "sub": "140-dars: Gapirish to'garagi — Strong B1 takrori",
+      "icon": "🏅",
+      "accent": "ef6c00",
+      "band": "b1strong",
+      "type": "speaking",
+      "goals": [
+        ["🏅 Combine all Strong-B1 language fluently", "Butun Strong B1 tilini ravon birlashtirish"],
+        ["🧠 Move between narrative, opinion and deduction", "Hikoya, fikr va xulosalar orasida erkin harakat"],
+        ["🎖️ Present your progress to the class", "Taraqqiyotingizni sinfga taqdim etish"]
+      ],
+      "warmup": [
+        ["🎲 Decade wheel", "Spin: science, wildlife, crime, art, music, books. 25 seconds each! / G'ildirakni aylantiring: har mavzu 25 sekund."],
+        ["🧠 Grammar gauntlet", "In one minute use: a passive, a past perfect, 'although', and 'whose'. / Bir daqiqada to'rtta unsur ishlating."]
+      ],
+      "vocab": [
+        {"w": "combine", "p": "/kom-BAYN/", "u": "birlashtirmoq", "i": "🧩", "x": ["Combine two tenses in one sentence.", "Bir gapda ikki zamonnі birlashtiring."]},
+        {"w": "fluently", "p": "/FLOO-ent-lee/", "u": "ravon", "i": "🌊", "x": ["She speaks fluently without stopping.", "U to'xtovsiz ravon gapiradi."]},
+        {"w": "milestone", "p": "/MAYL-stohn/", "u": "muhim bosqich", "i": "🚩", "x": ["Lesson 140 is a milestone for us.", "140-dars — biz uchun muhim bosqich."]},
+        {"w": "reflect", "p": "/ri-FLEKT/", "u": "fikr yuritmoq (o'tgan haqida)", "i": "🪞", "x": ["Reflect on what you have learned.", "Nimalarni o'rganganingizni o'ylab ko'ring."]},
+        {"w": "proud", "p": "/prowd/", "u": "faxrlanuvchi", "i": "🎖️", "x": ["I am proud of our progress.", "Bizning taraqqiyotimizdan faxrlanaman."]},
+        {"w": "next step", "p": "/nekst step/", "u": "keyingi qadam", "i": "➡️", "x": ["My next step is longer presentations.", "Keyingi qadamim — uzunroq taqdimotlar."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Speed Chairs", "items": [
+          "Inner/outer circles. 90 seconds per question, rotate.",
+          "Q1: 'Tell a two-minute story from this term using past perfect once.' (L123–124, 132)",
+          "Q2: 'Describe something that is protected in our country — passives!' (L125–126)",
+          "Q3: 'Report the best thing a classmate said this term.' (L129–130)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Combine", "Birlashtirmoq"],
+          ["Fluently", "Ravon"],
+          ["Milestone", "Muhim bosqich"],
+          ["Reflect", "Fikr yuritmoq"],
+          ["Next step", "Keyingi qadam"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Two-Minute Milestone", "body": "Two minutes: 'What I can do now that I couldn't do at Lesson 120.' Use three different tenses. / Ikki daqiqa: 120-darsda qila olmagan, endi qila oladigan nimalaringiz."},
+        {"t": "partner", "title": "The Panel", "table": [
+          ["Panel asks any question from 121–139", "Answer fully, then ask the panel one question back"],
+          ["Panel must use 'although' in a follow-up", "You must answer with a contrast of your own"],
+          ["Panel must use a passive", "You must end with a future continuous sentence"]
+        ]},
+        {"t": "mission", "title": "Appreciation Round", "body": "Tell one classmate something specific they did well this term ('Your story in L133 must have taken hours!'). / Bitta sinfdoshga aniq maqtov aytib bering."}
+      ],
+      "quiz": [
+        "Self-check: which grammar star of this band is your strongest? Which needs work?",
+        "Report one thing the teacher said this term.",
+        "Say one third-conditional sentence about your term."
+      ],
+      "homework": "Write your 'Strong B1 certificate': 8 sentences about your progress, strengths and goals for the LEVEL D band. / 'Strong B1 sertifikati'ni yozing: 8 gap.",
+      "teacher": [
+        "Answer key — quiz: 1–3 open/personal; expect reported speech backshift in 2 and 'if...had...would have' in 3.",
+        "This circle closes the LEVEL C journey — celebrate genuinely, then preview LEVEL D: 'Next: business, trends and presentations.'",
+        "If recordings exist from L120, play 15 seconds of one for a before/after moment.",
+        "Collect self-checks — they tell you which grammar to revisit in the first weeks of 141+."
+      ]
+    }
+  ]
+}

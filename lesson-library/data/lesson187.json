@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 187,
+      "title": "Debate Championship Workshop",
+      "sub": "187-dars: Bahs chempionati ustaxonasi",
+      "icon": "🎤",
+      "accent": "f57c00",
+      "band": "b2conf",
+      "type": "workshop",
+      "goals": [
+        ["🎤 Compete in a formal debate", "Rasmiy bahsda qatnashmoq"],
+        ["🧵 Deploy ethics, condition and connector tools", "Axloq, shart va bog'lovchi vositalarini qo'llash"],
+        ["🤝 Win arguments, not people", "Odamlarni emas, dalillarni yutish"]
+      ],
+      "warmup": [
+        ["🎤 Motion draw", "Draw the motion: 'School should start at ten.' Assign sides randomly — argue what you DRAW! / Mavzuni torting va tomonga tayinlaning."],
+        ["🧵 Toolkit check", "Your speech needs: one condition, one contrast, one number, one concession. / Nutqda to'rt unsur bo'lishi shart."]
+      ],
+      "vocab": [
+        {"w": "motion", "p": "/MOH-shen/", "u": "bahs mavzusi", "i": "📜", "x": ["The motion: 'Homework should be optional.'", "Mavzu: 'Uy vazifasi ixtiyoriy bo'lishi kerak.'"]},
+        {"w": "proposition", "p": "/prop-e-ZISH-en/", "u": "tarafdor tomon", "i": "✅", "x": ["The proposition opens the debate.", "Tarafdorlar bahsni ochadi."]},
+        {"w": "opposition", "p": "/op-e-ZISH-en/", "u": "qarshi tomon", "i": "❌", "x": ["The opposition rebuts point by point.", "Qarshi tomon nuqta-nuqta javob beradi."]},
+        {"w": "rebuttal", "p": "/ri-BAT-el/", "u": "qarshi dalil", "i": "🔁", "x": ["A rebuttal quotes their own words.", "Qarshi dalil ularning so'zini keltiradi."]},
+        {"w": "concession", "p": "/ken-SESH-en/", "u": "raqibning to'g'ri joyni tan olish", "i": "🤝", "x": ["Concede one point, win the frame.", "Bitta nuqtani tan olib, ramkani yuting."]},
+        {"w": "adjudicator", "p": "/e-JOO-di-kay-ter/", "u": "hakam", "i": "⚖️", "x": ["The adjudicator scores logic, not volume.", "Hakam shovqinni emas, mantiqni baholaydi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Championship Format", "items": [
+          "Round 1 (10 min prep): motions drawn, sides assigned. Speeches: 2 minutes per speaker, two per side.",
+          "Rebuttal round: each side rebuts the other's two strongest points — quote their words.",
+          "Adjudicators (rotating students) score logic / evidence / respect, then explain their verdict. Winners advance; final debate for the class title."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Motion", "Bahs mavzusi"],
+          ["Proposition", "Tarafdorlar"],
+          ["Opposition", "Qarshilar"],
+          ["Rebuttal", "Qarshi dalil"],
+          ["Concession", "To'g'ri joyni tan olish"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Agreeing with one rival point to strengthen your frame: → a) rebuttal b) concession c) motion"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Opening Speech", "body": "Two minutes: define the motion, give two arguments (one with a number), make one concession. / Ikki daqiqa: ta'rif, ikki dalil, bitta tan olish."},
+        {"t": "partner", "title": "The Clash", "table": [
+          ["Proposition: 'Provided that safeguards exist, the policy works.'", "Opposition: 'Unless safeguards are funded, it fails.'"],
+          ["Opposition: quote the proposition's number", "Proposition: reframe the same number"],
+          ["Adjudicator: verdict with reasons", "Both sides: thank the judges and opponents"]
+        ]},
+        {"t": "mission", "title": "Champion's Note", "body": "The winning team writes a 5-line 'why we won' note for the wall — in English, with one concession included. / G'oliblar g'alaba sababini devorga yozing."}
+      ],
+      "quiz": [
+        "Give one concession phrase ('I see your point, however...').",
+        "State the motion your team debated.",
+        "What does an adjudicator score? Name two."
+      ],
+      "homework": "Write your best rebuttal from today as a 6-line speech. / Eng yaxshi qarshi dalingizni 6 qatorda yozing.",
+      "teacher": [
+        "Answer key — quiz: 1 e.g. 'You may be right about cost; however...'; 2 the drawn motion; 3 logic + evidence (respect also acceptable).",
+        "Random side-assignment is essential — it forces real argumentation, not belief recital.",
+        "Score respect explicitly: the debate is lost by the first insult, whatever the logic.",
+        "This workshop is the capstone of L141/149/184 tools — announce that openly."
+      ]
+    }
+  ]
+}

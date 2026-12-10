@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 183,
+      "title": "Careers of the Future",
+      "sub": "183-dars: Kelajak kasblari",
+      "icon": "🧑‍🚀",
+      "accent": "00838f",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["🧑‍🚀 Discuss emerging careers", "Yangi kasblarni muhokama qilish"],
+        ["🔮 Make calibrated predictions (be bound to / likely to)", "Kalibrlangan bashoratlar"],
+        ["🧭 Assess your own future-proof skills", "Kelajakka mos ko'nikmalaringizni baholang"]
+      ],
+      "warmup": [
+        ["🧑‍🚀 New job titles", "Drone operator, prompt engineer, care robot technician... Which will exist here first? / Qaysi kasb bizda avval paydo bo'ladi?"],
+        ["🔮 Certainty scale", "Rate: 'Humans will still drive buses in 2050.' Certain? Likely? Unlikely? / Aniqlik shkalasi bo'yicha baholang."]
+      ],
+      "vocab": [
+        {"w": "automation", "p": "/or-te-MAY-shen/", "u": "avtomatlashsiht", "i": "⚙️", "x": ["Automation is bound to change routine work.", "Avtomatlashsiht rutin ishlarni albatta o'zgartiradi."]},
+        {"w": "green jobs", "p": "/green JOBZ/", "u": "yashil kasblar", "i": "🌱", "x": ["Green jobs are likely to grow fastest.", "Yashil kasblar eng tez o'sishi mumkin."]},
+        {"w": "remote medicine", "p": "/ri-MOHT MED-e-sen/", "u": "masofaviy tibbiyot", "i": "🩺", "x": ["Remote medicine is unlikely to replace touch.", "Masofaviy tibbiyot tegishni almashtirmaydi."]},
+        {"w": "adapt", "p": "/e-DAPT/", "u": "moslashmoq", "i": "🔄", "x": ["Careers belong to those who adapt.", "Kasblar moslashuvchilarga tegishli."]},
+        {"w": "obsolete", "p": "/OB-se-leet/", "u": "eskirgan, keraksiz", "i": "🏚️", "x": ["Some tools become obsolete fast.", "Ba'zi asboblar tez eskiradi."]},
+        {"w": "demand", "p": "/di-MAND/", "u": "talab (bozorda)", "i": "📈", "x": ["Demand for analysts is rising.", "Tahlilchilarga talab o'smoqda."]},
+        {"w": "skill set", "p": "/SKIL set/", "u": "ko'nikmalar to'plami", "i": "🧰", "x": ["Your skill set is your portfolio.", "Ko'nikmalaringiz — portfelingiz."]},
+        {"w": "forecast", "p": "/FOR-karst/", "u": "bashorat", "i": "🔮", "x": ["Forecasts are guesses with numbers.", "Bashoratlar — raqamli taxminlar."]},
+        {"w": "portfolio", "p": "/port-FOH-lee-oh/", "u": "portfolio (ishlar to'plami)", "i": "📁", "x": ["A portfolio beats a claim.", "Portfolio da'vodan kuchli."]},
+        {"w": "resilient", "p": "/ri-ZIL-yent/", "u": "bardoshli (o'zgarishga)", "i": "🛡️", "x": ["Resilient careers mix skills, not single tools.", "Bardoshli kasblar ko'nikmalarni aralashtiradi."]}
+      ],
+      "grammar": {
+        "rule": "**Calibrated predictions**: **be bound to** = certain; **be likely to / be unlikely to** = probable/improbable; **may well** = quite possible. *Routine tasks **are bound to** disappear. / Green careers **are likely to** expand. / Robots **are unlikely to** replace teachers.*",
+        "uz": "Bashorat darajalari: 'be bound to' — aniq; 'be likely/unlikely to' — ehtimol/ehtimol emas; 'may well' — quite mumkin.",
+        "ex": [
+          ["Old routines **are bound to** change.", "Eski tartiblar albatta o'zgaradi."],
+          ["Data skills **are likely to** stay in demand.", "Ma'lumot ko'nikmalari talabda qolishi mumkin."],
+          ["Judgement **may well become** the rarest skill.", "Qaror qabul qilish eng nodir ko'nikma bo'lishi mumkin."]
+        ],
+        "mistake": ["Wrong: *It is bound disappearing.*", "Right: *It is bound to disappear.*", "'Bound' keyin 'to + fe'l'."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Rate the Prediction", "items": [
+          "Basic translation tasks ___ ___ (bound) disappear.",
+          "Nurses ___ ___ ___ (likely) stay in demand.",
+          "Typewriter repair ___ ___ ___ (unlikely) return.",
+          "New roles ___ ___ ___ ___ (may well / appear) by 2035."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Automation", "Avtomatlashtirish"],
+          ["Green jobs", "Yashil kasblar"],
+          ["Obsolete", "Eskirgan"],
+          ["Demand", "Talab"],
+          ["Resilient", "Bardoshli"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You're almost certain: → a) is likely to b) is bound to c) is unlikely to"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "to / Routine tasks / are / bound / disappear / .",
+          "likely / Green careers / are / to expand / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Careers Fair That Looked Forward",
+        "passage": "Most careers fairs advertise jobs that exist; ours looked ahead. The drone-operations stand, whose simulator drew a crowd all morning, promised that certified operators are bound to be needed in agriculture within five years. The telemedicine clinic was more cautious: doctors are unlikely to be replaced, but remote diagnostics are likely to triple, and translators for medical apps may well be hired by the dozen. A workshop on 'resilient skill sets' gave the clearest advice: automation is bound to eat routine, judgement is likely to become the differentiator, and a portfolio of small real projects beats any claim. The most popular stand, though, belonged to a wind-farm technician, whose message was simple: 'The future needs hands and heads together. Learn one machine, learn one language, and stay curious.'",
+        "qs": [
+          "What did the drone stand promise?",
+          "What is unlikely, according to telemedicine?",
+          "What advice did the skills workshop give?",
+          "What was the technician's message?"
+        ]
+      },
+      "listening": {
+        "title": "Forecast Interview",
+        "qs": [
+          "1. Which jobs are bound to grow?",
+          "2. What is unlikely to disappear?",
+          "3. What may well be invented?",
+          "4. What is the biggest risk to a career?",
+          "5. What is the guest's one-line forecast?"
+        ],
+        "script": "Host: Let's forecast! Guest: Green-energy roles are bound to grow; care work is unlikely to vanish — humans need humans. Entirely new titles? They may well appear within the decade. The real risk is standing still: skills that don't refresh become obsolete. My forecast in one line: adaptability will be the most hired skill of all."
+      },
+      "writing": {
+        "title": "My 2040 Profile",
+        "task": "Write 110–130 words: your career forecast for 2040. Use be bound to, be likely to and may well once each.",
+        "uz": "110-130 so'z: 2040-yil kasb bashoratingiz. Uch darajali bashoratni ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Forecast Duel", "table": [
+          ["A: make one bound-to prediction", "B: challenge or agree with one reason"],
+          ["B: make one unlikely-to claim", "A: defend with an example"],
+          ["Both: agree on ONE skill to build this year", "Write it as a shared forecast"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one real 'job of the future' listing online. Report: title, skills demanded, and whether it exists in Uzbekistan. / Kelajak kasbi e'lonini topib, uch faktini ayting."}
+      ],
+      "quiz": [
+        "Change ___ ___ (bound) come — prepare now.",
+        "Teachers ___ ___ ___ (unlikely) be replaced by robots.",
+        "Demand that never fades = a ___ career. (resilient/obsolete)",
+        "Order: to / This skill / is / likely / rise / .",
+        "Correct: 'It is bound disappearing soon.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 predictions about your field with three certainty levels. / 10 ta so'zni o'rganing. To'rtta bashorat yozing.",
+      "teacher": [
+        "Answer key — fill: 1 are bound to, 2 are likely to, 3 are unlikely to, 4 may well appear | circle: b | order: Routine tasks are bound to disappear. / Green careers are likely to expand.",
+        "Quiz answers: 1 is bound to, 2 are unlikely to, 3 resilient, 4 This skill is likely to rise., 5 It is bound to disappear soon.",
+        "Calibration is the skill: force students to commit to a level before explaining.",
+        "Links back to L142 (future perfect) and forward to L195 (interviews) — a careers arc across the band."
+      ]
+    }
+  ]
+}

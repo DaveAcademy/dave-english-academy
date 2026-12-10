@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 188,
+      "title": "Speaking Circle: Big Questions",
+      "sub": "188-dars: Gapirish to'garagi — Katta savollar",
+      "icon": "💭",
+      "accent": "00838f",
+      "band": "b2conf",
+      "type": "speaking",
+      "goals": [
+        ["💭 Discuss open questions with nuance", "Ochiq savollarni noziklik bilan muhokama"],
+        ["🎯 Change your mind in public, gracefully", "Fikrni omma oldida o'zgartirish"],
+        ["👂 Ask questions that open, not trap", "Ochuvchi savollar bering"]
+      ],
+      "warmup": [
+        ["💭 Big question jar", "Draw a question: 'Is talent real?', 'Should work define us?' 30 seconds each. / Savol torting va 30 sekund javob bering."],
+        ["🎯 Open question drill", "Turn 'Do you agree?' into a question that opens. / 'Ochuvchi' savolga aylantiring."]
+      ],
+      "vocab": [
+        {"w": "perspective", "p": "/per-SPEK-tiv/", "u": "qarash nuqtai nazarі", "i": "🔭", "x": ["Every perspective costs something to hold.", "Har qarash o'z narxini talab qiladi."]},
+        {"w": "nuance", "p": "/NYOO-ons/", "u": "nozik farq", "i": "🎚️", "x": ["Nuance is where honest answers live.", "Halol javoblar nozik farqlarda yashaydi."]},
+        {"w": "assumption", "p": "/e-SUMP-shen/", "u": "shartsiz qabul qilingan fikr", "i": "🧱", "x": ["Name the assumption before you argue.", "Bahslashishdan oldin shartsiz fikrni nomlang."]},
+        {"w": "reconsider", "p": "/ree-ken-SID-er/", "u": "qayta o'ylamoq", "i": "🔄", "x": ["Strong minds reconsider in public.", "Kuchli aql omma oldida qayta o'ylaydi."]},
+        {"w": "common ground", "p": "/KOM-en grownd/", "u": "umumiy maydon (kelishuv)", "i": "🤝", "x": ["Find common ground before you disagree.", "Qarshilikdan oldin umumiy maydonni toping."]},
+        {"w": "open-minded", "p": "/OH-pen MYN-ded/", "u": "ochiq fikrli", "i": "🚪", "x": ["Open-minded is not the same as undecided.", "Ochiq fikrli — qarorsiz emas."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Question Cards", "items": [
+          "Card 1: 'Should success be measured in money?' — name one assumption in the question itself.",
+          "Card 2: 'Is it braver to stay or to leave?' — find common ground between the two answers.",
+          "Card 3: 'What should our generation refuse to accept?' — defend with one number."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Perspective", "Qarash"],
+          ["Nuance", "Nozik farq"],
+          ["Assumption", "Shartsiz fikr"],
+          ["Common ground", "Umumiy maydon"],
+          ["Open-minded", "Ochiq fikrli"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "I Changed My Mind", "body": "One minute: describe a belief you changed and what changed it. Honesty scores highest. / Bir daqiqa: o'zgartirgan fikringiz va nimа o'zgartirgani."},
+        {"t": "partner", "title": "The Salon", "table": [
+          ["A: answer the big question", "B: ask an opening question ('What would change your mind?')"],
+          ["B: offer a nuance ('It depends on...')", "A: accept or push back politely"],
+          ["Both: state your common ground in one line", "Report it to the circle"]
+        ]},
+        {"t": "mission", "title": "Listening Loop", "body": "Report the best question asked today and why it opened the talk. / Bugungi eng yaxshi savolni va nimа uchun ochiq bo'lganini ayting."}
+      ],
+      "quiz": [
+        "Ask the circle one opening question about a big topic.",
+        "Name one assumption hidden in 'success is money'.",
+        "Correct: 'I am agree with a nuance.'"
+      ],
+      "homework": "Write your own big question and answer it in 5 sentences. / O'z katta savolingizni yozib, 5 gapda javob bering.",
+      "teacher": [
+        "Answer key — quiz: 1 e.g. 'What would have to happen for you to change your mind?'; 2 e.g. 'That money is the only scoreboard.'; 3 'I agree with a nuance.'",
+        "The 'I changed my mind' talk sets the tone: praise revisions more than certainties.",
+        "Open-question drill pays off in L195 interviews and L200 Q&A.",
+        "Keep topics universal; park party politics at the door."
+      ]
+    }
+  ]
+}

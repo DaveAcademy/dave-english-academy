@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 129,
+      "title": "News and Reporting",
+      "sub": "129-dars: Yangiliklar va xabar berish",
+      "icon": "📣",
+      "accent": "f57c00",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["📣 Report what people said accurately", "Odamlar aytganini aniq yetkazish"],
+        ["🔄 Turn direct speech into reported speech", "To'g'ridan-to'g'ri gapni ko'chirma gapga aylantirish"],
+        ["⏪ Move tenses back one step", "Zamonlarni bir qadam orqaga suring"]
+      ],
+      "warmup": [
+        ["🤫 Whisper chain", "Whisper a sentence down a line of five. The last person reports it: 'She said that...' / Gapni pichirlab uzatib, oxirgi kishi aytib bersin."],
+        ["🗞️ Headline to quote", "Turn 'Prices fall' into: 'The minister said that prices ...' / Sarlavhani gapga aylantiring."]
+      ],
+      "vocab": [
+        {"w": "witness", "p": "/WIT-nes/", "u": "guvoh", "i": "👀", "x": ["The witness said that the road was icy.", "Guvoh yo'l muzlaganini aytdi."]},
+        {"w": "source", "p": "/sohrs/", "u": "manba", "i": "🔗", "x": ["The newspaper checked its sources.", "Gazeta manbalarini tekshirdi."]},
+        {"w": "claim", "p": "/klaym/", "u": "da'vo qilmoq", "i": "📢", "x": ["They claimed that the product was safe.", "Ular mahsulot xavfsiz deb da'vo qilishdi."]},
+        {"w": "announce", "p": "/e-NOWN-s/", "u": "rasman e'lon qilmoq", "i": "📣", "x": ["The mayor announced that the bridge would open in May.", "Hokim ko'prik mayda ochilishini e'lon qildi."]},
+        {"w": "deny", "p": "/di-NY/", "u": "inkor etmoq", "i": "🙅", "x": ["The company denied that it had made a mistake.", "Kompaniya xato qilganini inkor etdi."]},
+        {"w": "confirm", "p": "/kon-FERM/", "u": "tasdiqlamoq", "i": "✅", "x": ["She confirmed that the meeting was at ten.", "U uchrashuv o'ntada bo'lishini tasdiqladi."]},
+        {"w": "quote", "p": "/kwoht/", "u": "ibtison, aytganini keltirmoq", "i": "❝", "x": ["The article quoted the teacher directly.", "Maqola o'qituvchini to'g'ridan-to'g'ri keltirdi."]},
+        {"w": "headline", "p": "/HED-layn/", "u": "sarlavha", "i": "🗞️", "x": ["The headline said floods had hit the region.", "Sarlavhada hududni suv bosgani yozilgan."]},
+        {"w": "press", "p": "/pres/", "u": "matbuot", "i": "📰", "x": ["The press asked hard questions.", "Matbuot qattiq savollar berdi."]},
+        {"w": "statement", "p": "/STAYT-ment/", "u": "bayonot", "i": "📄", "x": ["The team released a statement yesterday.", "Jamoa kecha bayonot chiqardi."]}
+      ],
+      "grammar": {
+        "rule": "**Reported speech (statements):** said/said that + the tense moves one step back. *'I am tired,' he said. → He said (that) he **was** tired.* 'will' → **would**, 'have' → **had**, 'can' → **could**, 'must' → **had to**.",
+        "uz": "Ko'chirma gapda zamon bir qadam orqaga suriladi: 'am→was', 'will→would', 'have→had', 'can→could'.",
+        "ex": [
+          ["'The bus **is** late,' she said. → She said the bus **was** late.", "'Avtobus kechikdi', dedi u."],
+          ["'We **will check** it,' they said. → They said they **would check** it.", "Ular tekshirishlarini aytdi."],
+          ["'I **have finished**,' he said. → He said he **had finished**.", "U tugatganini aytdi."]
+        ],
+        "mistake": ["Wrong: *She said that she is tired.*", "Right: *She said that she was tired.*", "Zamon orqaga suriladi (said'tan keyin)."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Report It", "items": [
+          "'I am ready,' said the pilot. → The pilot said he ___ ready.",
+          "'We will launch on Friday,' said the team. → The team said they ___ launch on Friday.",
+          "'I have checked the data,' said the engineer. → She said she ___ the data.",
+          "'The road is closed,' the police said. → The police said the road ___ closed."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Witness", "Guvoh"],
+          ["Deny", "Inkor etmoq"],
+          ["Confirm", "Tasdiqlamoq"],
+          ["Source", "Manba"],
+          ["Statement", "Bayonot"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "'I can swim,' said Dilnoza. → Dilnoza said she ___ swim. → a) can b) could c) can't"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "that / said / The mayor / would open / the bridge / in May / .",
+          "had / said / She / that / finished / the report / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Race Result",
+        "passage": "After the city marathon, the reporters collected different versions of one story. The winner said that he had trained for two years and that his legs 'felt like springs'. His coach confirmed that the training plan had never changed. A witness who stood near the finish line said that the runner had been smiling all the way. The judges announced that the official time was 2:41:07 and denied that there had been any problem with the measuring equipment. The runner's mother told the press that she had watched the whole race on TV and had cried at the finish. By evening, the sports channel reported that the interview had already been watched 40,000 times.",
+        "qs": [
+          "What did the winner say about his training?",
+          "Who confirmed that the plan had never changed?",
+          "What did the judges deny?",
+          "How many times had the interview been watched by evening?"
+        ]
+      },
+      "listening": {
+        "title": "Press Conference",
+        "qs": [
+          "1. What did the minister announce?",
+          "2. What did a reporter claim?",
+          "3. What did the minister deny?",
+          "4. What did she confirm?",
+          "5. What did she promise?"
+        ],
+        "script": "Minister: Good morning. I want to announce that the new library will open next month. Reporter 1: Some sources claim that the building is not ready. Minister: I deny that. The building passed its final inspection yesterday — I can confirm that. Reporter 2: Will there be free books for students? Minister: I promise that every student will get a free card."
+      },
+      "writing": {
+        "title": "Report the Quotes",
+        "task": "Write 70–90 words: report a short 'press conference' at school (real or imaginary) using at least four reported sentences.",
+        "uz": "70-90 so'z: maktabdagi matbuot anjumanini yozing. Kamida to'rtta ko'chirma gap ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Quote → Report", "table": [
+          ["Speaker A: say a direct quote ('I am revising tonight.')", "Speaker B: report it ('He said he was revising tonight.')"],
+          ["Speaker A: say a future quote", "Speaker B: report with 'would'"],
+          ["Speaker A: say a present perfect quote", "Speaker B: report with 'had'"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask a family member one question tonight. Tomorrow, report their answer in English: 'She said that...'. / Kattaga savol bering va javobini ko'chirma gapda aytib bering."}
+      ],
+      "quiz": [
+        "'I like the film,' she said. → She said she ___ the film.",
+        "'We are leaving now,' they said. → They said they ___ leaving then.",
+        "The person who saw an event: a) source b) witness c) press",
+        "Order: said / that / had / He / the bus / left / .",
+        "Report it: 'I will call you,' said Aziz. → '___'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 reported sentences from today's conversations. / 10 ta so'zni o'rganing. Bugungi suhbatlardan 4 ta ko'chirma gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 was, 2 would, 3 had checked, 4 was | circle: b | order: The mayor said that the bridge would open in May. / She said that she had finished the report.",
+        "Quiz answers: 1 liked, 2 were, 3 b, 4 He said that the bus had left., 5 Aziz said he would call me.",
+        "Drill the 'one step back' with a tense-ladder on the board: am→was, will→would, have→had, can→could.",
+        "Time/place words shift too (now→then, today→that day) — mention, don't test, at this stage."
+      ]
+    }
+  ]
+}
