@@ -23,7 +23,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, ChevronUp, Download, FileCheck2,
+  ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Download, FileCheck2,
   FileText, Languages, BookOpen, Image as ImageIcon, Pencil, PlayCircle, Plus, RotateCcw,
   StickyNote, Trash2, X,
 } from 'lucide-react';
