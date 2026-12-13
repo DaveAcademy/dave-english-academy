@@ -69,7 +69,7 @@ const ReadingAnalytics = READING_PREVIEW ? lazy(() => import('./features/reading
 const PlacementTest = lazy(() => import('./features/placementTest/pages/PlacementTest'));
 const PlacementRunner = lazy(() => import('./features/placementTest/pages/PlacementRunner'));
 const PlacementReview = lazy(() => import('./features/placementTest/pages/PlacementReview'));
-const MyCertificates = lazy(() => import('./features/certificates/pages/MyCertificates'));
+const MyAchievements = lazy(() => import('./features/certificates/pages/MyAchievements'));
 const PetCollection = lazy(() => import('./pages/portal/PetCollection'));
 // Avatar temporarily hidden (unfinished) - import kept for later restore.
 // const AvatarStudio = lazy(() => import('./pages/portal/AvatarStudio'));
@@ -216,7 +216,7 @@ function RoutedContent({ isStudent }) {
             {/* <Route path="/avatar" element={<AvatarStudio />} /> */}
             <Route path="/avatar" element={<Navigate to="/" replace />} />
             <Route path="/pet-collection" element={<PetCollection />} />
-            <Route path="/my-certificates" element={<MyCertificates />} />
+            <Route path="/my-certificates" element={<MyAchievements />} />
             <Route path="/my-ranking" element={<MyRanking />} />
             {/* AI Assistant hidden from normal navigation - page, client, and
                 backend kept intact for later restore. Uncomment to re-expose. */}

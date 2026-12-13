@@ -11,6 +11,7 @@ export {
   formatWeekdayDate,
   formatDateTime,
   formatMonthDay,
+  formatMonthYear,
   formatFullDateNumeric,
   formatDateOnly,
   formatClockTime,

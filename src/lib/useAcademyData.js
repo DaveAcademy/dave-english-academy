@@ -95,6 +95,7 @@ export function useAcademyData() {
   const [homeworkSubmissionFiles, setHomeworkSubmissionFilesState] = useState([]);
   const [certificates, setCertificates] = useState([]);
   const [certificateTemplates, setCertificateTemplates] = useState([]);
+  const [monthlyPerformanceHistory, setMonthlyPerformanceHistory] = useState([]);
   const [messages, setMessages] = useState([]);
   const [messageReads, setMessageReads] = useState([]);
   const [messageAttachments, setMessageAttachments] = useState([]);
@@ -125,6 +126,17 @@ export function useAcademyData() {
     db.listStudentLessonProgress(me.id)
       .then((rows) => { if (!cancelled) setLessonProgressState(rows); })
       .catch(() => { if (!cancelled) setLessonProgressState([]); });
+    return () => { cancelled = true; };
+  }, [me]);
+
+  // Monthly Performance History for My Achievements page
+  // Loaded for the current student (matched by profile_id)
+  useEffect(() => {
+    if (!me) return;
+    let cancelled = false;
+    db.getMonthlyPerformanceHistory(me.id)
+      .then((rows) => { if (!cancelled) setMonthlyPerformanceHistory(rows); })
+      .catch(() => { if (!cancelled) setMonthlyPerformanceHistory([]); });
     return () => { cancelled = true; };
   }, [me]);
 
@@ -1112,6 +1124,7 @@ export function useAcademyData() {
     homeworkSubmissionFiles,
     certificates,
     certificateTemplates,
+    monthlyPerformanceHistory,
     messages,
     messageReads,
     messageAttachments,
