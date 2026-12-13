@@ -12,6 +12,7 @@ import {
   FileCheck2,
   BookOpen,
   ClipboardList,
+  ChevronRight,
   ImagePlus,
   ListChecks,
   Bell,
