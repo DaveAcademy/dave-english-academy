@@ -147,10 +147,19 @@ export default function LessonHub() {
 
   // --- PDF (viewing only) ---
   const [viewPdf, setViewPdf] = useState(null);
+  // Removing a PDF nulls lessons.pdf_path in the database and is not
+  // undoable from this UI. The Remove button sits directly beside "Open
+  // PDF" (and its X icon looks like the viewer's close X), so a misclick
+  // silently detached the lesson's PDF - the lesson then showed "No PDF
+  // uploaded yet." everywhere until the file was re-attached. A confirm
+  // dialog (same pattern as homework/quiz deletion below) makes the
+  // destructive action explicit instead of one accidental click.
+  const [deletingPdf, setDeletingPdf] = useState(false);
 
   const handleOpenPdf = () => setViewPdf(lesson);
 
   const handlePdfRemove = async () => {
+    setDeletingPdf(false);
     await editLesson(lessonId, { pdf_path: null, pdf_name: null });
   };
 
@@ -631,7 +640,7 @@ export default function LessonHub() {
             </button>
           )}
           {!isStudent && lesson.pdf_path && (
-            <button onClick={handlePdfRemove} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-2 text-xs font-semibold text-white hover:bg-white/20">
+            <button onClick={() => setDeletingPdf(true)} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-2 text-xs font-semibold text-white hover:bg-white/20">
               <X size={13} /> Remove
             </button>
           )}
@@ -1040,6 +1049,15 @@ export default function LessonHub() {
           confirmLabel="Delete"
           onConfirm={handleQuizDelete}
           onCancel={() => setDeletingQuiz(null)}
+        />
+      )}
+      {deletingPdf && (
+        <ConfirmDialog
+          title="Remove lesson PDF"
+          message={`Detach "${lesson.pdf_name || 'the PDF'}" from this lesson? Students will no longer see it until a file is attached again.`}
+          confirmLabel="Remove"
+          onConfirm={handlePdfRemove}
+          onCancel={() => setDeletingPdf(false)}
         />
       )}
       {viewPdf && (
