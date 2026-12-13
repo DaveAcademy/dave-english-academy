@@ -3,12 +3,14 @@
 // mutation here (rather than scattered across pages) is what makes the
 // eventual Supabase swap mechanical: only db.js and this hook change.
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import * as db from '../lib/db';
 import { writeAutoBackup } from '../lib/backup';
 import { studentDedupeKey } from '../utils/roster';
+import { useAuth } from './AuthContext';
 
 export function useAcademyData() {
+  const { profile } = useAuth();
   const [students, setStudents] = useState([]);
   const [payments, setPayments] = useState([]);
   const [attendance, setAttendance] = useState([]);
@@ -24,6 +26,7 @@ export function useAcademyData() {
   const [homeworkStatus, setHomeworkStatusState] = useState([]);
   const [certificates, setCertificates] = useState([]);
   const [certificateTemplates, setCertificateTemplates] = useState([]);
+  const [monthlyPerformanceHistory, setMonthlyPerformanceHistory] = useState([]);
   const [messages, setMessages] = useState([]);
   const [messageReads, setMessageReads] = useState([]);
   const [files, setFiles] = useState([]);
@@ -94,6 +97,26 @@ export function useAcademyData() {
   useEffect(() => {
     stateRef.current = { students, payments, attendance };
   }, [students, payments, attendance]);
+
+  // Current student (me) - matched by profile_id from auth
+  const me = useMemo(() => {
+    if (!profile?.id) return null;
+    return students.find((s) => s.profile_id && s.profile_id === profile.id) || null;
+  }, [students, profile]);
+
+  // Monthly Performance History for My Achievements page
+  // Loaded for the current student (matched by profile_id)
+  useEffect(() => {
+    // Find the current student by matching profile_id with auth profile
+    // This runs after students and profile are loaded
+    const currentStudent = students.find((s) => s.profile_id && profile?.id && s.profile_id === profile.id);
+    if (!currentStudent) return;
+    let cancelled = false;
+    db.getMonthlyPerformanceHistory(currentStudent.id)
+      .then((rows) => { if (!cancelled) setMonthlyPerformanceHistory(rows); })
+      .catch(() => { if (!cancelled) setMonthlyPerformanceHistory([]); });
+    return () => { cancelled = true; };
+  }, [students, profile]);
 
   // Best-effort rolling backup after every change - see lib/backup.js.
   // Reads the ref (not the state variables directly) so this stays a
@@ -567,6 +590,7 @@ export function useAcademyData() {
 
   return {
     students,
+    me,
     payments,
     attendance,
     lessons,
@@ -577,6 +601,7 @@ export function useAcademyData() {
     homeworkStatus,
     certificates,
     certificateTemplates,
+    monthlyPerformanceHistory,
     messages,
     messageReads,
     files,

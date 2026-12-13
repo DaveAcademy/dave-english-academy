@@ -32,7 +32,7 @@ const PortalHome = lazy(() => import('./pages/portal/PortalHome'));
 const MyProgress = lazy(() => import('./pages/portal/MyProgress'));
 const MyExams = lazy(() => import('./pages/portal/MyExams'));
 const MyHomework = lazy(() => import('./pages/portal/MyHomework'));
-const MyCertificates = lazy(() => import('./pages/portal/MyCertificates'));
+const MyAchievements = lazy(() => import('./features/certificates/pages/MyAchievements'));
 const MyRanking = lazy(() => import('./pages/portal/MyRanking'));
 
 export default function App() {
@@ -71,7 +71,7 @@ function AppShell() {
                     <Route path="/progress" element={<MyProgress />} />
                     <Route path="/my-exams" element={<MyExams />} />
                     <Route path="/my-homework" element={<MyHomework />} />
-                    <Route path="/my-certificates" element={<MyCertificates />} />
+                    <Route path="/my-certificates" element={<MyAchievements />} />
                     <Route path="/my-ranking" element={<MyRanking />} />
                     <Route path="/chat" element={<Chat />} />
                     <Route path="/settings" element={<Settings />} />

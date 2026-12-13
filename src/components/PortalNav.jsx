@@ -19,7 +19,7 @@ const PORTAL_NAV_ITEMS = [
   { to: '/progress', label: 'myProgress', shortLabel: 'myProgressShort', Icon: TrendingUp },
   { to: '/my-exams', label: 'myExamsFull', shortLabel: 'examsShort', Icon: FileCheck2 },
   { to: '/my-homework', label: 'myHomeworkFull', shortLabel: 'homeworkShort', Icon: BookOpen },
-  { to: '/my-certificates', label: 'certificates', shortLabel: 'certificatesShort', Icon: Award },
+  { to: '/my-certificates', label: 'achievements', shortLabel: 'achievementsShort', Icon: Award },
   { to: '/my-ranking', label: 'ranking', shortLabel: 'rankingsShort', Icon: Trophy },
   { to: '/chat', label: 'messages', shortLabel: 'messagesShort', Icon: MessageSquare },
   { to: '/settings', label: 'settings', shortLabel: 'settingsShort', Icon: Settings },

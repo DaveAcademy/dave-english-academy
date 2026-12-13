@@ -88,6 +88,12 @@ export function formatMonthDay(date, locale = 'en-US') {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
+/** Month and year only - for monthly history table headers. */
+export function formatMonthYear(date, locale = 'en-US') {
+  if (locale === 'uz') return `${UZ_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+  return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
 /** { year, month } for the current month and the one directly before it. */
 export function currentAndPreviousMonth(date = new Date()) {
   const y = date.getFullYear();
