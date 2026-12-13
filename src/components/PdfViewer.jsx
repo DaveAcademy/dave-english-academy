@@ -125,12 +125,18 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
           return URL.createObjectURL(blob);
         });
         const buffer = await blob.arrayBuffer();
-        const loaded = await pdfjs.getDocument({ data: buffer }).promise;
+        // pdf.js v6: PDFDocumentProxy no longer has destroy() - the loading
+        // task owns cleanup (terminates the worker). Track the TASK so the
+        // close/unmount path can actually free it; destroying the proxy
+        // threw "o.destroy is not a function" on every close, which React
+        // routed to the route error boundary ("Something went wrong").
+        const loadingTask = pdfjs.getDocument({ data: buffer });
+        const loaded = await loadingTask.promise;
         if (cancelled) {
-          loaded.destroy();
+          loadingTask.destroy();
           return;
         }
-        loadedDoc = loaded;
+        loadedDoc = loadingTask;
         setDoc(loaded);
         setNumPages(loaded.numPages);
 
@@ -165,7 +171,15 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
         abortRef.current.abort();
         abortRef.current = null;
       }
-      if (loadedDoc) loadedDoc.destroy();
+      // loadedDoc holds the PDFDocumentLoadingTask (pdf.js v6 API). destroy()
+      // returns a promise; swallow its rejection so cleanup never escalates
+      // to the route error boundary again.
+      if (loadedDoc) {
+        try {
+          const p = loadedDoc.destroy();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch { /* worker already torn down */ }
+      }
       setFileUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
         return null;
