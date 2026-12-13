@@ -424,6 +424,20 @@ export default function MyHomework() {
 
   const filtersActive = query.trim() !== '' || statusFilter !== 'all' || levelFilter !== 'all' || typeFilter !== 'all';
 
+  // Compute status counts for filter chips
+  const statusCounts = useMemo(() => {
+    const counts = { all: unifiedItems.length, overdue: 0, notSubmitted: 0, submitted: 0, inProgress: 0, graded: 0 };
+    for (const item of unifiedItems) {
+      counts.all++;
+      if (item.overdue) counts.overdue++;
+      if (item.type === 'teacher' && item.journey?.key === 'notSubmitted') counts.notSubmitted++;
+      else if (item.type === 'teacher' && ['submitted', 'underReview'].includes(item.journey?.key)) counts.submitted++;
+      else if (item.type === 'lesson' && item.lessonStatus === 'in_progress') counts.inProgress++;
+      else if (item.type === 'teacher' && item.graded) counts.graded++;
+    }
+    return counts;
+  }, [unifiedItems]);
+
   const resetFilters = () => {
     setQuery('');
     setStatusFilter('all');
@@ -480,6 +494,7 @@ export default function MyHomework() {
         resultCount={filteredItems.length}
         onReset={resetFilters}
         filtersActive={filtersActive}
+        statusCounts={statusCounts}
       />
 
       {(
