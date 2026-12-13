@@ -10,6 +10,7 @@ import { writeAutoBackup } from '../lib/backup';
 import { studentDedupeKey } from '../utils/roster';
 import { useAuth } from './AuthContext';
 import { isChatNotificationsEnabled } from './notificationPrefs';
+import { withRetry } from './retry';
 
 // Chat Phase 3.2: browser notifications, built entirely on top of the
 // realtime subscription below - no second subscription, no DB change, no
@@ -128,30 +129,101 @@ export function useAcademyData() {
     return () => { cancelled = true; };
   }, [me]);
 
-  const loadCore = useCallback(async () => {
-    const [s, p, a, le, la, ex, es, hw, hs, cert] = await Promise.all([
-      db.listStudents(),
-      db.listLegacyPaymentsForBackup(),
-      db.listAttendance(),
-      db.listLessons(),
-      db.listLessonAttendance(),
-      db.listExams(),
-      db.listExamScores(),
-      db.listHomework(),
-      db.listHomeworkStatus(),
-      db.listCertificates(),
-    ]);
-    setStudents(s);
-    setPayments(p);
-    setAttendance(a);
-    setLessons(le);
-    setLessonAttendanceState(la);
-    setExams(ex);
-    setExamScoresState(es);
-    setHomework(hw);
-    setHomeworkStatusState(hs);
-    setCertificates(cert);
+  // --- Core initial-load resilience -------------------------------------
+  // loadCore used to run these 10 queries in one Promise.all: a single
+  // transient failure (one dropped request on a lossy connection) rejected
+  // the whole batch, left every state empty, and the admin Lessons page
+  // rendered 200 "Coming Soon" placeholders even though lesson rows existed
+  // in the database. Now each query retries independently (bounded), every
+  // successful result is applied immediately, failures stay observable, and
+  // retryCore() re-runs only the failed queries. A ref-guarded in-flight
+  // promise prevents duplicate concurrent loads.
+  const CORE_QUERIES = {
+    students: db.listStudents,
+    payments: db.listLegacyPaymentsForBackup,
+    attendance: db.listAttendance,
+    lessons: db.listLessons,
+    lessonAttendance: db.listLessonAttendance,
+    exams: db.listExams,
+    examScores: db.listExamScores,
+    homework: db.listHomework,
+    homeworkStatus: db.listHomeworkStatus,
+    certificates: db.listCertificates,
+  };
+  const CORE_RETRY_ATTEMPTS = 3; // initial + 2 retries
+
+  const [coreLoadError, setCoreLoadError] = useState(null);
+  const [coreFailedKeys, setCoreFailedKeys] = useState([]);
+  const [coreRetrying, setCoreRetrying] = useState(false);
+  const coreInFlightRef = useRef(null);
+
+  const applyCoreResult = useCallback((key, value) => {
+    switch (key) {
+      case 'students': setStudents(value); break;
+      case 'payments': setPayments(value); break;
+      case 'attendance': setAttendance(value); break;
+      case 'lessons': setLessons(value); break;
+      case 'lessonAttendance': setLessonAttendanceState(value); break;
+      case 'exams': setExams(value); break;
+      case 'examScores': setExamScoresState(value); break;
+      case 'homework': setHomework(value); break;
+      case 'homeworkStatus': setHomeworkStatusState(value); break;
+      case 'certificates': setCertificates(value); break;
+      default: break;
+    }
   }, []);
+
+  const runCoreQueries = useCallback(
+    async (keys) => {
+      const settled = await Promise.all(
+        keys.map(async (key) => {
+          try {
+            const value = await withRetry(() => CORE_QUERIES[key](), { attempts: CORE_RETRY_ATTEMPTS });
+            applyCoreResult(key, value);
+            return { key, ok: true };
+          } catch (err) {
+            // Observable, never silent: the failure is logged, surfaced in
+            // coreLoadError, and listed for retryCore().
+            console.error(`[loadCore] ${key} failed after ${CORE_RETRY_ATTEMPTS} attempts:`, err);
+            return { key, ok: false, error: err };
+          }
+        })
+      );
+      return settled.filter((r) => !r.ok).map((r) => r.key);
+    },
+    [applyCoreResult]
+  );
+
+  const runCoreSet = useCallback(
+    async (keys) => {
+      if (coreInFlightRef.current) return coreInFlightRef.current;
+      setCoreRetrying(true);
+      const run = (async () => {
+        try {
+          const failed = await runCoreQueries(keys);
+          setCoreFailedKeys(failed);
+          setCoreLoadError(failed.length > 0 ? failed.join(', ') : null);
+        } finally {
+          coreInFlightRef.current = null;
+          setCoreRetrying(false);
+        }
+      })();
+      coreInFlightRef.current = run;
+      return run;
+    },
+    [runCoreQueries]
+  );
+
+  // Manual Retry from the error banner: re-runs only the failed queries, so
+  // successfully loaded data is never refetched or clobbered.
+  const retryCore = useCallback(async () => {
+    const keys = coreFailedKeys.length > 0 ? coreFailedKeys : Object.keys(CORE_QUERIES);
+    await runCoreSet(keys);
+  }, [coreFailedKeys, runCoreSet]);
+
+  const loadCore = useCallback(async () => {
+    await runCoreSet(Object.keys(CORE_QUERIES));
+  }, [runCoreSet]);
 
   useEffect(() => {
     (async () => {
@@ -1125,6 +1197,10 @@ export function useAcademyData() {
     loading,
     error,
     setError,
+    coreLoadError,
+    coreFailedKeys,
+    coreRetrying,
+    retryCore,
     addStudent,
     editStudent,
     awardStudentPoints,

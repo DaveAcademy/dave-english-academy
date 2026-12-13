@@ -91,6 +91,7 @@
   "hubQuizAvailable": "Available",
   "hubNotesTitle": "Notes",
   "hubNoNotes": "No notes for this lesson yet.",
+  "pdfRetry": "Retry",
   "pdfLoadError": "Could not load this PDF. It may be missing or you may not have access to it yet.",
   "pdfPreviousPage": "Previous page",
   "pdfNextPage": "Next page",

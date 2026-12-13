@@ -1784,6 +1784,32 @@ export async function getAttachmentBlob(path) {
   return data;
 }
 
+// Abortable variant of getAttachmentBlob for the PDF viewer: supabase-js's
+// download() cannot be cancelled or timed out, so a stalled request spun the
+// viewer forever. This hits the same authenticated Storage endpoint
+// (/storage/v1/object/{bucket}/{path} with the caller's JWT - identical RLS
+// gate) via fetch with an AbortSignal. Throws Error with .status on non-2xx
+// so callers can distinguish permanent failures (403/404) from transient
+// ones (timeouts, 5xx).
+export async function getAttachmentBlobWithSignal(path, signal) {
+  if (!path) return null;
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  const headers = { apikey: import.meta.env.VITE_SUPABASE_ANON_KEY };
+  if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
+  const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/${ATTACHMENTS_BUCKET}/${path}`, {
+    headers,
+    signal,
+  });
+  if (!res.ok) {
+    const err = new Error(`Storage download failed (${res.status})`);
+    err.status = res.status;
+    throw err;
+  }
+  return res.blob();
+}
+
 // Chat-only: same upload as uploadAttachment() above, but via a raw XHR
 // against the Storage REST endpoint (mirroring what supabase-js does
 // internally for a Blob body - multipart form with a 'cacheControl'

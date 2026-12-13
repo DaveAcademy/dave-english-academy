@@ -91,6 +91,7 @@
   "hubQuizAvailable": "Mavjud",
   "hubNotesTitle": "Eslatmalar",
   "hubNoNotes": "Bu darsga hali eslatma qo'shilmagan.",
+  "pdfRetry": "Qayta urinish",
   "pdfLoadError": "Bu PDF-ni yuklab bo'lmadi. U topilmagan yoki sizda unga kirish huquqi yo'q bo'lishi mumkin.",
   "pdfPreviousPage": "Oldingi sahifa",
   "pdfNextPage": "Keyingi sahifa",

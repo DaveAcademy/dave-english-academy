@@ -16,9 +16,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AlertTriangle, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, Loader2,
-  ZoomIn, ZoomOut, X,
+  RotateCcw, ZoomIn, ZoomOut, X,
 } from 'lucide-react';
-import { getAttachmentBlob } from '../lib/db';
+import { getAttachmentBlobWithSignal } from '../lib/db';
+import { withRetry } from '../lib/retry';
+
+// A stalled Storage download previously left the viewer spinning forever
+// (supabase-js's download() can neither be timed out nor cancelled). Each
+// attempt is now bounded by this timeout; up to 3 attempts total (initial +
+// 2 automatic retries) with a short backoff between them.
+const PDF_DOWNLOAD_TIMEOUT_MS = 15000;
+const PDF_DOWNLOAD_ATTEMPTS = 3;
 
 // Static import is fine for the worker URL - it's just a string asset path,
 // tiny. The library itself comes from the dynamic import in loadDoc().
@@ -49,6 +57,14 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
   // Object URL of the loaded blob - powers "open in new tab" and "download"
   // in the toolbar. Revoked when the viewer unmounts or the path changes.
   const [fileUrl, setFileUrl] = useState(null);
+  // Manual Retry (error state): bumps a nonce to re-run the load effect
+  // without remounting the viewer or re-fetching anything else.
+  const [loadNonce, setLoadNonce] = useState(0);
+  // In-flight download cancellation: the AbortController (and its timeout
+  // timer) for the current attempt, so a stalled request is actually cut
+  // off instead of hanging, and unmount/retry always cleans up.
+  const abortRef = useRef(null);
+  const timerRef = useRef(null);
 
   // --- Load the document once, resume at initialPage ---------------------
   useEffect(() => {
@@ -63,12 +79,47 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
     // local var (not the `doc` state) so cleanup can destroy it even if the
     // component unmounts while getDocument() is still in flight.
     let loadedDoc = null;
+
+    // One bounded download attempt: AbortController cuts off a stalled
+    // request at the timeout; cleanup on unmount/retry aborts immediately.
+    const fetchBlobWithTimeout = async () => {
+      const controller = new AbortController();
+      abortRef.current = controller;
+      const timer = setTimeout(() => controller.abort(), PDF_DOWNLOAD_TIMEOUT_MS);
+      timerRef.current = timer;
+      try {
+        return await getAttachmentBlobWithSignal(path, controller.signal);
+      } catch (err) {
+        if (controller.signal.aborted && !cancelled) {
+          const timeoutErr = new Error('PDF download timed out');
+          timeoutErr.code = 'pdf_timeout';
+          throw timeoutErr;
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+        if (timerRef.current === timer) timerRef.current = null;
+        if (abortRef.current === controller) abortRef.current = null;
+      }
+    };
+
     (async () => {
       try {
         setLoading(true);
         setLoadError(null);
         const pdfjs = await getPdfjs();
-        const blob = await getAttachmentBlob(path);
+        const blob = await withRetry(fetchBlobWithTimeout, {
+          attempts: PDF_DOWNLOAD_ATTEMPTS,
+          baseDelayMs: 1000,
+          shouldRetry: (err) => {
+            if (cancelled) return false;
+            if (typeof err?.status === 'number') return err.status === 429 || err.status >= 500;
+            return true; // timeouts and network-level failures
+          },
+          onRetry: (err, attempt) => {
+            console.warn(`[PdfViewer] download attempt ${attempt} failed, retrying:`, err?.message || err);
+          },
+        });
         setFileUrl((prev) => {
           if (prev) URL.revokeObjectURL(prev);
           return URL.createObjectURL(blob);
@@ -92,26 +143,35 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
         const start = Math.min(Math.max(1, Number(initialPage) || 1), loaded.numPages);
         setPageNum(start);
       } catch (e) {
-        // Was a bare catch with no logging - a failure here (network blip,
-        // or pdf.js/canvas running out of memory on a low-RAM device) was
-        // fully silent, indistinguishable from any other cause. Logging the
-        // real error is the only change needed to actually debug the next
-        // "student can't open the PDF" report instead of guessing.
+        // Logged with the real cause (network blip, timeout after all
+        // retries, or pdf.js/canvas running out of memory on a low-RAM
+        // device) - silent failures here made "student can't open the PDF"
+        // reports impossible to debug.
         console.error('[PdfViewer] failed to load PDF', path, e);
         if (!cancelled) setLoadError(t('pdfLoadError'));
       } finally {
+        // The loading indicator always terminates - success, failure, or
+        // unmount - it can never spin indefinitely.
         if (!cancelled) setLoading(false);
       }
     })();
     return () => {
       cancelled = true;
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      if (abortRef.current) {
+        abortRef.current.abort();
+        abortRef.current = null;
+      }
       if (loadedDoc) loadedDoc.destroy();
       setFileUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
         return null;
       });
     };
-  }, [path]); // initialPage is only read at open time, not a dependency
+  }, [path, loadNonce]); // loadNonce = manual Retry; initialPage only read at open time
 
   // --- Render the current page ------------------------------------------
   useEffect(() => {
@@ -259,8 +319,17 @@ export default function PdfViewer({ path, fileName, initialPage = 1, onPageChang
         {/* Body */}
         <div ref={containerRef} className="relative flex-1 overflow-auto bg-ink/10">
           {loadError ? (
-            <div className="flex h-full items-center justify-center gap-2 p-6 text-center text-sm font-semibold text-inactive">
-              <AlertTriangle size={16} /> {loadError}
+            <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+              <p className="flex items-center gap-2 text-sm font-semibold text-inactive">
+                <AlertTriangle size={16} /> {loadError}
+              </p>
+              <button
+                type="button"
+                onClick={() => setLoadNonce((n) => n + 1)}
+                className="flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
+              >
+                <RotateCcw size={13} /> {t('pdfRetry')}
+              </button>
             </div>
           ) : !doc ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 text-sm text-ink/50">
