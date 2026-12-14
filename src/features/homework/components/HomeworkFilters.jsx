@@ -17,16 +17,17 @@ export default function HomeworkFilters({
   resultCount,
   onReset,
   filtersActive,
+  statusCounts, // { overdue, notSubmitted, submitted, inProgress, graded, all }
 }) {
   const { t } = useTranslation(['homework', 'common']);
 
+  // Status filter options - must match MyHomework.jsx filtering logic
   const STATUS_OPTIONS = [
     { value: 'all', labelKey: 'filterAll' },
     { value: 'overdue', labelKey: 'filterOverdue' },
     { value: 'notSubmitted', labelKey: 'filterNotStarted' },
     { value: 'submitted', labelKey: 'filterSubmitted' },
-    { value: 'underReview', labelKey: 'journeyReviewing' },
-    { value: 'needsCorrection', labelKey: 'journeyNeedsCorrection' },
+    { value: 'inProgress', labelKey: 'filterInProgress' },
     { value: 'graded', labelKey: 'filterGraded' },
   ];
 
@@ -46,7 +47,7 @@ export default function HomeworkFilters({
 
   return (
     <div className="lessons-toolbar mt-4 rounded-xl border border-ink/[0.06] bg-white p-3 shadow-card">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col sm:flex-row gap-2">
         <label className="flex min-w-[10rem] flex-1 items-center gap-2 rounded-lg border border-ink/10 bg-ink/[0.02] px-3 py-2">
           <svg className="flex-shrink-0 h-5 w-5 text-ink/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
           <input
@@ -64,36 +65,59 @@ export default function HomeworkFilters({
           )}
         </label>
 
-        <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('filterByType')}>
-          <option value="all">{t('filterAllTypes')}</option>
-          {TYPE_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>{t(opt.labelKey)}</option>
-          ))}
-        </select>
+        <div className="flex flex-wrap gap-2 sm:hidden">
+          <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="input w-full py-2 text-sm" aria-label={t('filterByType')}>
+            {TYPE_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>{t(opt.labelKey)}</option>
+            ))}
+          </select>
 
-        <select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('allMonths')}>
-          <option value="all">{t('allMonths')}</option>
-          {['A', 'A1', 'B', 'C'].map((m) => (
-            <option key={m} value={m}>{t('monthN', { n: m })}</option>
-          ))}
-        </select>
+          <select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="input w-full py-2 text-sm" aria-label={t('filterByLevel')}>
+            <option value="all">{t('filterAllLevels')}</option>
+            {LEVEL_OPTIONS.map((level) => (
+              <option key={level} value={level}>{t('levelLabel', { level })}</option>
+            ))}
+          </select>
 
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('common:allStatuses')}>
-          <option value="all">{t('common:allStatuses')}</option>
-          {[
-            { value: 'completed', key: 'filterCompleted' },
-            { value: 'in_progress', key: 'filterInProgress' },
-            { value: 'not_started', key: 'filterNotStarted' },
-          ].map(({ value, key }) => (
-            <option key={value} value={value}>{t(key)}</option>
-          ))}
-        </select>
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input w-full py-2 text-sm" aria-label={t('common:allStatuses')}>
+            {STATUS_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>{t(opt.labelKey)}</option>
+            ))}
+          </select>
 
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('sortBy')}>
-          <option value="dueDate">{t('sortByDueDate')}</option>
-          <option value="title">{t('sortByTitle')}</option>
-          <option value="status">{t('sortByStatus')}</option>
-        </select>
+          <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="input w-full py-2 text-sm" aria-label={t('sortBy')}>
+            <option value="dueDate">{t('sortByDueDate')}</option>
+            <option value="title">{t('sortByTitle')}</option>
+            <option value="status">{t('sortByStatus')}</option>
+          </select>
+        </div>
+
+        <div className="hidden sm:flex flex-wrap gap-2">
+          <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('filterByType')}>
+            {TYPE_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>{t(opt.labelKey)}</option>
+            ))}
+          </select>
+
+          <select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('filterByLevel')}>
+            <option value="all">{t('filterAllLevels')}</option>
+            {LEVEL_OPTIONS.map((level) => (
+              <option key={level} value={level}>{t('levelLabel', { level })}</option>
+            ))}
+          </select>
+
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('common:allStatuses')}>
+            {STATUS_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>{t(opt.labelKey)}</option>
+            ))}
+          </select>
+
+          <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('sortBy')}>
+            <option value="dueDate">{t('sortByDueDate')}</option>
+            <option value="title">{t('sortByTitle')}</option>
+            <option value="status">{t('sortByStatus')}</option>
+          </select>
+        </div>
 
         {filtersActive && (
           <button
@@ -112,30 +136,26 @@ export default function HomeworkFilters({
           <button
             type="button"
             onClick={() => setStatusFilter('all')}
-            className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors min-h-[40px] min-w-[40px] ${
               statusFilter === 'all' ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:bg-ink/10'
             }`}
           >
-            {t('common:allStatuses')} ({'0'})
+            {t('common:allStatuses')} ({statusCounts?.all ?? 0})
           </button>
-          {[
-            { value: 'completed', key: 'filterCompleted' },
-            { value: 'in_progress', key: 'filterInProgress' },
-            { value: 'not_started', key: 'filterNotStarted' },
-          ].map(({ value, key }) => (
+          {STATUS_OPTIONS.filter(opt => opt.value !== 'all').map((opt) => (
             <button
-              key={value}
+              key={opt.value}
               type="button"
-              onClick={() => setStatusFilter(value)}
-              className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-                statusFilter === value ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:bg-ink/10'
+              onClick={() => setStatusFilter(opt.value)}
+              className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors min-h-[40px] min-w-[40px] ${
+                statusFilter === opt.value ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:bg-ink/10'
               }`}
             >
-              {t(key)} (0)
+              {t(opt.labelKey)} ({statusCounts?.[opt.value] ?? 0})
             </button>
           ))}
         </div>
-        <span className="flex-shrink-0 text-xs font-medium text-ink/50">{t('resultCount', { count: 0 })}</span>
+        <span className="flex-shrink-0 text-xs font-medium text-ink/50">{t('resultCount', { count: resultCount })}</span>
       </div>
     </div>
   );
