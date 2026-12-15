@@ -408,7 +408,7 @@ export default function MyProgress() {
             <span className="hidden text-ink/15 sm:inline">·</span>
             <span className="text-ink/45">{streakAttendance > 0 ? t('portal:mpStreakAttendance', { count: streakAttendance }) : t('portal:mpKeepAttending')}</span>
             {nextLesson && (
-              <Link to={`/my-lessons/${nextLesson.id}`} className="ml-auto inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white hover:bg-ink/90">{t('portal:mpOpenLesson')} <ArrowRight size={12} aria-hidden="true" /></Link>
+              <Link to={`/my-lessons/${nextLesson.id}`} className="ml-auto inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white hover:bg-ink/90">{t('portal:mpOpenLesson')} <ArrowRight size={12} aria-hidden="true" /></Link>
             )}
           </div>
         </div>
@@ -425,7 +425,7 @@ export default function MyProgress() {
               <Languages className="mx-auto mb-2 text-ink/15" size={28} aria-hidden="true" />
               <p className="text-sm font-semibold text-ink">{t('portal:mpNoVocabYet')}</p>
               <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-ink/50">{t('portal:mpNoVocabHint')}</p>
-              {nextLesson && <Link to={`/my-lessons/${nextLesson.id}`} className="mt-3 inline-flex rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">{t('portal:mpGoToLessons')}</Link>}
+              {nextLesson && <Link to={`/my-lessons/${nextLesson.id}`} className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-700">{t('portal:mpGoToLessons')}</Link>}
             </div>
           ) : (
             <>
@@ -494,7 +494,7 @@ export default function MyProgress() {
       <section id="games" className="mp-stagger mt-6" style={{ animationDelay: '120ms' }}>
         <div className="mb-2 flex items-center justify-between gap-2">
           <h2 className="text-xs font-bold uppercase tracking-wide text-ink/40">{t('portal:mpGamePerformanceTitle')}</h2>
-          <Link to="/games" className="text-xs font-semibold text-brand-600 hover:underline">{t('portal:mpOpenPractice')}</Link>
+          <Link to="/games" className="inline-flex min-h-[44px] items-center text-xs font-semibold text-brand-600 hover:underline">{t('portal:mpOpenPractice')}</Link>
         </div>
 
         {gameStatsLoading ? (
@@ -504,7 +504,7 @@ export default function MyProgress() {
             <Gamepad2 className="mx-auto mb-2 text-ink/15" size={28} aria-hidden="true" />
             <p className="text-sm font-semibold text-ink">{t('portal:mpNoGamesYet')}</p>
             <p className="mx-auto mt-1 max-w-sm text-xs text-ink/50">{t('portal:mpNoGamesHint')}</p>
-            <Link to="/games" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-bold text-white hover:bg-ink/90"><Gamepad2 size={12} aria-hidden="true" /> {t('portal:mpStartPlaying')}</Link>
+            <Link to="/games" className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-xs font-bold text-white hover:bg-ink/90"><Gamepad2 size={12} aria-hidden="true" /> {t('portal:mpStartPlaying')}</Link>
           </div>
         ) : (
           <>
@@ -741,7 +741,7 @@ export default function MyProgress() {
           )}
           {homeworkRows.length > 6 && (
             <div className="border-t border-ink/[0.06] bg-paper/50 px-4 py-2.5 text-center">
-              <Link to="/my-homework" className="text-xs font-semibold text-brand-600 hover:underline">{t('portal:mpViewAllAssignments', { count: homeworkRows.length })}</Link>
+              <Link to="/my-homework" className="inline-flex min-h-[44px] items-center text-xs font-semibold text-brand-600 hover:underline">{t('portal:mpViewAllAssignments', { count: homeworkRows.length })}</Link>
             </div>
           )}
         </div>

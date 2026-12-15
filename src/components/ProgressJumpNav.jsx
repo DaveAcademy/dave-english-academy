@@ -21,17 +21,7 @@ const SECTIONS = [
 export default function ProgressJumpNav({ activeSection }) {
   const { t } = useTranslation('portal');
   const navRef = useRef(null);
-  const [showShadow, setShowShadow] = useState(false);
 
-  // Fade shadow appears once the pill row is scrolled horizontally (mobile).
-  useEffect(() => {
-    const nav = navRef.current;
-    if (!nav) return;
-    const checkScroll = () => setShowShadow(nav.scrollLeft > 8);
-    nav.addEventListener('scroll', checkScroll, { passive: true });
-    checkScroll();
-    return () => nav.removeEventListener('scroll', checkScroll);
-  }, []);
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -44,7 +34,7 @@ export default function ProgressJumpNav({ activeSection }) {
   return (
     <nav
       ref={navRef}
-      className="sticky top-0 z-40 flex items-center gap-2 px-4 py-3 bg-paper/95 backdrop-blur-sm border-b border-ink/[0.06] scroll-shadow-x safe-top"
+      className="sticky top-0 z-40 flex items-center gap-1.5 px-3 py-3 bg-paper/95 backdrop-blur-sm border-b border-ink/[0.06] scroll-shadow-x safe-top sm:gap-2 sm:px-4"
       role="navigation"
       aria-label={t('mpJumpNavLabel', { defaultValue: 'Progress sections' })}
     >
@@ -68,13 +58,7 @@ export default function ProgressJumpNav({ activeSection }) {
           </button>
         );
       })}
-      {showShadow && (
-        <div
-          className="absolute right-0 top-0 bottom-0 w-8 pointer-events-none"
-          style={{ background: 'linear-gradient(to left, var(--bg-paper, rgb(245 246 248)), transparent)' }}
-          aria-hidden="true"
-        />
-      )}
+
     </nav>
   );
 }

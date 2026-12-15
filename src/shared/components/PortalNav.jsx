@@ -196,7 +196,7 @@ export function PortalBottomNav() {
 
       {moreOpen && (
         <div className="fixed inset-0 z-30 flex items-end justify-center bg-ink/30 backdrop-blur-[2px] md:hidden" role="presentation">
-          <div ref={moreRef} role="dialog" aria-modal="true" aria-label={t('more')} className="w-full max-h-[72vh] overflow-hidden rounded-t-[20px] border-t border-ink/[0.06] bg-white shadow-[0_-8px_32px_rgba(0,0,0,0.12)]">
+          <div ref={moreRef} role="dialog" aria-modal="true" aria-label={t('more')} className="w-full max-h-[72vh] overflow-y-auto overscroll-contain rounded-t-[20px] border-t border-ink/[0.06] bg-white shadow-[0_-8px_32px_rgba(0,0,0,0.12)]">
             <div className="flex justify-center pt-3">
               <span className="h-1 w-10 rounded-full bg-ink/10" aria-hidden="true" />
             </div>

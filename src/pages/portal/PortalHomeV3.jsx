@@ -465,7 +465,7 @@ export default function PortalHomeV3() {
                   <span className="block truncate text-sm font-semibold text-ink">{nextLesson ? nextLessonTitle : t('v3AllCaughtUp')}</span>
                 </span>
                 {nextLesson ? (
-                  <Link to={`/my-lessons/${nextLesson.id}`} className="flex-shrink-0 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-ink/90">
+                  <Link to={`/my-lessons/${nextLesson.id}`} className="inline-flex min-h-[44px] flex-shrink-0 items-center rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-ink/90">
                     {t('v3MissionLessonContinue')}
                   </Link>
                 ) : (
@@ -482,7 +482,7 @@ export default function PortalHomeV3() {
                     {nextLesson ? t('v3MissionVocabHint', { count: nextLesson.vocabulary_count || 10 }) : t('v3MissionVocabHint', { count: 10 })}
                   </span>
                 </span>
-                <Link to={nextLesson ? `/my-lessons/${nextLesson.id}` : '/my-lessons'} className="flex-shrink-0 text-xs font-semibold text-brand-600 hover:underline">
+                <Link to={nextLesson ? `/my-lessons/${nextLesson.id}` : '/my-lessons'} className="inline-flex min-h-[44px] flex-shrink-0 items-center px-1 text-xs font-semibold text-brand-600 hover:underline">
                   {t('viewAll')}
                 </Link>
               </li>
@@ -497,7 +497,7 @@ export default function PortalHomeV3() {
                   </span>
                 </span>
                 {homeworkPendingCount > 0 && (
-                  <Link to="/my-homework" className="flex-shrink-0 text-xs font-semibold text-brand-600 hover:underline">
+                  <Link to="/my-homework" className="inline-flex min-h-[44px] flex-shrink-0 items-center px-1 text-xs font-semibold text-brand-600 hover:underline">
                     {t('viewAll')}
                   </Link>
                 )}
@@ -546,7 +546,7 @@ export default function PortalHomeV3() {
                   </span>
                 )}
               </p>
-              <Link to="/my-exams" className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
+              <Link to="/my-exams" className="inline-flex min-h-[44px] items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
                 {t('nav:myExamsFull')} <ArrowRight size={13} aria-hidden="true" />
               </Link>
             </div>
