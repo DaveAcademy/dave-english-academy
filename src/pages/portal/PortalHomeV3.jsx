@@ -21,7 +21,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CalendarClock, MessageSquare, BookOpen, FileCheck2, CreditCard, Flame, GraduationCap, Trophy, Target, Layers, Languages, Sparkles, Award } from 'lucide-react';
+import { ArrowRight, CalendarClock, MessageSquare, BookOpen, FileCheck2, CreditCard, Flame, GraduationCap, Trophy, Target, Layers, Languages, Sparkles, Award, ChevronDown } from 'lucide-react';
 // Avatar temporarily hidden (unfinished) - AvatarDisplay import kept for later restore.
 // import AvatarDisplay from '../../features/avatar/components/AvatarDisplay';
 import {
@@ -124,6 +124,24 @@ function nextStepFor(attendance, homework, exam) {
     return { icon: '📚', to: '/my-exams', titleKey: 'v3NextStepExamTitle', textKey: 'v3NextStepExamText' };
   }
   return { icon: '⭐', to: '/my-ranking', titleKey: 'v3NextStepMomentumTitle', textKey: 'v3NextStepMomentumText' };
+}
+
+// CollapsibleSection — reusable accordion for supplementary content.
+// Native <details>/<summary> keeps it accessible (keyboard + AT) with no
+// extra state; group-open rotates the chevron via CSS.
+function CollapsibleSection({ title, icon: Icon, children, defaultOpen = false }) {
+  return (
+    <details className="group rounded-2xl border border-ink/[0.06] bg-white overflow-hidden shadow-card" open={defaultOpen}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-2">
+          {Icon && <Icon size={14} className="text-ink/40" aria-hidden="true" />}
+          {title}
+        </span>
+        <ChevronDown size={16} className="flex-shrink-0 text-ink/40 transition-transform group-open:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="border-t border-ink/[0.06] p-4 sm:p-5">{children}</div>
+    </details>
+  );
 }
 
 export default function PortalHomeV3() {
@@ -426,10 +444,8 @@ export default function PortalHomeV3() {
           )}
         </div>
 
-        {/* Today's Learning + Next Goal */}
-        <div className="grid gap-0 border-t border-ink/[0.06] sm:grid-cols-[1.15fr_1fr]">
-          {/* Today's Learning — visually obvious */}
-          <div className="border-b border-ink/[0.06] p-4 sm:border-b-0 sm:border-r sm:p-6" style={{ animation: 'slideUp 0.5s ease-out 0.12s both' }}>
+        {/* Today's Learning — primary visual element (full width) */}
+        <div className="border-t border-ink/[0.06] p-4 sm:p-6" style={{ animation: 'slideUp 0.5s ease-out 0.12s both' }}>
             <div className="mb-3 flex items-center gap-2">
               <span className="h-6 w-0.5 rounded-full bg-brand-500" aria-hidden="true" />
               <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink/40">{t('v3TodaysLearning')}</p>
@@ -449,7 +465,7 @@ export default function PortalHomeV3() {
                   <span className="block truncate text-sm font-semibold text-ink">{nextLesson ? nextLessonTitle : t('v3AllCaughtUp')}</span>
                 </span>
                 {nextLesson ? (
-                  <Link to={`/my-lessons/${nextLesson.id}`} className="flex-shrink-0 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-ink/90">
+                  <Link to={`/my-lessons/${nextLesson.id}`} className="inline-flex min-h-[44px] flex-shrink-0 items-center rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-ink/90">
                     {t('v3MissionLessonContinue')}
                   </Link>
                 ) : (
@@ -466,7 +482,7 @@ export default function PortalHomeV3() {
                     {nextLesson ? t('v3MissionVocabHint', { count: nextLesson.vocabulary_count || 10 }) : t('v3MissionVocabHint', { count: 10 })}
                   </span>
                 </span>
-                <Link to={nextLesson ? `/my-lessons/${nextLesson.id}` : '/my-lessons'} className="flex-shrink-0 text-xs font-semibold text-brand-600 hover:underline">
+                <Link to={nextLesson ? `/my-lessons/${nextLesson.id}` : '/my-lessons'} className="inline-flex min-h-[44px] flex-shrink-0 items-center px-1 text-xs font-semibold text-brand-600 hover:underline">
                   {t('viewAll')}
                 </Link>
               </li>
@@ -481,58 +497,13 @@ export default function PortalHomeV3() {
                   </span>
                 </span>
                 {homeworkPendingCount > 0 && (
-                  <Link to="/my-homework" className="flex-shrink-0 text-xs font-semibold text-brand-600 hover:underline">
+                  <Link to="/my-homework" className="inline-flex min-h-[44px] flex-shrink-0 items-center px-1 text-xs font-semibold text-brand-600 hover:underline">
                     {t('viewAll')}
                   </Link>
                 )}
               </li>
             </ul>
           </div>
-
-          {/* Next Goal — prominent */}
-          <div className="bg-paper/60 p-4 sm:p-6" style={{ animation: 'slideUp 0.5s ease-out 0.2s both' }}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink/40">{t('v3NextGoalLabel')}</p>
-            {nextLesson ? (
-              <>
-                <p className="mt-2 font-display text-[20px] font-bold leading-tight tracking-tight text-ink sm:text-[22px]">
-                  {t('v3NextGoalFinish', { number: nextLessonNumber })}
-                </p>
-                <p className="mt-1 line-clamp-2 text-sm leading-snug text-ink/60">
-                  {nextLessonTitle}
-                </p>
-                <div className="mt-3 flex items-center gap-2 text-xs text-ink/45">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-1 font-medium shadow-sm">
-                    <Target size={12} aria-hidden="true" /> {t('v3LessonsProgress', { completed: lessonStats.completed, total: lessonStats.total })}
-                  </span>
-                  {stats.attendanceStreak > 0 && (
-                    <span className="inline-flex items-center gap-1">
-                      <Flame size={12} className="text-active" aria-hidden="true" />{stats.attendanceStreak}-day
-                    </span>
-                  )}
-                </div>
-                <Link
-                  to={`/my-lessons/${nextLesson.id}`}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(27,36,48,0.12)] transition-colors hover:bg-ink/90 sm:w-auto"
-                >
-                  {t('v3OpenLesson')} <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-                <p className="mt-2 text-xs text-ink/35">
-                  {lessonStats.remaining > 0 ? t('v3LessonsRemaining', { remaining: lessonStats.remaining }) : t('v3AllCaughtUpHint')}
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="mt-2 font-display text-[20px] font-bold leading-tight tracking-tight text-ink sm:text-[22px]">
-                  {t('v3NextGoalAllDone')}
-                </p>
-                <p className="mt-1 text-sm leading-snug text-ink/60">{t('v3AllCaughtUpHint')}</p>
-                <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-active/10 px-3 py-2 text-sm font-semibold text-active">
-                  <Trophy size={16} aria-hidden="true" /> {t('v3MilestoneComplete')}
-                </div>
-              </>
-            )}
-          </div>
-        </div>
       </div>
 
       {/* ── Next Learning Action (Stage 9: deterministic, real-data only) ── */}
@@ -575,7 +546,7 @@ export default function PortalHomeV3() {
                   </span>
                 )}
               </p>
-              <Link to="/my-exams" className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
+              <Link to="/my-exams" className="inline-flex min-h-[44px] items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
                 {t('nav:myExamsFull')} <ArrowRight size={13} aria-hidden="true" />
               </Link>
             </div>
@@ -627,9 +598,11 @@ export default function PortalHomeV3() {
         </Link>
       )} */}
 
-      {/* ── Daily missions + Streak + Pet + Achievements strip (supplementary, fail-silent) ── */}
+      {/* ── Daily missions + Streak + Pet + Achievements (collapsible) ── */}
       {(dailyMissions !== null || learningStreak !== null || petProgress || (achievements && achievements.length > 0)) && (
-        <div className="mb-4 sm:mb-6 grid gap-3 sm:grid-cols-2">
+        <div className="mb-4 sm:mb-6">
+        <CollapsibleSection title={t('portal:mpMoreActivity', { defaultValue: 'More Activity' })} icon={Target} defaultOpen={false}>
+          <div className="grid gap-3 sm:grid-cols-2">
           {dailyMissions !== null && (
             <div className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card">
               <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-ink/40"><Target size={12} /> {t('portal:mpTodaysMissions')}</p>
@@ -679,9 +652,12 @@ export default function PortalHomeV3() {
               </div>
             )}
           </div>
+          </div>
+        </CollapsibleSection>
         </div>
       )}
 
+      {/* ── Core Metrics ── */}
       <div className="mb-4 sm:mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <div style={{ animation: 'slideUp 0.45s ease-out 0.28s both' }}>
           <StatCard label={t('nav:attendance')} value={stats.attendanceRate == null ? '—' : `${stats.attendanceRate}%`} trend={stats.attendanceTrend} tone="success" icon={CalendarClock} />
@@ -753,6 +729,10 @@ export default function PortalHomeV3() {
               // period closes), so it's now just the ordinary overdue
               // branch above like any other overdue student.
               const kind = paymentStatus.status === 'overdue' ? 'overdue' : paymentStatus.status === 'due_soon' ? 'dueSoon' : isFirstPaymentDue ? 'firstDue' : isPartial ? 'partial' : 'paid';
+              // Visibility rule: only render the panel when payment action
+              // is needed (overdue / due soon / first due / partial). A
+              // genuinely paid-ahead student sees nothing here.
+              if (kind === 'paid') return null;
               const date = kind === 'paid' ? formatDateOnly(paymentStatus.paid_through_date, dateLocale) : nextDueText;
               const headlineKey = {
                 overdue: 'v3PaymentHeadlineOverdue',
