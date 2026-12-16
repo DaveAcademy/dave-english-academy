@@ -131,7 +131,14 @@ Deno.serve(async (req: Request) => {
       email,
       password,
       email_confirm: true,
-      user_metadata: { full_name: full_name ?? "", role },
+      // Only cosmetic identity data goes in user_metadata: it is
+      // caller-forgeable on the public signup endpoint, so the signup
+      // trigger (migration 20261216000000) seats every new account as
+      // 'student' no matter what is stored here. The requested role is
+      // applied below through the trusted service-role profiles update,
+      // which the role-escalation trigger recognises as a genuine
+      // server-side provisioning request.
+      user_metadata: { full_name: full_name ?? "" },
       // Immutable recovery evidence (service-role-only app_metadata): the
       // student row this login was provisioned for. Students cannot read or
       // modify app_metadata; self-claim-student reads it server-side and only
@@ -144,6 +151,38 @@ Deno.serve(async (req: Request) => {
       ? 409
       : 400;
     return json({ error: createError.message }, status, origin);
+  }
+
+  // Assign the requested role through the trusted server-side path: the
+  // signup trigger seats every account as 'student' (signup metadata is
+  // caller-forgeable), so privileged roles are applied by this
+  // service-role profiles update. prevent_role_escalation() allows it only
+  // for verified service-role requests - never for client keys.
+  if (created.user && role !== "student") {
+    const { error: roleError, count: roleCount } = await adminClient
+      .from("profiles")
+      .update({ role }, { count: "exact" })
+      .eq("id", created.user.id);
+
+    if (roleError || roleCount === 0) {
+      // Same convention as the warnings below: the login already exists,
+      // so report success-with-warning instead of failing blindly. The
+      // account keeps the student role until this is retried/fixed, which
+      // fails closed - no privileged role is ever granted by accident.
+      return json(
+        {
+          email: created.user.email ?? email,
+          password,
+          full_name: full_name ?? "",
+          role: "student",
+          roleWarning: "Account created, but assigning the " + role + " role failed" +
+            (roleError ? " (" + roleError.message + ")" : " (profile row not found)") +
+            ". The account currently has the student role - assign it in Settings or delete and recreate the account.",
+        },
+        200,
+        origin,
+      );
+    }
   }
 
   // Invariant: every student-role login must end up pointing at exactly one
