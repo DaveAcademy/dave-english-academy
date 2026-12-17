@@ -216,6 +216,22 @@ Apply both in **one** SQL Editor run (single transaction, zero broken window) by
 
 **Production acceptance:** same P1–P9 matrix, run with a Production administrator + linked student (credentials are not held locally — either run the checks from the admin UI or supply read-scoped credentials to this session). Production signup-based checks (B0 A2-style) are optional there: B1 does not touch the signup trigger, and Production's `handle_new_user` was already verified as the B0-hardened definer version during the B0 rollout.
 
+> **PENDING OWNER VERIFICATION (recorded 2026-12-17, session closed):**
+> The following Production checks require an authenticated Production login and remain
+> **PENDING — owner to verify from the admin UI** (expected behavior mirrors Staging, where all
+> passed): P1 teacher view masking (23-row equivalent, `monthly_fee` null, phone/`paid_through_date`
+> visible); P2 teacher direct-table `monthly_fee` read → permission denied; P3 student own-row view
+> with masked fee; P4 student direct-table `phone` → denied; P6 admin student create/edit/delete
+> with RETURNING id; P7 admin collection summary + activity feed (SECURITY DEFINER); P8 student
+> game-points history; P9 password-recovery request. Catalog verification is already complete
+> (10/10) and B0's signup-hole check passed live on Production (P10).
+>
+> **Deployment preservation:** the active Production Vercel deployment
+> `homework-integration-pjztovzh4` (recorded 2026-12-17 before and after the database rollout)
+> is unchanged and must remain the live deployment. No frontend deploy is required for B1 —
+> including the optional `roleWarning` render, which is explicitly deferred until the owner
+> chooses to run a standard frontend deploy.
+
 ## Remaining owner decisions
 
 - **Teacher business access is untouched** per instruction: teachers keep all-row visibility via the view (masked financials). If teachers should gain/lose anything row-wise, that is a separate owner-approved policy change.
