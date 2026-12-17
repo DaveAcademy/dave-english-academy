@@ -1,0 +1,457 @@
+// B1 student privacy regression suite.
+//
+// Spins up a throwaway local PostgreSQL cluster (via tests/pg-scratch.mjs),
+// applies the students-related migration chain, then REPRODUCES the verified
+// live state (broad ad hoc column grants + security_invoker=true view) and
+// proves, as real database roles (anon / authenticated / service_role with
+// per-user JWT claims):
+//   - BEFORE B1: any authenticated caller can read monthly_fee etc. straight
+//     off the base table (the audited hole),
+//   - AFTER B1: financial + personal columns are unreadable outside
+//     students_view; the view masks monthly_fee for non-admins and scopes
+//     rows exactly like the policies; admin writes + RETURNING id still
+//     work; anon has nothing; the de-grant-dependent functions were made
+//     SECURITY DEFINER and keep working for their callers.
+// Skips cleanly when PostgreSQL binaries are not installed.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { havePgBinaries, withScratchPg, SQL_ASSERT_HELPERS } from './pg-scratch.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const migrationsDir = join(root, 'supabase', 'migrations');
+const B1 = '20261217000000_student_privacy_hardening.sql';
+const B1B = '20261217000001_student_self_read_policy_repoint.sql';
+
+const MIGRATIONS = [
+  '0001_schema.sql',
+  '0002_setup_bootstrap.sql',
+  '0003_auth_rls.sql',
+  '0005_lessons_exams_homework.sql',
+  '0008_add_student_points.sql',
+  '0013_harden_first_admin_bootstrap.sql',
+  '0016_restrict_students_direct_select.sql',
+  '0017_ranking_teacher_group_assignments.sql',
+];
+
+// 0005's homework_status predates the feedback/submitted_at columns that
+// 0028's write policies (and get_activity_feed) reference; the live DB got
+// them via later migrations outside this chain.
+const CHAIN_PATCH = `
+alter table public.homework_status add column if not exists feedback text;
+alter table public.homework_status add column if not exists submitted_at timestamptz;
+alter table public.exam_scores add column if not exists answer_file_url text;
+alter table public.exam_scores add column if not exists submitted_at timestamptz;
+`;
+
+const MIGRATIONS_AFTER_PATCH = [
+  '0028_harden_self_read_permissions.sql',
+  '0081_payment_reminders_foundation.sql',
+  '0084_restore_students_table_grants.sql',
+  '0088_level_b_fee_increase_bridge.sql',
+  '20260921000000_groups_table.sql',
+  '0213_semester_start_date_billing_cycle.sql',
+  '0219_add_student_paid_through_date.sql',
+];
+
+for (const m of [...MIGRATIONS, B1, B1B]) {
+  assert.ok(existsSync(join(migrationsDir, m)), `missing migration file: ${m}`);
+}
+
+const ADMIN = '11111111-1111-1111-1111-111111111111';
+const TEACHER = '22222222-2222-2222-2222-222222222222';
+const STUDENT1 = '33333333-3333-3333-3333-333333333333';
+const STUDENT2 = '44444444-4444-4444-4444-444444444444';
+
+// Supabase-shaped stand-ins: auth schema (as in the B0 suite), the client
+// roles, a storage schema (0028 puts a policy on storage.objects), and the
+// payment_transactions table (0054; needed by the B1 function definitions
+// and tests but not part of this migration chain).
+const STUBS = `
+create schema if not exists auth;
+grant usage on schema auth to public;
+
+create table if not exists auth.users (
+  id uuid primary key,
+  email text,
+  raw_user_meta_data jsonb not null default '{}'::jsonb,
+  raw_app_meta_data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+create or replace function auth.uid() returns uuid
+language sql stable as $$
+  select (coalesce(nullif(current_setting('request.jwt.claims', true), ''), 'null')::json->>'sub')::uuid
+$$;
+
+create or replace function auth.role() returns text
+language sql stable as $$
+  select coalesce(nullif(current_setting('request.jwt.claims', true), ''), 'null')::json->>'role'
+$$;
+
+-- Client roles mirror the platform: authenticated/anon are plain roles
+-- (PostgREST SET ROLEs into them per request), service_role bypasses RLS.
+do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then
+    create role service_role nologin bypassrls;
+  end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then
+    create role authenticated nologin;
+  end if;
+  if not exists (select 1 from pg_roles where rolname = 'anon') then
+    create role anon nologin;
+  end if;
+end $$;
+grant usage on schema public to authenticated, anon, service_role;
+
+create schema if not exists storage;
+create table if not exists storage.objects (
+  id uuid primary key default gen_random_uuid(),
+  bucket_id text,
+  name text
+);
+create or replace function storage.foldername(p_name text)
+returns text[] language sql immutable as $$
+  select string_to_array(p_name, '/')
+$$;
+
+create table if not exists public.payment_transactions (
+  id bigint generated by default as identity primary key,
+  student_id bigint,
+  amount numeric,
+  transaction_type text,
+  payment_method text,
+  paid_at timestamptz
+);
+
+create table if not exists public.game_points_transactions (
+  id bigint generated by default as identity primary key,
+  student_id bigint,
+  game_type text,
+  points integer
+);
+
+-- Referenced by get_activity_feed (B1 makes it definer; the admin test calls
+-- it) but created by migrations outside this chain.
+create table if not exists public.student_lesson_progress (
+  id bigint generated by default as identity primary key,
+  student_id bigint,
+  lesson_id bigint,
+  status text,
+  completed_at timestamptz,
+  updated_at timestamptz
+);
+create table if not exists public.recognition_awards (
+  id bigint generated by default as identity primary key,
+  student_id bigint,
+  status text,
+  award_type text,
+  computed_at timestamptz
+);
+`;
+
+// Reproduces the verified pre-B1 live state that no single migration in the
+// chain produces on its own: 0084-era table grants were superseded by ad hoc
+// column-level grants on ALL 21 columns, and the view was rebuilt ad hoc
+// with paid_through_date and security_invoker=true (0016's hardening
+// reverted). Applying this script gives the scratch DB exactly the state the
+// audit found, so B1 can be proven to fix THAT state.
+const LIVE_STATE_REPLICA = `
+revoke select, update on public.students from authenticated;
+
+grant select (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to authenticated;
+grant insert (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to authenticated;
+grant update (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to authenticated;
+grant references (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to authenticated;
+
+grant insert (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to anon;
+grant update (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to anon;
+grant references (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to anon;
+
+grant select (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to service_role;
+grant insert (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to service_role;
+grant update (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to service_role;
+grant references (id, profile_id, real_name, english_name, level, phone, parent_phone, join_date, payment_deadline, monthly_fee, status, notes, created_at, group_name, points, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id) on public.students to service_role;
+
+drop view if exists public.students_view;
+create or replace view public.students_view
+with (security_invoker = true) as
+select
+  id, profile_id, real_name, english_name, level, phone, parent_phone,
+  telegram_chat_id, join_date, payment_deadline,
+  case when is_admin() then monthly_fee else null end as monthly_fee,
+  status, notes, group_name, group_id, points, created_at, paid_through_date
+from public.students;
+
+grant select on public.students_view to authenticated;
+`;
+
+// Fixture data: one admin, one teacher, two linked students with financial
+// and personal values, one payment, and the caller's own game points. The
+// 0003 signup trigger seats every profile as 'student', so the admin is
+// bootstrapped through claim_first_admin() and the teacher promoted through
+// the designed administrator path — the same flows the app uses.
+const SEED = `
+insert into public.groups (id, name) values (1, 'Group A');
+
+insert into auth.users (id, email) values
+  ('${ADMIN}', 'admin@test.local'),
+  ('${TEACHER}', 'teacher@test.local'),
+  ('${STUDENT1}', 'student1@test.local'),
+  ('${STUDENT2}', 'student2@test.local');
+
+select set_config('request.jwt.claims', '{"sub":"${ADMIN}","role":"authenticated"}', false);
+select public.claim_first_admin();
+update public.profiles set role = 'teacher' where id = '${TEACHER}';
+select set_config('request.jwt.claims', 'null', false);
+
+insert into public.students
+  (id, profile_id, real_name, english_name, level, phone, parent_phone, payment_deadline, monthly_fee, status, telegram_chat_id, previous_fee, fee_effective_date, semester_start_date, paid_through_date, group_id, points)
+values
+  (9001, '${STUDENT1}', 'Student One', 'One', 'A', '+998901111111', '+998902222222', 5, 100.00, 'Active', 'tg-1', 80.00, '2026-12-01', '2026-12-05', '2026-12-20', 1, 10),
+  (9002, '${STUDENT2}', 'Student Two', 'Two', 'A', '+998903333333', '+998904444444', 5, 200.00, 'Active', null, null, null, null, null, 1, 20);
+
+insert into public.payment_transactions (student_id, amount, transaction_type, payment_method, paid_at)
+values (9001, 100.00, 'monthly', 'cash', '2026-12-10 10:00:00+05');
+
+insert into public.game_points_transactions (student_id, game_type, points)
+values (9001, 'word_match', 30), (9001, 'word_match', 20);
+`;
+
+// Applied BEFORE B1, against the replicated live state: proves the audited
+// hole exists in the harness (a real role, not superuser, reads financial
+// data straight off the base table).
+const PRE_B1 = `
+begin;
+select tests_set_claims('{"sub":"${TEACHER}","role":"authenticated"}');
+set local role authenticated;
+select tests_assert(
+  (select monthly_fee from public.students where id = 9001) = 100.00,
+  'PRE-B1: authenticated reads monthly_fee straight off students (audited hole reproduced)');
+select tests_assert(
+  (select parent_phone from public.students where id = 9002) = '+998904444444',
+  'PRE-B1: authenticated reads another student parent_phone off students');
+reset role;
+commit;
+`;
+
+// Applied AFTER B1: the full anonymous/student/teacher/admin matrix plus
+// catalog guarantees. Each block SET ROLEs into a real client role with
+// per-user JWT claims, exactly like a PostgREST request.
+const POST_B1 = `
+begin;
+
+-- ============ anonymous ============
+set local role anon;
+select tests_expect_error('select monthly_fee from public.students limit 1',
+  'permission denied', 'anon direct students read denied');
+select tests_expect_error('select count(*) from public.students_view',
+  'permission denied', 'anon students_view denied');
+select tests_expect_error('insert into public.students (real_name, level, payment_deadline) values (''x'',''A'',1)',
+  'permission denied', 'anon students insert denied');
+reset role;
+
+-- ============ student (own row only) ============
+select tests_set_claims('{"sub":"${STUDENT1}","role":"authenticated"}');
+set local role authenticated;
+select tests_assert((select count(*) from public.students_view) = 1,
+  'student sees only own row via view');
+select tests_assert((select monthly_fee from public.students_view where id = 9001) is null,
+  'student own monthly_fee masked in view');
+select tests_assert((select id from public.students where id = 9001) = 9001,
+  'student reads own id on base table');
+select tests_assert((select level from public.students where id = 9001) = 'A',
+  'student reads own level on base table (granted need)');
+select tests_expect_error('select monthly_fee from public.students where id = 9001',
+  'permission denied', 'student direct monthly_fee denied');
+select tests_expect_error('select phone from public.students where id = 9001',
+  'permission denied', 'student direct phone denied');
+select tests_expect_error('select parent_phone from public.students where id = 9002',
+  'permission denied', 'student direct other-row parent_phone denied');
+select tests_assert((select count(*) from public.students where id = 9002) = 0,
+  'student cannot read other student rows (RLS)');
+with u as (update public.students set monthly_fee = 1 where id = 9001 returning id)
+select tests_assert((select count(*) from u) = 0,
+  'student monthly_fee update touches nothing (RLS gate)');
+select tests_assert((select total_points from public.get_my_game_points() where game_type = 'word_match') = 50,
+  'get_my_game_points works for linked student (definer, own data)');
+select tests_assert((select count(*) from public.get_my_game_points()) = 1,
+  'get_my_game_points returns only the caller aggregate');
+reset role;
+select tests_assert((select monthly_fee from public.students where id = 9001) = 100.00,
+  'monthly_fee unchanged after student update attempt');
+
+-- ============ teacher (row scope unchanged, financials masked) ============
+select tests_set_claims('{"sub":"${TEACHER}","role":"authenticated"}');
+set local role authenticated;
+select tests_assert((select count(*) from public.students_view) = 2,
+  'teacher sees all student rows via view (business scope unchanged)');
+select tests_assert((select monthly_fee from public.students_view where id = 9001) is null,
+  'teacher monthly_fee masked in view');
+select tests_assert((select phone from public.students_view where id = 9001) = '+998901111111',
+  'teacher sees phone via view (existing behavior preserved)');
+select tests_assert((select paid_through_date from public.students_view where id = 9001) = '2026-12-20',
+  'teacher sees paid_through_date via view (existing behavior preserved)');
+select tests_expect_error('select monthly_fee from public.students',
+  'permission denied', 'teacher direct monthly_fee denied (bypass closed)');
+select tests_expect_error('select previous_fee from public.students where id = 9001',
+  'permission denied', 'teacher direct previous_fee denied');
+select tests_expect_error('select telegram_chat_id from public.students where id = 9001',
+  'permission denied', 'teacher direct telegram_chat_id denied');
+select tests_expect_error('select * from public.get_payment_collection_summary(''2026-12-01'',''2026-12-31'')',
+  'Unauthorized', 'teacher blocked from collection summary');
+select tests_expect_error('select * from public.get_activity_feed(10)',
+  'Unauthorized', 'teacher blocked from activity feed');
+reset role;
+
+-- ============ administrator ============
+select tests_set_claims('{"sub":"${ADMIN}","role":"authenticated"}');
+set local role authenticated;
+select tests_assert((select monthly_fee from public.students_view where id = 9001) = 100.00,
+  'admin sees real monthly_fee via view');
+select tests_assert((select count(*) from public.students_view) = 2,
+  'admin sees all rows via view');
+select tests_expect_error('select monthly_fee from public.students where id = 9001',
+  'permission denied', 'admin direct base-table read denied (view is the path)');
+with ins as (
+  insert into public.students (id, real_name, level, payment_deadline)
+  values (9003, 'New Kid', 'A', 5) returning id
+)
+select tests_assert((select id from ins) = 9003, 'admin insert with RETURNING id works');
+with u as (update public.students set monthly_fee = 333 where id = 9003 returning id)
+select tests_assert((select count(*) from u) = 1, 'admin update with RETURNING id works');
+select tests_assert((select monthly_fee from public.students_view where id = 9003) = 333,
+  'admin update actually applied (financial write via RLS-gated path)');
+select tests_assert((select count(*) from public.get_payment_collection_summary('2026-12-01','2026-12-31')) >= 1,
+  'admin collection summary works (definer)');
+select tests_assert((select count(*) from public.get_activity_feed(50)) >= 1,
+  'admin activity feed works (definer)');
+delete from public.students where id = 9003;
+select tests_assert((select count(*) from public.students where id = 9003) = 0,
+  'admin delete works');
+reset role;
+
+-- ============ catalog guarantees (server-side) ============
+select tests_assert(
+  not exists (select 1 from information_schema.role_column_grants
+    where table_schema = 'public' and table_name = 'students'
+      and grantee = 'authenticated' and privilege_type = 'SELECT'
+      and column_name not in ('id', 'level', 'group_name')),
+  'authenticated column SELECT limited to id + level + group_name');
+select tests_assert(
+  not exists (select 1 from information_schema.role_column_grants
+    where table_schema = 'public' and table_name = 'students' and grantee = 'anon'),
+  'anon has no column grants on students');
+select tests_assert(
+  not exists (select 1 from information_schema.role_table_grants
+    where table_schema = 'public' and table_name = 'students' and grantee = 'anon'),
+  'anon has no table grants on students');
+select tests_assert(
+  exists (select 1 from information_schema.role_table_grants
+    where table_schema = 'public' and table_name = 'students'
+      and grantee = 'authenticated' and privilege_type = 'INSERT'),
+  'authenticated retains INSERT (RLS-gated admin writes)');
+select tests_assert(has_table_privilege('service_role', 'public.students', 'SELECT'),
+  'service_role retains full students access');
+select tests_assert((select count(*) from information_schema.columns
+    where table_schema = 'public' and table_name = 'students_view') = 18,
+  'students_view keeps all 18 columns');
+select tests_assert((select reloptions::text from pg_class where oid = 'public.students_view'::regclass)
+    like '%security_invoker=false%',
+  'students_view is security_invoker=false');
+select tests_assert((select prosecdef from pg_proc where oid = 'public.get_my_game_points()'::regprocedure),
+  'get_my_game_points is security definer');
+select tests_assert((select prosecdef from pg_proc where oid = 'public.get_payment_collection_summary(date,date)'::regprocedure),
+  'get_payment_collection_summary is security definer');
+select tests_assert((select prosecdef from pg_proc where oid = 'public.get_activity_feed(integer)'::regprocedure),
+  'get_activity_feed is security definer');
+
+commit;
+`;
+
+const LABELS = [
+  'PRE-B1: authenticated reads monthly_fee straight off students (audited hole reproduced)',
+  'PRE-B1: authenticated reads another student parent_phone off students',
+  'anon direct students read denied',
+  'anon students_view denied',
+  'anon students insert denied',
+  'student sees only own row via view',
+  'student own monthly_fee masked in view',
+  'student reads own id on base table',
+  'student reads own level on base table (granted need)',
+  'student direct monthly_fee denied',
+  'student direct phone denied',
+  'student direct other-row parent_phone denied',
+  'student cannot read other student rows (RLS)',
+  'student monthly_fee update touches nothing (RLS gate)',
+  'monthly_fee unchanged after student update attempt',
+  'get_my_game_points works for linked student (definer, own data)',
+  'get_my_game_points returns only the caller aggregate',
+  'teacher sees all student rows via view (business scope unchanged)',
+  'teacher monthly_fee masked in view',
+  'teacher sees phone via view (existing behavior preserved)',
+  'teacher sees paid_through_date via view (existing behavior preserved)',
+  'teacher direct monthly_fee denied (bypass closed)',
+  'teacher direct previous_fee denied',
+  'teacher direct telegram_chat_id denied',
+  'teacher blocked from collection summary',
+  'teacher blocked from activity feed',
+  'admin sees real monthly_fee via view',
+  'admin sees all rows via view',
+  'admin direct base-table read denied (view is the path)',
+  'admin insert with RETURNING id works',
+  'admin update with RETURNING id works',
+  'admin update actually applied (financial write via RLS-gated path)',
+  'admin collection summary works (definer)',
+  'admin activity feed works (definer)',
+  'admin delete works',
+  'authenticated column SELECT limited to id + level + group_name',
+  'anon has no column grants on students',
+  'anon has no table grants on students',
+  'authenticated retains INSERT (RLS-gated admin writes)',
+  'service_role retains full students access',
+  'students_view keeps all 18 columns',
+  'students_view is security_invoker=false',
+  'get_my_game_points is security definer',
+  'get_payment_collection_summary is security definer',
+  'get_activity_feed is security definer',
+];
+
+test('students financial and personal data only readable through students_view (B1)',
+  { timeout: 240_000 }, async () => {
+    if (!havePgBinaries()) {
+      console.log('skip: PostgreSQL binaries not found (install via: scoop install postgresql)');
+      return;
+    }
+
+    await withScratchPg(async ({ psqlDbFile }) => {
+      psqlDbFile(STUBS, 'stubs');
+      for (const m of MIGRATIONS) {
+        psqlDbFile(readFileSync(join(migrationsDir, m), 'utf8'), `migration ${m}`);
+      }
+      psqlDbFile(CHAIN_PATCH, 'chain patch');
+      for (const m of MIGRATIONS_AFTER_PATCH) {
+        psqlDbFile(readFileSync(join(migrationsDir, m), 'utf8'), `migration ${m}`);
+      }
+      psqlDbFile(LIVE_STATE_REPLICA, 'live-state replica');
+      psqlDbFile(SEED, 'seed');
+      psqlDbFile(SQL_ASSERT_HELPERS, 'shared SQL helpers');
+
+      // Prove the harness reproduces the audited hole, then fix it.
+      const pre = psqlDbFile(PRE_B1, 'pre-B1 hole proof');
+      for (const line of LABELS.filter((l) => l.startsWith('PRE-B1'))) {
+        assert.ok(pre.includes(`ok - ${line}`), `pre-B1 reproduction missing: ${line}\n${pre}`);
+      }
+
+      psqlDbFile(readFileSync(join(migrationsDir, B1), 'utf8'), 'B1 migration');
+      psqlDbFile(readFileSync(join(migrationsDir, B1B), 'utf8'), 'B1 policy repoint');
+
+      const out = psqlDbFile(POST_B1, 'post-B1 scenarios');
+      for (const line of LABELS.filter((l) => !l.startsWith('PRE-B1'))) {
+        assert.ok(out.includes(`ok - ${line}`), `scenario did not pass: ${line}\n${out}`);
+      }
+      assert.ok(!out.includes('FAIL:'), `scenario reported FAIL:\n${out}`);
+    });
+  });

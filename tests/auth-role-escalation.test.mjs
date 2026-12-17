@@ -13,12 +13,10 @@
 // Skips cleanly when PostgreSQL binaries are not installed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomInt } from 'node:crypto';
+import { havePgBinaries, withScratchPg, SQL_ASSERT_HELPERS } from './pg-scratch.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const migrationsDir = join(root, 'supabase', 'migrations');
@@ -74,16 +72,6 @@ end $$;
 
 // Assertion/SQL helpers used by the scenario matrix.
 const SCENARIO_HELPERS = `
-create or replace function tests_assert(cond boolean, label text) returns void
-language plpgsql as $fn$
-begin
-  if not cond then
-    raise exception 'FAIL: %', label;
-  end if;
-  raise notice 'ok - %', label;
-end;
-$fn$;
-
 create or replace function tests_signup(p_email text, p_meta jsonb default '{}'::jsonb) returns uuid
 language sql as $fn$
   insert into auth.users (id, email, raw_user_meta_data)
@@ -96,32 +84,12 @@ language sql as $fn$
   select role::text from public.profiles where id = p_id;
 $fn$;
 
-create or replace function tests_set_claims(p_claims text) returns void
-language sql as $fn$
-  select set_config('request.jwt.claims', p_claims, false);
-$fn$;
-
 -- Mirror the platform's provisioning (the Supabase stack grants these
 -- outside the repo's migrations; the scratch DB must match or the
 -- service_role effective-role scenario is not representative).
 grant usage on schema public to service_role;
 grant all on all tables in schema public to service_role;
 grant all on all sequences in schema public to service_role;
-
-create or replace function tests_expect_error(p_sql text, p_match text, p_label text) returns void
-language plpgsql as $fn$
-begin
-  execute p_sql;
-  raise exception 'FAIL: % (no error raised)', p_label;
-exception
-  when others then
-    if p_match is null or sqlerrm ilike '%' || p_match || '%' then
-      raise notice 'ok - %', p_label;
-    else
-      raise exception 'FAIL: % (wrong error: %)', p_label, sqlerrm;
-    end if;
-end;
-$fn$;
 `;
 
 // Labels the harness asserts all appear as "ok - <label>" in the output.
@@ -250,80 +218,30 @@ select tests_assert(not has_function_privilege('public', 'public.prevent_role_es
 commit;
 `;
 
-function run(cmd, args, opts = {}) {
-  const r = spawnSync(cmd, args, { encoding: 'utf8', windowsHide: true, ...opts });
-  if (r.error && r.error.code === 'ENOENT') return null;
-  return r;
-}
-
-function haveBinary(cmd) {
-  const r = run(cmd, ['--version']);
-  return r !== null && r.status === 0;
-}
-
-test('signup metadata can never seat a privileged role (B0)', { timeout: 180_000 }, () => {
-  if (!haveBinary('initdb') || !haveBinary('pg_ctl') || !haveBinary('psql')) {
+test('signup metadata can never seat a privileged role (B0)', { timeout: 180_000 }, async () => {
+  if (!havePgBinaries()) {
     console.log('skip: PostgreSQL binaries not found (install via: scoop install postgresql)');
     return;
   }
 
-  const workDir = mkdtempSync(join(tmpdir(), 'b0-auth-pg-'));
-  const dataDir = join(workDir, 'data');
-  const port = randomInt(21000, 39999);
-  let started = false;
-
-  const psql = (args) => {
-    const r = run('psql', ['-h', '127.0.0.1', '-p', String(port), '-U', 'postgres', '-v', 'ON_ERROR_STOP=1', ...args]);
-    assert.ok(r, 'psql did not run');
-    return r;
-  };
-
-  try {
-    // --- boot a scratch cluster -------------------------------------------
-    let r = run('initdb', ['-D', dataDir, '-A', 'trust', '-U', 'postgres', '-E', 'UTF8', '--no-locale']);
-    assert.equal(r.status, 0, `initdb failed:\n${r.stdout}\n${r.stderr}`);
-
-    // Random port, loopback only - avoids colliding with any local server.
-    const conf = join(dataDir, 'postgresql.conf');
-    writeFileSync(conf, `\nport = ${port}\nlisten_addresses = '127.0.0.1'\n`, { flag: 'a' });
-
-    // stdio: 'ignore' is essential on Windows - the detached postgres
-    // grandchild inherits pg_ctl's pipe handles otherwise, and spawnSync
-    // then waits forever for pipe EOF after pg_ctl has exited.
-    r = run('pg_ctl', ['-D', dataDir, '-l', join(workDir, 'pg.log'), '-w', 'start'], { stdio: 'ignore' });
-    assert.equal(r.status, 0, `pg_ctl start failed:\n${r.stdout}\n${r.stderr}`);
-    started = true;
-
-    r = psql(['-d', 'postgres', '-c', 'create database b0regress']);
-    assert.equal(r.status, 0, `createdb failed:\n${r.stdout}\n${r.stderr}`);
-
+  await withScratchPg(async ({ psqlDbFile }) => {
     // --- Supabase-shaped auth stubs (the real thing lives in GoTrue) ------
-    writeFileSync(join(workDir, 'auth-stubs.sql'), AUTH_STUBS);
-    r = psql(['-d', 'b0regress', '-f', join(workDir, 'auth-stubs.sql')]);
-    assert.equal(r.status, 0, `auth stubs failed:\n${r.stdout}\n${r.stderr}`);
+    psqlDbFile(AUTH_STUBS, 'auth stubs');
 
     // --- apply the real migration chain ------------------------------------
     for (const m of MIGRATIONS) {
-      r = psql(['-d', 'b0regress', '-f', join(migrationsDir, m)]);
-      assert.equal(r.status, 0, `migration ${m} failed:\n${r.stdout}\n${r.stderr}`);
+      psqlDbFile(readFileSync(join(migrationsDir, m), 'utf8'), `migration ${m}`);
     }
 
     // --- scenario helpers (reference the migrated schema) -------------------
-    writeFileSync(join(workDir, 'helpers.sql'), SCENARIO_HELPERS);
-    r = psql(['-d', 'b0regress', '-f', join(workDir, 'helpers.sql')]);
-    assert.equal(r.status, 0, `scenario helpers failed:\n${r.stdout}\n${r.stderr}`);
+    psqlDbFile(SQL_ASSERT_HELPERS, 'shared SQL helpers');
+    psqlDbFile(SCENARIO_HELPERS, 'scenario helpers');
 
     // --- run the scenario matrix -------------------------------------------
-    writeFileSync(join(workDir, 'scenarios.sql'), SCENARIOS);
-    r = psql(['-d', 'b0regress', '-f', join(workDir, 'scenarios.sql')]);
-    const out = (r.stdout || '') + (r.stderr || '');
-    assert.equal(r.status, 0, `scenario SQL failed:\n${out}`);
+    const out = psqlDbFile(SCENARIOS, 'scenario matrix');
     for (const line of SCENARIO_LABELS) {
       assert.ok(out.includes(`ok - ${line}`), `scenario did not pass: ${line}\n${out}`);
     }
     assert.ok(!out.includes('FAIL:'), `scenario reported FAIL:\n${out}`);
-  } finally {
-    if (started) run('pg_ctl', ['-D', dataDir, '-m', 'fast', 'stop'], { stdio: 'ignore' });
-    rmSync(workDir, { recursive: true, force: true, maxRetries: 5 });
-  }
+  });
 });
