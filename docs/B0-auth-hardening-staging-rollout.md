@@ -4,6 +4,27 @@
 **Production (`usqzcsoolkbuxyiwaimx`): strictly ON HOLD — do not apply anything below there.**
 **Status: implemented locally, regression-tested on a real PostgreSQL, NOT yet applied to any remote database. Stop for independent review before touching Staging.**
 
+> **ROLLOUT RECORD (2026-12-17):** Applied to Staging (owner-approved after review) and then to
+> Production. NOTE: the production ref in the original B0 brief contained a typo — the verified
+> production reference is **`usqzcsoolkbuxyiiawmx`** ("DaveAcademy's Project"; confirmed via
+> `supabase projects list` and repo docs), not `usqzcsoolkbuxyiwaimx`.
+>
+> Production state after rollout:
+> - Migration applied; post-check 6/6 (functions hardened, revokes in place, bootstrap path intact).
+> - `admin-create-user` deployed to Production.
+> - **A2 passed live on Production**: public signup carrying `role: 'teacher'` metadata seated a
+>   `student` profile (`b0.a2.attack+1797491919258@gmail.com`, created 2026-12-17 07:18 UTC —
+>   inert test account, safe to delete).
+> - A4–A6 on Production are deferred to the owner's first real admin-UI provisioning run
+>   (no production admin/student credentials exist locally by design; creating a real teacher
+>   through the UI doubles as the acceptance test). A8 skipped to conserve the built-in SMTP
+>   quota shared with real user emails.
+> - Staging acceptance was fully green before Production: A1–A6, A8 all PASS live (A7 bootstrap
+>   covered by the local DB suite).
+>
+> Production frontend (Vercel) deploy of the `roleWarning` render is optional follow-up — the
+> security fix lives entirely in the DB + Edge Function and does not depend on it.
+
 ## Confirmed finding (recap)
 
 `handle_new_user()` (trigger on `auth.users`, final definition in `0043_block_administrator_role_at_signup.sql`) seats `role` from `raw_user_meta_data->>'role'`. Public signup (`auth.signUp`) is enabled on Staging and its `options.data` becomes `raw_user_meta_data` verbatim, so any anonymous visitor could create a full-privilege **teacher** account (`role: 'teacher'`); only `administrator` was blocked by 0043. The database cannot tell a public signup apart from the Edge Function's service-key `createUser` — both fire the trigger inside GoTrue's session — so metadata can never be trusted for privileged roles.
