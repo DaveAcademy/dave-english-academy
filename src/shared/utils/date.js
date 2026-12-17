@@ -146,6 +146,12 @@ export function formatMonthDay(date, locale = 'en-US') {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
+/** Month and year only - for monthly history table headers. */
+export function formatMonthYear(date, locale = 'en-US') {
+  if (locale === 'uz') return `${UZ_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+  return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
 /** Day-month-year spellout for the dashboard hero card ("30 July 2026" /
  * "30-iyul 2026") - distinct from formatFullDate (weekday + month/day, no
  * year) which serves a different label elsewhere. Uses 'en-GB' for English

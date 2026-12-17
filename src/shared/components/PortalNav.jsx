@@ -49,7 +49,7 @@ const PORTAL_NAV_ITEMS = [
   // and assets kept intact for later restore. Uncomment to re-expose.
   // { to: '/avatar', label: 'avatar', shortLabel: 'avatarShort', Icon: Shirt },
   { to: '/pet-collection', label: 'petCollection', shortLabel: 'petCollectionShort', Icon: PawPrint },
-  { to: '/my-certificates', label: 'certificates', shortLabel: 'certificatesShort', Icon: Award },
+  { to: '/my-certificates', label: 'achievements', shortLabel: 'achievementsShort', Icon: Award },
   { to: '/my-ranking', label: 'ranking', shortLabel: 'rankingsShort', Icon: Trophy },
   // AI Assistant temporarily hidden from student nav - page, client, and
   // backend kept intact for later restore. Uncomment to re-expose.

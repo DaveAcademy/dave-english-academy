@@ -1298,6 +1298,99 @@ export async function getGroupLeaderboard(level, periodType, periodStart = null)
   return data;
 }
 
+// ---------- Monthly Performance History ----------
+// For My Achievements page - uses the same authoritative RPC as the
+// student-facing monthly ranking (MyRanking "Month" tab):
+// get_group_leaderboard(p_level, 'month', p_period_start) - sums bonus
+// points by lesson_date month. Returns array of { month_start, month_end,
+// points, rank, total_students, rank_change, attendance_rate,
+// is_recognition_winner, has_activity }.
+// Note: Historical months can change if corrections (reversals) are inserted
+// later, because reversal rows get lesson_date = current date, not the
+// original transaction's date. This matches the behavior of the existing
+// MyRanking monthly view.
+export async function getMonthlyPerformanceHistory(studentId, monthsBack = 12) {
+  // First get student's current level to know which level's leaderboard to query
+  const { data: student, error: studentError } = await supabase
+    .from('students')
+    .select('id, level')
+    .eq('id', studentId)
+    .single();
+  if (studentError) throw studentError;
+  if (!student) return [];
+
+  const level = student.level;
+  const now = new Date();
+  // Use Tashkent timezone for month boundaries (matching month_bounds RPC)
+  const tashkentOffset = 5 * 60; // UTC+5
+  const tashkentNow = new Date(now.getTime() + tashkentOffset * 60 * 1000);
+  const currentMonthStart = new Date(Date.UTC(tashkentNow.getUTCFullYear(), tashkentNow.getUTCMonth(), 1));
+
+  // Fetch recognition awards for this student to identify monthly 1st places
+  const { data: recognitionAwards, error: recogError } = await supabase
+    .from('recognition_awards')
+    .select('period_start, period_end, award_type, level')
+    .eq('student_id', studentId)
+    .eq('award_type', 'student_of_month')
+    .eq('status', 'final');
+  if (recogError) throw recogError;
+  const recognitionMonths = new Set(
+    (recognitionAwards || []).map((a) => a.period_start.slice(0, 7)) // YYYY-MM
+  );
+
+  const results = [];
+  for (let i = 0; i < monthsBack; i++) {
+    const monthStart = new Date(Date.UTC(currentMonthStart.getUTCFullYear(), currentMonthStart.getUTCMonth() - i, 1));
+    const monthStartISO = monthStart.toISOString().slice(0, 10);
+
+    const leaderboard = await getGroupLeaderboard(level, 'month', monthStartISO);
+    if (!leaderboard || leaderboard.length === 0) {
+      results.push({
+        month_start: monthStartISO,
+        month_end: new Date(Date.UTC(monthStart.getUTCFullYear(), monthStart.getUTCMonth() + 1, 0)).toISOString().slice(0, 10),
+        points: 0,
+        rank: null,
+        total_students: 0,
+        rank_change: null,
+        attendance_rate: null,
+        is_recognition_winner: recognitionMonths.has(monthStartISO.slice(0, 7)),
+        has_activity: false,
+      });
+      continue;
+    }
+
+    const myRow = leaderboard.find((r) => r.student_id === studentId);
+    if (myRow) {
+      results.push({
+        month_start: monthStartISO,
+        month_end: new Date(Date.UTC(monthStart.getUTCFullYear(), monthStart.getUTCMonth() + 1, 0)).toISOString().slice(0, 10),
+        points: Number(myRow.points || 0),
+        rank: myRow.rank,
+        total_students: leaderboard.length,
+        rank_change: myRow.rank_change,
+        attendance_rate: myRow.attendance_rate,
+        is_recognition_winner: recognitionMonths.has(monthStartISO.slice(0, 7)),
+        has_activity: Number(myRow.points || 0) > 0,
+      });
+    } else {
+      // Student not in leaderboard (e.g., not active that month, or different level)
+      results.push({
+        month_start: monthStartISO,
+        month_end: new Date(Date.UTC(monthStart.getUTCFullYear(), monthStart.getUTCMonth() + 1, 0)).toISOString().slice(0, 10),
+        points: 0,
+        rank: null,
+        total_students: leaderboard.length,
+        rank_change: null,
+        attendance_rate: null,
+        is_recognition_winner: recognitionMonths.has(monthStartISO.slice(0, 7)),
+        has_activity: false,
+      });
+    }
+  }
+
+  return results;
+}
+
 // Single-student week/month/total + per-level-rank snapshot (migration
 // 0023) - kept here (not part of the Rankings per-class breakdown work)
 // solely because src/pages/portal/MyRanking.jsx already depends on it;
