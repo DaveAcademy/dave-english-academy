@@ -424,60 +424,9 @@ function AdminDashboard() {
         </div>
       </section>
 
-      <DashboardErrorBoundary>
-        <section className="ar-section">
-          <div className="ar-slabel">{t('needsAttentionLabel')}</div>
-          <div className="ar-att-grid">
-            <AttentionCard title={t('paymentAlertsTitle')} sub={t('paymentAlertsSub', {defaultValue:'Overdue and due soon'})} icon={Wallet} count={stats.unpaidStudents.length} tone="bad" viewTo="/payments" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.unpaidStudents.length })} showingLabel={paymentAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: paymentAtRisk.length }) : undefined}>
-              {paymentAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpPayments', { defaultValue: 'All payments are on track' })} /> : paymentAtRisk.map((s) => (
-                <AlertRow key={`p-${s.id}`} to="/payments" name={`${s.full_name}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={s._overdueDays > 0 ? t('overdueDaysDetail', { defaultValue: '{{days}} days overdue', days: s._overdueDays }) : (s._dueStatus === 'due_today' ? t('dueTodayLabel') : t('dueWithin7Label', { defaultValue: 'Due within 7 days' }))} value={formatUZS(s.monthly_fee || 0)} valueTone="danger" />
-              ))}
-            </AttentionCard>
 
-            <AttentionCard title={t('attendanceAlertsTitle')} sub={t('attendanceAlertsSub', {defaultValue:'Absent and consecutive misses'})} icon={CalendarCheck} count={stats.todayAttendanceCounts.Absent + stats.twoConsecutiveAbsent.length + stats.threePlusConsecutiveAbsent.length} tone="bad" viewTo="/attendance" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.todayAttendanceCounts.Absent + stats.twoConsecutiveAbsent.length + stats.threePlusConsecutiveAbsent.length })} showingLabel={attendanceAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: attendanceAtRisk.length }) : undefined}>
-              {attendanceAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpAttendance', { defaultValue: 'No attendance alerts' })} /> : attendanceAtRisk.map((s, i) => (
-                <AlertRow key={`a-${s.id}-${i}`} to="/attendance" name={`${s.full_name}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={s._label} value={s._label === t('absentTodayLabel') ? t('absentLabel', { defaultValue: 'Absent' }) : (s._label === t('threePlusConsecutiveLabel') ? '3x' : '2x')} valueTone={s._tone} />
-              ))}
-            </AttentionCard>
-
-            <AttentionCard title={t('academicAlertsTitle')} sub={t('academicAlertsSub', {defaultValue:'At risk and behind'})} icon={AlertTriangle} count={academicAtRisk.length} tone="warn" viewTo="/students" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: progressSummary.atRisk })} showingLabel={academicAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: academicAtRisk.length }) : undefined}>
-              {academicAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpAcademic', { defaultValue: 'No students at risk right now' })} /> : academicAtRisk.map((s) => (
-                <AlertRow key={`ac-${s.id}`} to={`/students/${s.id}`} name={`${s.name}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={s.status === 'at_risk' ? t('atRiskLabel', { defaultValue: 'At risk' }) : t('behindLabel', { defaultValue: 'Behind' })} value={s.progressPct == null ? '—' : `${s.progressPct}%`} valueTone={s.status === 'at_risk' ? 'danger' : 'warn'} />
-              ))}
-            </AttentionCard>
-          </div>
-        </section>
-      </DashboardErrorBoundary>
 
       <div className="ar-split">
-        <section className="ar-section" style={{marginTop:14}}>
-          <div className="ar-card ar-panel">
-            <div className="ar-phead">
-              <div><p className="ar-ptitle">{t('todaysScheduleTitle')}</p></div>
-              <span className="ar-muted">{new Date().toLocaleDateString(i18n.language === 'uz' ? 'uz' : 'en-US', { month: 'short', day: 'numeric' })}</span>
-            </div>
-            {loading ? <p className="ar-muted">…</p> : stats.todaysLessons.length === 0 ? <p className="ar-muted">{t('noLessonsToday')}</p> : stats.todaysLessons.map((lesson) => (
-              <div key={lesson.id} className="ar-schedule-item">
-                <div className="ar-time">{new Date(lesson.scheduled_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
-                <div style={{minWidth:0}}>
-                  <div className="ar-sname">{lesson.title}</div>
-                  <div className="ar-smeta">{lesson.level ? t('common:levelLabel', { level: levelToken(lesson.level) }) : ''}{lesson.group_name ? ` · ${lesson.group_name}` : ''}</div>
-                </div>
-              </div>
-            ))}
-            <div className="ar-blockhead">{t('upcomingExamsTitle')}</div>
-            {stats.upcomingExams.length === 0 ? <p className="ar-muted">{t('noUpcomingExams')}</p> : stats.upcomingExams.map((exam) => (
-              <div key={exam.id} className="ar-schedule-item">
-                <div className="ar-time">{new Date(exam.exam_date).toLocaleDateString(i18n.language === 'uz' ? 'uz' : 'en-US', { month: 'short', day: 'numeric' })}</div>
-                <div style={{minWidth:0}}>
-                  <div className="ar-sname">{exam.title}</div>
-                  <div className="ar-smeta">{exam.level ? t('common:levelLabel', { level: levelToken(exam.level) }) : ''}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <section className="ar-section" style={{marginTop:14}}>
           <div className="ar-card ar-panel">
             <div className="ar-phead">
@@ -507,6 +456,24 @@ function AdminDashboard() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        <section className="ar-section" style={{marginTop:14}}>
+          <div className="ar-card ar-panel">
+            <div className="ar-phead">
+              <div><p className="ar-ptitle">{t('upcomingExamsTitle')}</p></div>
+              <span className="ar-muted">{t('next7Days', { defaultValue: 'Next 7 days' })}</span>
+            </div>
+            {loading ? <p className="ar-muted">…</p> : stats.upcomingExams.length === 0 ? <p className="ar-muted">{t('noUpcomingExams')}</p> : stats.upcomingExams.map((exam) => (
+              <div key={exam.id} className="ar-schedule-item">
+                <div className="ar-time">{new Date(exam.exam_date).toLocaleDateString(i18n.language === 'uz' ? 'uz' : 'en-US', { month: 'short', day: 'numeric' })}</div>
+                <div style={{minWidth:0}}>
+                  <div className="ar-sname">{exam.title}</div>
+                  <div className="ar-smeta">{exam.level ? t('common:levelLabel', { level: levelToken(exam.level) }) : ''}</div>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       </div>
