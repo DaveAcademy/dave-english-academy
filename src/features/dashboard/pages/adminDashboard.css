@@ -15,7 +15,7 @@
   --ar-shadow-sm:0 4px 10px rgba(36,56,92,.05);
   --ar-blur:16px;--ar-blur-sm:8px;--ar-sat:120%;--ar-r:18px;
   -webkit-font-smoothing:antialiased;
-  font-family:var(--ar-font);color:var(--ar-text);position:relative;isolation:isolate;
+  font-family:var(--ar-font);color:var(--ar-text);position:relative;isolation:isolate;overflow-x:clip;border-radius:24px;padding:18px 14px 20px;
 }
 .dark .admin-redesign,[data-theme="dark"] .admin-redesign,.admin-redesign.dark{
   --ar-bg:#0F1724;
@@ -32,7 +32,7 @@
   --ar-blur:16px;--ar-blur-sm:8px;--ar-sat:115%;--ar-r:18px;
 }
 /* Atmospheric background (scoped) */
-.admin-redesign .ar-bg{position:absolute;inset:-24px -24px 0 -24px;z-index:0;pointer-events:none;border-radius:24px;background:var(--ar-bg-gradient);overflow:hidden}
+.admin-redesign .ar-bg{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:24px;background:var(--ar-bg-gradient);overflow:hidden}
 .admin-redesign .ar-bg::before,.admin-redesign .ar-bg::after{content:"";position:absolute;border-radius:999px;filter:blur(10px);opacity:var(--ar-orb-opacity)}
 .admin-redesign .ar-bg::before{width:420px;height:420px;left:-80px;top:40px;background:var(--ar-orb1)}
 .admin-redesign .ar-bg::after{width:360px;height:360px;right:-40px;top:160px;background:var(--ar-orb2)}
