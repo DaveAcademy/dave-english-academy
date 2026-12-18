@@ -86,11 +86,15 @@ export async function getSiteTheme() {
 
 export async function setSiteTheme(name) {
   const safe = THEMES.includes(name) ? name : DEFAULT_THEME;
+  // Apply locally first so the toggle works even if the DB write fails.
+  applySiteTheme(safe);
   const { error } = await supabase
     .from('app_settings')
     .upsert({ key: 'website_theme', value: safe, updated_at: new Date().toISOString() }, { onConflict: 'key' });
-  if (error) throw error;
-  return applySiteTheme(safe);
+  if (error) {
+    console.warn('setSiteTheme: DB save failed, kept local theme only.', error.message);
+  }
+  return safe;
 }
 
 // Fire-and-forget at boot: index.html already painted the cached hint, so
@@ -130,12 +134,18 @@ export async function getPersonalTheme(userId) {
 export async function setPersonalTheme(userId, name) {
   const safe = THEMES.includes(name) ? name : DEFAULT_THEME;
   if (!userId) throw new Error('Not signed in');
+  // Apply locally first so the toggle works even if the DB column is missing
+  // (e.g. migration not yet applied in an environment).
+  applyPersonalTheme(safe);
   const { error } = await supabase
     .from('profiles')
     .update({ theme: safe })
     .eq('id', userId);
-  if (error) throw error;
-  return applyPersonalTheme(safe);
+  if (error) {
+    // Keep local theme applied; DB persistence is best-effort (missing migration = local-only).
+    console.warn('setPersonalTheme: DB save failed, kept local theme only.', error.message);
+  }
+  return safe;
 }
 
 // Personal resolution: an explicit personal 'system' follows the device
