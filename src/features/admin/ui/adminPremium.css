@@ -338,7 +338,7 @@
 .admin-premium.admin-premium .ap-iconbtn.ap-iconbtn-danger:hover { background: var(--adm-bad-soft); }
 .admin-premium.admin-premium .ap-rowactions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 4px; }
 .admin-premium.admin-premium .ap-linkbtn {
-  background: transparent; border: 0; padding: 0; font: inherit; font-weight: 600;
+  background: transparent; border: 0; padding: 4px 0; min-height: 44px; display: inline-flex; align-items: center; font: inherit; font-weight: 600;
   color: var(--adm-accent-ink); cursor: pointer; text-align: left; text-decoration: none;
   overflow-wrap: anywhere;
 }
