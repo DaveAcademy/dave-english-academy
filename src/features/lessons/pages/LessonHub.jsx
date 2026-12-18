@@ -73,7 +73,7 @@ const HW_STATUS_LABELS = { Assigned: 'Assigned', Submitted: 'Submitted', Graded:
 function HubCard({ icon: Icon, title, action, className = '', children }) {
   return (
     <section className={`rounded-xl bg-white p-4 shadow-card ${className}`}>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="ap-pagehead mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 font-display text-base font-bold text-ink">
           <Icon size={18} className="text-brand-500" /> {title}
         </h2>

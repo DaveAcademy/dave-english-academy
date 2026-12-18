@@ -54,12 +54,12 @@ export default function OnlineTests() {
 
   return (
     <div className="min-w-0">
-      <header className="mb-6">
+      <header className="ap-pagehead mb-6">
         <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{t('title')}</h1>
         <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-ink/55">{t('subtitle')}</p>
       </header>
       <ErrorBanner>{error}</ErrorBanner>
-      <div className="mb-4 inline-flex rounded-full bg-ink/[0.05] p-1" role="tablist" aria-label={t('title')}>
+      <div className="ap-tabs mb-4 inline-flex rounded-full bg-ink/[0.05] p-1" role="tablist" aria-label={t('title')}>
         <button
           type="button"
           role="tab"

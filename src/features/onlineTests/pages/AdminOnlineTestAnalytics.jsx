@@ -347,7 +347,7 @@ function StudentResultsTab({ results, loading, t, dateLocale, sortKey, sortDir, 
     <div className="space-y-4">
       {/* Desktop table */}
       <div className="hidden overflow-hidden rounded-xl bg-white shadow-card md:block">
-        <div className="overflow-x-auto">
+        <div className="ap-tablewrap overflow-x-auto">
           <table className="w-full min-w-[1100px] text-left text-sm">
             <thead>
               <tr className="border-b border-ink/10 bg-ink/[0.02]">
@@ -438,7 +438,7 @@ function RankingTab({ ranking, loading, t, dateLocale, onSelectStudent }) {
   return (
     <div className="space-y-4">
       <div className="hidden overflow-hidden rounded-xl bg-white shadow-card md:block">
-        <div className="overflow-x-auto">
+        <div className="ap-tablewrap overflow-x-auto">
           <table className="w-full min-w-[1000px] text-left text-sm">
             <thead>
               <tr className="border-b border-ink/10 bg-ink/[0.02]">

@@ -290,7 +290,7 @@ export default function Exams() {
   const renderExamsTable = (list, heading, section = 'active') => {
     if (list.length === 0) return null;
     return (
-      <div className="mb-4">
+      <div className="ap-pagehead mb-4">
         <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-ink/50">{heading}</h2>
         <div className="overflow-x-auto rounded-xl bg-white shadow-card">
           <table className="w-full text-left text-sm">
@@ -384,14 +384,14 @@ export default function Exams() {
 
   return (
     <div>
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <header className="ap-pagehead mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">{t('title')}</h1>
           <p className="mt-1 text-sm text-ink/50">{t('subtitle')}</p>
         </div>
         <button
           onClick={() => (formOpen ? resetForm() : setFormOpen(true))}
-          className="flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+          className="ap-btn ap-btn-primary flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
         >
           <Plus size={16} /> {t('newExam')}
         </button>
@@ -529,7 +529,7 @@ export default function Exams() {
               {selectedExamClosed && !editingGrades && (
                 <button
                   onClick={() => setEditingGrades(true)}
-                  className="flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-card hover:bg-brand-700"
+                  className="ap-btn ap-btn-primary flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-card hover:bg-brand-700"
                 >
                   <Pencil size={15} /> {t('editGrades')}
                 </button>
