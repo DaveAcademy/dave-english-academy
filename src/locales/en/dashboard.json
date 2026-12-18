@@ -406,5 +406,6 @@
   "hideLabel": "Hide",
   "homeworkSubmissionsDetail": "Student submissions ready for review",
   "examGradingDetail": "Exam answers awaiting grading",
-  "loading": "Loading..."
+  "loading": "Loading...",
+  "qaRecordPayment": "Record Payment"
 }

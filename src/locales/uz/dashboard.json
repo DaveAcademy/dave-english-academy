@@ -406,5 +406,6 @@
   "hideLabel": "Yopish",
   "homeworkSubmissionsDetail": "O'quvchilar topshirgan ishlar tekshiruvga tayyor",
   "examGradingDetail": "Imtihon javoblari baholashni kutmoqda",
-  "loading": "Yuklanmoqda..."
+  "loading": "Yuklanmoqda...",
+  "qaRecordPayment": "To'lov kiritish"
 }

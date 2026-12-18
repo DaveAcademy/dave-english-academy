@@ -375,7 +375,7 @@ function AdminDashboard() {
   const attentionTotal = stats.unpaidStudents.length + stats.todayAttendanceCounts.Absent + stats.homeworkSubmitted + stats.examsAwaitingGrading + progressSummary.atRisk;
 
   const quickActions = [
-    { to: '/payments', label: t('qaAddPayment'), Icon: Wallet, primary: true },
+    { to: '/payments', label: t('qaRecordPayment', { defaultValue: 'Record Payment' }), Icon: Wallet, primary: true },
     { to: '/attendance', label: t('qaTakeAttendance'), Icon: CalendarCheck },
     { to: '/students', label: t('qaAddStudent'), Icon: Users },
     { to: '/lessons', label: t('qaCreateLesson'), Icon: CalendarClock },
