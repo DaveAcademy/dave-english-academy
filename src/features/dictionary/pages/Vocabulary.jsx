@@ -166,7 +166,7 @@ export default function Vocabulary() {
 
   return (
     <div>
-      <header className="mb-4">
+      <header className="ap-pagehead mb-4">
         <h1 className="font-display text-2xl font-bold text-ink">Vocabulary</h1>
         <p className="mt-1 text-sm text-ink/50">Paste a word list to import it in one go.</p>
       </header>
@@ -247,7 +247,7 @@ export default function Vocabulary() {
           </div>
 
           {/* Vocabulary list */}
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="ap-pagehead mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="relative flex-1 min-w-[200px]">
               <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/30" />
               <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search this lesson's words..." className="input pl-9" />
@@ -267,7 +267,7 @@ export default function Vocabulary() {
               <p className="font-display text-lg font-semibold text-ink">{words.length === 0 ? 'No vocabulary yet for this lesson.' : 'No words match your search.'}</p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-xl bg-white shadow-card">
+            <div className="ap-tablecard overflow-hidden rounded-xl bg-white shadow-card">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-ink/10 text-left text-xs font-semibold uppercase tracking-wide text-ink/40">
@@ -306,7 +306,7 @@ export default function Vocabulary() {
       )}
 
       {wordModal && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4" onClick={closeModal}>
+        <div className="ap-overlay ap-overlay-center fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4" onClick={closeModal}>
           <form
             onSubmit={handleSaveWord}
             onClick={(e) => e.stopPropagation()}

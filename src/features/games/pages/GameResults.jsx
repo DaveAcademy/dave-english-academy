@@ -211,7 +211,7 @@ export default function GameResults() {
 
           {/* Top 3 Podium */}
           {top3.length > 0 && (
-            <div className="mb-6">
+            <div className="ap-pagehead mb-6">
               <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wide text-ink/50">
                 <Trophy size={14} className="mr-1 inline text-amber-500" aria-hidden="true" />
                 Top Players
@@ -254,7 +254,7 @@ export default function GameResults() {
                   Full Leaderboard
                 </h2>
               </div>
-              <div className="overflow-x-auto">
+              <div className="ap-tablewrap overflow-x-auto">
                 <table className="w-full min-w-[480px] text-left text-sm">
                   <thead>
                     <tr className="border-b border-ink/10 text-xs font-semibold uppercase tracking-wide text-ink/50">

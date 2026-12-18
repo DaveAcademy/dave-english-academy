@@ -587,7 +587,7 @@ export default function Rankings() {
 
   return (
     <div>
-      <header className="mb-4">
+      <header className="ap-pagehead mb-4">
         <h1 className="font-display text-2xl font-bold text-ink">Rankings</h1>
         <p className="mt-1 text-sm text-ink/50">
           {isAdmin
@@ -611,7 +611,7 @@ export default function Rankings() {
       )}
 
       <section className="mb-4 rounded-xl bg-white p-4 shadow-card">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="ap-pagehead mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-sm font-bold text-ink">Level Leaderboard</h2>
           <div className="flex flex-wrap gap-1.5">
             <div className="flex gap-1">
@@ -696,7 +696,7 @@ export default function Rankings() {
           ) : board.length === 0 ? (
             <p className="py-6 text-center text-sm text-ink/50">No active students in Level {levelToken(boardLevel)}.</p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="ap-tablewrap overflow-x-auto">
               <table className="w-full min-w-[520px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-ink/10">
@@ -753,7 +753,7 @@ export default function Rankings() {
         ) : boardPeriod !== 'class' && !matrixAnyRecorded && !hasLegacyPoints ? (
           <p className="py-6 text-center text-sm text-ink/50">No Class Scores have been recorded yet.</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="ap-tablewrap overflow-x-auto">
             {hasLegacyPoints && (
               <p className="mb-2 text-xs text-ink/50">Includes historical August class points.</p>
             )}

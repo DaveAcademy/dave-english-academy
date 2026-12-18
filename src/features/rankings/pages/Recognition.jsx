@@ -188,7 +188,7 @@ export default function Recognition() {
 
   return (
     <div>
-      <header className="mb-4">
+      <header className="ap-pagehead mb-4">
         <h1 className="font-display text-2xl font-bold text-ink">Recognition</h1>
         <p className="mt-1 text-sm text-ink/50">Review candidates and confirm Student of the Week/Month winners.</p>
       </header>
@@ -314,7 +314,7 @@ export default function Recognition() {
       </div>
 
       {pendingConfirm && bounds && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4">
+        <div className="ap-overlay ap-overlay-center fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
             <h2 className="font-display text-lg font-bold text-ink">
               {pendingConfirm.isEdit ? 'Change' : 'Confirm'} {awardType.title}
@@ -381,7 +381,7 @@ export default function Recognition() {
                 type="button"
                 onClick={submitConfirm}
                 disabled={confirmSubmitting || (pendingConfirm.isEdit && !confirmReason.trim())}
-                className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
               >
                 {confirmSubmitting ? 'Saving...' : pendingConfirm.isEdit ? 'Confirm change' : 'Confirm winner'}
               </button>
@@ -391,7 +391,7 @@ export default function Recognition() {
       )}
 
       {pendingRevoke && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4">
+        <div className="ap-overlay ap-overlay-center fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
             <div className="mb-1 flex items-center justify-between">
               <h2 className="font-display text-lg font-bold text-ink">Revoke award?</h2>

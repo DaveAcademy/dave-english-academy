@@ -313,7 +313,7 @@ export default function GameCenter() {
         <p className="mt-1.5 max-w-sm text-sm text-white/80">{t('gameCenterSubtitle')}</p>
       </header>
 
-      <div className="mb-6">
+      <div className="ap-pagehead mb-6">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <h2 className="font-display text-lg font-bold tracking-tight text-ink">{t('overallRankingTitle')}</h2>
           <div role="tablist" aria-label="Ranking period" className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 -mx-1 px-1">

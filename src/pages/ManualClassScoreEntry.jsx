@@ -377,7 +377,7 @@ export default function ManualClassScoreEntry() {
 
   return (
     <div>
-      <header className="mb-4">
+      <header className="ap-pagehead mb-4">
         <Link to="/rankings" className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-ink/50 hover:text-ink">
           <ArrowLeft size={14} /> Back to Rankings
         </Link>

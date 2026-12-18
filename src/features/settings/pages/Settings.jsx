@@ -86,7 +86,7 @@ export default function Settings() {
             {t('settings:signedInAs')} <span className="font-semibold">{profile?.full_name || profile?.email}</span>
             {role && <span className="ml-1 text-ink/40">({t(`common:${role}`, { defaultValue: role })})</span>}
           </p>
-          <div className="mb-4">
+          <div className="ap-pagehead mb-4">
             <ChangePasswordForm />
           </div>
           <button

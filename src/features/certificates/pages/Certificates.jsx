@@ -165,7 +165,7 @@ export default function Certificates() {
 
   return (
     <div>
-      <header className="mb-4">
+      <header className="ap-pagehead mb-4">
         <h1 className="font-display text-2xl font-bold text-ink">Certificates</h1>
         <p className="mt-1 text-sm text-ink/50">Issue, edit, reissue, and manage student certificates.</p>
       </header>

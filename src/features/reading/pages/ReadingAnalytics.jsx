@@ -228,7 +228,7 @@ export default function ReadingAnalytics() {
               {!roster ? (
                 <p className="py-6 text-center text-sm text-ink/40">{t('loading')}</p>
               ) : (
-                <div className="overflow-x-auto">
+                <div className="ap-tablewrap overflow-x-auto">
                   <table className="w-full min-w-[640px] text-left">
                     <thead>
                       <tr className="bg-ink/[0.03] text-[10px] font-bold uppercase tracking-wide text-ink/45">
