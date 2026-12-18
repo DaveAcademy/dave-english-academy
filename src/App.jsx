@@ -122,11 +122,10 @@ function AppShell() {
   const { session, role, profile } = useAuth();
   const isStudent = role === 'student';
   const location = useLocation();
-  // Batch 1 admin redesign scope: administrator-only, only the three
-  // redesigned sections. The approved Dashboard ("/") keeps its own
-  // .admin-redesign surface, teachers keep the legacy UI, and no other
-  // admin section is restyled until its batch is approved.
-  const isAdminPremium = role === 'administrator' && /^\/(students|groups|attendance)(\/|$)/.test(location.pathname);
+  // Admin redesign scope: administrator-only, cumulative overnight rollout.
+  // Approved Dashboard ("/") keeps its own .admin-redesign surface; teachers
+  // keep legacy UI. All other admin-accessible routes use admin-premium.
+  const isAdminPremium = role === 'administrator' && location.pathname !== '/';
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   // Re-resolve the effective theme (personal override ?? site default) for

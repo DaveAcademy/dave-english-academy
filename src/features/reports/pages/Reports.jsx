@@ -236,7 +236,7 @@ export default function Reports() {
 
   return (
     <div>
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <header className="ap-pagehead mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">Reports</h1>
           <p className="mt-1 text-sm text-ink/50">Generate and export reports as PDF.</p>
@@ -244,13 +244,13 @@ export default function Reports() {
         <button
           onClick={handleExport}
           disabled={rows.length === 0}
-          className="flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+          className="ap-btn ap-btn-primary flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
         >
           <Download size={16} /> Export PDF
         </button>
       </header>
 
-      <div className="mb-4 flex gap-1.5 overflow-x-auto">
+      <div className="ap-tabs mb-4 flex gap-1.5 overflow-x-auto">
         {REPORT_TYPES.map((r) => (
           <button
             key={r.key}
@@ -264,8 +264,8 @@ export default function Reports() {
         ))}
       </div>
 
-      <div className="mb-4 flex flex-wrap gap-2 rounded-xl bg-white p-3 shadow-card">
-        <select value={level} onChange={(e) => setLevel(e.target.value)} className="input w-auto">
+      <div className="ap-toolbar ap-filterbar mb-4 flex flex-wrap gap-2 rounded-xl bg-white p-3 shadow-card">
+        <select value={level} onChange={(e) => setLevel(e.target.value)} className="ap-select input w-auto">
           <option value="">All levels</option>
           {LEVELS.map((lvl) => (
             <option key={lvl} value={lvl}>Level {levelToken(lvl)}</option>
@@ -273,7 +273,7 @@ export default function Reports() {
         </select>
         {reportType === 'monthly' ? (
           <>
-            <select value={month} onChange={(e) => setMonth(Number(e.target.value))} className="input w-auto">
+            <select value={month} onChange={(e) => setMonth(Number(e.target.value))} className="ap-select input w-auto">
               {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                 <option key={m} value={m}>
                   Month {m}
@@ -284,22 +284,22 @@ export default function Reports() {
               type="number"
               value={year}
               onChange={(e) => setYear(Number(e.target.value))}
-              className="input w-24"
+              className="ap-input input w-24"
             />
           </>
         ) : (
           ['attendance', 'exams', 'certificates', 'payments'].includes(reportType) && (
             <>
-              <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="input w-auto" />
-              <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="input w-auto" />
+              <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="ap-input input w-auto" />
+              <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="ap-input input w-auto" />
             </>
           )
         )}
       </div>
 
-      <div className="overflow-hidden rounded-xl bg-white shadow-card">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] text-left text-sm">
+      <div className="ap-tablecard overflow-hidden rounded-xl bg-white shadow-card">
+        <div className="ap-tablewrap overflow-x-auto">
+          <table className="ap-report-table w-full min-w-[600px] text-left text-sm">
             <thead>
               <tr className="border-b border-ink/10 bg-ink/[0.02]">
                 {columns.map((c) => (

@@ -697,7 +697,7 @@ export default function Payments() {
 
   return (
     <div>
-      <header className="mb-3 sm:mb-4">
+      <header className="ap-pagehead mb-3 sm:mb-4">
         <h1 className="font-display text-xl font-bold text-ink sm:text-2xl">{t('payments:title')}</h1>
         <p className="mt-1 text-sm text-ink/50">{t('payments:subtitle')}</p>
       </header>
@@ -948,7 +948,7 @@ export default function Payments() {
                     <button
                       onClick={() => openModal(s, 'record')}
                       aria-label={t('payments:recordPaymentButton')}
-                      className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white min-h-[32px] flex-1"
+                      className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white min-h-[32px] flex-1"
                     >
                       {t('payments:recordPaymentButton')}
                     </button>
@@ -1009,8 +1009,8 @@ export default function Payments() {
       </section>
 
       {modalStudent && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4" onClick={closeModal}>
-          <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="ap-overlay ap-overlay-center fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4" onClick={closeModal}>
+          <div className="ap-modal max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-start justify-between">
               <h2 className="font-display text-lg font-bold text-ink">{modalStudent.real_name}</h2>
               <button onClick={closeModal} aria-label="Close" className="rounded-md p-2 text-ink/40 hover:bg-ink/5 hover:text-ink min-h-[36px] min-w-[36px] flex items-center justify-center">
@@ -1061,7 +1061,7 @@ export default function Payments() {
                     <label className="block text-xs text-ink/50">{t('payments:amountLabel')}</label>
                     <input
                       type="number"
-                      className="input w-full"
+                      className="ap-input input w-full"
                       value={recordForm.amount}
                       onChange={(e) => { setRecordForm({ ...recordForm, amount: e.target.value }); setFeeConfirming(false); }}
                       aria-label={t('payments:amountLabel')}
@@ -1072,7 +1072,7 @@ export default function Payments() {
                     <label className="block text-xs text-ink/50">{t('payments:paymentDateLabel')}</label>
                     <input
                       type="date"
-                      className="input w-full"
+                      className="ap-input input w-full"
                       value={recordForm.paidAt}
                       max={todayISO()}
                       onChange={(e) => setRecordForm({ ...recordForm, paidAt: e.target.value })}
@@ -1083,7 +1083,7 @@ export default function Payments() {
                     <div className="flex-1">
                       <label className="block text-xs text-ink/50">{t('payments:typeLabel')}</label>
                       <select
-                        className="input w-full"
+                        className="ap-input input w-full"
                         value={recordForm.transactionType}
                         onChange={(e) => setRecordForm({ ...recordForm, transactionType: e.target.value })}
                         aria-label={t('payments:typeLabel')}
@@ -1098,7 +1098,7 @@ export default function Payments() {
                     <div className="flex-1">
                       <label className="block text-xs text-ink/50">{t('payments:methodLabel')}</label>
                       <select
-                        className="input w-full"
+                        className="ap-input input w-full"
                         value={recordForm.paymentMethod}
                         onChange={(e) => setRecordForm({ ...recordForm, paymentMethod: e.target.value })}
                         aria-label={t('payments:methodLabel')}
@@ -1127,7 +1127,7 @@ export default function Payments() {
               <button
                 onClick={() => setModalMode('record')}
                 aria-label={t('payments:recordPaymentCta')}
-                className="w-full rounded-lg bg-brand-500/10 py-2 text-sm font-semibold text-brand-700 min-h-[40px]"
+                className="ap-btn ap-btn-secondary w-full rounded-lg bg-brand-500/10 py-2 text-sm font-semibold text-brand-700 min-h-[40px]"
               >
                 {t('payments:recordPaymentCta')}
               </button>
@@ -1191,8 +1191,8 @@ export default function Payments() {
       )}
 
       {correctionTx && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={closeCorrection}>
-          <div className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="ap-overlay ap-overlay-center fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={closeCorrection}>
+          <div className="ap-modal ap-modal-sm w-full max-w-sm rounded-xl bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex items-center justify-between">
               <p className="font-display text-base font-semibold text-ink">{t('payments:correctionTitle')}</p>
               <button onClick={closeCorrection} aria-label="Close" className="rounded-md p-2 text-ink/40 hover:bg-ink/5 min-h-[36px] min-w-[36px] flex items-center justify-center">
@@ -1211,7 +1211,7 @@ export default function Payments() {
             <label className="block text-xs text-ink/50">{t('payments:correctionAmountLabel')}</label>
             <input
               type="number"
-              className="input mb-3 w-full"
+              className="ap-input input mb-3 w-full"
               value={correctionAmount}
               onChange={(e) => {
                 setCorrectionAmount(e.target.value);
@@ -1222,7 +1222,7 @@ export default function Payments() {
 
             <label className="block text-xs text-ink/50">{t('payments:reasonLabel')}</label>
             <select
-              className="input mb-3 w-full"
+              className="ap-input input mb-3 w-full"
               value={correctionReason}
               onChange={(e) => setCorrectionReason(e.target.value)}
               aria-label={t('payments:reasonLabel')}
@@ -1236,7 +1236,7 @@ export default function Payments() {
 
             <label className="block text-xs text-ink/50">{t('payments:notesLabel')} {correctionReason === 'Other' ? t('payments:notesRequired') : ''}</label>
             <textarea
-              className="input mb-3 w-full"
+              className="ap-input input mb-3 w-full"
               rows={2}
               value={correctionNotes}
               onChange={(e) => setCorrectionNotes(e.target.value)}
@@ -1262,8 +1262,8 @@ export default function Payments() {
       )}
 
       {bulkOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={closeBulkModal}>
-          <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="ap-overlay ap-overlay-center fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={closeBulkModal}>
+          <div className="ap-modal max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-start justify-between">
               <div>
                 <h2 className="font-display text-lg font-bold text-ink">{t('payments:bulkTitle')}</h2>
@@ -1327,17 +1327,17 @@ export default function Payments() {
                   <form onSubmit={handleBulkPayment} className="space-y-3">
                     <div>
                       <label className="block text-xs text-ink/50">{t('payments:amountLabel')}</label>
-                      <input type="number" className="input w-full" value={bulkForm.amount} onChange={(e) => { setBulkForm({ ...bulkForm, amount: e.target.value }); setBulkFeeConfirming(false); }} aria-label={t('payments:amountLabel')} />
+                      <input type="number" className="ap-input input w-full" value={bulkForm.amount} onChange={(e) => { setBulkForm({ ...bulkForm, amount: e.target.value }); setBulkFeeConfirming(false); }} aria-label={t('payments:amountLabel')} />
                       <p className="mt-1 text-[11px] text-ink/40">{t('payments:csvMonthlyFee')}: {[...new Set(activeStudents.filter((s) => selectedIds.has(s.id)).map((s) => s.monthly_fee))].map((f) => formatUZS(f)).join(', ')}</p>
                     </div>
                     <div>
                       <label className="block text-xs text-ink/50">{t('payments:paymentDateLabel')}</label>
-                      <input type="date" className="input w-full" value={bulkForm.paidAt} max={todayISO()} onChange={(e) => setBulkForm({ ...bulkForm, paidAt: e.target.value })} aria-label={t('payments:paymentDateLabel')} />
+                      <input type="date" className="ap-input input w-full" value={bulkForm.paidAt} max={todayISO()} onChange={(e) => setBulkForm({ ...bulkForm, paidAt: e.target.value })} aria-label={t('payments:paymentDateLabel')} />
                     </div>
                     <div className="flex gap-2">
                       <div className="flex-1">
                         <label className="block text-xs text-ink/50">{t('payments:typeLabel')}</label>
-                        <select className="input w-full" value={bulkForm.transactionType} onChange={(e) => setBulkForm({ ...bulkForm, transactionType: e.target.value })} aria-label={t('payments:typeLabel')}>
+                        <select className="ap-input input w-full" value={bulkForm.transactionType} onChange={(e) => setBulkForm({ ...bulkForm, transactionType: e.target.value })} aria-label={t('payments:typeLabel')}>
                           {TRANSACTION_TYPES.map((tr) => (
                             <option key={tr} value={tr}>{tr}</option>
                           ))}
@@ -1345,7 +1345,7 @@ export default function Payments() {
                       </div>
                       <div className="flex-1">
                         <label className="block text-xs text-ink/50">{t('payments:methodLabel')}</label>
-                        <select className="input w-full" value={bulkForm.paymentMethod} onChange={(e) => setBulkForm({ ...bulkForm, paymentMethod: e.target.value })} aria-label={t('payments:methodLabel')}>
+                        <select className="ap-input input w-full" value={bulkForm.paymentMethod} onChange={(e) => setBulkForm({ ...bulkForm, paymentMethod: e.target.value })} aria-label={t('payments:methodLabel')}>
                           <option value="">-</option>
                           {PAYMENT_METHODS.map((m) => (
                             <option key={m} value={m}>{m}</option>
