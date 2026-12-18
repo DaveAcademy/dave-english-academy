@@ -37,6 +37,7 @@ import { currentAndPreviousMonth, trendFrom } from '../../../utils/date';
 import { LEVELS, levelToken } from '../../../lib/levels';
 import { buildStudentProgressRows, summarizeProgress } from '../../../lib/progressAnalytics';
 import { buildWebsiteEngagementRows, summarizeWebsiteEngagement } from '../../../lib/websiteEngagement';
+import './adminDashboard.css';
 
 const ActivityFeed = lazy(() => import('../../../components/ActivityFeed'));
 const ProgressAnalytics = lazy(() => import('../../../components/ProgressAnalytics'));
@@ -56,77 +57,62 @@ export default function Dashboard() {
   return role === 'administrator' ? <AdminDashboard /> : <TeacherDashboard />;
 }
 
-const ACTION_TONE = {
-  danger: { text: 'text-inactive', soft: 'bg-inactive/10', badge: 'bg-inactive/10 text-inactive' },
-  warn: { text: 'text-levelB', soft: 'bg-levelB/10', badge: 'bg-levelB/10 text-levelB' },
-  info: { text: 'text-info', soft: 'bg-info/10', badge: 'bg-info/10 text-info' },
-  success: { text: 'text-active', soft: 'bg-active/10', badge: 'bg-active/10 text-active' },
-};
 
-function MetricCard({ label, value, context, icon: Icon, tone = 'info', span = '' }) {
-  const t = TONE[tone] || TONE.info;
+function MetricCard({ label, value, context, icon: Icon }) {
   return (
-    <div className={`group relative overflow-hidden rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card transition-shadow hover:shadow-md sm:p-5 ${span}`}>
-      <span className={`absolute left-0 top-0 h-full w-1 ${t.bar}`} />
-      <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-medium text-ink/60 sm:text-sm">{label}</p>
-        {Icon && (
-          <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg ${t.soft} ${t.text}`}>
-            <Icon size={16} aria-hidden="true" />
-          </span>
-        )}
+    <article className="ar-card ar-kpi">
+      <div className="ar-klabel">
+        <span>{label}</span>
+        {Icon ? <Icon aria-hidden="true" /> : null}
       </div>
-      <div className="mt-2 flex min-h-[36px] flex-wrap items-baseline gap-2 sm:min-h-[44px]">
-        <p className="font-display text-xl font-bold text-ink sm:text-3xl">{value}</p>
-      </div>
-      {context && <p className="mt-1 text-xs text-ink/50">{context}</p>}
-    </div>
+      <div className="ar-kvalue">{value}</div>
+      {context ? <div className="ar-kmeta">{context}</div> : null}
+    </article>
   );
 }
 
-function AttentionCard({ title, icon: Icon, count, tone = 'info', viewTo, viewLabel, children, showingLabel }) {
-  const t = ACTION_TONE[tone] || ACTION_TONE.info;
+function AttentionCard({ title, sub, icon: Icon, count, tone = 'warn', viewTo, viewLabel, children, showingLabel }) {
+  const countClass = tone === 'bad' ? 'ar-count bad' : 'ar-count warn';
   return (
-    <div className="rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg ${t.soft} ${t.text}`}>
-            <Icon size={16} aria-hidden="true" />
-          </span>
-          <h3 className="truncate text-sm font-semibold text-ink">{title}</h3>
+    <article className="ar-card ar-panel">
+      <div className="ar-phead">
+        <div className="ar-ptitle-wrap">
+          <div className="ar-picon">{Icon ? <Icon aria-hidden="true" /> : null}</div>
+          <div>
+            <p className="ar-ptitle">{title}</p>
+            {sub ? <p className="ar-psub">{sub}</p> : null}
+          </div>
         </div>
-        <span className={`flex-shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${t.badge}`}>{count}</span>
+        <span className={countClass}>{count}</span>
       </div>
-      <div className="space-y-1">{children}</div>
-      <div className="mt-3 flex items-center justify-between gap-3">
-        {showingLabel ? <span className="text-[11px] text-ink/45">{showingLabel}</span> : <span />}
-        <Link to={viewTo} className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 sm:min-h-0">
-          {viewLabel}
-          <ChevronRight size={14} aria-hidden="true" />
-        </Link>
+      <ul className="ar-list">{children}</ul>
+      <div className="ar-rowfoot">
+        <span className="ar-muted">{showingLabel || ''}</span>
+        <Link to={viewTo} className="ar-link">{viewLabel}</Link>
       </div>
-    </div>
+    </article>
   );
 }
 
 function AlertRow({ to, name, detail, value, valueTone = 'danger' }) {
-  const toneClass = valueTone === 'danger' ? 'text-inactive' : valueTone === 'warn' ? 'text-levelB' : valueTone === 'ok' ? 'text-active' : 'text-ink/60';
+  const toneClass = valueTone === 'danger' ? 'ar-val bad' : valueTone === 'warn' ? 'ar-val warn' : 'ar-val neutral';
   return (
-    <Link to={to} className="flex min-h-[44px] items-center justify-between gap-3 rounded-lg px-1 py-1.5 text-sm hover:bg-ink/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:min-h-0">
-      <div className="min-w-0">
-        <p className="truncate font-medium text-ink">{name}</p>
-        {detail && <p className="truncate text-xs text-ink/45">{detail}</p>}
-      </div>
-      {value && <span className={`flex-shrink-0 text-xs font-semibold ${toneClass}`}>{value}</span>}
-    </Link>
+    <li>
+      <Link to={to} style={{display:'flex',justifyContent:'space-between',gap:12,alignItems:'flex-start',textDecoration:'none',color:'inherit',width:'100%',minHeight:44}}>
+        <div style={{minWidth:0}}>
+          <div className="ar-name" style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{name}</div>
+          {detail ? <div className="ar-detail">{detail}</div> : null}
+        </div>
+        <div className={toneClass}>{value}</div>
+      </Link>
+    </li>
   );
 }
 
 function EmptyRow({ text }) {
-  return <p className="py-2 text-sm text-ink/45">{text}</p>;
+  return <li><div className="ar-detail">{text}</div></li>;
 }
 
-﻿
 function AdminDashboard() {
   const { t, i18n } = useTranslation('dashboard');
   const dateLocale = i18n.language === 'uz' ? 'uz' : 'en-US';
@@ -394,180 +380,192 @@ function AdminDashboard() {
   const academicAtRisk = progressRows.filter((r) => (!levelFilter || r.level === levelFilter) && (r.status === 'at_risk' || r.status === 'behind')).sort((a, b) => (a.status === b.status ? (a.progressPct ?? 999) - (b.progressPct ?? 999) : a.status === 'at_risk' ? -1 : 1)).slice(0, 3);
 
   return (
-    <div>
-      <DashboardHero
-        name={profile?.full_name}
-        summary={loading ? undefined : t('adminHeroSummary', { active: stats.active, collectionRate: stats.collectionRate, attendanceFragment: stats.attendanceRateNow == null ? t('adminHeroNoAttendance') : t('adminHeroAttendancePercent', { rate: stats.attendanceRateNow }) })}
-        right={
-          <select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="input w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label={t('common:allLevels')}>
-            <option value="">{t('common:allLevels')}</option>
-            {[...new Set([...LEVELS, ...activeLevels])].map((lvl) => (<option key={lvl} value={lvl}>{t(`common:level${lvl}`, { defaultValue: lvl })}</option>))}
-          </select>
-        }
-      />
-
-      <DashboardErrorBoundary>
-        <div className="mt-5 sm:mt-6">
-          <SectionLabel>{t('overviewLabel')}</SectionLabel>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            <MetricCard label={t('activeStudents')} value={loading ? '—' : stats.active} context={levelContext || undefined} tone="info" icon={Users} />
-            <MetricCard label={t('monthlyRevenueLabel', { defaultValue: 'Monthly Revenue' })} value={loading || monthTransactionsLoading ? '—' : formatUZS(stats.collected)} context={loading || monthTransactionsLoading ? t('loading', { defaultValue: 'Loading...' }) : t('collectedOfExpectedShort', { defaultValue: '{{percent}}% of {{expected}} expected', percent: stats.collectionRate, expected: formatUZS(stats.expected) })} tone="success" icon={Wallet} />
-            <MetricCard label={t('outstandingRevenue')} value={loading || monthTransactionsLoading || paymentLoading ? '—' : formatUZS(stats.outstanding)} context={(loading || paymentLoading) ? undefined : t('outstandingContext', { defaultValue: '{{count}} students need payment action', count: stats.unpaidStudents.length + stats.dueTodayStudents.length })} tone="danger" icon={AlertCircle} />
-            <MetricCard label={t('todaysAttendanceLabel', { defaultValue: "Today's Attendance" })} value={loading ? '—' : (stats.attendanceRecorded ? `${stats.attendanceRateNow ?? 0}%` : t('noData'))} context={loading ? undefined : (stats.attendanceRecorded ? `${t('presentLabel', { defaultValue: 'Present' })}: ${stats.todayAttendanceCounts.Present} · ${t('lateLabel', { defaultValue: 'Late' })}: ${stats.todayAttendanceCounts.Late} · ${t('absentLabel', { defaultValue: 'Absent' })}: ${stats.todayAttendanceCounts.Absent}` : t('attendanceNotRecorded', { defaultValue: 'Attendance not recorded yet' }))} tone="info" icon={CalendarCheck} />
+    <div className="admin-redesign">
+      <header className="ar-mast">
+        <div className="ar-hero">
+          <div>
+            <p className="ar-eyebrow">{new Date().toLocaleDateString(i18n.language === 'uz' ? 'uz' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>
+            <h1 className="ar-h1">{t('greeting', { name: profile?.full_name?.split(' ')[0] || '' , defaultValue: 'Good morning, {{name}}' })}</h1>
+            <p className="ar-summary">{loading ? '' : t('adminHeroSummary', { active: stats.active, collectionRate: stats.collectionRate, attendanceFragment: stats.attendanceRateNow == null ? t('adminHeroNoAttendance') : t('adminHeroAttendancePercent', { rate: stats.attendanceRateNow }) })}</p>
+          </div>
+          <div className="hero-right" style={{display:'flex',gap:10,alignItems:'center',flexWrap:'wrap'}}>
+            <select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="ar-select" aria-label={t('common:allLevels')}>
+              <option value="">{t('common:allLevels')}</option>
+              {[...new Set([...LEVELS, ...activeLevels])].map((lvl) => (<option key={lvl} value={lvl}>{t(`common:level${lvl}`, { defaultValue: lvl })}</option>))}
+            </select>
           </div>
         </div>
-      </DashboardErrorBoundary>
+      </header>
 
       <DashboardErrorBoundary>
-        <div className="mt-5 sm:mt-6">
-          <SectionLabel>{t('quickActionsLabel')}</SectionLabel>
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2">
-            {quickActions.map(({ to, label, Icon, primary }) => (
-              <Link
-                key={to + label}
-                to={to}
-                className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold shadow-card transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${
-                  primary
-                    ? 'border-brand-500 bg-brand-500 text-white hover:bg-brand-600 hover:border-brand-600'
-                    : 'border-ink/[0.08] bg-white text-ink hover:border-brand-400 hover:bg-brand-50 hover:text-brand-600 active:bg-brand-100'
-                }`}
-              >
-                <Icon size={16} className={`flex-shrink-0 ${primary ? 'text-white' : 'text-brand-500'}`} aria-hidden="true" />
-                <span className="truncate">{label}</span>
+        <section className="ar-section" style={{marginTop:0}}>
+          <div className="ar-slabel">{t('overviewLabel')}</div>
+          <div className="ar-kpis">
+            <MetricCard label={t('activeStudents')} value={loading ? '—' : stats.active} context={levelContext || undefined} icon={Users} />
+            <MetricCard label={t('monthlyRevenueLabel', { defaultValue: 'Monthly Revenue' })} value={loading || monthTransactionsLoading ? '—' : formatUZS(stats.collected)} context={loading || monthTransactionsLoading ? t('loading', { defaultValue: 'Loading...' }) : t('collectedOfExpectedShort', { defaultValue: '{{percent}}% of {{expected}} expected', percent: stats.collectionRate, expected: formatUZS(stats.expected) })} icon={Wallet} />
+            <MetricCard label={t('outstandingRevenue')} value={loading || monthTransactionsLoading || paymentLoading ? '—' : formatUZS(stats.outstanding)} context={(loading || paymentLoading) ? undefined : t('outstandingContext', { defaultValue: '{{count}} students need payment action', count: stats.unpaidStudents.length + stats.dueTodayStudents.length })} icon={AlertCircle} />
+            <MetricCard label={t('todaysAttendanceLabel', { defaultValue: "Today's Attendance" })} value={loading ? '—' : (stats.attendanceRecorded ? `${stats.attendanceRateNow ?? 0}%` : t('noData'))} context={loading ? undefined : (stats.attendanceRecorded ? `${t('presentLabel', { defaultValue: 'Present' })}: ${stats.todayAttendanceCounts.Present} · ${t('lateLabel', { defaultValue: 'Late' })}: ${stats.todayAttendanceCounts.Late} · ${t('absentLabel', { defaultValue: 'Absent' })}: ${stats.todayAttendanceCounts.Absent}` : t('attendanceNotRecorded', { defaultValue: 'Attendance not recorded yet' }))} icon={CalendarCheck} />
+          </div>
+        </section>
+      </DashboardErrorBoundary>
+
+      <section className="ar-section">
+        <div className="ar-slabel">{t('quickActionsLabel')}</div>
+        <div className="ar-actions">
+          {quickActions.map((action) => {
+            const Icon = action.Icon;
+            return (
+              <Link key={action.to + action.label} to={action.to} className={action.primary ? 'ar-action primary' : 'ar-action'}>
+                <Icon aria-hidden="true" />
+                <span>{action.label}</span>
               </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <DashboardErrorBoundary>
+        <section className="ar-section">
+          <div className="ar-slabel">{t('needsAttentionLabel')}</div>
+          <div className="ar-att-grid">
+            <AttentionCard title={t('paymentAlertsTitle')} sub={t('paymentAlertsSub', {defaultValue:'Overdue and due soon'})} icon={Wallet} count={stats.unpaidStudents.length} tone="bad" viewTo="/payments" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.unpaidStudents.length })} showingLabel={paymentAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: paymentAtRisk.length }) : undefined}>
+              {paymentAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpPayments', { defaultValue: 'All payments are on track' })} /> : paymentAtRisk.map((s) => (
+                <AlertRow key={`p-${s.id}`} to="/payments" name={`${s.full_name}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={s._overdueDays > 0 ? t('overdueDaysDetail', { defaultValue: '{{days}} days overdue', days: s._overdueDays }) : (s._dueStatus === 'due_today' ? t('dueTodayLabel') : t('dueWithin7Label', { defaultValue: 'Due within 7 days' }))} value={formatUZS(s.monthly_fee || 0)} valueTone="danger" />
+              ))}
+            </AttentionCard>
+
+            <AttentionCard title={t('attendanceAlertsTitle')} sub={t('attendanceAlertsSub', {defaultValue:'Absent and consecutive misses'})} icon={CalendarCheck} count={stats.todayAttendanceCounts.Absent + stats.twoConsecutiveAbsent.length + stats.threePlusConsecutiveAbsent.length} tone="bad" viewTo="/attendance" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.todayAttendanceCounts.Absent + stats.twoConsecutiveAbsent.length + stats.threePlusConsecutiveAbsent.length })} showingLabel={attendanceAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: attendanceAtRisk.length }) : undefined}>
+              {attendanceAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpAttendance', { defaultValue: 'No attendance alerts' })} /> : attendanceAtRisk.map((s, i) => (
+                <AlertRow key={`a-${s.id}-${i}`} to="/attendance" name={`${s.full_name}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={s._label} value={s._label === t('absentTodayLabel') ? t('absentLabel', { defaultValue: 'Absent' }) : (s._label === t('threePlusConsecutiveLabel') ? '3x' : '2x')} valueTone={s._tone} />
+              ))}
+            </AttentionCard>
+
+            <AttentionCard title={t('academicAlertsTitle')} sub={t('academicAlertsSub', {defaultValue:'At risk and behind'})} icon={AlertTriangle} count={academicAtRisk.length} tone="warn" viewTo="/students" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: progressSummary.atRisk })} showingLabel={academicAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: academicAtRisk.length }) : undefined}>
+              {academicAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpAcademic', { defaultValue: 'No students at risk right now' })} /> : academicAtRisk.map((s) => (
+                <AlertRow key={`ac-${s.id}`} to={`/students/${s.id}`} name={`${s.name}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={s.status === 'at_risk' ? t('atRiskLabel', { defaultValue: 'At risk' }) : t('behindLabel', { defaultValue: 'Behind' })} value={s.progressPct == null ? '—' : `${s.progressPct}%`} valueTone={s.status === 'at_risk' ? 'danger' : 'warn'} />
+              ))}
+            </AttentionCard>
+          </div>
+        </section>
+      </DashboardErrorBoundary>
+
+      <div className="ar-split">
+        <section className="ar-section" style={{marginTop:14}}>
+          <div className="ar-card ar-panel">
+            <div className="ar-phead">
+              <div><p className="ar-ptitle">{t('todaysScheduleTitle')}</p></div>
+              <span className="ar-muted">{new Date().toLocaleDateString(i18n.language === 'uz' ? 'uz' : 'en-US', { month: 'short', day: 'numeric' })}</span>
+            </div>
+            {loading ? <p className="ar-muted">…</p> : stats.todaysLessons.length === 0 ? <p className="ar-muted">{t('noLessonsToday')}</p> : stats.todaysLessons.map((lesson) => (
+              <div key={lesson.id} className="ar-schedule-item">
+                <div className="ar-time">{new Date(lesson.scheduled_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+                <div style={{minWidth:0}}>
+                  <div className="ar-sname">{lesson.title}</div>
+                  <div className="ar-smeta">{lesson.level ? t('common:levelLabel', { level: levelToken(lesson.level) }) : ''}{lesson.group_name ? ` · ${lesson.group_name}` : ''}</div>
+                </div>
+              </div>
+            ))}
+            <div className="ar-blockhead">{t('upcomingExamsTitle')}</div>
+            {stats.upcomingExams.length === 0 ? <p className="ar-muted">{t('noUpcomingExams')}</p> : stats.upcomingExams.map((exam) => (
+              <div key={exam.id} className="ar-schedule-item">
+                <div className="ar-time">{new Date(exam.exam_date).toLocaleDateString(i18n.language === 'uz' ? 'uz' : 'en-US', { month: 'short', day: 'numeric' })}</div>
+                <div style={{minWidth:0}}>
+                  <div className="ar-sname">{exam.title}</div>
+                  <div className="ar-smeta">{exam.level ? t('common:levelLabel', { level: levelToken(exam.level) }) : ''}</div>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </DashboardErrorBoundary>
+        </section>
 
-      <DashboardErrorBoundary>
-        <div className="mt-5 sm:mt-6">
-          <SectionLabel>{t('needsAttentionLabel')}</SectionLabel>
-          <div className="grid gap-4 lg:grid-cols-3">
-            <AttentionCard title={t('paymentAlertsTitle')} icon={Wallet} count={stats.unpaidStudents.length + stats.dueTodayStudents.length} tone="danger" viewTo="/payments" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.unpaidStudents.length + stats.dueTodayStudents.length + stats.dueWithin7Students.length })} showingLabel={paymentAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: paymentAtRisk.length }) : undefined}>
-              {paymentAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpPayments', { defaultValue: 'No overdue or due payments' })} /> : paymentAtRisk.map((s) => {
-                const st = s.payment;
-                const isOverdue = st?.status === 'overdue';
-                return <AlertRow key={s.id} to="/payments" name={`${s.name || s.real_name || '—'}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={isOverdue ? t('overdueLabel') : (st?.next_due_date === new Date().toISOString().slice(0,10) ? t('dueTodayLabel') : t('dueWithin7Label'))} value={formatUZS(st?.outstanding || s.monthly_fee || 0)} valueTone={isOverdue ? 'danger' : 'warn'} />;
-              })}
-            </AttentionCard>
-
-            <AttentionCard title={t('attendanceAlertsTitle')} icon={CalendarCheck} count={stats.todayAttendanceCounts.Absent + stats.threePlusConsecutiveAbsent.length} tone="danger" viewTo="/attendance" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.todayAttendanceCounts.Absent + stats.twoConsecutiveAbsent.length + stats.threePlusConsecutiveAbsent.length })} showingLabel={attendanceAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: attendanceAtRisk.length }) : undefined}>
-              {attendanceAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpAttendance', { defaultValue: 'No attendance alerts today' })} /> : attendanceAtRisk.map((s) => (
-                <AlertRow key={`${s.id}-${s._label}`} to="/attendance" name={`${s.name || s.real_name || '—'}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={s._label} valueTone={s._tone} />
-              ))}
-            </AttentionCard>
-
-            <AttentionCard title={t('academicAlertsTitle')} icon={AlertTriangle} count={progressSummary.atRisk} tone="warn" viewTo="/students" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: progressSummary.atRisk + progressSummary.behind })} showingLabel={academicAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: academicAtRisk.length }) : undefined}>
-              {academicAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpAcademic', { defaultValue: 'No at-risk students' })} /> : academicAtRisk.map((r) => (
-                <AlertRow key={r.studentId || r.id} to="/students" name={`${r.name || '—'}${r.level ? ` · ${levelToken(r.level)}` : ''}`} detail={r.status === 'at_risk' ? t('atRiskLabel') : t('behindLabel')} value={r.progressPct != null ? `${r.progressPct}%` : undefined} valueTone={r.status === 'at_risk' ? 'danger' : 'warn'} />
-              ))}
-            </AttentionCard>
-
-
-          </div>
-        </div>
-      </DashboardErrorBoundary>
-
-      <DashboardErrorBoundary>
-        <div className="mt-5 grid gap-4 lg:grid-cols-2">
-          <Panel title={t('todaysScheduleLabel', { defaultValue: "Today's schedule" })} icon={Clock3}>
-            {stats.todaysLessons.length === 0 ? (
-              <p className="text-sm text-ink/45">{t('noLessonsToday', { defaultValue: 'No lessons scheduled today.' })}</p>
-            ) : (
-              <div className="space-y-2">
-                {stats.todaysLessons.map((l) => (
-                  <Link key={l.id} to={`/lessons/${l.id}`} className="flex min-h-[44px] items-center justify-between gap-3 rounded-lg px-1 py-1.5 text-sm hover:bg-ink/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:min-h-0">
-                    <span className="min-w-0 truncate font-medium text-ink">{l.topic}</span>
-                    <span className="flex-shrink-0 text-xs font-semibold text-brand-600">{new Date(l.scheduled_at).toLocaleTimeString(dateLocale, { hour: 'numeric', minute: '2-digit' })}</span>
-                  </Link>
-                ))}
+        <section className="ar-section" style={{marginTop:14}}>
+          <div className="ar-card ar-panel">
+            <div className="ar-phead">
+              <div>
+                <p className="ar-ptitle">{t('financialOverviewTitle', { defaultValue: 'Financial Overview' })}</p>
+                <p className="ar-psub">{t('last6Months', { defaultValue: 'Last 6 months' })}</p>
               </div>
-            )}
-            <div className="mt-4 border-t border-ink/[0.06] pt-4">
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink/45"><FileCheck2 size={13} aria-hidden="true" />{t('upcomingExamsTitle')}</p>
-              {stats.upcomingExams.length === 0 ? (
-                <p className="text-sm text-ink/45">{t('upcomingExamsEmpty')}</p>
-              ) : (
-                <div className="space-y-2">
-                  {stats.upcomingExams.slice(0, 3).map((e) => (
-                    <Link key={e.id} to="/exams" className="flex min-h-[44px] items-center justify-between gap-3 rounded-lg px-1 py-1.5 text-sm hover:bg-ink/[0.02] sm:min-h-0">
-                      <span className="min-w-0 truncate font-medium text-ink">{e.title}</span>
-                      <span className="flex-shrink-0 text-xs text-ink/50">{new Date(e.exam_date).toLocaleDateString(dateLocale, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
-                    </Link>
-                  ))}
-                </div>
-              )}
             </div>
-          </Panel>
-
-          <Panel title={t('financialOverviewLabel', { defaultValue: 'Financial overview' })} icon={BarChart3}>
-            <p className="mb-3 text-xs text-ink/50">
-              <Trans i18nKey="dashboard:collectedOfExpected" values={{ collected: formatUZS(stats.collected), expected: formatUZS(stats.expected) }} components={[<span className="font-semibold text-ink" key="0" />]} />
-            </p>
-            <MiniBarChart data={stats.income} formatValue={formatUZS} color="bg-brand-500" loading={loading || collectionByMonthLoading} />
-          </Panel>
-        </div>
-      </DashboardErrorBoundary>
-
-      <div className="mt-8">
-        <details className="group rounded-2xl border border-ink/[0.06] bg-white open:shadow-card" onToggle={(e) => { if (e.currentTarget.open) setShowMore(true); }}>
-          <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
-            <span>{t('moreInsightsLabel', { defaultValue: 'More insights' })}</span>
-            <span className="rounded-full bg-ink/[0.04] px-2.5 py-1 text-xs text-ink/60 group-open:hidden">{t('showLabel', { defaultValue: 'Show' })}</span>
-            <span className="hidden rounded-full bg-ink/[0.04] px-2.5 py-1 text-xs text-ink/60 group-open:inline">{t('hideLabel', { defaultValue: 'Hide' })}</span>
-          </summary>
-          <div className="border-t border-ink/[0.06] p-4 sm:p-5">
-            {showMore ? (
-              <>
-                <DashboardErrorBoundary>
-                  <div className="mb-4">
-                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink/40">{t('websiteEngagementLabel')}</h3>
-                    <WebsiteEngagementSummary rows={engagementRows} levelFilter={levelFilter} loading={engagementDataLoading} />
+            <div className="ar-finance-top">
+              <div>
+                <div className="ar-money">{loading || monthTransactionsLoading ? '—' : formatUZS(stats.collected)} <small>UZS</small></div>
+                <div className="ar-finance-meta">{t('collectedThisMonth', { defaultValue: 'Collected this month' })}</div>
+              </div>
+              <div className="ar-finance-meta" style={{textAlign:'right'}}><strong>{stats.collectionRate}%</strong> {t('ofExpected', { defaultValue: 'of {{amount}} expected', amount: formatUZS(stats.expected) })}</div>
+            </div>
+            <div className="ar-bars" aria-label={t('financialOverviewTitle', { defaultValue: 'Financial Overview' })}>
+              {stats.income.map((m) => {
+                const max = Math.max(1, ...stats.income.map((x) => x.value || 0));
+                const h = Math.max(6, Math.round(((m.value || 0) / max) * 100));
+                const label = m.label;
+                return (
+                  <div key={m.label} className="ar-barcol">
+                    <div className="ar-barval">{m.value ? Math.round(m.value / 100000) / 10 : 0}</div>
+                    <div className="ar-bartrack"><div className="ar-barfill" style={{height: `${h}%`}} /></div>
+                    <div className="ar-barlabel">{label}</div>
                   </div>
-                </DashboardErrorBoundary>
-
-                <DashboardErrorBoundary>
-                  <div className="overflow-x-auto rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
-                    <div className="mb-3 flex items-center justify-between gap-2">
-                      <h2 className="text-sm font-bold uppercase tracking-wide text-ink/50">{t('classHealthTitle')}</h2>
-                      <Link to="/reports" className="text-xs font-semibold text-brand-600 hover:text-brand-700">{t('viewFullReports', { defaultValue: 'View reports' })}</Link>
-                    </div>
-                    <table className="w-full min-w-[520px] text-left text-sm">
-                      <thead><tr className="text-xs uppercase tracking-wide text-ink/40"><th className="py-2 font-semibold">{t('group')}</th><th className="py-2 font-semibold">{t('studentsCol')}</th><th className="py-2 font-semibold">{t('attendanceCol')}</th><th className="py-2 font-semibold">{t('homeworkCol')}</th><th className="py-2 font-semibold">{t('testAvgCol')}</th><th className="py-2 font-semibold">{t('healthCol')}</th></tr></thead>
-                      <tbody className="divide-y divide-ink/[0.06]">
-                        {loading ? (<tr><td colSpan={6} className="py-3 text-ink/40">—</td></tr>) : stats.classHealth.map((g) => (
-                          <tr key={g.level}><td className="py-2 font-medium text-ink">{t('levelLabel', { level: levelToken(g.level) })}</td><td className="py-2 text-ink/70">{g.students}</td><td className="py-2 text-ink/70">{g.attendanceRate == null ? '—' : `${g.attendanceRate}%`}</td><td className="py-2 text-ink/70">{g.homeworkRate == null ? '—' : `${g.homeworkRate}%`}</td><td className="py-2 text-ink/70">{g.testAvg == null ? '—' : `${g.testAvg}%`}</td><td className="py-2"><span className={`inline-flex h-2.5 w-2.5 rounded-full ${TONE[g.health].dot}`} aria-hidden="true" /></td></tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </DashboardErrorBoundary>
-
-                <DashboardErrorBoundary>
-                  <div className="mt-4">
-                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink/40">{t('progressAnalyticsLabel')}</h3>
-                    <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-ink/[0.04]" />}>
-                      <ProgressAnalytics rows={progressRows} levelFilter={levelFilter} loading={progressDataLoading} />
-                    </Suspense>
-                  </div>
-                </DashboardErrorBoundary>
-
-                <DashboardErrorBoundary>
-                  <div className="mt-4">
-                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink/40">{t('activityFeedLabel')}</h3>
-                    <Suspense fallback={<div className="h-32 animate-pulse rounded-xl bg-ink/[0.04]" />}>
-                      <ActivityFeed />
-                    </Suspense>
-                  </div>
-                </DashboardErrorBoundary>
-              </>
-            ) : (
-              <p className="text-sm text-ink/45">{t('moreInsightsHint', { defaultValue: 'Open to load class health, engagement, progress analytics and recent activity.' })}</p>
-            )}
+                );
+              })}
+            </div>
           </div>
-        </details>
+        </section>
       </div>
+
+      <details className="ar-more" onToggle={(e) => setShowMore(e.currentTarget.open)}>
+        <summary>
+          <span>{t('moreInsights', { defaultValue: 'More insights' })}</span>
+          <span className="ar-muted" style={{fontWeight:500}}>{t('moreInsightsHintShort', { defaultValue: 'Class health, engagement, activity' })}</span>
+        </summary>
+        <div className="ar-body">
+          {showMore ? (
+            <>
+              <DashboardErrorBoundary>
+                <div style={{marginBottom:16}}>
+                  <h3 className="ar-slabel" style={{marginBottom:8}}>{t('websiteEngagementLabel')}</h3>
+                  <WebsiteEngagementSummary rows={engagementRows} levelFilter={levelFilter} loading={engagementDataLoading} />
+                </div>
+              </DashboardErrorBoundary>
+
+              <DashboardErrorBoundary>
+                <div className="ar-card ar-panel" style={{overflowX:'auto'}}>
+                  <div className="ar-phead">
+                    <p className="ar-ptitle">{t('classHealthTitle')}</p>
+                    <Link to="/reports" className="ar-link">{t('viewFullReports', { defaultValue: 'View reports' })}</Link>
+                  </div>
+                  <table style={{width:'100%',minWidth:520,borderCollapse:'collapse',fontSize:13}}>
+                    <thead><tr style={{color:'var(--ar-muted2)',fontSize:11,textTransform:'uppercase',letterSpacing:'.04em'}}><th style={{textAlign:'left',padding:'8px 4px',fontWeight:600}}>{t('group')}</th><th style={{textAlign:'left',padding:'8px 4px',fontWeight:600}}>{t('studentsCol')}</th><th style={{textAlign:'left',padding:'8px 4px',fontWeight:600}}>{t('attendanceCol')}</th><th style={{textAlign:'left',padding:'8px 4px',fontWeight:600}}>{t('homeworkCol')}</th><th style={{textAlign:'left',padding:'8px 4px',fontWeight:600}}>{t('testAvgCol')}</th><th style={{textAlign:'left',padding:'8px 4px',fontWeight:600}}>{t('healthCol')}</th></tr></thead>
+                    <tbody>
+                      {loading ? (<tr><td colSpan={6} style={{padding:12,color:'var(--ar-muted)'}}>…</td></tr>) : stats.classHealth.map((g) => (
+                        <tr key={g.level} style={{borderTop:'1px solid var(--ar-line2)'}}><td style={{padding:'10px 4px',fontWeight:600,color:'var(--ar-text)'}}>{t('levelLabel', { level: levelToken(g.level) })}</td><td style={{padding:'10px 4px',color:'var(--ar-muted)'}}>{g.students}</td><td style={{padding:'10px 4px',color:'var(--ar-muted)'}}>{g.attendanceRate == null ? '—' : `${g.attendanceRate}%`}</td><td style={{padding:'10px 4px',color:'var(--ar-muted)'}}>{g.homeworkRate == null ? '—' : `${g.homeworkRate}%`}</td><td style={{padding:'10px 4px',color:'var(--ar-muted)'}}>{g.testAvg == null ? '—' : `${g.testAvg}%`}</td><td style={{padding:'10px 4px'}}><span style={{display:'inline-block',width:10,height:10,borderRadius:999,background:g.health==='success'?'#1F9D7C':g.health==='warning'?'#D18A00':g.health==='danger'?'#D9534F':'#98A2B3'}} /></td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </DashboardErrorBoundary>
+
+              <DashboardErrorBoundary>
+                <div style={{marginTop:16}}>
+                  <h3 className="ar-slabel" style={{marginBottom:8}}>{t('progressAnalyticsLabel')}</h3>
+                  <Suspense fallback={<div style={{height:160,borderRadius:12,background:'var(--ar-line2)'}} />}>
+                    <ProgressAnalytics rows={progressRows} levelFilter={levelFilter} loading={progressDataLoading} />
+                  </Suspense>
+                </div>
+              </DashboardErrorBoundary>
+
+              <DashboardErrorBoundary>
+                <div style={{marginTop:16}}>
+                  <h3 className="ar-slabel" style={{marginBottom:8}}>{t('activityFeedLabel')}</h3>
+                  <Suspense fallback={<div style={{height:128,borderRadius:12,background:'var(--ar-line2)'}} />}>
+                    <ActivityFeed />
+                  </Suspense>
+                </div>
+              </DashboardErrorBoundary>
+            </>
+          ) : (
+            <p className="ar-muted">{t('moreInsightsHint', { defaultValue: 'Open to load class health, engagement, progress analytics and recent activity.' })}</p>
+          )}
+        </div>
+      </details>
     </div>
   );
 }
