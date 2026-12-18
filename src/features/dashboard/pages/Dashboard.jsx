@@ -381,6 +381,7 @@ function AdminDashboard() {
 
   return (
     <div className="admin-redesign">
+      <div className="ar-bg" aria-hidden="true" />
       <header className="ar-mast">
         <div className="ar-hero">
           <div>
