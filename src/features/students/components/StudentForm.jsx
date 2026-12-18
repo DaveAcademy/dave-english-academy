@@ -75,20 +75,20 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
   };
 
   return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4">
-      <div className="flex max-h-[92vh] w-full flex-col rounded-t-2xl bg-white shadow-xl sm:max-w-lg sm:rounded-2xl">
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-ink/10 px-5 py-4">
+    <div className="ap-overlay fixed inset-0 z-30 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4">
+      <div className="ap-modal ap-modal-form flex max-h-[92vh] w-full flex-col rounded-t-2xl bg-white shadow-xl sm:max-w-lg sm:rounded-2xl">
+        <div className="ap-modal-head flex flex-shrink-0 items-center justify-between border-b border-ink/10 px-5 py-4">
           <h2 className="font-display text-lg font-bold text-ink">{isEditing ? t('editStudent') : t('addStudent')}</h2>
-          <button onClick={onClose} className="rounded-md p-1 text-ink/40 hover:bg-ink/5 hover:text-ink">
+          <button onClick={onClose} aria-label={t('common:close', { defaultValue: 'Close' })} className="ap-modal-close rounded-md p-1 text-ink/40 hover:bg-ink/5 hover:text-ink">
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
-            {error && <div className="rounded-lg border border-inactive/30 bg-inactive/5 px-3 py-2 text-sm text-inactive">{error}</div>}
+          <div className="ap-modal-body-scroll min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
+            {error && <div className="ap-form-error rounded-lg border border-inactive/30 bg-inactive/5 px-3 py-2 text-sm text-inactive">{error}</div>}
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="ap-form-grid grid grid-cols-2 gap-4">
               <Field label={t('realNameLabel')} required span={2}>
                 <input required value={form.real_name} onChange={(e) => update({ real_name: e.target.value })} className="input" />
               </Field>
@@ -174,11 +174,11 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
             </div>
           </div>
 
-          <div className="flex flex-shrink-0 justify-end gap-2 border-t border-ink/10 px-5 py-4">
-            <button type="button" onClick={onClose} className="rounded-lg px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-ink/5">
+          <div className="ap-modal-foot ap-form-foot flex flex-shrink-0 justify-end gap-2 border-t border-ink/10 px-5 py-4">
+            <button type="button" onClick={onClose} className="ap-btn ap-btn-ghost rounded-lg px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-ink/5">
               {t('common:cancel')}
             </button>
-            <button type="submit" disabled={saving} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
+            <button type="submit" disabled={saving} className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
               {saving ? t('common:saving') : isEditing ? t('common:saveChanges') : t('addStudent')}
             </button>
           </div>
@@ -190,7 +190,7 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
 
 function Field({ label, required, span = 1, children }) {
   return (
-    <div className={span === 2 ? 'col-span-2' : 'col-span-2 sm:col-span-1'}>
+    <div className={`ap-form-field ${span === 2 ? 'ap-span-2 col-span-2' : 'col-span-2 sm:col-span-1'}`}>
       <label className="mb-1 block text-xs font-semibold text-ink/60">
         {label} {required && <span className="text-inactive">*</span>}
       </label>

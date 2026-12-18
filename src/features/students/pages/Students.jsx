@@ -147,16 +147,16 @@ export default function Students() {
 
   return (
     <div>
-      <header className="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4">
+      <header className="ap-pagehead mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4">
         <div>
           <h1 className="font-display text-xl font-bold text-ink sm:text-2xl">{t('title')}</h1>
           <p className="mt-1 text-sm text-ink/50">{t('subtitle')}</p>
         </div>
         {isAdmin && (
-          <div className="flex gap-2">
+          <div className="ap-headactions flex gap-2">
             <button
               onClick={() => setImportOpen(true)}
-              className="flex items-center gap-1.5 rounded-lg border border-brand-500 px-3 py-2 text-sm font-semibold text-brand-600 hover:bg-brand-50"
+              className="ap-btn ap-btn-secondary flex items-center gap-1.5 rounded-lg border border-brand-500 px-3 py-2 text-sm font-semibold text-brand-600 hover:bg-brand-50"
             >
               <Upload size={16} /> {t('import')}
             </button>
@@ -165,7 +165,7 @@ export default function Students() {
                 setEditingStudent(null);
                 setFormOpen(true);
               }}
-              className="flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+              className="ap-btn ap-btn-primary flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
             >
               <Plus size={16} /> {t('addStudent')}
             </button>
@@ -173,31 +173,32 @@ export default function Students() {
         )}
       </header>
 
-      {error && <div className="mb-4 rounded-lg border border-inactive/30 bg-inactive/5 px-4 py-3 text-sm text-inactive">{error}</div>}
+      {error && <div className="ap-alert ap-alert-danger mb-4 rounded-lg border border-inactive/30 bg-inactive/5 px-4 py-3 text-sm text-inactive">{error}</div>}
 
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative flex-1 sm:max-w-xs">
+      <div className="ap-toolbar mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="ap-search relative min-w-0 flex-1">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
           <input
             value={filters.search}
             onChange={(e) => setFilters({ ...filters, search: e.target.value })}
             placeholder={t('searchPlaceholder')}
-            className="w-full rounded-lg border border-ink/10 bg-white py-2 pl-9 pr-3 text-sm shadow-sm focus:border-brand-500"
+            aria-label={t('searchPlaceholder')}
+            className="ap-search-input w-full rounded-lg border border-ink/10 bg-white py-2 pl-9 pr-3 text-sm shadow-sm focus:border-brand-500"
           />
         </div>
-        <select value={filters.level} onChange={(e) => setFilters({ ...filters, level: e.target.value })} className="input sm:w-40">
+        <select value={filters.level} onChange={(e) => setFilters({ ...filters, level: e.target.value })} aria-label={t('common:allLevels')} className="ap-select input sm:w-auto">
           <option value="">{t('common:allLevels')}</option>
           {LEVELS.map((lvl) => (
             <option key={lvl} value={lvl}>{t(`common:level${lvl}`)}</option>
           ))}
         </select>
-        <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })} className="input sm:w-40">
+        <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })} aria-label={t('common:allStatuses')} className="ap-select input sm:w-auto">
           <option value="">{t('common:allStatuses')}</option>
           <option value="Active">{t('common:active')}</option>
           <option value="Inactive">{t('common:inactive')}</option>
         </select>
         {activeGroups.length > 0 && (
-          <select value={filters.group} onChange={(e) => setFilters({ ...filters, group: e.target.value })} className="input sm:w-40">
+          <select value={filters.group} onChange={(e) => setFilters({ ...filters, group: e.target.value })} aria-label={t('allGroups')} className="ap-select input sm:w-auto">
             <option value="">{t('allGroups')}</option>
             <option value="none">{t('noGroup', { defaultValue: 'No group' })}</option>
             {activeGroups.map((g) => (
@@ -207,7 +208,7 @@ export default function Students() {
             ))}
           </select>
         )}
-        <select value={filters.websiteStatus} onChange={(e) => setFilters({ ...filters, websiteStatus: e.target.value })} className="input sm:w-48">
+        <select value={filters.websiteStatus} onChange={(e) => setFilters({ ...filters, websiteStatus: e.target.value })} aria-label={t('allWebsiteStatuses', { defaultValue: 'All website statuses' })} className="ap-select input sm:w-auto">
           <option value="">{t('allWebsiteStatuses', { defaultValue: 'All website statuses' })}</option>
           {Object.entries(WEBSITE_STATUS_META).map(([key, meta]) => (
             <option key={key} value={key}>{meta.emoji} {meta.label}</option>
@@ -216,18 +217,18 @@ export default function Students() {
       </div>
 
       {loading ? (
-        <div className="rounded-xl bg-white p-10 text-center text-sm text-ink/50 shadow-card">{t('loadingStudents')}</div>
+        <div className="ap-state rounded-xl bg-white p-10 text-center text-sm text-ink/50 shadow-card">{t('loadingStudents')}</div>
       ) : visible.length === 0 ? (
-        <div className="rounded-xl bg-white p-10 text-center shadow-card">
+        <div className="ap-state rounded-xl bg-white p-10 text-center shadow-card">
           <p className="font-display text-lg font-semibold text-ink">{t('noStudentsFound')}</p>
           <p className="mt-1 text-sm text-ink/50">{t('noStudentsHint')}</p>
         </div>
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-xl bg-white shadow-card md:block">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] text-left text-sm">
+          <div className="ap-tablecard hidden overflow-hidden rounded-xl bg-white shadow-card md:block">
+            <div className="ap-tablewrap overflow-x-auto">
+              <table className="ap-table ap-students-table w-full min-w-[900px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-ink/10 bg-ink/[0.02]">
                     {columns.map((col) => (
@@ -282,31 +283,32 @@ export default function Students() {
                       <td className="px-4 py-3 text-ink/70">{eng?.currentLessonLabel || '—'}</td>
                       {isAdmin && (
                         <td className="px-4 py-3">
-                          <div className="flex justify-end gap-2">
+                          <div className="ap-rowactions flex justify-end gap-2">
                             <button
                               onClick={() => setAchievementsStudent(s)}
                               title={t('viewAchievements', { defaultValue: 'View achievements' })}
-                              className="rounded-md px-2 py-1 text-xs font-semibold text-ink/50 hover:bg-ink/5"
+                              aria-label={`${t('viewAchievements', { defaultValue: 'View achievements' })} — ${s.real_name}`}
+                              className="ap-iconbtn rounded-md px-2 py-1 text-xs font-semibold text-ink/50 hover:bg-ink/5"
                             >
-                              <Trophy size={14} />
+                              <Trophy size={15} />
                             </button>
                             <button
                               onClick={() => {
                                 setEditingStudent(s);
                                 setFormOpen(true);
                               }}
-                              className="rounded-md px-2 py-1 text-xs font-semibold text-brand-600 hover:bg-brand-50"
+                              className="ap-rowbtn ap-rowbtn-accent rounded-md px-2 py-1 text-xs font-semibold text-brand-600 hover:bg-brand-50"
                             >
                               {t('common:edit')}
                             </button>
                             <button
                               onClick={() => setResettingStudent(s)}
                               title={t('resetPasswordTitle', { defaultValue: 'Reset password' })}
-                              className="rounded-md px-2 py-1 text-xs font-semibold text-ink/50 hover:bg-ink/5"
+                              className="ap-rowbtn rounded-md px-2 py-1 text-xs font-semibold text-ink/50 hover:bg-ink/5"
                             >
                               {t('resetPasswordAction', { defaultValue: 'Reset password' })}
                             </button>
-                            <button onClick={() => setDeletingStudent(s)} className="rounded-md px-2 py-1 text-xs font-semibold text-inactive hover:bg-inactive/10">
+                            <button onClick={() => setDeletingStudent(s)} className="ap-rowbtn ap-rowbtn-danger rounded-md px-2 py-1 text-xs font-semibold text-inactive hover:bg-inactive/10">
                               {t('common:delete')}
                             </button>
                           </div>
@@ -320,51 +322,62 @@ export default function Students() {
             </div>
           </div>
 
-          {/* Mobile cards */}
-          <div className="space-y-2 md:hidden">
+                    {/* Mobile cards */}
+          <div className="ap-mobile-list space-y-2 md:hidden">
             {visible.map((s) => {
               const eng = engagementById[s.id];
               const group = groups.find((g) => g.id === s.group_id);
+              const meta = [
+                group?.name,
+                t('paysDay', { day: s.payment_deadline }),
+                s.telegram_chat_id ? t('telegramConnected') : t('telegramMissing'),
+                eng ? `${t('colLessonsCompleted', { defaultValue: 'Lessons Completed' })} ${eng.lessonsCompleted}/${eng.lessonsAvailable}` : null,
+                eng?.currentLessonLabel ? `${t('colCurrentLesson', { defaultValue: 'Current Lesson' })}: ${eng.currentLessonLabel}` : null,
+                s.phone,
+                `${formatUZS(s.monthly_fee)}${t('perMonth')}`,
+              ].filter(Boolean);
               return (
-              <div key={s.id} className="rounded-xl bg-white p-2.5 shadow-card">
-                {/* Mobile compact composition - name + level + status share
-                    line 1, all secondary meta merges into one wrapping line 2.
-                    Desktop table above. Same data, badges and handlers. */}
-                <div className="flex items-center gap-2">
-                  <p className="min-w-0 flex-1 truncate font-semibold text-ink">
-                    {s.real_name}
-                    {s.english_name && <span className="font-normal text-ink/40"> ({s.english_name})</span>}
-                  </p>
-                  <LevelBadge level={s.level} />
-                  <StatusBadge status={s.status} />
+              <div key={s.id} className="ap-mobile-card rounded-xl bg-white p-2.5 shadow-card">
+                <div className="ap-mcard-top flex items-start gap-2">
+                  <div className="ap-mcard-name min-w-0 flex-1">
+                    <p className="font-semibold text-ink">
+                      {s.real_name}
+                      {s.english_name && <span className="font-normal text-ink/40"> ({s.english_name})</span>}
+                    </p>
+                    <div className="ap-mcard-badges mt-1.5 flex flex-wrap items-center gap-1.5">
+                      <LevelBadge level={s.level} />
+                      <StatusBadge status={s.status} />
+                      {eng?.websiteStatus ? <WebsiteStatusBadge status={eng.websiteStatus} /> : null}
+                    </div>
+                  </div>
                   {isAdmin && (
-                    <div className="flex flex-shrink-0 gap-0.5">
-                      <button onClick={() => setAchievementsStudent(s)} className="rounded-md p-1.5 text-ink/50 active:bg-ink/5" aria-label="Achievements">
-                        <Trophy size={15} />
+                    <div className="ap-mcard-actions flex flex-shrink-0 gap-0.5">
+                      <button onClick={() => setAchievementsStudent(s)} className="ap-iconbtn rounded-md p-1.5 text-ink/50 active:bg-ink/5" aria-label={`${t('viewAchievements', { defaultValue: 'View achievements' })} — ${s.real_name}`} title={t('viewAchievements', { defaultValue: 'View achievements' })}>
+                        <Trophy size={16} />
                       </button>
                       <button
                         onClick={() => {
                           setEditingStudent(s);
                           setFormOpen(true);
                         }}
-                        className="rounded-md p-1.5 text-brand-600 active:bg-brand-50"
-                        aria-label="Edit student"
+                        className="ap-iconbtn ap-iconbtn-accent rounded-md p-1.5 text-brand-600 active:bg-brand-50"
+                        aria-label={`${t('common:edit')} — ${s.real_name}`}
+                        title={t('common:edit')}
                       >
-                        <Pencil size={15} />
+                        <Pencil size={16} />
                       </button>
-                      <button onClick={() => setDeletingStudent(s)} className="rounded-md p-1.5 text-inactive active:bg-inactive/10" aria-label="Delete student">
-                        <Trash2 size={15} />
+                      <button onClick={() => setResettingStudent(s)} className="ap-iconbtn rounded-md p-1.5 text-ink/50 active:bg-ink/5" aria-label={`${t('resetPasswordAction', { defaultValue: 'Reset password' })} — ${s.real_name}`} title={t('resetPasswordTitle', { defaultValue: 'Reset password' })}>
+                        <KeyRound size={16} />
                       </button>
-                      <button onClick={() => setResettingStudent(s)} className="rounded-md p-1.5 text-ink/50 active:bg-ink/5" aria-label="Reset password">
-                        <KeyRound size={15} />
+                      <button onClick={() => setDeletingStudent(s)} className="ap-iconbtn ap-iconbtn-danger rounded-md p-1.5 text-inactive active:bg-inactive/10" aria-label={`${t('common:delete')} — ${s.real_name}`} title={t('common:delete')}>
+                        <Trash2 size={16} />
                       </button>
                     </div>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-ink/50">
-                  {[group?.name, t('paysDay', { day: s.payment_deadline }), s.telegram_chat_id ? t('telegramConnected') : t('telegramMissing'), eng ? `${t('colLessonsCompleted', { defaultValue: 'Lessons Completed' })} ${eng.lessonsCompleted}/${eng.lessonsAvailable}` : null, eng?.currentLessonLabel ? `${t('colCurrentLesson', { defaultValue: 'Current Lesson' })}: ${eng.currentLessonLabel}` : null, s.phone, `${formatUZS(s.monthly_fee)}${t('perMonth')}`].filter(Boolean).join(' · ')}
-                  {eng?.websiteStatus ? <><span> · </span><WebsiteStatusBadge status={eng.websiteStatus} /></> : null}
-                </p>
+                <div className="ap-mmeta">
+                  {meta.map((item, idx) => <span key={idx}>{item}</span>)}
+                </div>
               </div>
               );
             })}
@@ -372,7 +385,7 @@ export default function Students() {
         </>
       )}
 
-      {formOpen && (
+{formOpen && (
         <StudentForm
           student={editingStudent}
           groups={groups}
@@ -406,8 +419,8 @@ export default function Students() {
       )}
 
       {resetResult && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+        <div className="ap-overlay ap-overlay-center fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4">
+          <div className="ap-modal ap-modal-sm w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
             <h2 className="font-display text-lg font-bold text-ink">
               {resetResult.error
                 ? t('resetPasswordFailedTitle', { defaultValue: 'Reset failed' })
@@ -431,7 +444,7 @@ export default function Students() {
             <div className="mt-6 flex justify-end">
               <button
                 onClick={() => setResetResult(null)}
-                className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+                className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
               >
                 {t('common:done', { defaultValue: 'Done' })}
               </button>

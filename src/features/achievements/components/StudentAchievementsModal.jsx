@@ -27,13 +27,13 @@ export default function StudentAchievementsModal({ student, onClose }) {
   }, [student.id]);
 
   return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4">
-      <div className="max-h-[88vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:max-w-lg sm:rounded-2xl">
-        <div className="mb-3 flex items-center justify-between">
+    <div className="ap-overlay fixed inset-0 z-30 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4">
+      <div className="ap-modal max-h-[88vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:max-w-lg sm:rounded-2xl">
+        <div className="ap-modal-head ap-head-flush mb-3 flex items-center justify-between">
           <h2 className="font-display text-lg font-bold text-ink">
             {t('achievementsModalTitle', { name: student.real_name, defaultValue: `${student.real_name}'s achievements` })}
           </h2>
-          <button onClick={onClose} className="rounded-md p-1 text-ink/40 hover:bg-ink/5">
+          <button onClick={onClose} aria-label={t('common:close', { defaultValue: 'Close' })} className="ap-modal-close rounded-md p-1 text-ink/40 hover:bg-ink/5">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -63,7 +63,7 @@ export default function StudentAchievementsModal({ student, onClose }) {
           </div>
         )}
 
-        <button onClick={onClose} className="mt-4 w-full rounded-lg border border-ink/15 py-2.5 text-sm font-semibold text-ink/60">
+        <button onClick={onClose} className="ap-btn ap-btn-secondary mt-4 w-full rounded-lg border border-ink/15 py-2.5 text-sm font-semibold text-ink/60">
           {t('common:close', { defaultValue: 'Close' })}
         </button>
       </div>

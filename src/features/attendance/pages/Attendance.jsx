@@ -168,22 +168,25 @@ export default function Attendance() {
 
   return (
     <div>
-      <header className="mb-3 sm:mb-4">
-        <h1 className="font-display text-xl font-bold text-ink sm:text-2xl">{t('title')}</h1>
-        <p className="mt-1 text-sm text-ink/50">{t('subtitle')}</p>
+      <header className="ap-pagehead mb-3 sm:mb-4">
+        <div>
+          <h1 className="font-display text-xl font-bold text-ink sm:text-2xl">{t('title')}</h1>
+          <p className="mt-1 text-sm text-ink/50">{t('subtitle')}</p>
+        </div>
       </header>
 
-      {error && <div role="alert" className="mb-4 rounded-lg border border-inactive/30 bg-inactive/5 px-4 py-3 text-sm text-inactive">{error}</div>}
+      {error && <div role="alert" className="ap-alert ap-alert-danger mb-4 rounded-lg border border-inactive/30 bg-inactive/5 px-4 py-3 text-sm text-inactive">{error}</div>}
 
       <p aria-live="polite" className="sr-only">{announcement}</p>
 
-      <div className="mb-3 flex gap-1.5 overflow-x-auto">
+      <div className="ap-tabs mb-3 flex flex-wrap gap-1.5">
         {LEVEL_TABS.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setLevel(tab.key)}
-            className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold max-sm:min-h-[44px] ${
-              level === tab.key ? 'bg-brand-600 text-white' : 'bg-white text-ink/60 shadow-sm'
+            aria-pressed={level === tab.key}
+            className={`ap-tab whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold max-sm:min-h-[44px] ${
+              level === tab.key ? 'is-active bg-brand-600 text-white' : 'bg-white text-ink/60 shadow-sm'
             }`}
           >
             {t(tab.labelKey)}
@@ -191,34 +194,34 @@ export default function Attendance() {
         ))}
       </div>
 
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="rounded-xl bg-white p-3 shadow-card sm:w-64">
-          <label className="mb-1 block text-xs font-semibold text-ink/50">{t('date')}</label>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full rounded-lg border border-ink/10 px-3 py-2 text-sm" />
+      <div className="ap-att-top mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="ap-datecard rounded-xl bg-white p-3 shadow-card sm:w-64">
+          <label className="mb-1 block text-xs font-semibold text-ink/50" htmlFor="attendance-date">{t('date')}</label>
+          <input id="attendance-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full rounded-lg border border-ink/10 px-3 py-2 text-sm" />
         </div>
-        <div className="rounded-xl bg-white p-3 shadow-card sm:w-48">
-          <label className="mb-1 block text-xs font-semibold text-ink/50">{t('month')}</label>
-          <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} className="w-full rounded-lg border border-ink/10 px-3 py-2 text-sm" />
+        <div className="ap-datecard rounded-xl bg-white p-3 shadow-card sm:w-48">
+          <label className="mb-1 block text-xs font-semibold text-ink/50" htmlFor="attendance-month">{t('month')}</label>
+          <input id="attendance-month" type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} className="w-full rounded-lg border border-ink/10 px-3 py-2 text-sm" />
         </div>
-        <div className="grid flex-1 grid-cols-3 gap-3">
-          <div className="rounded-xl bg-white p-3 text-center shadow-card">
+        <div className="ap-counts grid flex-1 grid-cols-3 gap-3">
+          <div className="ap-countcard is-present rounded-xl bg-white p-3 text-center shadow-card">
             <p className="text-xs text-ink/50">{t('present')}</p>
             <p className="text-xl font-bold text-active">{counts.Present}</p>
           </div>
-          <div className="rounded-xl bg-white p-3 text-center shadow-card">
+          <div className="ap-countcard is-late rounded-xl bg-white p-3 text-center shadow-card">
             <p className="text-xs text-ink/50">{t('late')}</p>
             <p className="text-xl font-bold text-levelB">{counts.Late}</p>
           </div>
-          <div className="rounded-xl bg-white p-3 text-center shadow-card">
+          <div className="ap-countcard is-absent rounded-xl bg-white p-3 text-center shadow-card">
             <p className="text-xs text-ink/50">{t('absent')}</p>
             <p className="text-xl font-bold text-inactive">{counts.Absent}</p>
           </div>
         </div>
       </div>
 
-      <div className="mb-3 rounded-xl bg-white p-3 shadow-card">
-        <div className="flex items-center gap-2">
-          <div className="relative flex-1">
+      <div className="ap-toolbar ap-att-toolbar mb-3 rounded-xl bg-white p-3 shadow-card">
+        <div className="ap-att-toolbar-row flex flex-wrap items-center gap-2">
+          <div className="ap-search relative min-w-0 flex-1">
             <Search size={14} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
             <input
               type="search"
@@ -226,53 +229,55 @@ export default function Attendance() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('searchPlaceholder')}
               aria-label={t('searchPlaceholder')}
-              className="w-full rounded-lg border border-ink/10 py-2 pl-9 pr-9 text-sm max-sm:min-h-[44px]"
+              className="ap-search-input w-full rounded-lg border border-ink/10 py-2 pl-9 pr-9 text-sm max-sm:min-h-[44px]"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={t('clearSearch')}
-                className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-ink/50"
+                className="ap-clear absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-ink/50"
               >
                 <X size={14} />
               </button>
             )}
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              if (bulkRunning) return;
-              if (bulkOverwrite.length > 0 && !bulkConfirm) {
-                setBulkConfirm(true);
-                return;
-              }
-              runBulk();
-            }}
-            disabled={bulkRunning || showLoading || (bulkUnmarked.length === 0 && bulkOverwrite.length === 0)}
-            aria-label={t('markAllPresent')}
-            className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold max-sm:min-h-[44px] ${
-              bulkConfirm ? 'bg-inactive text-white' : 'bg-brand-600 text-white'
-            } disabled:cursor-not-allowed disabled:opacity-50`}
-          >
-            {bulkRunning && bulkProgress
-              ? t('bulkMarking', { done: bulkProgress.done, total: bulkProgress.total })
-              : bulkConfirm
-                ? t('confirmOverwrite', { count: bulkOverwrite.length })
-                : t('markAllPresent')}
-          </button>
-          {bulkConfirm && !bulkRunning && (
+          <div className="ap-att-actions flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setBulkConfirm(false)}
-              aria-label={t('common:cancel')}
-              className="rounded-lg bg-ink/5 px-3 py-2 text-xs font-semibold text-ink/60 max-sm:min-h-[44px]"
+              onClick={() => {
+                if (bulkRunning) return;
+                if (bulkOverwrite.length > 0 && !bulkConfirm) {
+                  setBulkConfirm(true);
+                  return;
+                }
+                runBulk();
+              }}
+              disabled={bulkRunning || showLoading || (bulkUnmarked.length === 0 && bulkOverwrite.length === 0)}
+              aria-label={t('markAllPresent')}
+              className={`ap-btn ${bulkConfirm ? 'ap-btn-danger' : 'ap-btn-primary'} rounded-lg px-3 py-2 text-xs font-semibold max-sm:min-h-[44px] ${
+                bulkConfirm ? 'bg-inactive text-white' : 'bg-brand-600 text-white'
+              } disabled:cursor-not-allowed disabled:opacity-50`}
             >
-              {t('common:cancel')}
+              {bulkRunning && bulkProgress
+                ? t('bulkMarking', { done: bulkProgress.done, total: bulkProgress.total })
+                : bulkConfirm
+                  ? t('confirmOverwrite', { count: bulkOverwrite.length })
+                  : t('markAllPresent')}
             </button>
-          )}
+            {bulkConfirm && !bulkRunning && (
+              <button
+                type="button"
+                onClick={() => setBulkConfirm(false)}
+                aria-label={t('common:cancel')}
+                className="ap-btn ap-btn-ghost rounded-lg bg-ink/5 px-3 py-2 text-xs font-semibold text-ink/60 max-sm:min-h-[44px]"
+              >
+                {t('common:cancel')}
+              </button>
+            )}
+          </div>
         </div>
-        <div className="mt-2 flex items-center gap-2">
+        <div className="ap-progressrow mt-2 flex items-center gap-2">
           <span className="whitespace-nowrap text-xs font-semibold text-ink/60">
             {t('progressMarked', { marked, total })}
           </span>
@@ -282,9 +287,9 @@ export default function Attendance() {
             aria-valuemin={0}
             aria-valuemax={total}
             aria-valuenow={marked}
-            className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/10"
+            className="ap-progress h-1.5 flex-1 overflow-hidden rounded-full bg-ink/10"
           >
-            <div className="h-full rounded-full bg-active" style={{ width: `${markedPct}%` }} />
+            <div className="ap-progress-fill h-full rounded-full bg-active" style={{ width: `${markedPct}%` }} />
           </div>
         </div>
       </div>
@@ -292,9 +297,9 @@ export default function Attendance() {
       {showLoading ? (
         <div>
           <p role="status" className="mb-2 text-sm text-ink/50">{t('loading')}</p>
-          <div aria-hidden="true" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div aria-hidden="true" className="ap-roster-grid grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="rounded-xl bg-white p-3 shadow-card">
+              <div key={i} className="ap-att-card ap-skelcard rounded-xl bg-white p-3 shadow-card">
                 <div className="mb-2 h-5 w-2/3 rounded bg-ink/10" />
                 <div className="grid grid-cols-3 gap-2">
                   <div className="h-8 rounded-lg bg-ink/5 max-sm:min-h-[44px]" />
@@ -306,12 +311,12 @@ export default function Attendance() {
           </div>
         </div>
       ) : showGuidance ? (
-        <div className="rounded-xl bg-white p-10 text-center shadow-card">
+        <div className="ap-state rounded-xl bg-white p-10 text-center shadow-card">
           <p className="font-display text-lg font-semibold text-ink">{t('noLevelAssignment')}</p>
           <p className="mt-1 text-sm text-ink/50">{t('noLevelAssignmentHint')}</p>
         </div>
       ) : activeStudents.length === 0 ? (
-        <div className="rounded-xl bg-white p-10 text-center shadow-card">
+        <div className="ap-state rounded-xl bg-white p-10 text-center shadow-card">
           <p className="font-display text-lg font-semibold text-ink">
             {level ? t('noActiveStudentsInLevel', { level: levelToken(level) }) : t('noActiveStudents')}
           </p>
@@ -320,68 +325,73 @@ export default function Attendance() {
           </p>
         </div>
       ) : displayedStudents.length === 0 ? (
-        <div className="rounded-xl bg-white p-10 text-center shadow-card">
+        <div className="ap-state rounded-xl bg-white p-10 text-center shadow-card">
           <p className="font-display text-lg font-semibold text-ink">{t('noMatch', { q: query })}</p>
           <button
             type="button"
             onClick={() => setQuery('')}
-            className="mt-2 rounded-lg bg-ink/5 px-3 py-2 text-xs font-semibold text-ink/60 max-sm:min-h-[44px]"
+            className="ap-btn ap-btn-secondary mt-2 rounded-lg bg-ink/5 px-3 py-2 text-xs font-semibold text-ink/60 max-sm:min-h-[44px]"
           >
             {t('clearSearch')}
           </button>
         </div>
       ) : (
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="ap-roster-grid grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {displayedStudents.map((s) => {
             const current = statusOf(s.id);
             const pending = pendingAttendance?.has(`${s.id}:${date}`);
             const mon = monthlyOf(s.id);
+            const tone = avatarToneIndex(s.real_name, AVATAR_TONES.length);
+            const statusButtonClass = (status) =>
+              `ap-status-btn flex items-center justify-center gap-1 rounded-lg py-1.5 text-xs font-semibold transition-opacity max-sm:min-h-[44px] max-sm:py-2.5 ${
+                current === status ? 'is-selected' : ''
+              } ${pending ? 'opacity-50 cursor-not-allowed' : ''}`;
             return (
-              <div key={s.id} className="rounded-xl bg-white p-3 shadow-card">
-                <div className="mb-2 flex min-h-[2rem] items-center gap-2">
+              <div key={s.id} className="ap-att-card rounded-xl bg-white p-3 shadow-card">
+                <div className="ap-att-head mb-2 flex min-h-[2rem] items-center gap-2">
                   <span
                     aria-hidden="true"
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${AVATAR_TONES[avatarToneIndex(s.real_name, AVATAR_TONES.length)]}`}
+                    className={`ap-avatar ap-tone-${tone} flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold`}
                   >
                     {initialsOf(s.real_name)}
                   </span>
-                  <p title={s.real_name} className="min-w-0 flex-1 truncate font-semibold leading-tight text-ink">{s.real_name}</p>
-                  <span className="shrink-0 rounded bg-ink/5 px-1.5 py-0.5 text-[10px] font-bold text-ink/50">{levelToken(s.level)}</span>
+                  <p title={s.real_name} className="ap-att-name min-w-0 flex-1 font-semibold leading-tight text-ink">{s.real_name}</p>
+                  <span className="ap-levelchip shrink-0 rounded bg-ink/5 px-1.5 py-0.5 text-[10px] font-bold text-ink/50">{levelToken(s.level)}</span>
                 </div>
-                <p className="mb-2 text-xs tabular-nums text-ink/50" title={t('sessionCount', { count: mon.sessions })}>
-                  {mon.pct === null ? '—' : `${mon.pct}% · ${mon.sessions}`}
+                <p className="ap-monthmeta mb-2 text-xs tabular-nums text-ink/50" title={t('sessionCount', { count: mon.sessions })}>
+                  {mon.pct === null ? '—' : `${mon.pct}% • ${mon.sessions}`}
                 </p>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="ap-statusgrid grid grid-cols-3 gap-2">
                   <button
+                    type="button"
                     onClick={() => handleStatus(s, 'Present')}
                     disabled={pending}
                     aria-pressed={current === 'Present'}
                     aria-label={`${statusLabel.Present} — ${s.real_name}`}
-                    className={`flex items-center justify-center gap-1 rounded-lg py-1.5 text-xs font-semibold transition-opacity max-sm:min-h-[44px] max-sm:py-2.5 ${
-                      current === 'Present' ? 'bg-active text-white' : 'bg-ink/5 text-ink/50'
-                    } ${pending ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    data-status="present"
+                    className={statusButtonClass('Present')}
                   >
                     <CheckCircle2 size={14} /> {t('present')}
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleStatus(s, 'Late')}
                     disabled={pending}
                     aria-pressed={current === 'Late'}
                     aria-label={`${statusLabel.Late} — ${s.real_name}`}
-                    className={`flex items-center justify-center gap-1 rounded-lg py-1.5 text-xs font-semibold transition-opacity max-sm:min-h-[44px] max-sm:py-2.5 ${
-                      current === 'Late' ? 'bg-levelB text-white' : 'bg-ink/5 text-ink/50'
-                    } ${pending ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    data-status="late"
+                    className={statusButtonClass('Late')}
                   >
                     <Clock size={14} /> {t('late')}
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleStatus(s, 'Absent')}
                     disabled={pending}
                     aria-pressed={current === 'Absent'}
                     aria-label={`${statusLabel.Absent} — ${s.real_name}`}
-                    className={`flex items-center justify-center gap-1 rounded-lg py-1.5 text-xs font-semibold transition-opacity max-sm:min-h-[44px] max-sm:py-2.5 ${
-                      current === 'Absent' ? 'bg-inactive text-white' : 'bg-ink/5 text-ink/50'
-                    } ${pending ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    data-status="absent"
+                    className={statusButtonClass('Absent')}
                   >
                     <XCircle size={14} /> {t('absent')}
                   </button>

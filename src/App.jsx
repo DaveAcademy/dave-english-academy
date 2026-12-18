@@ -12,6 +12,7 @@ import { applyForUser } from './lib/siteTheme';
 import AuthGate from './features/auth/components/AuthGate';
 import RouteErrorBoundary from './shared/components/RouteErrorBoundary';
 import { syncLanguageForRole } from './i18n';
+import './features/admin/ui/adminPremium.css';
 
 // Route-level code splitting - each page is its own chunk, loaded on
 // first visit rather than all bundled into one file up front. This
@@ -120,6 +121,12 @@ export default function App() {
 function AppShell() {
   const { session, role, profile } = useAuth();
   const isStudent = role === 'student';
+  const location = useLocation();
+  // Batch 1 admin redesign scope: administrator-only, only the three
+  // redesigned sections. The approved Dashboard ("/") keeps its own
+  // .admin-redesign surface, teachers keep the legacy UI, and no other
+  // admin section is restyled until its batch is approved.
+  const isAdminPremium = role === 'administrator' && /^\/(students|groups|attendance)(\/|$)/.test(location.pathname);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   // Re-resolve the effective theme (personal override ?? site default) for
@@ -143,7 +150,7 @@ function AppShell() {
         {isStudent ? <PortalSidebar /> : <Sidebar />}
         <div className="min-w-0 flex-1">
           <MobileHeader isStudent={isStudent} onMenu={() => setMobileNavOpen(true)} />
-          <main className="mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6 md:pb-8">
+          <main className={`${isAdminPremium ? 'admin-premium ' : ''}mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6 md:pb-8`}>
             <RoutedContent isStudent={isStudent} />
           </main>
         </div>
