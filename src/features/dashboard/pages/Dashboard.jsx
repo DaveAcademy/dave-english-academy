@@ -379,7 +379,6 @@ function AdminDashboard() {
     { to: '/attendance', label: t('qaTakeAttendance'), Icon: CalendarCheck },
     { to: '/students', label: t('qaAddStudent'), Icon: Users },
     { to: '/lessons', label: t('qaCreateLesson'), Icon: CalendarClock },
-    { to: '/homework', label: t('qaReviewHomework', { defaultValue: 'Review Homework' }), Icon: BookOpen },
   ];
 
   const [showMore, setShowMore] = useState(false);
@@ -408,7 +407,7 @@ function AdminDashboard() {
       />
 
       <DashboardErrorBoundary>
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <SectionLabel>{t('overviewLabel')}</SectionLabel>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <MetricCard label={t('activeStudents')} value={loading ? '—' : stats.active} context={levelContext || undefined} tone="info" icon={Users} />
@@ -420,7 +419,7 @@ function AdminDashboard() {
       </DashboardErrorBoundary>
 
       <DashboardErrorBoundary>
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <SectionLabel>{t('quickActionsLabel')}</SectionLabel>
           <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2">
             {quickActions.map(({ to, label, Icon, primary }) => (
@@ -442,9 +441,9 @@ function AdminDashboard() {
       </DashboardErrorBoundary>
 
       <DashboardErrorBoundary>
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <SectionLabel>{t('needsAttentionLabel')}</SectionLabel>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 lg:grid-cols-3">
             <AttentionCard title={t('paymentAlertsTitle')} icon={Wallet} count={stats.unpaidStudents.length + stats.dueTodayStudents.length} tone="danger" viewTo="/payments" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.unpaidStudents.length + stats.dueTodayStudents.length + stats.dueWithin7Students.length })} showingLabel={paymentAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: paymentAtRisk.length }) : undefined}>
               {paymentAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpPayments', { defaultValue: 'No overdue or due payments' })} /> : paymentAtRisk.map((s) => {
                 const st = s.payment;
@@ -465,20 +464,13 @@ function AdminDashboard() {
               ))}
             </AttentionCard>
 
-            <AttentionCard title={t('homeworkReviewTitle')} icon={BookOpen} count={stats.homeworkSubmitted + stats.examsAwaitingGrading} tone="warn" viewTo="/homework" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.homeworkSubmitted + stats.examsAwaitingGrading })} showingLabel={(stats.homeworkSubmitted + stats.examsAwaitingGrading) > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: Math.min(2, (stats.homeworkSubmitted > 0 ? 1 : 0) + (stats.examsAwaitingGrading > 0 ? 1 : 0)) }) : undefined}>
-              {stats.homeworkSubmitted === 0 && stats.examsAwaitingGrading === 0 ? <EmptyRow text={t('allCaughtUpReviews', { defaultValue: 'No pending reviews' })} /> : (
-                <>
-                  {stats.homeworkSubmitted > 0 && <AlertRow to="/homework" name={t('waitingForReviewLabel')} detail={t('homeworkSubmissionsDetail', { defaultValue: 'Student submissions ready for review', count: stats.homeworkSubmitted })} value={String(stats.homeworkSubmitted)} valueTone="warn" />}
-                  {stats.examsAwaitingGrading > 0 && <AlertRow to="/exams" name={t('writingExamsGradingLabel')} detail={t('examGradingDetail', { defaultValue: 'Exam answers awaiting grading' })} value={String(stats.examsAwaitingGrading)} valueTone="warn" />}
-                </>
-              )}
-            </AttentionCard>
+
           </div>
         </div>
       </DashboardErrorBoundary>
 
       <DashboardErrorBoundary>
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <div className="mt-5 grid gap-4 lg:grid-cols-2">
           <Panel title={t('todaysScheduleLabel', { defaultValue: "Today's schedule" })} icon={Clock3}>
             {stats.todaysLessons.length === 0 ? (
               <p className="text-sm text-ink/45">{t('noLessonsToday', { defaultValue: 'No lessons scheduled today.' })}</p>
@@ -738,7 +730,7 @@ function TeacherDashboard() {
         </Panel>
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+      <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <Panel title={t('homework')} icon={BookOpen}>
           <div className="space-y-2">
             <div className="flex items-center justify-between text-sm">
