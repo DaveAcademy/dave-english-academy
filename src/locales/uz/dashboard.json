@@ -84,14 +84,12 @@
   "viewPdf": "PDF ko'rish",
   "attendancePresentThisMonth": "Bu oy {{rate}}% qatnashdi",
   "homeworkCompleteRate": "{{rate}}% bajarilgan",
-
   "greetingMorning": "Xayrli tong",
   "greetingAfternoon": "Xayrli kun",
   "greetingEvening": "Xayrli kech",
   "greetingNight": "Xayrli tun",
   "trendVsLastMonth": "o'tgan oyga nisbatan {{delta}}{{unit}}",
   "trendNoChange": "o'tgan oyga nisbatan o'zgarish yo'q",
-
   "heroSummaryRanked": "Siz {{points}} ball bilan {{rank}}-o'rindasiz.",
   "heroSummaryNoRank": "Keling, natijalaringizni ko'rib chiqamiz.",
   "streakDays": "{{count}} kun ketma-ket",
@@ -107,7 +105,6 @@
   "leaderboard": "Reyting",
   "milestonesTitle": "Bosqichlar",
   "achievementsEmpty": "Hali sertifikatlaringiz yo'q — birinchisini qo'lga kiritish uchun o'qishda davom eting.",
-
   "adminHeroSummary": "{{active}} ta faol o'quvchi · bu oy {{collectionRate}}% yig'ildi · {{attendanceFragment}}",
   "adminHeroNoAttendance": "hali davomat ma'lumotlari yo'q",
   "adminHeroAttendancePercent": "{{rate}}% davomat",
@@ -118,7 +115,6 @@
   "classesToday": "Bugungi darslar soni",
   "homeworkWaitingReview": "Tekshirish kutayotgan uy vazifalari",
   "sectionUnavailable": "Bu bo'lim yuklanmadi.",
-
   "academyPerformanceLabel": "Akademiya ko'rsatkichlari",
   "averageAttendanceLabel": "O'rtacha davomat",
   "homeworkCompletionRateLabel": "Uy vazifasi bajarilishi",
@@ -131,16 +127,13 @@
   "homeworkCol": "Uy vazifasi",
   "testAvgCol": "Test o'rtacha",
   "healthCol": "Holat",
-
   "revenueTrendTitle": "Daromad dinamikasi (oxirgi 6 oy)",
-
   "studentHighlightsLabel": "O'quvchilar yutuqlari",
   "top3StudentsTitle": "Top 3 o'quvchi",
   "mostImprovedTitle": "Eng ko'p rivojlangan",
   "mostImprovedEmpty": "Bu davr uchun hali 'Eng ko'p rivojlangan' mukofoti berilmagan.",
   "recentCertificatesTitle": "So'nggi sertifikatlar",
   "recentCertificatesEmpty": "Hali sertifikat berilmagan.",
-
   "paymentAlertsTitle": "To'lov ogohlantirishlari",
   "dueTodayLabel": "Bugun to'lov muddati",
   "dueWithin7Label": "7 kun ichida to'lov muddati",
@@ -152,7 +145,6 @@
   "homeworkReviewTitle": "Uy vazifasini tekshirish",
   "waitingForReviewLabel": "Tekshirish kutayotgan topshiriqlar",
   "writingExamsGradingLabel": "Baholash kutayotgan yozma imtihonlar",
-
   "qaIssueCertificate": "Sertifikat berish",
   "neverLoggedInLabel": "Hech qachon kirmagan",
   "loggedInNoLessonsLabel": "Kirgan, lekin darsga o'tmagan",
@@ -168,7 +160,7 @@
   "detailedAnalyticsLabel": "Batafsil tahlil",
   "progressAnalyticsLabel": "O'quvchilar ro'yxati (taraqqiyot)",
   "classHealthDisclaimer": "Guruh bo'yicha o'rtacha ko'rsatkich, individual holat emas - har bir o'quvchi uchun yuqoridagi Akademik taraqqiyotga qarang.",
-  "needsAttentionLabel": "Diqqat talab qiladi",
+  "needsAttentionLabel": "E'tibor talab qiladi",
   "unpaidThisMonth": "Bu oy to'lanmagan",
   "attendanceConcernsTitle": "Davomat muammolari",
   "upcomingExamsTitle": "Yaqinlashib kelayotgan imtihonlar",
@@ -185,7 +177,7 @@
   "analyticsLabel": "Tahlil",
   "attendanceTrendTitle": "Davomat dinamikasi",
   "todaysLessonsTitle": "Bugungi darslar",
-  "noLessonsToday": "Bugun dars rejalashtirilmagan.",
+  "noLessonsToday": "Bugun darslar rejalashtirilmagan.",
   "todayLabel": "Bugun",
   "levelBreakdownHint": "A: {{a}} · B: {{b}} · C: {{c}}",
   "noAttendanceToday": "Bugun hali davomat belgilanmagan.",
@@ -193,7 +185,6 @@
   "paidLabel": "To'langan",
   "dueSoonLabel": "Muddati yaqin",
   "overdueLabel": "Muddati o'tgan",
-
   "qaAddStudent": "O'quvchi qo'shish",
   "qaRecordAttendance": "Davomatni belgilash",
   "qaAddPayment": "To'lov qo'shish",
@@ -206,7 +197,6 @@
   "qaOpenExams": "Imtihonlarni ochish",
   "qaViewStudents": "O'quvchilarni ko'rish",
   "qaViewLessons": "Darslarni ko'rish",
-
   "v3Tagline": "Rivojlanishingizni kuzating. Maqsadlaringizga erishing.",
   "v3ClassMeta": "{{level}}-daraja · {{group}} · {{points}} akademiya ball",
   "v3GreetingSubtitle": "{{weekday}} · {{date}} · {{time}}",
@@ -241,7 +231,6 @@
   "v3DayStreakLabel": "Davomat seriyasi",
   "v3LevelUpTitle": "Daraja oshdi!",
   "v3LevelUpBody": "Tabriklaymiz! Siz {{level}}-darajaga yetdingiz. {{nextLevel}}-darajaga yetish uchun o'qishda davom eting.",
-
   "v3LessonsCompletedLabel": "Tugatilgan darslar",
   "v3NoAssignmentsYet": "Hali topshiriqlar yo'q",
   "v3WaitingForHomework": "Uy vazifasi kutilmoqda",
@@ -253,7 +242,6 @@
   "v3AllCaughtUpHint": "Barcha mavjud darslarni tugatdingiz.",
   "statusOnTrack": "Barqaror",
   "statusWatch": "Kuzatuvda",
-
   "v3YourNextStepLabel": "Keyingi qadamingiz",
   "v3NextStepAttendanceTitle": "Davomatingizni yaxshilang",
   "v3NextStepAttendanceText": "O'quv seriyangizni tiklash uchun keyingi 3 darsga qatnashing.",
@@ -263,11 +251,9 @@
   "v3NextStepExamText": "Keyingi test oldidan lug'at va grammatikani mashq qiling.",
   "v3NextStepMomentumTitle": "Sur'atingizni saqlang",
   "v3NextStepMomentumText": "Siz keyingi yutug'ingizga yaqinsiz.",
-
   "v3SmartInsightsTitle": "Aqlli tavsiyalar",
   "v3ClassLeaderboardTitle": "Guruh reytingi",
   "v3YouLabel": "Siz",
-
   "v3PaymentTitle": "To'lov",
   "v3PaymentHeadlinePaid": "✅ {{date}} gacha to'langan",
   "v3PaymentHeadlineFirstDue": "📅 Birinchi to'lov muddati: {{date}}",
@@ -284,7 +270,6 @@
   "v3PaymentExplanationOverdue": "To'lovingiz muddati o'tgan - iltimos, imkon qadar tezroq to'lang.",
   "v3PaymentExplanationPartial": "To'lovingiz hozirgi davrni to'liq qoplamaydi.",
   "v3PaymentExplanationCurrentUnpaid": "Muddati o'tmagan, lekin joriy davr uchun hali hech narsa to'lanmagan.",
-
   "insightTagMomentum": "Yuksalish",
   "insightTagAttention": "Diqqat",
   "insightTagAction": "Harakat",
@@ -297,7 +282,6 @@
   "insightExamStrength": "{{count}} ta baholangan imtihon bo'yicha o'rtacha ball {{avg}}%.",
   "insightExamSuggestion": "Imtihon o'rtachasi {{avg}}% - keyingi testdan oldin qisqacha takrorlash foydali bo'ladi.",
   "insightNotEnoughActivity": "Tavsiyalar berish uchun hali yetarli faoliyat qayd etilmagan.",
-
   "badgePerfectAttendanceLabel": "Mukammal davomat",
   "badgePerfectAttendanceDescription": "Bu oy 100% davomat",
   "badgeHomeworkHeroLabel": "Uy vazifasi qahramoni",
@@ -342,7 +326,6 @@
   "badgeLevel10Description": "Ixtiyoriy o'yinda 10-darajaga yetdi",
   "badgeLevel25Label": "25-daraja",
   "badgeLevel25Description": "Ixtiyoriy o'yinda 25-darajaga yetdi",
-
   "petTitle": "Sening hamrohing",
   "petBlurb": "Mukofotlar yig'ib, uni o'sishni kuzating!",
   "petStageEggLabel": "Tuxum",
@@ -352,7 +335,6 @@
   "petStageGuardianLabel": "Himoyachi",
   "petFullyGrown": "To'liq o'sgan!",
   "petEvolveIn": "Keyingi bosqichgacha {{count}} ta qoldi",
-
   "recentRecognitionTitle": "So'nggi mukofotlar",
   "recentRecognitionEmpty": "Hali tasdiqlangan mukofotlar yo'q.",
   "recentRecognitionUnknownStudent": "Noma'lum o'quvchi",
@@ -364,7 +346,6 @@
   "recentRecognitionBestHomework": "Eng yaxshi uy vazifasi",
   "recentRecognitionBestBehavior": "Eng yaxshi xulq-atvor",
   "recentRecognitionOther": "Mukofot",
-
   "activityFeedLabel": "Faoliyat lentasi",
   "activityFeedTitle": "So'nggi faoliyat",
   "activityFeedEmpty": "Hozircha faoliyat yo'q.",
@@ -400,5 +381,30 @@
   "rewardsMissionComplete": "Vazifa bajarildi",
   "rewardsAchievementUnlocked": "Yutuq ochildi",
   "rewardsPetXp": "+{{xp}} Hayvon XP",
-  "rewardsStreakDays": "{{count}} kunlik seriya"
+  "rewardsStreakDays": "{{count}} kunlik seriya",
+  "monthlyRevenueLabel": "Oylik tushum",
+  "collectedOfExpectedShort": "Kutilgan {{expected}} dan {{percent}}% yig'ildi",
+  "outstandingContext": "{{count}} ta o'quvchi to'lov harakati talab qiladi",
+  "todaysAttendanceLabel": "Bugungi davomat",
+  "presentLabel": "Kelgan",
+  "lateLabel": "Kechikkan",
+  "absentLabel": "Kelmagan",
+  "attendanceNotRecorded": "Davomat hali yozilmagan",
+  "qaReviewHomework": "Uy vazifani tekshirish",
+  "viewAllCount": "Hammasini ko'rish ({{count}})",
+  "showingTopN": "Top {{count}} ko'rsatilmoqda",
+  "allCaughtUpPayments": "Muddati o'tgan yoki yaqin to'lovlar yo'q",
+  "allCaughtUpAttendance": "Bugun davomat ogohlantirishlari yo'q",
+  "allCaughtUpAcademic": "Xavf ostidagi o'quvchilar yo'q",
+  "allCaughtUpReviews": "Kutilayotgan tekshiruvlar yo'q",
+  "todaysScheduleLabel": "Bugungi jadval",
+  "financialOverviewLabel": "Moliyaviy ko'rinish",
+  "moreInsightsLabel": "Qo'shimcha ma'lumotlar",
+  "moreInsightsHint": "Sinf holati, faollik, progress tahlili va oxirgi faoliyatni yuklash uchun oching.",
+  "viewFullReports": "Hisobotlarni ko'rish",
+  "showLabel": "Ko'rsatish",
+  "hideLabel": "Yopish",
+  "homeworkSubmissionsDetail": "O'quvchilar topshirgan ishlar tekshiruvga tayyor",
+  "examGradingDetail": "Imtihon javoblari baholashni kutmoqda",
+  "loading": "Yuklanmoqda..."
 }

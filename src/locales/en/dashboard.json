@@ -84,14 +84,12 @@
   "viewPdf": "View PDF",
   "attendancePresentThisMonth": "{{rate}}% present this month",
   "homeworkCompleteRate": "{{rate}}% complete",
-
   "greetingMorning": "Good morning",
   "greetingAfternoon": "Good afternoon",
   "greetingEvening": "Good evening",
   "greetingNight": "Good night",
   "trendVsLastMonth": "{{delta}}{{unit}} vs last month",
   "trendNoChange": "No change vs last month",
-
   "heroSummaryRanked": "You're ranked #{{rank}} with {{points}} points.",
   "heroSummaryNoRank": "Let's see how you're doing.",
   "streakDays": "{{count}}-day streak",
@@ -107,7 +105,6 @@
   "leaderboard": "Leaderboard",
   "milestonesTitle": "Milestones",
   "achievementsEmpty": "No certificates yet - keep learning to earn your first one.",
-
   "adminHeroSummary": "{{active}} active students · {{collectionRate}}% collected this month · {{attendanceFragment}}",
   "adminHeroNoAttendance": "no attendance data yet",
   "adminHeroAttendancePercent": "{{rate}}% attendance",
@@ -118,7 +115,6 @@
   "classesToday": "Classes today",
   "homeworkWaitingReview": "Homework waiting for review",
   "sectionUnavailable": "This section couldn't load.",
-
   "academyPerformanceLabel": "Academy Performance",
   "averageAttendanceLabel": "Average attendance",
   "homeworkCompletionRateLabel": "Homework completion rate",
@@ -131,16 +127,13 @@
   "homeworkCol": "Homework",
   "testAvgCol": "Test avg",
   "healthCol": "Health",
-
   "revenueTrendTitle": "Revenue trend (last 6 months)",
-
   "studentHighlightsLabel": "Student Highlights",
   "top3StudentsTitle": "Top 3 students",
   "mostImprovedTitle": "Most improved",
   "mostImprovedEmpty": "No 'Most Improved' award assigned yet this period.",
   "recentCertificatesTitle": "Recent certificates",
   "recentCertificatesEmpty": "No certificates issued yet.",
-
   "paymentAlertsTitle": "Payment alerts",
   "dueTodayLabel": "Due today",
   "dueWithin7Label": "Due within 7 days",
@@ -152,7 +145,6 @@
   "homeworkReviewTitle": "Homework review",
   "waitingForReviewLabel": "Submissions waiting for review",
   "writingExamsGradingLabel": "Writing exams awaiting grading",
-
   "qaIssueCertificate": "Issue Certificate",
   "neverLoggedInLabel": "Never Logged In",
   "loggedInNoLessonsLabel": "Logged In, No Lessons",
@@ -168,7 +160,7 @@
   "detailedAnalyticsLabel": "Detailed Analytics",
   "progressAnalyticsLabel": "Student Progress Roster",
   "classHealthDisclaimer": "Level-averaged score, not a per-student status - see Academic Progress above for individual On Track/Behind/At Risk.",
-  "needsAttentionLabel": "Needs attention",
+  "needsAttentionLabel": "Requires your attention",
   "unpaidThisMonth": "Unpaid this month",
   "attendanceConcernsTitle": "Attendance concerns",
   "upcomingExamsTitle": "Upcoming exams",
@@ -193,7 +185,6 @@
   "paidLabel": "Paid",
   "dueSoonLabel": "Due soon",
   "overdueLabel": "Overdue",
-
   "qaAddStudent": "Add Student",
   "qaRecordAttendance": "Record Attendance",
   "qaAddPayment": "Add Payment",
@@ -206,7 +197,6 @@
   "qaOpenExams": "Open Exams",
   "qaViewStudents": "View Students",
   "qaViewLessons": "View Lessons",
-
   "v3Tagline": "Track your progress. Reach your goals.",
   "v3ClassMeta": "Class {{level}} · {{group}} · {{points}} Academy Points",
   "v3GreetingSubtitle": "{{weekday}} · {{date}} · {{time}}",
@@ -241,7 +231,6 @@
   "v3DayStreakLabel": "Attendance streak",
   "v3LevelUpTitle": "Level Up!",
   "v3LevelUpBody": "Congratulations! You reached Level {{level}}. Keep learning to reach Level {{nextLevel}}.",
-
   "v3LessonsCompletedLabel": "Lessons completed",
   "v3NoAssignmentsYet": "No assignments yet",
   "v3WaitingForHomework": "Waiting for homework",
@@ -253,7 +242,6 @@
   "v3AllCaughtUpHint": "You've completed every available lesson.",
   "statusOnTrack": "On track",
   "statusWatch": "Watch",
-
   "v3YourNextStepLabel": "Your next step",
   "v3NextStepAttendanceTitle": "Improve your attendance",
   "v3NextStepAttendanceText": "Attend your next 3 classes to rebuild your learning streak.",
@@ -263,11 +251,9 @@
   "v3NextStepExamText": "Practice vocabulary and grammar before the next test.",
   "v3NextStepMomentumTitle": "Keep your momentum",
   "v3NextStepMomentumText": "You are close to your next achievement.",
-
   "v3SmartInsightsTitle": "Smart insights",
   "v3ClassLeaderboardTitle": "Class leaderboard",
   "v3YouLabel": "You",
-
   "v3PaymentTitle": "Payment",
   "v3PaymentHeadlinePaid": "✅ Paid until {{date}}",
   "v3PaymentHeadlineFirstDue": "📅 First payment due: {{date}}",
@@ -284,7 +270,6 @@
   "v3PaymentExplanationOverdue": "Your payment is overdue - please pay as soon as possible.",
   "v3PaymentExplanationPartial": "Your payment doesn't fully cover the current period yet.",
   "v3PaymentExplanationCurrentUnpaid": "You're not overdue yet, but nothing has been paid for the current period.",
-
   "insightTagMomentum": "Momentum",
   "insightTagAttention": "Attention",
   "insightTagAction": "Action",
@@ -297,7 +282,6 @@
   "insightExamStrength": "Exam average is {{avg}}% across {{count}} graded exams.",
   "insightExamSuggestion": "Exam average is {{avg}}% - a short review before the next test could help.",
   "insightNotEnoughActivity": "Not enough recorded activity yet to generate insights.",
-
   "badgePerfectAttendanceLabel": "Perfect Attendance",
   "badgePerfectAttendanceDescription": "100% attendance this month",
   "badgeHomeworkHeroLabel": "Homework Hero",
@@ -342,7 +326,6 @@
   "badgeLevel10Description": "Reached level 10 in any game",
   "badgeLevel25Label": "Level 25",
   "badgeLevel25Description": "Reached level 25 in any game",
-
   "petTitle": "Your Companion",
   "petBlurb": "Earn achievements to watch it grow!",
   "petStageEggLabel": "Egg",
@@ -352,7 +335,6 @@
   "petStageGuardianLabel": "Guardian",
   "petFullyGrown": "Fully grown!",
   "petEvolveIn": "{{count}} more to evolve",
-
   "recentRecognitionTitle": "Recent recognition",
   "recentRecognitionEmpty": "No finalized awards yet.",
   "recentRecognitionUnknownStudent": "Unknown student",
@@ -364,7 +346,6 @@
   "recentRecognitionBestHomework": "Best Homework",
   "recentRecognitionBestBehavior": "Best Behavior",
   "recentRecognitionOther": "Recognition Award",
-
   "activityFeedLabel": "Activity Feed",
   "activityFeedTitle": "Recent activity",
   "activityFeedEmpty": "No recent activity yet.",
@@ -400,5 +381,30 @@
   "rewardsMissionComplete": "Mission Complete",
   "rewardsAchievementUnlocked": "Achievement Unlocked",
   "rewardsPetXp": "+{{xp}} Pet XP",
-  "rewardsStreakDays": "{{count}}-day streak"
+  "rewardsStreakDays": "{{count}}-day streak",
+  "monthlyRevenueLabel": "Monthly revenue",
+  "collectedOfExpectedShort": "{{percent}}% of {{expected}} expected",
+  "outstandingContext": "{{count}} students need payment action",
+  "todaysAttendanceLabel": "Today's attendance",
+  "presentLabel": "Present",
+  "lateLabel": "Late",
+  "absentLabel": "Absent",
+  "attendanceNotRecorded": "Attendance not recorded yet",
+  "qaReviewHomework": "Review Homework",
+  "viewAllCount": "View all ({{count}})",
+  "showingTopN": "Showing top {{count}}",
+  "allCaughtUpPayments": "No overdue or due payments",
+  "allCaughtUpAttendance": "No attendance alerts today",
+  "allCaughtUpAcademic": "No at-risk students",
+  "allCaughtUpReviews": "No pending reviews",
+  "todaysScheduleLabel": "Today's schedule",
+  "financialOverviewLabel": "Financial overview",
+  "moreInsightsLabel": "More insights",
+  "moreInsightsHint": "Open to load class health, engagement, progress analytics and recent activity.",
+  "viewFullReports": "View reports",
+  "showLabel": "Show",
+  "hideLabel": "Hide",
+  "homeworkSubmissionsDetail": "Student submissions ready for review",
+  "examGradingDetail": "Exam answers awaiting grading",
+  "loading": "Loading..."
 }

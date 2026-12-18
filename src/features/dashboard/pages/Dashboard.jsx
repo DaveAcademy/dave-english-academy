@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
 import {
@@ -8,44 +8,27 @@ import {
   AlertCircle,
   CalendarClock,
   BarChart3,
-  Award,
-  FileCheck2,
   BookOpen,
-  ClipboardList,
   ChevronRight,
-  ImagePlus,
-  ListChecks,
-  Bell,
-  LogIn,
-  Globe,
+  FileCheck2,
   AlertTriangle,
+  Clock3,
 } from 'lucide-react';
 import { useAcademy } from '../../../lib/AcademyDataContext';
 import {
   getMonthlyPaymentCollection,
   getPaymentCollectionSummary,
-  getStudentPaymentStatus,
   getAdminBatchPaymentStatus,
-  listRecognitionAwards,
-  listCertificates,
   listAllStudentLessonProgress,
   listStudentLoginInfo,
-  getDailyMissionProgress,
-  getWeeklyMissionProgress,
-  getCurrentStreak,
-  getBestStreak,
 } from '../../../lib/storageBridge';
 import { useAuth } from '../../../lib/AuthContext';
-import StatCard from '../../../components/StatCard';
 import Panel from '../../../components/Panel';
 import DashboardHero from '../../../components/DashboardHero';
 import QuickActions from '../../../components/QuickActions';
-import AttentionCard from '../../../components/AttentionCard';
 import MiniBarChart from '../../../components/MiniBarChart';
 import SectionLabel from '../../../components/SectionLabel';
 import DashboardErrorBoundary from '../../../components/DashboardErrorBoundary';
-import ActivityFeed from '../../../components/ActivityFeed';
-import ProgressAnalytics from '../../../components/ProgressAnalytics';
 import WebsiteEngagementSummary from '../../../components/WebsiteEngagementSummary';
 import { TONE } from '../../../utils/tone';
 import { formatUZS } from '../../../utils/format';
@@ -54,6 +37,9 @@ import { currentAndPreviousMonth, trendFrom } from '../../../utils/date';
 import { LEVELS, levelToken } from '../../../lib/levels';
 import { buildStudentProgressRows, summarizeProgress } from '../../../lib/progressAnalytics';
 import { buildWebsiteEngagementRows, summarizeWebsiteEngagement } from '../../../lib/websiteEngagement';
+
+const ActivityFeed = lazy(() => import('../../../components/ActivityFeed'));
+const ProgressAnalytics = lazy(() => import('../../../components/ProgressAnalytics'));
 
 function lastNMonths(n) {
   const months = [];
@@ -70,59 +56,77 @@ export default function Dashboard() {
   return role === 'administrator' ? <AdminDashboard /> : <TeacherDashboard />;
 }
 
-// Local premium primitives for the ADMIN dashboard only. Shared components
-// (StatCard/Panel/AttentionCard) are deliberately untouched so the teacher
-// view and other pages keep their exact appearance. Data and calculations
-// are unchanged - these only restyle already-computed values.
 const ACTION_TONE = {
-  danger: { bar: 'bg-inactive', soft: 'bg-inactive/10', text: 'text-inactive' },
-  warn: { bar: 'bg-levelB', soft: 'bg-levelB/10', text: 'text-levelB' },
-  info: { bar: 'bg-brand-500', soft: 'bg-brand-50', text: 'text-brand-600' },
+  danger: { text: 'text-inactive', soft: 'bg-inactive/10', badge: 'bg-inactive/10 text-inactive' },
+  warn: { text: 'text-levelB', soft: 'bg-levelB/10', badge: 'bg-levelB/10 text-levelB' },
+  info: { text: 'text-info', soft: 'bg-info/10', badge: 'bg-info/10 text-info' },
+  success: { text: 'text-active', soft: 'bg-active/10', badge: 'bg-active/10 text-active' },
 };
 
-// Tier 1 metric: caps label, large tabular number, one quiet context line.
 function MetricCard({ label, value, context, icon: Icon, tone = 'info', span = '' }) {
-  const t = ACTION_TONE[tone] || ACTION_TONE.info;
+  const t = TONE[tone] || TONE.info;
   return (
-    <div className={`relative overflow-hidden rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5 ${span}`}>
-      <span className={`absolute left-0 top-0 h-full w-1 ${t.bar}`} aria-hidden="true" />
+    <div className={`group relative overflow-hidden rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card transition-shadow hover:shadow-md sm:p-5 ${span}`}>
+      <span className={`absolute left-0 top-0 h-full w-1 ${t.bar}`} />
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink/45">{label}</p>
+        <p className="text-xs font-medium text-ink/60 sm:text-sm">{label}</p>
         {Icon && (
-          <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl ${t.soft} ${t.text}`}>
-            <Icon size={15} aria-hidden="true" />
+          <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg ${t.soft} ${t.text}`}>
+            <Icon size={16} aria-hidden="true" />
           </span>
         )}
       </div>
-      <p className="mt-1.5 break-words font-display text-2xl font-extrabold leading-none tracking-tight tabular-nums text-ink sm:text-3xl">{value}</p>
-      {context != null && context !== '' && <p className="mt-1.5 truncate text-xs font-medium tracking-wide text-ink/60">{context}</p>}
+      <div className="mt-2 flex min-h-[36px] flex-wrap items-baseline gap-2 sm:min-h-[44px]">
+        <p className="font-display text-xl font-bold text-ink sm:text-3xl">{value}</p>
+      </div>
+      {context && <p className="mt-1 text-xs text-ink/50">{context}</p>}
     </div>
   );
 }
 
-// Tier 2 action window: icon + title, one prominent count, concise rows,
-// explicit footer action. One per category - never merged.
-function ActionCard({ title, icon: Icon, count, tone = 'info', viewTo, viewLabel, children }) {
+function AttentionCard({ title, icon: Icon, count, tone = 'info', viewTo, viewLabel, children, showingLabel }) {
   const t = ACTION_TONE[tone] || ACTION_TONE.info;
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-ink/[0.06] bg-white shadow-card">
-      <span className={`absolute left-0 top-0 h-full w-[3px] ${t.bar}`} aria-hidden="true" />
-      <div className="flex items-center gap-3 p-4 pb-2.5 sm:p-5 sm:pb-3">
-        <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${t.soft} ${t.text}`}>
-          <Icon size={17} aria-hidden="true" />
-        </span>
-        <p className="min-w-0 flex-1 truncate text-sm font-bold text-ink">{title}</p>
-        <p className={`font-display text-2xl font-extrabold leading-none tabular-nums ${t.text}`}>{count}</p>
+    <div className="rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg ${t.soft} ${t.text}`}>
+            <Icon size={16} aria-hidden="true" />
+          </span>
+          <h3 className="truncate text-sm font-semibold text-ink">{title}</h3>
+        </div>
+        <span className={`flex-shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${t.badge}`}>{count}</span>
       </div>
-      <div className="space-y-2 px-4 pb-1 sm:px-5 [&_a]:leading-snug [&_a>span:first-child]:font-medium [&_a>span:first-child]:tracking-wide [&_a>span:first-child]:text-ink/75 [&_a>span:first-child]:before:mr-2 [&_a>span:first-child]:before:inline-block [&_a>span:first-child]:before:h-1 [&_a>span:first-child]:before:w-1 [&_a>span:first-child]:before:rounded-full [&_a>span:first-child]:before:bg-brand-400 [&_a>span:first-child]:before:align-middle [&_a>span:first-child]:before:content-[''] [&_.font-semibold]:tabular-nums">{children}</div>
-      <Link to={viewTo} className="mt-2 flex items-center justify-between border-t border-ink/[0.06] px-4 py-2.5 text-xs font-bold text-brand-600 transition-colors hover:bg-brand-50/50 sm:px-5">
-        {viewLabel}
-        <ChevronRight size={14} aria-hidden="true" />
-      </Link>
+      <div className="space-y-1">{children}</div>
+      <div className="mt-3 flex items-center justify-between gap-3">
+        {showingLabel ? <span className="text-[11px] text-ink/45">{showingLabel}</span> : <span />}
+        <Link to={viewTo} className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 sm:min-h-0">
+          {viewLabel}
+          <ChevronRight size={14} aria-hidden="true" />
+        </Link>
+      </div>
     </div>
   );
 }
 
+function AlertRow({ to, name, detail, value, valueTone = 'danger' }) {
+  const toneClass = valueTone === 'danger' ? 'text-inactive' : valueTone === 'warn' ? 'text-levelB' : valueTone === 'ok' ? 'text-active' : 'text-ink/60';
+  return (
+    <Link to={to} className="flex min-h-[44px] items-center justify-between gap-3 rounded-lg px-1 py-1.5 text-sm hover:bg-ink/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:min-h-0">
+      <div className="min-w-0">
+        <p className="truncate font-medium text-ink">{name}</p>
+        {detail && <p className="truncate text-xs text-ink/45">{detail}</p>}
+      </div>
+      {value && <span className={`flex-shrink-0 text-xs font-semibold ${toneClass}`}>{value}</span>}
+    </Link>
+  );
+}
+
+function EmptyRow({ text }) {
+  return <p className="py-2 text-sm text-ink/45">{text}</p>;
+}
+
+﻿
 function AdminDashboard() {
   const { t, i18n } = useTranslation('dashboard');
   const dateLocale = i18n.language === 'uz' ? 'uz' : 'en-US';
@@ -132,65 +136,23 @@ function AdminDashboard() {
   const months = useMemo(() => lastNMonths(6), []);
   const { current, previous } = useMemo(() => currentAndPreviousMonth(), []);
 
-  const { me } = useAcademy();
   const [levelFilter, setLevelFilter] = useState('');
   const active = useMemo(
     () => students.filter((s) => s.status === 'Active' && (!levelFilter || s.level === levelFilter)),
     [students, levelFilter],
   );
-  const activeLevels = useMemo(
-    () => [...new Set(active.map((s) => s.level || 'Unknown'))].sort(),
-    [active]
-  );
+  const activeLevels = useMemo(() => [...new Set(active.map((s) => s.level || 'Unknown'))].sort(), [active]);
   const groupLevels = levelFilter ? [levelFilter] : activeLevels;
-
-  const [recentAwards, setRecentAwards] = useState([]);
-  useEffect(() => {
-    let cancelled = false;
-    listRecognitionAwards()
-      .then((rows) => {
-        if (!cancelled) setRecentAwards(rows || []);
-      })
-      .catch(() => {
-        if (!cancelled) setRecentAwards([]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const [certificates, setCertificates] = useState([]);
-  useEffect(() => {
-    let cancelled = false;
-    listCertificates()
-      .then((rows) => {
-        if (!cancelled) setCertificates(rows || []);
-      })
-      .catch(() => {
-        if (!cancelled) setCertificates([]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const [allLessonProgress, setAllLessonProgress] = useState([]);
   const [progressLoading, setProgressLoading] = useState(true);
   useEffect(() => {
     let cancelled = false;
     listAllStudentLessonProgress()
-      .then((rows) => {
-        if (!cancelled) setAllLessonProgress(rows || []);
-      })
-      .catch(() => {
-        if (!cancelled) setAllLessonProgress([]);
-      })
-      .finally(() => {
-        if (!cancelled) setProgressLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
+      .then((rows) => { if (!cancelled) setAllLessonProgress(rows || []); })
+      .catch(() => { if (!cancelled) setAllLessonProgress([]); })
+      .finally(() => { if (!cancelled) setProgressLoading(false); });
+    return () => { cancelled = true; };
   }, []);
 
   const [loginInfo, setLoginInfo] = useState([]);
@@ -198,52 +160,11 @@ function AdminDashboard() {
   useEffect(() => {
     let cancelled = false;
     listStudentLoginInfo()
-      .then((rows) => {
-        if (!cancelled) setLoginInfo(rows || []);
-      })
-      .catch(() => {
-        if (!cancelled) setLoginInfo([]);
-      })
-      .finally(() => {
-        if (!cancelled) setLoginInfoLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  // Stage 14: Missions and streaks data
-  const [dailyMissionProgress, setDailyMissionProgress] = useState(null);
-  const [weeklyMissionProgress, setWeeklyMissionProgress] = useState(null);
-  const [currentStreak, setCurrentStreak] = useState(0);
-  const [bestStreak, setBestStreak] = useState(0);
-  const [lastActiveDate, setLastActiveDate] = useState(null);
-
-  useEffect(() => {
-    if (!me?.id) return;
-    let cancelled = false;
-    const fetchMissionsAndStreak = async () => {
-      try {
-        const [daily, weekly, cur, best] = await Promise.all([
-          getDailyMissionProgress(me.id).catch(() => null),
-          getWeeklyMissionProgress(me.id).catch(() => null),
-          getCurrentStreak(me.id).catch(() => 0),
-          getBestStreak(me.id).catch(() => 0),
-        ]);
-        if (cancelled) return;
-        if (daily) setDailyMissionProgress({ missions: daily });
-        if (weekly) setWeeklyMissionProgress(weekly);
-        setCurrentStreak(typeof cur === 'number' ? cur : 0);
-        setBestStreak(typeof best === 'number' ? best : 0);
-        // lastActiveDate derived from streak presence; keep as today if streak>0
-        if (cur > 0) setLastActiveDate(new Date().toISOString().slice(0, 10));
-      } catch (e) {
-        console.error('Failed to fetch missions/streak data:', e);
-      }
-    };
-    fetchMissionsAndStreak();
+      .then((rows) => { if (!cancelled) setLoginInfo(rows || []); })
+      .catch(() => { if (!cancelled) setLoginInfo([]); })
+      .finally(() => { if (!cancelled) setLoginInfoLoading(false); });
     return () => { cancelled = true; };
-  }, [me?.id]);
+  }, []);
 
   const progressRows = useMemo(
     () => buildStudentProgressRows({ students, attendance, exams, examScores, homeworkStatus, lessons, curriculumProgress, lessonProgress: allLessonProgress }),
@@ -252,7 +173,6 @@ function AdminDashboard() {
   const progressDataLoading = loading || progressLoading;
   const engagementRows = useMemo(() => buildWebsiteEngagementRows(progressRows, loginInfo), [progressRows, loginInfo]);
   const engagementDataLoading = progressDataLoading || loginInfoLoading;
-
   const engagementSummary = useMemo(() => {
     const scoped = levelFilter ? engagementRows.filter((r) => r.level === levelFilter) : engagementRows;
     return summarizeWebsiteEngagement(scoped);
@@ -280,9 +200,7 @@ function AdminDashboard() {
     }).finally(() => {
       if (!cancelled) setCollectionByMonthLoading(false);
     });
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [months, previous]);
 
   const [monthTransactions, setMonthTransactions] = useState([]);
@@ -295,47 +213,33 @@ function AdminDashboard() {
     let cancelled = false;
     setMonthTransactionsLoading(true);
     getPaymentCollectionSummary(from, to)
-      .then((rows) => {
-        if (!cancelled) setMonthTransactions(rows || []);
-      })
-      .catch(() => {
-        if (!cancelled) setMonthTransactions([]);
-      })
-      .finally(() => {
-        if (!cancelled) setMonthTransactionsLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
+      .then((rows) => { if (!cancelled) setMonthTransactions(rows || []); })
+      .catch(() => { if (!cancelled) setMonthTransactions([]); })
+      .finally(() => { if (!cancelled) setMonthTransactionsLoading(false); });
+    return () => { cancelled = true; };
   }, [current]);
 
   const [coverageStatuses, setCoverageStatuses] = useState({});
   const [paymentLoading, setPaymentLoading] = useState(true);
   useEffect(() => {
     if (active.length === 0) {
+      setCoverageStatuses({});
       setPaymentLoading(false);
       return;
     }
     let cancelled = false;
+    setPaymentLoading(true);
     getAdminBatchPaymentStatus(active.map((s) => s.id))
       .then((rows) => {
         if (!cancelled) {
           const statusMap = {};
-          rows.forEach((r) => {
-            statusMap[r.student_id] = r;
-          });
+          (rows || []).forEach((r) => { statusMap[r.student_id] = r; });
           setCoverageStatuses(statusMap);
         }
       })
-      .catch(() => {
-        if (!cancelled) setCoverageStatuses({});
-      })
-      .finally(() => {
-        if (!cancelled) setPaymentLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
+      .catch(() => { if (!cancelled) setCoverageStatuses({}); })
+      .finally(() => { if (!cancelled) setPaymentLoading(false); });
+    return () => { cancelled = true; };
   }, [active]);
 
   const stats = useMemo(() => {
@@ -356,83 +260,59 @@ function AdminDashboard() {
 
     const unpaidStudents = active
       .filter((s) => coverageStatuses[s.id]?.status === 'overdue')
-      .sort((a, b) => Number(coverageStatuses[b.id]?.outstanding || 0) - Number(coverageStatuses[a.id]?.outstanding || 0));
+      .map((s) => ({ ...s, payment: coverageStatuses[s.id] }))
+      .sort((a, b) => Number(b.payment?.outstanding || 0) - Number(a.payment?.outstanding || 0));
 
-    const paymentStatusCounts = active.reduce(
-      (acc, s) => {
-        const status = coverageStatuses[s.id]?.status;
-        if (status === 'paid') acc.paid += 1;
-        else if (status === 'due_soon') acc.dueSoon += 1;
-        else if (status === 'overdue') acc.overdue += 1;
-        return acc;
-      },
-      { paid: 0, dueSoon: 0, overdue: 0 }
-    );
+    const dueTodayStudents = active
+      .filter((s) => coverageStatuses[s.id]?.status === 'due_soon' && coverageStatuses[s.id]?.next_due_date === todayISO)
+      .map((s) => ({ ...s, payment: coverageStatuses[s.id] }));
+    const dueWithin7Students = active
+      .filter((s) => {
+        const st = coverageStatuses[s.id];
+        if (st?.status !== 'due_soon' || st.next_due_date === todayISO) return false;
+        const days = Math.ceil((new Date(st.next_due_date) - new Date(todayISO)) / (24 * 60 * 60 * 1000));
+        return days > 0 && days <= 7;
+      })
+      .map((s) => ({ ...s, payment: coverageStatuses[s.id] }));
 
-    const dueTodayStudents = active.filter((s) => coverageStatuses[s.id]?.status === 'due_soon' && coverageStatuses[s.id]?.next_due_date === todayISO);
-    const dueWithin7Students = active.filter((s) => {
-      const st = coverageStatuses[s.id];
-      if (st?.status !== 'due_soon' || st.next_due_date === todayISO) return false;
-      const days = Math.ceil((new Date(st.next_due_date) - new Date(todayISO)) / (24 * 60 * 60 * 1000));
-      return days > 0 && days <= 7;
-    });
+    const paymentStatusCounts = active.reduce((acc, s) => {
+      const status = coverageStatuses[s.id]?.status;
+      if (status === 'paid') acc.paid += 1;
+      else if (status === 'due_soon') acc.dueSoon += 1;
+      else if (status === 'overdue') acc.overdue += 1;
+      return acc;
+    }, { paid: 0, dueSoon: 0, overdue: 0 });
 
-    const levelCounts = active.reduce(
-      (acc, s) => {
-        const level = s.level || 'Unknown';
-        acc[level] = (acc[level] || 0) + 1;
-        return acc;
-      },
-      {}
-    );
-
-    const collectedByLevel = monthTransactions.reduce((acc, tx) => {
-      const level = levelById[tx.student_id];
-      if (level) acc[level] = (acc[level] || 0) + Number(tx.amount || 0);
+    const levelCounts = active.reduce((acc, s) => {
+      const level = s.level || 'Unknown';
+      acc[level] = (acc[level] || 0) + 1;
       return acc;
     }, {});
-    const financeByGroup = groupLevels.map((level) => {
-      const group = active.filter((s) => s.level === level);
-      const groupExpected = group.reduce((sum, s) => sum + Number(s.monthly_fee || 0), 0);
-      const groupCollected = Math.max(0, collectedByLevel[level] || 0);
-      const paid = group.filter((s) => coverageStatuses[s.id]?.status === 'paid').length;
-      return {
-        level,
-        paid,
-        total: group.length,
-        collected: groupCollected,
-        expected: groupExpected,
-        rate: groupExpected > 0 ? Math.round((groupCollected / groupExpected) * 100) : 0,
-      };
-    });
-    const financeTotal = financeByGroup.reduce(
-      (acc, g) => ({
-        paid: acc.paid + g.paid,
-        total: acc.total + g.total,
-        collected: acc.collected + g.collected,
-        expected: acc.expected + g.expected,
-      }),
-      { paid: 0, total: 0, collected: 0, expected: 0 }
-    );
-    financeTotal.rate = financeTotal.expected > 0 ? Math.round((financeTotal.collected / financeTotal.expected) * 100) : 0;
 
     const attendanceThisMonth = filterByYearMonth(attendance, 'date', current.year, current.month).filter((a) => activeIds.has(a.student_id));
     const attendanceLastMonth = filterByYearMonth(attendance, 'date', previous.year, previous.month).filter((a) => activeIds.has(a.student_id));
     const attendanceRateNow = attendanceRate(attendanceThisMonth);
     const attendanceRateLast = attendanceRate(attendanceLastMonth);
 
-    const attendanceByStudent = attendance.reduce((acc, a) => {
-      (acc[a.student_id] ||= []).push(a);
-      return acc;
-    }, {});
+    const todayRecords = attendance.filter((a) => a.date === todayISO && activeIds.has(a.student_id));
+    const byStudent = Object.fromEntries(students.map((s) => [s.id, s]));
+    const todayAttendanceCounts = {
+      Present: todayRecords.filter((a) => a.status === 'Present').length,
+      Late: todayRecords.filter((a) => a.status === 'Late').length,
+      Absent: todayRecords.filter((a) => a.status === 'Absent').length,
+    };
+    const absentTodayStudents = todayRecords
+      .filter((a) => a.status === 'Absent')
+      .map((a) => byStudent[a.student_id])
+      .filter(Boolean)
+      .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+
+    const attendanceByStudent = attendance.reduce((acc, a) => { (acc[a.student_id] ||= []).push(a); return acc; }, {});
     const consecutiveAbsentStudents = active
       .map((s) => {
         const records = [...(attendanceByStudent[s.id] || [])].sort((a, b) => new Date(b.date) - new Date(a.date));
         let streak = 0;
-        for (const r of records) {
-          if (r.status !== 'Absent') break;
-          streak += 1;
-        }
+        for (const r of records) { if (r.status !== 'Absent') break; streak += 1; }
         return { ...s, streak };
       })
       .filter((s) => s.streak >= 2)
@@ -440,7 +320,30 @@ function AdminDashboard() {
     const twoConsecutiveAbsent = consecutiveAbsentStudents.filter((s) => s.streak === 2);
     const threePlusConsecutiveAbsent = consecutiveAbsentStudents.filter((s) => s.streak >= 3);
 
+    const activeHomeworkStatus = homeworkStatus.filter((h) => activeIds.has(h.student_id));
+    const homeworkSubmitted = activeHomeworkStatus.filter((h) => h.status === 'Submitted').length;
+    const homeworkGraded = activeHomeworkStatus.filter((h) => h.status === 'Graded').length;
+    const homeworkCompletionRate = activeHomeworkStatus.length > 0 ? Math.round(((homeworkSubmitted + homeworkGraded) / activeHomeworkStatus.length) * 100) : null;
+    const examsAwaitingGrading = examScores.filter((s) => s.score == null && activeIds.has(s.student_id)).length;
+
     const examsById = Object.fromEntries(exams.map((e) => [e.id, e]));
+    const now = new Date();
+    const in7Days = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+    const upcomingExams = exams
+      .filter((e) => { const d = new Date(e.exam_date); return d >= now && d <= in7Days; })
+      .sort((a, b) => new Date(a.exam_date) - new Date(b.exam_date))
+      .slice(0, 5);
+    const scored = examScores.filter((s) => s.score != null && activeIds.has(s.student_id));
+    const examAvg = scored.length > 0 ? Math.round((scored.reduce((sum, s) => sum + Number(s.score) / (examsById[s.exam_id]?.max_score || 100), 0) / scored.length) * 100) : null;
+
+    const income = months.map(({ year, month, label }) => {
+      const key = `${year}-${month}`;
+      return { label, value: key === currentMonthKey ? collected : (collectionByMonth[key] || 0) };
+    });
+
+    const todaysLessons = lessons
+      .filter((l) => new Date(l.scheduled_at).toISOString().slice(0, 10) === todayISO)
+      .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
 
     const classHealth = groupLevels.map((level) => {
       const group = active.filter((s) => s.level === level);
@@ -451,166 +354,55 @@ function AdminDashboard() {
       const groupHomeworkDone = groupHomework.filter((h) => h.status === 'Submitted' || h.status === 'Graded').length;
       const groupHomeworkRate = groupHomework.length > 0 ? Math.round((groupHomeworkDone / groupHomework.length) * 100) : null;
       const groupScores = examScores.filter((sc) => groupIds.has(sc.student_id) && sc.score != null);
-      const groupTestAvg =
-        groupScores.length > 0
-          ? Math.round((groupScores.reduce((sum, sc) => sum + Number(sc.score) / (examsById[sc.exam_id]?.max_score || 100), 0) / groupScores.length) * 100)
-          : null;
+      const groupTestAvg = groupScores.length > 0 ? Math.round((groupScores.reduce((sum, sc) => sum + Number(sc.score) / (examsById[sc.exam_id]?.max_score || 100), 0) / groupScores.length) * 100) : null;
       const metrics = [groupAttendanceRate, groupHomeworkRate, groupTestAvg].filter((v) => v != null);
       const composite = metrics.length > 0 ? Math.round(metrics.reduce((sum, v) => sum + v, 0) / metrics.length) : null;
       const health = composite == null ? 'neutral' : composite >= 80 ? 'success' : composite >= 60 ? 'warning' : 'danger';
-      return {
-        level,
-        students: group.length,
-        attendanceRate: groupAttendanceRate,
-        homeworkRate: groupHomeworkRate,
-        testAvg: groupTestAvg,
-        health,
-      };
+      return { level, students: group.length, attendanceRate: groupAttendanceRate, homeworkRate: groupHomeworkRate, testAvg: groupTestAvg, health };
     });
-
-    const todayRecords = attendance.filter((a) => a.date === todayISO && activeIds.has(a.student_id));
-    const todayAttendanceCounts = {
-      Present: todayRecords.filter((a) => a.status === 'Present').length,
-      Late: todayRecords.filter((a) => a.status === 'Late').length,
-      Absent: todayRecords.filter((a) => a.status === 'Absent').length,
-    };
-    const todaysLessons = lessons
-      .filter((l) => new Date(l.scheduled_at).toISOString().slice(0, 10) === todayISO)
-      .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
-
-    const activeHomeworkStatus = homeworkStatus.filter((h) => activeIds.has(h.student_id));
-    const homeworkSubmitted = activeHomeworkStatus.filter((h) => h.status === 'Submitted').length;
-    const homeworkGraded = activeHomeworkStatus.filter((h) => h.status === 'Graded').length;
-    const homeworkCompletionRate =
-      activeHomeworkStatus.length > 0 ? Math.round(((homeworkSubmitted + homeworkGraded) / activeHomeworkStatus.length) * 100) : null;
-
-    const examsAwaitingGrading = examScores.filter((s) => s.score == null && activeIds.has(s.student_id)).length;
-
-    const now = new Date();
-    const in7Days = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-    const upcomingExams = exams
-      .filter((e) => {
-        const d = new Date(e.exam_date);
-        return d >= now && d <= in7Days;
-      })
-      .sort((a, b) => new Date(a.exam_date) - new Date(b.exam_date))
-      .slice(0, 5);
-
-    const scored = examScores.filter((s) => s.score != null && activeIds.has(s.student_id));
-    const examAvg =
-      scored.length > 0
-        ? Math.round((scored.reduce((sum, s) => sum + Number(s.score) / (examsById[s.exam_id]?.max_score || 100), 0) / scored.length) * 100)
-        : null;
-
-    const income = months.map(({ year, month, label }) => {
-      const key = `${year}-${month}`;
-      if (key === currentMonthKey) {
-        return { label, value: collected };
-      }
-      return { label, value: collectionByMonth[key] || 0 };
-    });
-
-    const studentsById = Object.fromEntries(students.map((s) => [s.id, s]));
-
-    const mostImprovedAward = [...recentAwards]
-      .filter((a) => a.status === 'final' && a.award_type === 'most_improved')
-      .sort((a, b) => new Date(b.computed_at) - new Date(a.computed_at))
-      .map((a) => ({ ...a, student: studentsById[a.student_id] }))[0] || null;
-
-    const certificatesThisMonth = certificates.filter((c) => {
-      if (!c.issued_date) return false;
-      const [y, m] = c.issued_date.split('-').map(Number);
-      return y === current.year && m === current.month;
-    }).length;
-    const recentCertificates = certificates.slice(0, 5).map((c) => ({ ...c, student: studentsById[c.student_id] }));
 
     return {
-      active: active.length,
-      total: students.length,
-      levelCounts,
-      collected,
-      expected,
-      collectionRate,
-      collectionTrend: trendFrom(collectionRate, lastCollectionRate, '%'),
-      outstanding,
-      unpaidStudents,
-      paymentStatusCounts,
-      financeByGroup,
-      financeTotal,
-      dueTodayStudents,
-      dueWithin7Students,
-      attendanceRateNow,
-      attendanceTrendBadge: trendFrom(attendanceRateNow, attendanceRateLast, '%'),
-      twoConsecutiveAbsent,
-      threePlusConsecutiveAbsent,
-      classHealth,
-      todayAttendanceCounts,
-      todaysLessons,
-      classesToday: todaysLessons.length,
-      homeworkSubmitted,
-      homeworkCompletionRate,
-      examsAwaitingGrading,
-      upcomingExams,
-      examAvg,
-      income,
-      mostImprovedAward,
-      certificatesThisMonth,
-      recentCertificates,
+      active: active.length, total: students.length, levelCounts, collected, expected, collectionRate, outstanding,
+      unpaidStudents, dueTodayStudents, dueWithin7Students, paymentStatusCounts,
+      attendanceRateNow, attendanceRateLast, todayAttendanceCounts, absentTodayStudents,
+      twoConsecutiveAbsent, threePlusConsecutiveAbsent,
+      homeworkSubmitted, homeworkCompletionRate, examsAwaitingGrading, upcomingExams, examAvg,
+      income, todaysLessons, classHealth,
+      attendanceRecorded: todayRecords.length > 0,
     };
-  }, [
-    students,
-    active,
-    groupLevels,
-    levelFilter,
-    collectionByMonth,
-    collectionByMonthLoading,
-    monthTransactions,
-    monthTransactionsLoading,
-    coverageStatuses,
-    attendance,
-    exams,
-    examScores,
-    lessons,
-    homeworkStatus,
-    recentAwards,
-    certificates,
-    months,
-    current,
-    previous,
-  ]);
+  }, [students, active, groupLevels, levelFilter, collectionByMonth, monthTransactions, coverageStatuses, attendance, exams, examScores, lessons, homeworkStatus, months, current, previous]);
+
+  const attentionTotal = stats.unpaidStudents.length + stats.todayAttendanceCounts.Absent + stats.homeworkSubmitted + stats.examsAwaitingGrading + progressSummary.atRisk;
 
   const quickActions = [
-    { to: '/students', label: t('qaAddStudent'), Icon: Users },
-    { to: '/payments', label: t('qaAddPayment'), Icon: Wallet },
+    { to: '/payments', label: t('qaAddPayment'), Icon: Wallet, primary: true },
     { to: '/attendance', label: t('qaTakeAttendance'), Icon: CalendarCheck },
+    { to: '/students', label: t('qaAddStudent'), Icon: Users },
     { to: '/lessons', label: t('qaCreateLesson'), Icon: CalendarClock },
-    { to: '/homework', label: t('qaAddHomework'), Icon: BookOpen },
-    { to: '/certificates', label: t('qaIssueCertificate'), Icon: ImagePlus },
-    { to: '/students', label: t('qaViewStudents'), Icon: ListChecks },
+    { to: '/homework', label: t('qaReviewHomework', { defaultValue: 'Review Homework' }), Icon: BookOpen },
   ];
+
+  const [showMore, setShowMore] = useState(false);
+
+  const levelContext = levelFilter ? undefined : (() => {
+    const entries = Object.entries(stats.levelCounts);
+    if (entries.length === 0) return null;
+    return entries.map(([level, count]) => `${levelToken(level)}: ${count}`).join(' · ');
+  })();
+
+  const paymentAtRisk = [...stats.unpaidStudents, ...stats.dueTodayStudents, ...stats.dueWithin7Students].slice(0, 3);
+  const attendanceAtRisk = [...stats.absentTodayStudents.map((s) => ({ ...s, _label: t('absentTodayLabel'), _tone: 'danger' })), ...stats.threePlusConsecutiveAbsent.map((s) => ({ ...s, _label: t('threePlusConsecutiveLabel'), _tone: 'danger' })), ...stats.twoConsecutiveAbsent.map((s) => ({ ...s, _label: t('twoConsecutiveLabel'), _tone: 'warn' }))].slice(0, 3);
+  const academicAtRisk = progressRows.filter((r) => (!levelFilter || r.level === levelFilter) && (r.status === 'at_risk' || r.status === 'behind')).sort((a, b) => (a.status === b.status ? (a.progressPct ?? 999) - (b.progressPct ?? 999) : a.status === 'at_risk' ? -1 : 1)).slice(0, 3);
 
   return (
     <div>
       <DashboardHero
         name={profile?.full_name}
-        summary={
-          loading
-            ? undefined
-            : t('adminHeroSummary', {
-                active: stats.active,
-                collectionRate: stats.collectionRate,
-                attendanceFragment:
-                  stats.attendanceRateNow == null
-                    ? t('adminHeroNoAttendance')
-                    : t('adminHeroAttendancePercent', { rate: stats.attendanceRateNow }),
-              })
-        }
+        summary={loading ? undefined : t('adminHeroSummary', { active: stats.active, collectionRate: stats.collectionRate, attendanceFragment: stats.attendanceRateNow == null ? t('adminHeroNoAttendance') : t('adminHeroAttendancePercent', { rate: stats.attendanceRateNow }) })}
         right={
           <select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="input w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label={t('common:allLevels')}>
             <option value="">{t('common:allLevels')}</option>
-            {[...new Set([...LEVELS, ...activeLevels])].map((lvl) => (
-              <option key={lvl} value={lvl}>{t(`common:level${lvl}`, { defaultValue: lvl })}</option>
-            ))}
+            {[...new Set([...LEVELS, ...activeLevels])].map((lvl) => (<option key={lvl} value={lvl}>{t(`common:level${lvl}`, { defaultValue: lvl })}</option>))}
           </select>
         }
       />
@@ -618,332 +410,172 @@ function AdminDashboard() {
       <DashboardErrorBoundary>
         <div className="mt-6">
           <SectionLabel>{t('overviewLabel')}</SectionLabel>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-            <MetricCard
-              label={t('activeStudents')}
-              value={loading ? '—' : stats.active}
-              context={levelFilter ? undefined : (() => {
-                const entries = Object.entries(stats.levelCounts);
-                if (entries.length === 0) return t('levelBreakdownHint', { a: 0, b: 0, c: 0 });
-                return entries.map(([level, count]) => `${levelToken(level)}: ${count}`).join(' · ');
-              })()}
-              tone="info"
-              icon={Users}
-            />
-            <MetricCard
-              label={t('outstandingRevenue')}
-              value={loading || monthTransactionsLoading ? '—' : formatUZS(stats.outstanding)}
-              context={t('paymentsOverviewHint', { paid: stats.paymentStatusCounts.paid, active: stats.active, rate: stats.collectionRate })}
-              tone="danger"
-              icon={AlertCircle}
-            />
-            <MetricCard
-              label={t('atRiskLabel')}
-              value={progressDataLoading ? '—' : progressSummary.atRisk}
-              context={t('academicOverviewHint', { onTrack: progressSummary.onTrack, behind: progressSummary.behind })}
-              tone="warn"
-              icon={AlertTriangle}
-              span="col-span-2 lg:col-span-1"
-            />
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <MetricCard label={t('activeStudents')} value={loading ? '—' : stats.active} context={levelContext || undefined} tone="info" icon={Users} />
+            <MetricCard label={t('monthlyRevenueLabel', { defaultValue: 'Monthly Revenue' })} value={loading || monthTransactionsLoading ? '—' : formatUZS(stats.collected)} context={loading || monthTransactionsLoading ? t('loading', { defaultValue: 'Loading...' }) : t('collectedOfExpectedShort', { defaultValue: '{{percent}}% of {{expected}} expected', percent: stats.collectionRate, expected: formatUZS(stats.expected) })} tone="success" icon={Wallet} />
+            <MetricCard label={t('outstandingRevenue')} value={loading || monthTransactionsLoading || paymentLoading ? '—' : formatUZS(stats.outstanding)} context={(loading || paymentLoading) ? undefined : t('outstandingContext', { defaultValue: '{{count}} students need payment action', count: stats.unpaidStudents.length + stats.dueTodayStudents.length })} tone="danger" icon={AlertCircle} />
+            <MetricCard label={t('todaysAttendanceLabel', { defaultValue: "Today's Attendance" })} value={loading ? '—' : (stats.attendanceRecorded ? `${stats.attendanceRateNow ?? 0}%` : t('noData'))} context={loading ? undefined : (stats.attendanceRecorded ? `${t('presentLabel', { defaultValue: 'Present' })}: ${stats.todayAttendanceCounts.Present} · ${t('lateLabel', { defaultValue: 'Late' })}: ${stats.todayAttendanceCounts.Late} · ${t('absentLabel', { defaultValue: 'Absent' })}: ${stats.todayAttendanceCounts.Absent}` : t('attendanceNotRecorded', { defaultValue: 'Attendance not recorded yet' }))} tone="info" icon={CalendarCheck} />
           </div>
+        </div>
+      </DashboardErrorBoundary>
 
-          {stats.todaysLessons.length > 0 && (
-            <div className="mt-4">
-              <Panel title={t('todaysLessonsTitle')} icon={CalendarClock}>
-                <div className="space-y-2">
-                  {stats.todaysLessons.map((l) => (
-                    <Link
-                      key={l.id}
-                      to={`/lessons/${l.id}`}
-                      className="flex items-center justify-between gap-3 rounded-lg text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-                    >
-                      <span className="font-medium text-ink">{l.topic}</span>
-                      <span className="flex-shrink-0 text-ink/50">
-                        {new Date(l.scheduled_at).toLocaleTimeString(dateLocale, { hour: 'numeric', minute: '2-digit' })}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </Panel>
-            </div>
-          )}
+      <DashboardErrorBoundary>
+        <div className="mt-6">
+          <SectionLabel>{t('quickActionsLabel')}</SectionLabel>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2">
+            {quickActions.map(({ to, label, Icon, primary }) => (
+              <Link
+                key={to + label}
+                to={to}
+                className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold shadow-card transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${
+                  primary
+                    ? 'border-brand-500 bg-brand-500 text-white hover:bg-brand-600 hover:border-brand-600'
+                    : 'border-ink/[0.08] bg-white text-ink hover:border-brand-400 hover:bg-brand-50 hover:text-brand-600 active:bg-brand-100'
+                }`}
+              >
+                <Icon size={16} className={`flex-shrink-0 ${primary ? 'text-white' : 'text-brand-500'}`} aria-hidden="true" />
+                <span className="truncate">{label}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </DashboardErrorBoundary>
 
       <DashboardErrorBoundary>
         <div className="mt-6">
           <SectionLabel>{t('needsAttentionLabel')}</SectionLabel>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <ActionCard title={t('paymentAlertsTitle')} icon={Wallet} count={stats.unpaidStudents.length} tone="danger" viewTo="/payments" viewLabel={t('viewAllLabel', { defaultValue: 'View all' })}>
-              <div className="space-y-2">
-                <Link to="/payments" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('overdueLabel')}</span>
-                  <span className="font-semibold text-inactive">{stats.unpaidStudents.length}</span>
-                </Link>
-                <Link to="/payments" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('dueTodayLabel')}</span>
-                  <span className="font-semibold text-levelB">{stats.dueTodayStudents.length}</span>
-                </Link>
-                <Link to="/payments" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('dueWithin7Label')}</span>
-                  <span className="font-semibold text-levelA">{stats.dueWithin7Students.length}</span>
-                </Link>
-              </div>
-              {/* Reminders CTA temporarily hidden (2026-08-19) - /reminders route disabled, feature kept intact.
-              <Link
-                to="/reminders"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-600 transition-colors hover:bg-brand-100"
-              >
-                <Bell size={13} aria-hidden="true" />
-                {t('sendRemindersCta')}
-              </Link>
-              */}
-            </ActionCard>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <AttentionCard title={t('paymentAlertsTitle')} icon={Wallet} count={stats.unpaidStudents.length + stats.dueTodayStudents.length} tone="danger" viewTo="/payments" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.unpaidStudents.length + stats.dueTodayStudents.length + stats.dueWithin7Students.length })} showingLabel={paymentAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: paymentAtRisk.length }) : undefined}>
+              {paymentAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpPayments', { defaultValue: 'No overdue or due payments' })} /> : paymentAtRisk.map((s) => {
+                const st = s.payment;
+                const isOverdue = st?.status === 'overdue';
+                return <AlertRow key={s.id} to="/payments" name={`${s.name || s.real_name || '—'}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={isOverdue ? t('overdueLabel') : (st?.next_due_date === new Date().toISOString().slice(0,10) ? t('dueTodayLabel') : t('dueWithin7Label'))} value={formatUZS(st?.outstanding || s.monthly_fee || 0)} valueTone={isOverdue ? 'danger' : 'warn'} />;
+              })}
+            </AttentionCard>
 
-            <ActionCard title={t('attendanceAlertsTitle')} icon={CalendarCheck} count={stats.todayAttendanceCounts.Absent} tone="danger" viewTo="/attendance" viewLabel={t('viewAllLabel', { defaultValue: 'View all' })}>
-              <div className="space-y-2">
-                <Link to="/attendance" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('absentTodayLabel')}</span>
-                  <span className="font-semibold text-inactive">{stats.todayAttendanceCounts.Absent}</span>
-                </Link>
-                <Link to="/attendance" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('twoConsecutiveLabel')}</span>
-                  <span className="font-semibold text-levelB">{stats.twoConsecutiveAbsent.length}</span>
-                </Link>
-                <Link to="/attendance" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('threePlusConsecutiveLabel')}</span>
-                  <span className="font-semibold text-inactive">{stats.threePlusConsecutiveAbsent.length}</span>
-                </Link>
-              </div>
-            </ActionCard>
+            <AttentionCard title={t('attendanceAlertsTitle')} icon={CalendarCheck} count={stats.todayAttendanceCounts.Absent + stats.threePlusConsecutiveAbsent.length} tone="danger" viewTo="/attendance" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.todayAttendanceCounts.Absent + stats.twoConsecutiveAbsent.length + stats.threePlusConsecutiveAbsent.length })} showingLabel={attendanceAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: attendanceAtRisk.length }) : undefined}>
+              {attendanceAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpAttendance', { defaultValue: 'No attendance alerts today' })} /> : attendanceAtRisk.map((s) => (
+                <AlertRow key={`${s.id}-${s._label}`} to="/attendance" name={`${s.name || s.real_name || '—'}${s.level ? ` · ${levelToken(s.level)}` : ''}`} detail={s._label} valueTone={s._tone} />
+              ))}
+            </AttentionCard>
 
-            <ActionCard title={t('homeworkReviewTitle')} icon={BookOpen} count={stats.homeworkSubmitted + stats.examsAwaitingGrading} tone="warn" viewTo="/homework" viewLabel={t('viewAllLabel', { defaultValue: 'View all' })}>
-              <div className="space-y-2">
-                <Link to="/homework" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('waitingForReviewLabel')}</span>
-                  <span className="font-semibold text-levelB">{stats.homeworkSubmitted}</span>
-                </Link>
-                <Link to="/exams" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('writingExamsGradingLabel')}</span>
-                  <span className="font-semibold text-levelB">{stats.examsAwaitingGrading}</span>
-                </Link>
-              </div>
-            </ActionCard>
+            <AttentionCard title={t('academicAlertsTitle')} icon={AlertTriangle} count={progressSummary.atRisk} tone="warn" viewTo="/students" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: progressSummary.atRisk + progressSummary.behind })} showingLabel={academicAtRisk.length > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: academicAtRisk.length }) : undefined}>
+              {academicAtRisk.length === 0 ? <EmptyRow text={t('allCaughtUpAcademic', { defaultValue: 'No at-risk students' })} /> : academicAtRisk.map((r) => (
+                <AlertRow key={r.studentId || r.id} to="/students" name={`${r.name || '—'}${r.level ? ` · ${levelToken(r.level)}` : ''}`} detail={r.status === 'at_risk' ? t('atRiskLabel') : t('behindLabel')} value={r.progressPct != null ? `${r.progressPct}%` : undefined} valueTone={r.status === 'at_risk' ? 'danger' : 'warn'} />
+              ))}
+            </AttentionCard>
 
-            <ActionCard title={t('academicAlertsTitle')} icon={AlertTriangle} count={progressSummary.atRisk} tone="warn" viewTo="/students" viewLabel={t('viewAllLabel', { defaultValue: 'View all' })}>
-              <div className="space-y-2">
-                <Link to="/students" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('atRiskLabel')}</span>
-                  <span className="font-semibold text-inactive">{progressSummary.atRisk}</span>
-                </Link>
-                <Link to="/students" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('behindLabel')}</span>
-                  <span className="font-semibold text-levelB">{progressSummary.behind}</span>
-                </Link>
-              </div>
-            </ActionCard>
-
-            <ActionCard title={t('websiteAlertsTitle')} icon={Globe} count={engagementSummary.neverLoggedIn} tone="info" viewTo="/students" viewLabel={t('viewAllLabel', { defaultValue: 'View all' })}>
-              <div className="space-y-2">
-                <Link to="/students" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('neverLoggedInLabel')}</span>
-                  <span className="font-semibold text-inactive">{engagementSummary.neverLoggedIn}</span>
-                </Link>
-                <Link to="/students" className="flex items-center justify-between text-sm hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg">
-                  <span className="text-ink/60">{t('loggedInNoLessonsLabel')}</span>
-                  <span className="font-semibold text-levelB">{engagementSummary.loggedInNoLessons}</span>
-                </Link>
-              </div>
-            </ActionCard>
-          </div>
-
-          <div className="mt-4">
-            <AttentionCard
-              title={t('upcomingExamsTitle')}
-              icon={FileCheck2}
-              items={stats.upcomingExams.map((e) => ({
-                id: e.id,
-                label: e.title,
-                detail: new Date(e.exam_date).toLocaleDateString(dateLocale, { weekday: 'short', month: 'short', day: 'numeric' }),
-                tone: 'info',
-                to: '/exams',
-              }))}
-              emptyText={t('upcomingExamsEmpty')}
-              loading={loading}
-            />
+            <AttentionCard title={t('homeworkReviewTitle')} icon={BookOpen} count={stats.homeworkSubmitted + stats.examsAwaitingGrading} tone="warn" viewTo="/homework" viewLabel={t('viewAllCount', { defaultValue: 'View all ({{count}})', count: stats.homeworkSubmitted + stats.examsAwaitingGrading })} showingLabel={(stats.homeworkSubmitted + stats.examsAwaitingGrading) > 0 ? t('showingTopN', { defaultValue: 'Showing top {{count}}', count: Math.min(2, (stats.homeworkSubmitted > 0 ? 1 : 0) + (stats.examsAwaitingGrading > 0 ? 1 : 0)) }) : undefined}>
+              {stats.homeworkSubmitted === 0 && stats.examsAwaitingGrading === 0 ? <EmptyRow text={t('allCaughtUpReviews', { defaultValue: 'No pending reviews' })} /> : (
+                <>
+                  {stats.homeworkSubmitted > 0 && <AlertRow to="/homework" name={t('waitingForReviewLabel')} detail={t('homeworkSubmissionsDetail', { defaultValue: 'Student submissions ready for review', count: stats.homeworkSubmitted })} value={String(stats.homeworkSubmitted)} valueTone="warn" />}
+                  {stats.examsAwaitingGrading > 0 && <AlertRow to="/exams" name={t('writingExamsGradingLabel')} detail={t('examGradingDetail', { defaultValue: 'Exam answers awaiting grading' })} value={String(stats.examsAwaitingGrading)} valueTone="warn" />}
+                </>
+              )}
+            </AttentionCard>
           </div>
         </div>
       </DashboardErrorBoundary>
 
       <DashboardErrorBoundary>
-        <div>
-          <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink/40">{t('websiteEngagementLabel')}</h3>
-          <WebsiteEngagementSummary rows={engagementRows} levelFilter={levelFilter} loading={engagementDataLoading} />
-        </div>
-      </DashboardErrorBoundary>
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          <Panel title={t('todaysScheduleLabel', { defaultValue: "Today's schedule" })} icon={Clock3}>
+            {stats.todaysLessons.length === 0 ? (
+              <p className="text-sm text-ink/45">{t('noLessonsToday', { defaultValue: 'No lessons scheduled today.' })}</p>
+            ) : (
+              <div className="space-y-2">
+                {stats.todaysLessons.map((l) => (
+                  <Link key={l.id} to={`/lessons/${l.id}`} className="flex min-h-[44px] items-center justify-between gap-3 rounded-lg px-1 py-1.5 text-sm hover:bg-ink/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:min-h-0">
+                    <span className="min-w-0 truncate font-medium text-ink">{l.topic}</span>
+                    <span className="flex-shrink-0 text-xs font-semibold text-brand-600">{new Date(l.scheduled_at).toLocaleTimeString(dateLocale, { hour: 'numeric', minute: '2-digit' })}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+            <div className="mt-4 border-t border-ink/[0.06] pt-4">
+              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink/45"><FileCheck2 size={13} aria-hidden="true" />{t('upcomingExamsTitle')}</p>
+              {stats.upcomingExams.length === 0 ? (
+                <p className="text-sm text-ink/45">{t('upcomingExamsEmpty')}</p>
+              ) : (
+                <div className="space-y-2">
+                  {stats.upcomingExams.slice(0, 3).map((e) => (
+                    <Link key={e.id} to="/exams" className="flex min-h-[44px] items-center justify-between gap-3 rounded-lg px-1 py-1.5 text-sm hover:bg-ink/[0.02] sm:min-h-0">
+                      <span className="min-w-0 truncate font-medium text-ink">{e.title}</span>
+                      <span className="flex-shrink-0 text-xs text-ink/50">{new Date(e.exam_date).toLocaleDateString(dateLocale, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </Panel>
 
-      <DashboardErrorBoundary>
-        <div className="mt-4 sm:mt-6">
-          <Panel title={t('revenueTrendTitle')} icon={BarChart3}>
-              <p className="mb-3 text-xs text-ink/50">
-                <Trans
-                  i18nKey="dashboard:collectedOfExpected"
-                  values={{ collected: formatUZS(stats.collected), expected: formatUZS(stats.expected) }}
-                  components={[<span className="font-semibold text-ink" key="0" />]}
-                />
-              </p>
-              <MiniBarChart data={stats.income} formatValue={formatUZS} color="bg-active" loading={loading || collectionByMonthLoading} />
-            </Panel>
-        </div>
-      </DashboardErrorBoundary>
-
-      <DashboardErrorBoundary>
-        <div className="mt-4 sm:mt-6">
-          <SectionLabel>{t('attendanceExamsLabel')}</SectionLabel>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            <StatCard
-              label={t('averageAttendanceLabel')}
-              value={stats.attendanceRateNow == null ? t('noData') : `${stats.attendanceRateNow}%`}
-              trend={stats.attendanceTrendBadge}
-              tone="info"
-              icon={CalendarCheck}
-              loading={loading}
-            />
-            <StatCard
-              label={t('homeworkCompletionRateLabel')}
-              value={stats.homeworkCompletionRate == null ? t('noData') : `${stats.homeworkCompletionRate}%`}
-              tone="warning"
-              icon={BookOpen}
-              loading={loading}
-            />
-            <StatCard
-              label={t('averageTestScoreLabel')}
-              value={stats.examAvg == null ? t('noData') : `${stats.examAvg}%`}
-              tone="brand"
-              icon={FileCheck2}
-              loading={loading}
-            />
-            <StatCard label={t('certificatesIssuedLabel')} value={stats.certificatesThisMonth} tone="success" icon={Award} loading={loading} />
-          </div>
+          <Panel title={t('financialOverviewLabel', { defaultValue: 'Financial overview' })} icon={BarChart3}>
+            <p className="mb-3 text-xs text-ink/50">
+              <Trans i18nKey="dashboard:collectedOfExpected" values={{ collected: formatUZS(stats.collected), expected: formatUZS(stats.expected) }} components={[<span className="font-semibold text-ink" key="0" />]} />
+            </p>
+            <MiniBarChart data={stats.income} formatValue={formatUZS} color="bg-brand-500" loading={loading || collectionByMonthLoading} />
+          </Panel>
         </div>
       </DashboardErrorBoundary>
 
       <div className="mt-8">
-        <details className="group rounded-2xl border border-ink/[0.06] bg-white open:shadow-card">
+        <details className="group rounded-2xl border border-ink/[0.06] bg-white open:shadow-card" onToggle={(e) => { if (e.currentTarget.open) setShowMore(true); }}>
           <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
-            <span>{t('detailedAnalyticsLabel')}</span>
-            <span className="rounded-full bg-ink/[0.04] px-2.5 py-1 text-xs text-ink/60 group-open:hidden">Show</span>
-            <span className="hidden rounded-full bg-ink/[0.04] px-2.5 py-1 text-xs text-ink/60 group-open:inline">Hide</span>
+            <span>{t('moreInsightsLabel', { defaultValue: 'More insights' })}</span>
+            <span className="rounded-full bg-ink/[0.04] px-2.5 py-1 text-xs text-ink/60 group-open:hidden">{t('showLabel', { defaultValue: 'Show' })}</span>
+            <span className="hidden rounded-full bg-ink/[0.04] px-2.5 py-1 text-xs text-ink/60 group-open:inline">{t('hideLabel', { defaultValue: 'Hide' })}</span>
           </summary>
           <div className="border-t border-ink/[0.06] p-4 sm:p-5">
+            {showMore ? (
+              <>
+                <DashboardErrorBoundary>
+                  <div className="mb-4">
+                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink/40">{t('websiteEngagementLabel')}</h3>
+                    <WebsiteEngagementSummary rows={engagementRows} levelFilter={levelFilter} loading={engagementDataLoading} />
+                  </div>
+                </DashboardErrorBoundary>
 
-        <DashboardErrorBoundary>
-          <div className="mt-3 overflow-x-auto rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
-            <h2 className="mb-3 flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-ink/50">
-              <ClipboardList size={14} className="text-ink/40" aria-hidden="true" />
-              {t('classHealthTitle')}
-            </h2>
-            <p className="mb-3 text-xs text-ink/40">{t('classHealthDisclaimer')}</p>
-            <table className="w-full min-w-[520px] text-left text-sm">
-              <thead>
-                <tr className="text-xs uppercase tracking-wide text-ink/40">
-                  <th className="py-2 font-semibold">{t('group')}</th>
-                  <th className="py-2 font-semibold">{t('studentsCol')}</th>
-                  <th className="py-2 font-semibold">{t('attendanceCol')}</th>
-                  <th className="py-2 font-semibold">{t('homeworkCol')}</th>
-                  <th className="py-2 font-semibold">{t('testAvgCol')}</th>
-                  <th className="py-2 font-semibold">{t('healthCol')}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-ink/[0.06]">
-                {loading ? (
-                  <tr>
-                    <td colSpan={6} className="py-3 text-ink/40">
-                      —
-                    </td>
-                  </tr>
-                ) : (
-                  stats.classHealth.map((g) => (
-                    <tr key={g.level}>
-                      <td className="py-2 font-medium text-ink">{t('levelLabel', { level: levelToken(g.level) })}</td>
-                      <td className="py-2 text-ink/70">{g.students}</td>
-                      <td className="py-2 text-ink/70">{g.attendanceRate == null ? '—' : `${g.attendanceRate}%`}</td>
-                      <td className="py-2 text-ink/70">{g.homeworkRate == null ? '—' : `${g.homeworkRate}%`}</td>
-                      <td className="py-2 text-ink/70">{g.testAvg == null ? '—' : `${g.testAvg}%`}</td>
-                      <td className="py-2">
-                        <span className={`inline-flex h-2.5 w-2.5 rounded-full ${TONE[g.health].dot}`} aria-hidden="true" />
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </DashboardErrorBoundary>
-
-        <DashboardErrorBoundary>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <Panel title={t('mostImprovedTitle')} icon={Award}>
-              {stats.mostImprovedAward == null ? (
-                <p className="text-sm text-ink/50">{t('mostImprovedEmpty')}</p>
-              ) : (
-                <div className="text-sm">
-                  <p className="font-medium text-ink">
-                    {stats.mostImprovedAward.student?.real_name || t('recentRecognitionUnknownStudent')}
-                    {stats.mostImprovedAward.student?.english_name && (
-                      <span className="text-ink/40"> ({stats.mostImprovedAward.student.english_name})</span>
-                    )}
-                  </p>
-                  <p className="mt-1 text-xs text-ink/50">
-                    {new Date(stats.mostImprovedAward.period_start).toLocaleDateString(dateLocale, { month: 'short', year: 'numeric' })}
-                  </p>
-                </div>
-              )}
-            </Panel>
-
-            <Panel title={t('recentCertificatesTitle')} icon={ImagePlus}>
-              {stats.recentCertificates.length === 0 ? (
-                <p className="text-sm text-ink/50">{t('recentCertificatesEmpty')}</p>
-              ) : (
-                <div className="space-y-2">
-                  {stats.recentCertificates.map((c) => (
-                    <div key={c.id} className="text-sm">
-                      <p className="truncate font-medium text-ink">{c.title}</p>
-                      <p className="truncate text-xs text-ink/50">
-                        {c.student?.real_name || t('recentRecognitionUnknownStudent')} ·{' '}
-                        {new Date(c.issued_date).toLocaleDateString(dateLocale, { month: 'short', day: 'numeric' })}
-                      </p>
+                <DashboardErrorBoundary>
+                  <div className="overflow-x-auto rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <h2 className="text-sm font-bold uppercase tracking-wide text-ink/50">{t('classHealthTitle')}</h2>
+                      <Link to="/reports" className="text-xs font-semibold text-brand-600 hover:text-brand-700">{t('viewFullReports', { defaultValue: 'View reports' })}</Link>
                     </div>
-                  ))}
-                </div>
-              )}
-            </Panel>
-          </div>
-        </DashboardErrorBoundary>
+                    <table className="w-full min-w-[520px] text-left text-sm">
+                      <thead><tr className="text-xs uppercase tracking-wide text-ink/40"><th className="py-2 font-semibold">{t('group')}</th><th className="py-2 font-semibold">{t('studentsCol')}</th><th className="py-2 font-semibold">{t('attendanceCol')}</th><th className="py-2 font-semibold">{t('homeworkCol')}</th><th className="py-2 font-semibold">{t('testAvgCol')}</th><th className="py-2 font-semibold">{t('healthCol')}</th></tr></thead>
+                      <tbody className="divide-y divide-ink/[0.06]">
+                        {loading ? (<tr><td colSpan={6} className="py-3 text-ink/40">—</td></tr>) : stats.classHealth.map((g) => (
+                          <tr key={g.level}><td className="py-2 font-medium text-ink">{t('levelLabel', { level: levelToken(g.level) })}</td><td className="py-2 text-ink/70">{g.students}</td><td className="py-2 text-ink/70">{g.attendanceRate == null ? '—' : `${g.attendanceRate}%`}</td><td className="py-2 text-ink/70">{g.homeworkRate == null ? '—' : `${g.homeworkRate}%`}</td><td className="py-2 text-ink/70">{g.testAvg == null ? '—' : `${g.testAvg}%`}</td><td className="py-2"><span className={`inline-flex h-2.5 w-2.5 rounded-full ${TONE[g.health].dot}`} aria-hidden="true" /></td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </DashboardErrorBoundary>
 
-        <DashboardErrorBoundary>
-          <div className="mt-4">
-            <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink/40">{t('progressAnalyticsLabel')}</h3>
-            <ProgressAnalytics rows={progressRows} levelFilter={levelFilter} loading={progressDataLoading} />
-          </div>
-        </DashboardErrorBoundary>
+                <DashboardErrorBoundary>
+                  <div className="mt-4">
+                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink/40">{t('progressAnalyticsLabel')}</h3>
+                    <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-ink/[0.04]" />}>
+                      <ProgressAnalytics rows={progressRows} levelFilter={levelFilter} loading={progressDataLoading} />
+                    </Suspense>
+                  </div>
+                </DashboardErrorBoundary>
 
-        <DashboardErrorBoundary>
-          <div className="mt-4">
-            <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink/40">{t('activityFeedLabel')}</h3>
-            <ActivityFeed />
-          </div>
-        </DashboardErrorBoundary>
+                <DashboardErrorBoundary>
+                  <div className="mt-4">
+                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-ink/40">{t('activityFeedLabel')}</h3>
+                    <Suspense fallback={<div className="h-32 animate-pulse rounded-xl bg-ink/[0.04]" />}>
+                      <ActivityFeed />
+                    </Suspense>
+                  </div>
+                </DashboardErrorBoundary>
+              </>
+            ) : (
+              <p className="text-sm text-ink/45">{t('moreInsightsHint', { defaultValue: 'Open to load class health, engagement, progress analytics and recent activity.' })}</p>
+            )}
           </div>
         </details>
       </div>
-
-      <DashboardErrorBoundary>
-        <div className="mt-6">
-          <SectionLabel>{t('quickActionsLabel')}</SectionLabel>
-          <QuickActions actions={quickActions} />
-        </div>
-      </DashboardErrorBoundary>
     </div>
   );
 }
