@@ -563,7 +563,7 @@ function StageCard({ stage, score, total, t }) {
 function StudentDetailModal({ student, detail, onClose, t, dateLocale }) {
   if (!student) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50" onClick={onClose}>
+    <div className="ap-ota fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50" onClick={onClose}>
       <div className="w-full max-w-2xl max-h-[90vh] overflow-auto rounded-2xl bg-white shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-white px-4 py-3">
           <h2 className="font-display text-lg font-bold text-ink">{t('studentDetailTitle', { name: student.real_name })}</h2>

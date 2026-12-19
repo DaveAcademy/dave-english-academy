@@ -235,7 +235,7 @@ export default function Reports() {
   }
 
   return (
-    <div>
+    <div className="ap-reports">
       <header className="ap-pagehead mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">Reports</h1>

@@ -337,7 +337,7 @@ export default function Certificates() {
 
             return (
               <div key={c.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-white p-3 shadow-card">
-                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
+                <div className="ap-certificates flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
                   <Award size={18} />
                 </div>
                 <div className="min-w-0 flex-1">

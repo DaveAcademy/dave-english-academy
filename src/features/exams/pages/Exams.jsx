@@ -383,7 +383,7 @@ export default function Exams() {
   };
 
   return (
-    <div>
+    <div className="ap-exams">
       <header className="ap-pagehead mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">{t('title')}</h1>

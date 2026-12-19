@@ -165,7 +165,7 @@ export default function Vocabulary() {
   }, [words, search]);
 
   return (
-    <div>
+    <div className="ap-vocabulary">
       <header className="ap-pagehead mb-4">
         <h1 className="font-display text-2xl font-bold text-ink">Vocabulary</h1>
         <p className="mt-1 text-sm text-ink/50">Paste a word list to import it in one go.</p>

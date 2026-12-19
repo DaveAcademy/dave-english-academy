@@ -313,7 +313,7 @@ export default function Lessons() {
                   {l.curriculum_lessons && <span className="opacity-70">#{l.curriculum_lessons.lesson_number} · </span>}
                   {l.topic}
                 </p>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs opacity-80">
+                <div className="ap-lessons mt-1 flex flex-wrap items-center gap-2 text-xs opacity-80">
                   {l.curriculum_lessons ? (
                     <span className="rounded-full bg-brand-500/20 px-1.5 py-0.5 text-[10px] font-bold">Shared Curriculum</span>
                   ) : (

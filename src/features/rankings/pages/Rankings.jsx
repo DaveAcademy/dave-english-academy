@@ -586,7 +586,7 @@ export default function Rankings() {
   const medalText = (i) => (i <= 2 ? 'text-white' : 'text-ink/50');
 
   return (
-    <div>
+    <div className="ap-rankings">
       <header className="ap-pagehead mb-4">
         <h1 className="font-display text-2xl font-bold text-ink">Rankings</h1>
         <p className="mt-1 text-sm text-ink/50">

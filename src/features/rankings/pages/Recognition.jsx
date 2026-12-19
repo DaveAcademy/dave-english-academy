@@ -283,7 +283,7 @@ export default function Recognition() {
                       return (
                         <div key={c.student_id} className="flex items-center gap-2 rounded-lg border border-ink/5 px-3 py-2">
                           <span className="w-5 flex-shrink-0 text-center text-sm font-bold text-ink/40">{c.rank}</span>
-                          <div className="min-w-0 flex-1">
+                          <div className="ap-recognition min-w-0 flex-1">
                             <p className="truncate text-sm font-medium text-ink">
                               {c.real_name}
                               {student?.english_name && <span className="text-ink/40"> ({student.english_name})</span>}

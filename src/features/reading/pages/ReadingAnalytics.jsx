@@ -283,7 +283,7 @@ function StatCard({ icon: Icon, label, value }) {
 
 function TableShell({ headers, children }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-ink/[0.06] bg-white shadow-card">
+    <div className="ap-reading-analytics overflow-x-auto rounded-2xl border border-ink/[0.06] bg-white shadow-card">
       <table className="w-full min-w-[620px] text-left">
         <thead>
           <tr className="bg-ink/[0.03] text-[10px] font-bold uppercase tracking-wide text-ink/45">

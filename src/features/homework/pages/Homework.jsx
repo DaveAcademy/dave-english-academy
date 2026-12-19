@@ -514,7 +514,7 @@ const {
                           </span>
                         </button>
                         {expanded && (
-                          <div className="space-y-2 border-t border-ink/5 p-3 pt-2">
+                          <div className="ap-homework space-y-2 border-t border-ink/5 p-3 pt-2">
                             {items.map((item) => (
                               <div key={item.id} className="rounded-lg bg-ink/[0.02] p-2.5">
                                 <div className="flex flex-wrap items-center justify-between gap-2">

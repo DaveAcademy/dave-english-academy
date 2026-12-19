@@ -297,7 +297,7 @@ export default function GameResults() {
 
           {/* Per-Game Sections */}
           {gameSections.length > 0 && (
-            <div>
+            <div className="ap-game-results">
               <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wide text-ink/50">
                 <Gamepad2 size={14} className="mr-1 inline text-brand-500" aria-hidden="true" />
                 Per-Game Results

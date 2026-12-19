@@ -563,7 +563,7 @@ export default function ManualClassScoreEntry() {
                 <dt className="font-medium text-ink/50">Students affected</dt>
                 <dd>{changes.length}</dd>
               </dl>
-              <div className="mb-3 grid gap-2 sm:grid-cols-2">
+              <div className="ap-manual-entry mb-3 grid gap-2 sm:grid-cols-2">
                 {changes.map(({ student, oldPoints, newPoints, isCorrection }) => (
                   <div key={student.id} className="flex items-center justify-between gap-2 rounded-lg bg-ink/5 px-3 py-2">
                     <span className="text-sm text-ink">{formatStudentDisplayName(student.real_name, student.english_name)}</span>

@@ -51,7 +51,7 @@ export default function Settings() {
   const toggleSection = (id) => setOpenSection((prev) => (prev === id ? null : id));
 
   return (
-    <div>
+    <div className="ap-settings">
       <header className="mb-4 sm:mb-6">
         <h1 className="font-display text-xl font-bold text-ink sm:text-2xl">{t('common:settings')}</h1>
         <p className="mt-1 text-sm text-ink/50">

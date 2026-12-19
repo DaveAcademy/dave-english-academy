@@ -537,7 +537,7 @@ function RubricBlock({
   };
 
   return (
-    <div className="mt-4 rounded-xl border border-ink/[0.06] p-3">
+    <div className="ap-placement mt-4 rounded-xl border border-ink/[0.06] p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-ink">{title}</h3>
         {onConductedChange && (

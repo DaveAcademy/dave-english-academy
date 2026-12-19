@@ -938,7 +938,7 @@ export default function Payments() {
                       onClick={() => openModal(s, 'view')}
                       title={t('payments:viewTimeline')}
                       aria-label={t('payments:viewTimeline')}
-                      className="rounded-lg p-2 text-ink/40 hover:bg-ink/5 hover:text-ink min-h-[36px] min-w-[36px] flex items-center justify-center"
+                      className="rounded-lg p-2 text-ink/40 hover:bg-ink/5 hover:text-ink min-h-[44px] min-w-[44px] flex items-center justify-center"
                     >
                       <History size={16} />
                     </button>
@@ -948,7 +948,7 @@ export default function Payments() {
                     <button
                       onClick={() => openModal(s, 'record')}
                       aria-label={t('payments:recordPaymentButton')}
-                      className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white min-h-[32px] flex-1"
+                      className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white min-h-[44px] flex-1"
                     >
                       {t('payments:recordPaymentButton')}
                     </button>
@@ -1293,7 +1293,7 @@ export default function Payments() {
                   </ul>
                 </div>
                 {bulkResults ? (
-                  <div className="space-y-2">
+                  <div className="ap-payments space-y-2">
                     <p className="font-semibold text-ink">{t('payments:bulkResultsTitle')}</p>
                     <p className="text-sm text-active">{t('payments:bulkSuccess', { count: bulkResults.success.length })}</p>
                     {bulkResults.success.length > 0 && (
