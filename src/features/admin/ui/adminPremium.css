@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 
-/* Dave Premium Glass — admin-scoped design system (Batch 1).
+/* Dave Premium Glass â€” admin-scoped design system (Batch 1).
    Scope: main.admin-premium, applied only for role=administrator on
    /students, /groups and /attendance. Tokens mirror the approved
    adminDashboard.css; nothing here touches .admin-redesign, teachers,
@@ -438,7 +438,7 @@
   overflow-wrap: anywhere;
 }
 .admin-premium.admin-premium .ap-mmeta > span { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-.admin-premium.admin-premium .ap-mmeta > span + span::before { content: "·"; margin: 0 7px; color: var(--adm-muted2); }
+.admin-premium.admin-premium .ap-mmeta > span + span::before { content: "Â·"; margin: 0 7px; color: var(--adm-muted2); }
 .admin-premium.admin-premium .ap-mmeta > span:has(.inline-flex) { display: inline-flex; }
 
 /* Badges (shared components, admin-scoped restyle) */
@@ -958,3 +958,42 @@
   .admin-premium.admin-premium .ap-page-actions { width: 100%; }
   .admin-premium.admin-premium .ap-page-actions > * { flex: 1 1 auto; }
 }
+
+/* ===== QA correction pass (P0-P2) ===== */
+.admin-premium.admin-premium button,
+.admin-premium.admin-premium [role="tab"] { min-height: 44px; }
+.admin-premium.admin-premium button.inline-flex,
+.admin-premium.admin-premium a.inline-flex { min-height: 44px; align-items: center; }
+.admin-premium.admin-premium [class*="text-[10px]"],
+.admin-premium.admin-premium [class*="text-[11px]"] { font-size: 12px !important; line-height: 1.35 !important; }
+.admin-premium.admin-premium table td { font-size: 12px; }
+.admin-premium.admin-premium table th { font-size: 11px; }
+.admin-premium.admin-premium .ap-tab,
+.admin-premium.admin-premium [role="tab"] { padding: 10px 14px !important; font-size: 13px !important; }
+.admin-premium.admin-premium .ap-payments .rounded-xl.bg-white.p-2 { padding: 14px !important; }
+.admin-premium.admin-premium .ap-payments button[title],
+.admin-premium.admin-premium .ap-payments button[aria-label] { min-width: 44px; min-height: 44px; }
+.admin-premium.admin-premium .ap-lessons .text-xs { font-size: 12px; }
+.admin-premium.admin-premium .ap-lessons button,
+.admin-premium.admin-premium .ap-lessons select,
+.admin-premium.admin-premium .ap-lessons input { min-height: 44px; }
+@media (max-width: 767px) {
+  .admin-premium.admin-premium .ap-payments [class*="sm:hidden"] .flex.items-center.gap-1 { gap: 8px; flex-wrap: wrap; }
+  .admin-premium.admin-premium .ap-payments [class*="sm:hidden"] .flex.items-center.gap-1 > button:last-child { width: 100%; margin-top: 6px; min-height: 44px; }
+}
+.admin-premium.admin-premium .ap-rankings button,
+.admin-premium.admin-premium .ap-rankings select,
+.admin-premium.admin-premium .ap-reports button,
+.admin-premium.admin-premium .ap-manual-entry button,
+.admin-premium.admin-premium .ap-manual-entry input,
+.admin-premium.admin-premium .ap-manual-entry select,
+.admin-premium.admin-premium .ap-game-results button,
+.admin-premium.admin-premium .ap-game-results select { min-height: 44px; min-width: 44px; }
+.admin-premium.admin-premium .ap-settings button,
+.admin-premium.admin-premium .ap-settings input,
+.admin-premium.admin-premium .ap-settings select { min-height: 44px; }
+.admin-premium.admin-premium button[class~="p-1"],
+.admin-premium.admin-premium button[class~="p-1.5"],
+.admin-premium.admin-premium button[class~="p-2"],
+.admin-premium.admin-premium a[class~="p-1"],
+.admin-premium.admin-premium a[class~="p-2"] { min-width: 44px !important; min-height: 44px !important; }
