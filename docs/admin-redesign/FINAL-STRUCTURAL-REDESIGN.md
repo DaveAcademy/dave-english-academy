@@ -89,3 +89,31 @@ Production baseline (unchanged): `ada53c9` / `dpl_FpA8h4t2Zwx3ssw5Tck9eNPgRxd8` 
 
 ## 10. Readiness
 - **Improved, not final.** Ready for owner review and independent re-QA. Not Production-ready until Lessons/LessonHub/Manual Entry/Dictionary remaining controls receive bespoke structural passes and re-QA confirms >=8/10.
+
+## Final pass update (2026-12-20)
+- Latest cumulative preview: https://dave-english-academy-e19idurm0-student-management-system2.vercel.app
+- Additional commits: 35e3ab0 (Dictionary Admin mobile cards + Payments mobile touch/layout), 675fd0a (Lessons stacked rows/44px actions/badges, Manual Entry 44px nav/date/status controls, LessonHub safe touch-target hooks, OTA controls).
+
+### Task queue status
+- [x] 1. Lessons — structural redesign (stacked mobile rows, 44px actions, larger badges, wrapped filters/progress; still dense content count due many rows/controls).
+- [~] 2. Lesson Hub — safe admin-compatible touch-target/scroll hooks only; NOT fully bespoke (shared component, high regression risk).
+- [x] 3. Manual Entry — 44px month nav/date rows/level chips/status pills, improved tap areas.
+- [~] 4. Reading Analytics — global premium scope + 44px/text rules; no bespoke data-layout redesign (flagged route).
+- [~] 5. Reports — premium hooks + controls sizing + contained table; mobile card reflow attempted but not shipped due patch mismatch/risk; table remains scroll-contained.
+- [~] 6. Rankings — hooks + control sizing improvements; no full card reflow.
+- [~] 7. Game Results — hooks + control sizing improvements; remaining 4 small controls need bespoke markup.
+- [~] 8. Online Test Analytics — control sizing/hooks; populated/detail states unverified.
+- [x] 9. Payments — mobile controls 44px, wrapped actions, non-truncating names, full-width record CTA.
+- [x] 10. Dictionary Admin — mobile card list + desktop table preserved.
+- [ ] 11. Administrator navigation — blocked for safe admin-only isolation (MobileHeader/Sidebar shared with teachers; changing hamburger size affects shared shell). Documented.
+- [x] 12. Final cumulative build + staging deploy (no prod).
+
+### Evidence
+- Build: PASS (
+pm run build).
+- 390px smoke (latest preview 6wwnvtzjz build line): Dictionary Admin/Payments/Attendance/Students/Settings all premium+no overflow; Payments 49/109 small, Lessons 617/734, Dictionary Admin 37/41, Manual Entry 17/18, Reports 5/12, Rankings 4/29, Game Results 4/4.
+- Production unchanged: dpl_FpA8h4t2Zwx3ssw5Tck9eNPgRxd8.
+
+### Genuine blockers
+- LessonHub/Reading Analytics/Reports/Rankings/Game Results need bespoke structural card/list reflow beyond safe hooks; LessonHub shared-role risk.
+- Shared nav hamburger requires approved shell-level or role-isolated component change.
