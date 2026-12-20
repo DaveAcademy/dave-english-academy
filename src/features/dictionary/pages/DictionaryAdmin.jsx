@@ -107,8 +107,8 @@ export default function DictionaryAdmin() {
   }
 
   return (
-    <div className="space-y-4">
-      <header>
+    <div className="ap-dictionary space-y-4">
+      <header className="ap-pagehead">
         <h1 className="font-display text-xl font-bold text-ink sm:text-2xl">Dictionary Performance</h1>
         <p className="mt-1 text-sm text-ink/50">
           Who is doing well, who is improving, and who needs help.
@@ -157,8 +157,35 @@ export default function DictionaryAdmin() {
         {visible.length === 0 ? (
           <p className="py-6 text-center text-sm text-ink/40">No students match these filters.</p>
         ) : (
-          <div className="-mx-4 overflow-x-auto sm:mx-0">
-            <table className="w-full min-w-[900px] text-left text-sm">
+          <>
+            <div className="ap-mobile-list space-y-3 md:hidden">
+              {visible.map((r) => {
+                const flag = needsAttention(r);
+                return (
+                  <div key={`m-${r.student_id}`} className={`rounded-xl border border-ink/10 bg-white p-4 shadow-sm ${flag ? 'ring-1 ring-red-200' : ''}`}>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-ink break-words">{formatStudentDisplayName(r.real_name, r.english_name)}</p>
+                        <p className="mt-1 text-xs text-ink/50">Level {r.level ? levelToken(r.level) : '—'}{flag ? <span className="ml-2 font-semibold text-red-600">Needs attention</span> : ''}</p>
+                      </div>
+                      <button onClick={() => setDetailId(r.student_id)} className="ap-btn ap-btn-secondary min-h-[44px] rounded-lg bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-100">View</button>
+                    </div>
+                    <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
+                      <div><p className="text-[11px] uppercase tracking-wide text-ink/40">Mastered</p><p className="font-semibold text-emerald-700">{r.mastered_count}</p></div>
+                      <div><p className="text-[11px] uppercase tracking-wide text-ink/40">Reviewing</p><p className="font-semibold text-brand-700">{r.reviewing_count}</p></div>
+                      <div><p className="text-[11px] uppercase tracking-wide text-ink/40">Learning</p><p className="font-semibold text-amber-700">{r.learning_count}</p></div>
+                      <div><p className="text-[11px] uppercase tracking-wide text-ink/40">Lapsed</p><p className={`font-semibold ${r.lapsed_count > 0 ? 'text-red-600' : 'text-ink/40'}`}>{r.lapsed_count}</p></div>
+                      <div><p className="text-[11px] uppercase tracking-wide text-ink/40">Accuracy</p><p className="font-semibold text-ink">{r.times_seen ? `${Number(r.accuracy) || 0}%` : '—'}</p></div>
+                      <div><p className="text-[11px] uppercase tracking-wide text-ink/40">Due now</p><p className={`font-semibold ${r.due_now >= 10 ? 'text-red-600' : 'text-ink/60'}`}>{r.due_now}</p></div>
+                      <div><p className="text-[11px] uppercase tracking-wide text-ink/40">Attempts</p><p className="font-semibold text-ink/70">{r.times_seen}</p></div>
+                      <div><p className="text-[11px] uppercase tracking-wide text-ink/40">Last activity</p><p className="font-semibold text-ink/60">{fmtWhen(r.last_activity)}</p></div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="ap-tablewrap -mx-4 hidden overflow-x-auto sm:mx-0 md:block">
+              <table className="w-full min-w-[900px] text-left text-sm">
               <thead>
                 <tr className="border-b border-ink/[0.06] text-[11px] uppercase tracking-wide text-ink/40">
                   <Th onClick={() => toggleSort('real_name')} active={sortKey.includes('real_name')}>Student</Th>
@@ -212,7 +239,8 @@ export default function DictionaryAdmin() {
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </Panel>
 

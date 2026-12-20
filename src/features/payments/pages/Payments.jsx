@@ -820,15 +820,15 @@ export default function Payments() {
       </section>
 
       <div className="mb-3 flex flex-wrap gap-2 rounded-xl bg-white p-2.5 shadow-card sm:p-3">
-        <span className="rounded-full bg-active/10 px-3 py-1 text-xs font-semibold text-active">{t('payments:summaryPaid', { count: summaryCounts.paid })}</span>
-        <span className="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-700">{t('payments:summaryDueSoon', { count: summaryCounts.due_soon })}</span>
-        <span className="rounded-full bg-inactive/10 px-3 py-1 text-xs font-semibold text-inactive">{t('payments:summaryOverdue', { count: summaryCounts.overdue })}</span>
-        <span className="rounded-full bg-levelA/10 px-3 py-1 text-xs font-semibold text-levelA">{t('payments:summaryNoPayment', { count: summaryCounts.no_payment })}</span>
+        <span className="rounded-full bg-active/10 px-3 py-2 text-xs font-semibold text-active inline-flex items-center min-h-[36px]">{t('payments:summaryPaid', { count: summaryCounts.paid })}</span>
+        <span className="rounded-full bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-700 inline-flex items-center min-h-[36px]">{t('payments:summaryDueSoon', { count: summaryCounts.due_soon })}</span>
+        <span className="rounded-full bg-inactive/10 px-3 py-2 text-xs font-semibold text-inactive inline-flex items-center min-h-[36px]">{t('payments:summaryOverdue', { count: summaryCounts.overdue })}</span>
+        <span className="rounded-full bg-levelA/10 px-3 py-2 text-xs font-semibold text-levelA inline-flex items-center min-h-[36px]">{t('payments:summaryNoPayment', { count: summaryCounts.no_payment })}</span>
         <button
           onClick={handleExportCsv}
           disabled={exporting || displayStudents.length === 0}
           aria-label={t('payments:exportCsv')}
-          className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink shadow-sm border border-ink/10 hover:bg-ink/5 disabled:opacity-50 min-h-[28px]"
+          className="ap-btn ap-btn-secondary ml-auto inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-semibold text-ink shadow-sm border border-ink/10 hover:bg-ink/5 disabled:opacity-50 min-h-[44px]"
         >
           <Download size={14} aria-hidden="true" />
           {exporting ? t('payments:exporting') : t('payments:exportCsv')}
@@ -842,17 +842,17 @@ export default function Payments() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('payments:searchPlaceholder')}
-            className="w-full rounded-lg border border-ink/10 bg-white py-2 pl-9 pr-3 text-sm shadow-sm focus:border-brand-500"
+            className="ap-input w-full rounded-lg border border-ink/10 bg-white py-2.5 pl-9 pr-3 text-sm shadow-sm focus:border-brand-500 min-h-[44px]"
             aria-label={t('payments:searchPlaceholder')}
           />
         </div>
-        <select value={level} onChange={(e) => setLevel(e.target.value)} className="input sm:w-32" aria-label={t('payments:allLevels')}>
+        <select value={level} onChange={(e) => setLevel(e.target.value)} className="ap-select input sm:w-32 min-h-[44px]" aria-label={t('payments:allLevels')}>
           <option value="">{t('payments:allLevels')}</option>
           {LEVELS.map((lvl) => (
             <option key={lvl} value={lvl}>{t('payments:levelOption', { level: levelToken(lvl) })}</option>
           ))}
         </select>
-        <select value={sortKey} onChange={(e) => setSortKey(e.target.value)} className="input sm:w-48" aria-label={t('payments:sortLabel', { label: '' })}>
+        <select value={sortKey} onChange={(e) => setSortKey(e.target.value)} className="ap-select input sm:w-48 min-h-[44px]" aria-label={t('payments:sortLabel', { label: '' })}>
           {SORT_OPTIONS.map((o) => (
             <option key={o.key} value={o.key}>
               {t('payments:sortLabel', { label: o.label })}
@@ -867,7 +867,7 @@ export default function Payments() {
             key={f.key}
             onClick={() => setStatusFilter(f.key)}
             aria-label={f.label}
-            className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold min-h-[32px] ${
+            className={`ap-tab whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold min-h-[44px] ${
               statusFilter === f.key ? 'bg-brand-600 text-white' : 'bg-white text-ink/60 shadow-sm'
             }`}
           >
@@ -889,7 +889,7 @@ export default function Payments() {
         </label>
         <span className="text-xs text-ink/60">{t('payments:selectedCount', { count: selectedIds.size })}</span>
         {selectedIds.size > 0 && (
-          <button onClick={clearSelection} className="text-xs font-semibold text-brand-700 hover:underline min-h-[28px] px-2" aria-label={t('payments:clearSelection')}>
+          <button onClick={clearSelection} className="text-xs font-semibold text-brand-700 hover:underline min-h-[44px] px-2 inline-flex items-center" aria-label={t('payments:clearSelection')}>
             {t('payments:clearSelection')}
           </button>
         )}
@@ -897,7 +897,7 @@ export default function Payments() {
           onClick={openBulkModal}
           disabled={selectedIds.size === 0}
           aria-label={t('payments:bulkRecordPayment', { count: selectedIds.size })}
-          className="ml-auto rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-50 min-h-[32px]"
+          className="ap-btn ap-btn-primary ml-auto rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-white disabled:opacity-50 min-h-[44px]"
         >
           {t('payments:bulkRecordPayment', { count: selectedIds.size })}
         </button>
@@ -917,7 +917,7 @@ export default function Payments() {
                     badges and action handlers as the desktop card below;
                     layout only. The desktop card is hidden on mobile and this
                     block is hidden on sm+ screens. */}
-                <div className="rounded-xl bg-white p-2 shadow-card sm:hidden">
+                <div className="ap-pay-card rounded-xl bg-white p-3 shadow-card sm:hidden">
                   <div className="flex flex-wrap items-center gap-2">
                     <input
                       type="checkbox"
@@ -926,7 +926,7 @@ export default function Payments() {
                       className="h-4 w-4 rounded border-ink/20 flex-shrink-0"
                       aria-label={`Select ${s.real_name}`}
                     />
-                    <p className="min-w-0 flex-1 truncate font-semibold text-ink">{s.real_name}</p>
+                    <p className="min-w-0 flex-1 font-semibold text-ink break-words">{s.real_name}</p>
                     <LevelBadge level={s.level} />
                   </div>
                   <div className="mt-1 flex items-center gap-1.5">
@@ -938,7 +938,7 @@ export default function Payments() {
                       onClick={() => openModal(s, 'view')}
                       title={t('payments:viewTimeline')}
                       aria-label={t('payments:viewTimeline')}
-                      className="rounded-lg p-2 text-ink/40 hover:bg-ink/5 hover:text-ink min-h-[44px] min-w-[44px] flex items-center justify-center"
+                      className="ap-iconbtn rounded-lg p-2 text-ink/40 hover:bg-ink/5 hover:text-ink min-h-[44px] min-w-[44px] flex items-center justify-center"
                     >
                       <History size={16} />
                     </button>
