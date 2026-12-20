@@ -2312,7 +2312,6 @@ export async function listHomeworkAnswersForReview({ pendingOnly = true, limit =
     .select(`
       id, question_id, student_id, answer_data, is_correct, auto_graded,
       points_earned, submitted_at, graded_at,
-      students (id, real_name),
       homework_questions (
         id, question_type, question_text, question_data, explanation,
         homework_stages (
@@ -2327,7 +2326,24 @@ export async function listHomeworkAnswersForReview({ pendingOnly = true, limit =
   if (pendingOnly) query = query.is('is_correct', null);
   const { data, error } = await query;
   if (error) throw error;
-  return data || [];
+  const rows = data || [];
+  // Resolve student names via students_view (approved read path). We avoid
+  // embedding the students table directly because that embed depends on
+  // base-table SELECT grants on students, which have drifted in production
+  // and caused this review queue to fail to load.
+  const ids = [...new Set(rows.map((r) => r.student_id).filter((v) => v != null))];
+  if (ids.length === 0) return rows;
+  const { data: students, error: sErr } = await supabase
+    .from('students_view')
+    .select('id, real_name')
+    .in('id', ids);
+  if (sErr) {
+    // Names are non-critical; return rows rather than failing the whole review.
+    console.error('listHomeworkAnswersForReview: student name lookup failed:', sErr);
+    return rows;
+  }
+  const byId = new Map((students || []).map((s) => [s.id, s]));
+  return rows.map((r) => ({ ...r, students: byId.get(r.student_id) || null }));
 }
 
 export async function gradeHomeworkAnswer({ answerId, isCorrect, homeworkId, studentId, stageId, callerIsStaff = false }) {

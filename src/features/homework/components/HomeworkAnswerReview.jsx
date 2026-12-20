@@ -131,6 +131,7 @@ export default function HomeworkAnswerReview({ callerIsStaff }) {
           .slice(0, 30)
       );
     } catch (e) {
+      console.error('HomeworkAnswerReview load failed:', e);
       setError('Could not load answers for review.');
     } finally {
       setLoading(false);

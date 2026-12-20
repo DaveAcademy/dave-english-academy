@@ -83,17 +83,32 @@ export async function submitPlacementReview(payload) {
 }
 
 // Staff listing: RLS scopes rows (admins see all; teachers only students
-// whose group level they are assigned). Student fields come from the FK
-// embed; a null student means the embed was filtered out by RLS.
+// whose group level they are assigned). Student names are resolved via
+// students_view (not a direct students-table embed) so this list does not
+// depend on base-table SELECT grants on students, which have drifted in
+// production and broke the embed.
 export async function listPlacementAttemptsForStaff() {
   const { data, error } = await supabase
     .from('placement_attempts')
     .select(
       'id, student_id, status, started_at, submitted_at, estimated_level, ' +
-        'confidence, review_status, final_level, result, students(real_name, english_name, level)'
+        'confidence, review_status, final_level, result'
     )
     .order('started_at', { ascending: false })
     .limit(500);
   if (error) throw error;
-  return data || [];
+  const rows = data || [];
+  const ids = [...new Set(rows.map((r) => r.student_id).filter((v) => v != null))];
+  if (ids.length === 0) return rows;
+  const { data: students, error: sErr } = await supabase
+    .from('students_view')
+    .select('id, real_name, english_name, level')
+    .in('id', ids);
+  if (sErr) {
+    // Names are non-critical; return rows rather than failing the whole list.
+    console.error('listPlacementAttemptsForStaff: student lookup failed:', sErr);
+    return rows;
+  }
+  const byId = new Map((students || []).map((s) => [s.id, s]));
+  return rows.map((r) => ({ ...r, students: byId.get(r.student_id) || null }));
 }

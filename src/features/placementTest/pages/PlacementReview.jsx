@@ -38,7 +38,8 @@ export default function PlacementReview() {
     setError(null);
     try {
       setAttempts(await listPlacementAttemptsForStaff());
-    } catch {
+    } catch (e) {
+      console.error('PlacementReview list load failed:', e);
       setError(t('placement:loadFailed'));
       setAttempts([]);
     }
@@ -281,6 +282,7 @@ function ReviewDetail({ attemptId, onBack }) {
       setSavedNote(true);
       await load();
     } catch (e) {
+      console.error('PlacementReview save failed:', e);
       setSaveError(t('placement:reviewFailed'));
     } finally {
       setSaving(false);
