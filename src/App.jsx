@@ -148,7 +148,7 @@ function AppShell() {
       <div className="flex min-h-screen bg-paper">
         {isStudent ? <PortalSidebar /> : <Sidebar />}
         <div className="min-w-0 flex-1">
-          <MobileHeader isStudent={isStudent} isAdmin={role === 'admin'} onMenu={() => setMobileNavOpen(true)} />
+          <MobileHeader isStudent={isStudent} isAdmin={role === 'administrator'} onMenu={() => setMobileNavOpen(true)} />
           <main className={`${isAdminPremium ? 'admin-premium ' : ''}mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6 md:pb-8`}>
             <RoutedContent isStudent={isStudent} />
           </main>
