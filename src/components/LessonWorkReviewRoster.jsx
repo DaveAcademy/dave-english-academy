@@ -100,7 +100,7 @@ function RosterRow({ student, submission, files, onOpenFile, onMarkReviewed, onA
                 <button
                   key={f.id}
                   onClick={() => onOpenFile(f.file_url)}
-                  className="flex items-center gap-1 text-xs text-brand-600 hover:underline"
+                  className="inline-flex min-h-[44px] items-center gap-1 text-xs text-brand-600 hover:underline"
                 >
                   <ImageIcon size={11} /> Image {i + 1}
                 </button>
@@ -115,12 +115,12 @@ function RosterRow({ student, submission, files, onOpenFile, onMarkReviewed, onA
               type="number"
               value={points}
               onChange={(e) => setPoints(e.target.value)}
-              className="w-16 rounded-lg border border-ink/10 px-2 py-1.5 text-right text-sm"
+              className="w-16 rounded-lg border border-ink/10 px-2 py-2 min-h-[44px] text-right text-sm"
             />
             <button
               onClick={handleAward}
               disabled={busy || !points}
-              className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+              className="rounded-lg bg-brand-600 px-3 py-2 min-h-[44px] text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
             >
               Award points
             </button>
@@ -134,13 +134,13 @@ function RosterRow({ student, submission, files, onOpenFile, onMarkReviewed, onA
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
             placeholder="Feedback (optional)"
-            className="w-full rounded-lg border border-ink/10 px-3 py-1.5 text-sm"
+            className="w-full rounded-lg border border-ink/10 px-3 py-2 min-h-[44px] text-sm"
           />
           {submission.status !== 'reviewed' && (
             <button
               onClick={handleMarkReviewedOnly}
               disabled={busy}
-              className="whitespace-nowrap rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5 disabled:opacity-60"
+              className="whitespace-nowrap rounded-lg border border-ink/10 px-3 py-2 min-h-[44px] text-xs font-semibold text-ink/60 hover:bg-ink/5 disabled:opacity-60"
             >
               Mark reviewed
             </button>

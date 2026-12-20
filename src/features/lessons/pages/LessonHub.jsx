@@ -486,7 +486,7 @@ export default function LessonHub() {
     return (
       <div className="rounded-xl bg-white p-10 text-center shadow-card">
         <p className="font-display text-lg font-semibold text-ink">{t('hubNotFound')}</p>
-        <Link to={backHref} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline">
+        <Link to={backHref} className={`mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline ${!isStudent ? 'min-h-[44px] py-2' : ''}`}>
           <ArrowLeft size={14} /> {t('hubBackToLessons')}
         </Link>
       </div>
@@ -509,7 +509,7 @@ export default function LessonHub() {
 
       <header>
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <Link to={backHref} className="flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">
+          <Link to={backHref} className={`inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline ${!isStudent ? 'min-h-[44px] py-2' : ''}`}>
             <ArrowLeft size={13} /> {t('hubBackToLessons')}
           </Link>
           {navLessons.length > 1 && (
@@ -862,7 +862,7 @@ export default function LessonHub() {
         action={
           <Link
             to={isStudent ? `/my-vocabulary?lesson=${lessonId}` : '/vocabulary'}
-            className="flex items-center gap-1 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5"
+            className={`inline-flex items-center gap-1 rounded-lg border border-ink/10 px-3 text-xs font-semibold text-ink/60 hover:bg-ink/5 ${isStudent ? 'py-1.5' : 'min-h-[44px] py-2.5'}`}
           >
             {isStudent ? t('hubStudyVocabulary') : t('hubManageVocabulary')}
           </Link>

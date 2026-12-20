@@ -184,7 +184,7 @@ function AdminOnlineTestAnalytics() {
         <div className="relative flex-1 sm:max-w-xs">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
           <input value={filters.search} onChange={e => setFilters({...filters, search: e.target.value})}
-            placeholder={t('searchPlaceholder')} className="w-full rounded-lg border border-ink/10 bg-white py-2 pl-9 pr-3 text-sm shadow-sm focus:border-brand-500" />
+            placeholder={t('searchPlaceholder')} className="w-full rounded-lg border border-ink/10 bg-white py-2.5 pl-9 pr-3 text-sm shadow-sm focus:border-brand-500 min-h-[44px]" />
         </div>
         <select value={filters.level} onChange={e => setFilters({...filters, level: e.target.value})} className="input sm:w-40">
           <option value="">{t('common:allLevels')}</option>

@@ -812,7 +812,7 @@ export default function Rankings() {
         <section className="mb-4 rounded-xl bg-white p-4 shadow-card">
           <div className="mb-1 flex items-center justify-between gap-2">
             <h2 className="font-display text-sm font-bold text-ink">Class Score</h2>
-            <Link to="/rankings/manual-entry" className="text-xs font-medium text-brand-600 hover:text-brand-700">
+            <Link to="/rankings/manual-entry" className="inline-flex min-h-[44px] items-center text-xs font-medium text-brand-600 hover:text-brand-700">
               Enter a past date &rarr;
             </Link>
           </div>
@@ -821,7 +821,7 @@ export default function Rankings() {
             vocabulary, participation, games, everything). No separate categories. Select the level (and group, if
             it has more than one), enter each student's score, and submit - today's class session is found or
             created automatically. Need to backfill a missed or past class? Use{' '}
-            <Link to="/rankings/manual-entry" className="font-medium text-brand-600 hover:underline">
+            <Link to="/rankings/manual-entry" className="inline-flex min-h-[44px] items-center font-medium text-brand-600 hover:underline">
               Manual Class Score Entry
             </Link>{' '}
             instead.

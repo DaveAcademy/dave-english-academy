@@ -225,7 +225,7 @@ export function AdminMobileDrawer({ open, onClose }) {
             type="button"
             onClick={onClose}
             autoFocus
-            className="rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             aria-label={t('closeMenu')}
           >
             <X size={20} />

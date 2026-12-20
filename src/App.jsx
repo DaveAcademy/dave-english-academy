@@ -148,7 +148,7 @@ function AppShell() {
       <div className="flex min-h-screen bg-paper">
         {isStudent ? <PortalSidebar /> : <Sidebar />}
         <div className="min-w-0 flex-1">
-          <MobileHeader isStudent={isStudent} onMenu={() => setMobileNavOpen(true)} />
+          <MobileHeader isStudent={isStudent} isAdmin={role === 'admin'} onMenu={() => setMobileNavOpen(true)} />
           <main className={`${isAdminPremium ? 'admin-premium ' : ''}mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6 md:pb-8`}>
             <RoutedContent isStudent={isStudent} />
           </main>
@@ -290,14 +290,14 @@ function PageLoading() {
   return <div className="p-10 text-center text-sm text-ink/40">{t('loading')}</div>;
 }
 
-function MobileHeader({ isStudent, onMenu }) {
+function MobileHeader({ isStudent, isAdmin, onMenu }) {
   return (
     <header className="sticky top-0 z-30 flex items-center gap-2 bg-brand-700 px-3 py-2 text-white shadow-md md:hidden">
       {!isStudent && (
         <button
           type="button"
           onClick={onMenu}
-          className="-ml-1 rounded-lg p-1.5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+          className={`-ml-1 inline-flex items-center justify-center rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${isAdmin ? 'min-h-[44px] min-w-[44px] p-2.5' : 'p-1.5'}`}
           aria-label="Open navigation menu"
         >
           <Menu size={20} />

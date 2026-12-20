@@ -877,14 +877,16 @@ export default function Payments() {
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-white p-2.5 shadow-card sm:p-3">
-        <label className="flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
-          <input
-            type="checkbox"
-            checked={displayStudents.length > 0 && displayStudents.every((s) => selectedIds.has(s.id))}
-            onChange={toggleSelectAll}
-            className="h-4 w-4 rounded border-ink/20"
-            aria-label={t('payments:selectAll')}
-          />
+        <label className="inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold text-ink cursor-pointer pr-1">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center -ml-2">
+            <input
+              type="checkbox"
+              checked={displayStudents.length > 0 && displayStudents.every((s) => selectedIds.has(s.id))}
+              onChange={toggleSelectAll}
+              className="h-4 w-4 rounded border-ink/20"
+              aria-label={t('payments:selectAll')}
+            />
+          </span>
           {t('payments:selectAll')}
         </label>
         <span className="text-xs text-ink/60">{t('payments:selectedCount', { count: selectedIds.size })}</span>
@@ -919,13 +921,15 @@ export default function Payments() {
                     block is hidden on sm+ screens. */}
                 <div className="ap-pay-card rounded-xl bg-white p-3 shadow-card sm:hidden">
                   <div className="flex flex-wrap items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={selectedIds.has(s.id)}
-                      onChange={() => toggleSelect(s.id)}
-                      className="h-4 w-4 rounded border-ink/20 flex-shrink-0"
-                      aria-label={`Select ${s.real_name}`}
-                    />
+                    <label className="inline-flex h-11 w-11 shrink-0 items-center justify-center -ml-1 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={selectedIds.has(s.id)}
+                        onChange={() => toggleSelect(s.id)}
+                        className="h-4 w-4 rounded border-ink/20"
+                        aria-label={`Select ${s.real_name}`}
+                      />
+                    </label>
                     <p className="min-w-0 flex-1 font-semibold text-ink break-words">{s.real_name}</p>
                     <LevelBadge level={s.level} />
                   </div>
@@ -955,13 +959,15 @@ export default function Payments() {
                   </div>
                 </div>
                 <div className="hidden items-center gap-2 rounded-xl bg-white p-2 shadow-card sm:flex sm:gap-3 sm:p-3">
-                  <input
-                    type="checkbox"
-                    checked={selectedIds.has(s.id)}
-                    onChange={() => toggleSelect(s.id)}
-                    className="h-4 w-4 rounded border-ink/20 flex-shrink-0"
-                    aria-label={`Select ${s.real_name}`}
-                  />
+                  <label className="inline-flex h-11 w-11 shrink-0 items-center justify-center -ml-1 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={selectedIds.has(s.id)}
+                      onChange={() => toggleSelect(s.id)}
+                      className="h-4 w-4 rounded border-ink/20"
+                      aria-label={`Select ${s.real_name}`}
+                    />
+                  </label>
                   <div className="min-w-0 flex-1">
                     {/* flex-wrap: on narrow phones the LevelBadge keeps its
                         intrinsic width while the truncate name can shrink to
