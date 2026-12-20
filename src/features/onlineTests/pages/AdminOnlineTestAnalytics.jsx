@@ -380,7 +380,7 @@ function StudentResultsTab({ results, loading, t, dateLocale, sortKey, sortDir, 
                   <td className="px-4 py-3 text-ink/70">{r.writing_score}</td>
                   <td className="px-4 py-3 text-ink/70">{r.completed_at ? formatDateOnly(r.completed_at, dateLocale) : '—'}</td>
                   <td className="px-4 py-3">
-                    <button onClick={() => onSelectStudent(r.student_id)} className="rounded-md px-2 py-1 text-xs font-semibold text-brand-600 hover:bg-brand-50">
+                    <button onClick={() => onSelectStudent(r.student_id)} className="rounded-md px-2 py-1 text-xs font-semibold text-brand-600 hover:bg-brand-50 min-h-[44px]">
                       {t('viewDetail')}
                     </button>
                   </td>
@@ -465,7 +465,7 @@ function RankingTab({ ranking, loading, t, dateLocale, onSelectStudent }) {
                   <td className="px-4 py-3 font-bold text-brand-600">{r.percentage}%</td>
                   <td className="px-4 py-3 text-ink/70">{r.completed_at ? formatDateOnly(r.completed_at, dateLocale) : '—'}</td>
                   <td className="px-4 py-3">
-                    <button onClick={() => onSelectStudent(r.student_id)} className="rounded-md px-2 py-1 text-xs font-semibold text-brand-600 hover:bg-brand-50">
+                    <button onClick={() => onSelectStudent(r.student_id)} className="rounded-md px-2 py-1 text-xs font-semibold text-brand-600 hover:bg-brand-50 min-h-[44px]">
                       {t('viewDetail')}
                     </button>
                   </td>

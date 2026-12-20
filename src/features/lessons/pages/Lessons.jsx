@@ -168,9 +168,9 @@ export default function Lessons() {
         </button>
       </header>
 
-      <div className="mb-4 grid gap-2 rounded-xl bg-white p-4 shadow-card sm:grid-cols-3">
+      <div className="mb-4 grid gap-3 rounded-xl bg-white p-4 shadow-card lg:grid-cols-3">
         {LEVELS.map((level) => (
-          <div key={level} className="flex items-center gap-2">
+          <div key={level} className="flex flex-wrap items-center gap-2">
             <LevelBadge level={level} />
             <span className="text-xs text-ink/50">is on lesson</span>
             <input
@@ -178,12 +178,12 @@ export default function Lessons() {
               min="0"
               value={progressDraftFor(level)}
               onChange={(e) => setProgressDrafts((prev) => ({ ...prev, [level]: e.target.value }))}
-              className="input w-16 px-2 py-1 text-sm"
+              className="input w-20 px-2 py-2 text-sm min-h-[44px]"
             />
             <button
               onClick={() => handleProgressSave(level)}
               disabled={progressSaving === level}
-              className="rounded-lg bg-brand-600 px-2 py-1 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+              className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60 min-h-[44px]"
             >
               {progressSaving === level ? 'Saving...' : 'Update'}
             </button>
@@ -196,9 +196,9 @@ export default function Lessons() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by lesson number or title..."
-          className="input max-w-xs"
+          className="ap-input input w-full sm:max-w-xs min-h-[44px]"
         />
-        <div className="flex overflow-hidden rounded-lg border border-ink/15 text-xs font-semibold">
+        <div className="ap-seg flex overflow-hidden rounded-lg border border-ink/15 text-xs font-semibold w-full sm:w-auto">
           {[
             ['all', 'All'],
             ['curriculum', 'Shared Curriculum'],
@@ -207,7 +207,7 @@ export default function Lessons() {
             <button
               key={value}
               onClick={() => setScopeFilter(value)}
-              className={`px-3 py-2 ${scopeFilter === value ? 'bg-brand-600 text-white' : 'bg-white text-ink/60 hover:bg-ink/5'}`}
+              className={`min-h-[44px] flex-1 sm:flex-none px-3 py-2 ${scopeFilter === value ? 'bg-brand-600 text-white' : 'bg-white text-ink/60 hover:bg-ink/5'}`}
             >
               {label}
             </button>
@@ -274,14 +274,14 @@ export default function Lessons() {
             if (row.kind === 'placeholder') {
               const cl = row.curriculum;
               return (
-                <div key={row.key} className="flex items-center justify-between rounded-xl border-2 border-dashed border-ink/10 bg-white/60 p-3">
+                <div key={row.key} className="flex flex-col gap-3 rounded-xl border-2 border-dashed border-ink/10 bg-white/60 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-ink/50">
                       <span className="opacity-70">#{cl.lesson_number} · </span>
                       {cl.title}
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs opacity-80">
-                      <span className="flex items-center gap-1 rounded-full bg-ink/10 px-1.5 py-0.5 text-[10px] font-bold text-ink/50">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-ink/10 px-2 py-1 text-xs font-bold text-ink/60">
                         <Clock size={10} /> Coming Soon
                       </span>
                     </div>
@@ -291,7 +291,7 @@ export default function Lessons() {
                       setForm({ ...EMPTY_FORM, topic: cl.title });
                       setFormOpen(true);
                     }}
-                    className="flex-shrink-0 rounded-md p-1.5 text-ink/40 hover:bg-ink/5"
+                    className="ap-iconbtn self-start flex-shrink-0 rounded-md p-2 text-ink/40 hover:bg-ink/5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
                     aria-label="Create this lesson"
                     title="Create this lesson"
                   >
@@ -304,7 +304,7 @@ export default function Lessons() {
             return (
             <div
               key={row.key}
-              className={`flex items-center justify-between rounded-xl p-3 shadow-card ${
+              className={`flex flex-col gap-3 rounded-xl p-4 shadow-card sm:flex-row sm:items-center sm:justify-between ${
                 selectedLesson?.id === l.id ? 'bg-brand-600 text-white' : 'bg-white text-ink'
               }`}
             >
@@ -313,31 +313,31 @@ export default function Lessons() {
                   {l.curriculum_lessons && <span className="opacity-70">#{l.curriculum_lessons.lesson_number} · </span>}
                   {l.topic}
                 </p>
-                <div className="ap-lessons mt-1 flex flex-wrap items-center gap-2 text-xs opacity-80">
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs opacity-80">
                   {l.curriculum_lessons ? (
-                    <span className="rounded-full bg-brand-500/20 px-1.5 py-0.5 text-[10px] font-bold">Shared Curriculum</span>
+                    <span className="inline-flex items-center rounded-full bg-brand-500/20 px-2 py-1 text-xs font-bold">Shared Curriculum</span>
                   ) : (
-                    <span className="rounded-full bg-ink/10 px-1.5 py-0.5 text-[10px] font-bold">Legacy</span>
+                    <span className="inline-flex items-center rounded-full bg-ink/10 px-2 py-1 text-xs font-bold">Legacy</span>
                   )}
                   {l.group_name && <span>{l.group_name}</span>}
                   {l.level && <LevelBadge level={l.level} />}
-                  {l.discussion_enabled && <span className="rounded-full bg-active/20 px-1.5 py-0.5 text-[10px] font-bold">Discussion on</span>}
+                  {l.discussion_enabled && <span className="inline-flex items-center rounded-full bg-active/20 px-2 py-1 text-xs font-bold">Discussion on</span>}
                   {l.pdf_path ? (
-                    <span className="rounded-full bg-active/20 px-1.5 py-0.5 text-[10px] font-bold">PDF attached</span>
+                    <span className="inline-flex items-center rounded-full bg-active/20 px-2 py-1 text-xs font-bold">PDF attached</span>
                   ) : (
-                    <span className="rounded-full bg-inactive/20 px-1.5 py-0.5 text-[10px] font-bold">No PDF</span>
+                    <span className="inline-flex items-center rounded-full bg-inactive/20 px-2 py-1 text-xs font-bold">No PDF</span>
                   )}
-                  <span className="rounded-full bg-ink/10 px-1.5 py-0.5 text-[10px] font-bold">{l.vocabulary_count} words</span>
+                  <span className="inline-flex items-center rounded-full bg-ink/10 px-2 py-1 text-xs font-bold">{l.vocabulary_count} words</span>
                 </div>
               </Link>
-              <div className="flex flex-shrink-0 items-center gap-1">
+              <div className="flex flex-shrink-0 items-center gap-2 self-start sm:self-auto">
                 {l.pdf_path && (
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       handleOpenPdf(l.pdf_path);
                     }}
-                    className={`rounded-md p-1.5 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
+                    className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
                     aria-label="Open PDF"
                     title="Open PDF"
                   >
@@ -349,7 +349,7 @@ export default function Lessons() {
                     e.stopPropagation();
                     startEdit(l);
                   }}
-                  className={`rounded-md p-1.5 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
+                  className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
                   aria-label="Edit lesson"
                   title="Edit lesson"
                 >
@@ -360,7 +360,7 @@ export default function Lessons() {
                     e.stopPropagation();
                     editLesson(l.id, { discussion_enabled: !l.discussion_enabled });
                   }}
-                  className={`rounded-md p-1.5 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
+                  className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
                   aria-label={l.discussion_enabled ? 'Disable discussion' : 'Enable discussion'}
                   title={l.discussion_enabled ? 'Disable student discussion' : 'Enable student discussion'}
                 >
@@ -369,7 +369,7 @@ export default function Lessons() {
                 <Link
                   to={`/chat?type=lesson&id=${l.id}`}
                   onClick={(e) => e.stopPropagation()}
-                  className={`rounded-md p-1.5 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
+                  className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
                   aria-label="Open discussion"
                 >
                   <MessageSquare size={15} />
@@ -379,7 +379,7 @@ export default function Lessons() {
                     e.stopPropagation();
                     handleDelete(l.id);
                   }}
-                  className={`rounded-md p-1.5 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-inactive hover:bg-inactive/10'}`}
+                  className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-inactive hover:bg-inactive/10'}`}
                 >
                   <Trash2 size={15} />
                 </button>

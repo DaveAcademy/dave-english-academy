@@ -397,7 +397,7 @@ export default function ManualClassScoreEntry() {
                 const d = new Date(Date.UTC(year, month - 2, 1));
                 setMonthValue(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`);
               }}
-              className="rounded-lg bg-ink/5 p-1.5 text-ink/60 hover:text-ink"
+              className="rounded-lg bg-ink/5 p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-ink/60 hover:text-ink"
             >
               <ChevronLeft size={16} />
             </button>
@@ -406,7 +406,7 @@ export default function ManualClassScoreEntry() {
               value={monthValue}
               max={today.slice(0, 7)}
               onChange={(e) => setMonthValue(e.target.value)}
-              className="input w-auto text-sm"
+              className="ap-input input w-auto text-sm min-h-[44px]"
             />
             <button
               type="button"
@@ -415,7 +415,7 @@ export default function ManualClassScoreEntry() {
                 setMonthValue(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`);
               }}
               disabled={monthValue >= today.slice(0, 7)}
-              className="rounded-lg bg-ink/5 p-1.5 text-ink/60 hover:text-ink disabled:opacity-30"
+              className="rounded-lg bg-ink/5 p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-ink/60 hover:text-ink disabled:opacity-30"
             >
               <ChevronRight size={16} />
             </button>
@@ -440,12 +440,12 @@ export default function ManualClassScoreEntry() {
                           type="button"
                           disabled={disabled}
                           onClick={() => openDate(date)}
-                          className="flex w-full items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 text-left shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
+                          className="flex w-full items-center justify-between gap-3 rounded-lg bg-white px-3 py-3 min-h-[48px] text-left shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <span className="text-xs text-ink">
                             {weekday} {formatDateOnly(date)}
                           </span>
-                          <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${STATUS_STYLE[status]}`}>{status}</span>
+                          <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_STYLE[status]}`}>{status}</span>
                         </button>
                       );
                     })}
@@ -459,7 +459,7 @@ export default function ManualClassScoreEntry() {
 
       {(step === 'entry' || step === 'review') && (
         <section className="mb-4 rounded-xl bg-white p-4 shadow-card">
-          <button type="button" onClick={backToCalendar} className="mb-3 text-xs font-medium text-ink/50 hover:text-ink">
+          <button type="button" onClick={backToCalendar} className="mb-3 inline-flex min-h-[44px] items-center text-sm font-medium text-ink/50 hover:text-ink">
             &larr; Back to calendar
           </button>
 
@@ -482,7 +482,7 @@ export default function ManualClassScoreEntry() {
                     setStep('entry');
                     setScoreValues({});
                   }}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`rounded-lg px-3 py-2 min-h-[44px] text-xs font-semibold transition ${
                     level === lvl ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:text-ink'
                   }`}
                 >
@@ -498,7 +498,7 @@ export default function ManualClassScoreEntry() {
                   setStep('entry');
                   setScoreValues({});
                 }}
-                className="input w-auto text-xs"
+                className="ap-select input w-auto text-sm min-h-[44px]"
               >
                 <option value="">Select group...</option>
                 {groups.map((g) => (
