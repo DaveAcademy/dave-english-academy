@@ -337,47 +337,45 @@ export default function Students() {
                 `${formatUZS(s.monthly_fee)}${t('perMonth')}`,
               ].filter(Boolean);
               return (
-              <div key={s.id} className="ap-mobile-card rounded-xl bg-white p-2.5 shadow-card">
-                <div className="ap-mcard-top flex items-start gap-2">
-                  <div className="ap-mcard-name min-w-0 flex-1">
-                    <p className="font-semibold text-ink">
-                      {s.real_name}
-                      {s.english_name && <span className="font-normal text-ink/40"> ({s.english_name})</span>}
-                    </p>
-                    <div className="ap-mcard-badges mt-1.5 flex flex-wrap items-center gap-1.5">
-                      <LevelBadge level={s.level} />
-                      <StatusBadge status={s.status} />
-                      {eng?.websiteStatus ? <WebsiteStatusBadge status={eng.websiteStatus} /> : null}
-                    </div>
-                  </div>
-                  {isAdmin && (
-                    <div className="ap-mcard-actions flex flex-shrink-0 gap-0.5">
-                      <button onClick={() => setAchievementsStudent(s)} className="ap-iconbtn rounded-md p-1.5 text-ink/50 active:bg-ink/5" aria-label={`${t('viewAchievements', { defaultValue: 'View achievements' })} — ${s.real_name}`} title={t('viewAchievements', { defaultValue: 'View achievements' })}>
-                        <Trophy size={16} />
-                      </button>
-                      <button
-                        onClick={() => {
-                          setEditingStudent(s);
-                          setFormOpen(true);
-                        }}
-                        className="ap-iconbtn ap-iconbtn-accent rounded-md p-1.5 text-brand-600 active:bg-brand-50"
-                        aria-label={`${t('common:edit')} — ${s.real_name}`}
-                        title={t('common:edit')}
-                      >
-                        <Pencil size={16} />
-                      </button>
-                      <button onClick={() => setResettingStudent(s)} className="ap-iconbtn rounded-md p-1.5 text-ink/50 active:bg-ink/5" aria-label={`${t('resetPasswordAction', { defaultValue: 'Reset password' })} — ${s.real_name}`} title={t('resetPasswordTitle', { defaultValue: 'Reset password' })}>
-                        <KeyRound size={16} />
-                      </button>
-                      <button onClick={() => setDeletingStudent(s)} className="ap-iconbtn ap-iconbtn-danger rounded-md p-1.5 text-inactive active:bg-inactive/10" aria-label={`${t('common:delete')} — ${s.real_name}`} title={t('common:delete')}>
-                        <Trash2 size={16} />
-                      </button>
-                    </div>
-                  )}
+              <div key={s.id} className="ap-mobile-card rounded-xl bg-white p-3 shadow-card">
+                <div className="ap-mcard-name">
+                  <p className="font-semibold text-ink whitespace-normal break-words leading-snug">
+                    {s.real_name}
+                    {s.english_name && <span className="font-normal text-ink/45"> ({s.english_name})</span>}
+                  </p>
                 </div>
-                <div className="ap-mmeta">
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <LevelBadge level={s.level} />
+                  <StatusBadge status={s.status} />
+                  {eng?.websiteStatus ? <WebsiteStatusBadge status={eng.websiteStatus} /> : null}
+                </div>
+                <div className="ap-mmeta mt-2">
                   {meta.map((item, idx) => <span key={idx}>{item}</span>)}
                 </div>
+                {isAdmin && (
+                  <div className="ap-mcard-actions mt-3 flex items-center gap-1 border-t border-ink/[0.06] pt-2">
+                    <button onClick={() => setAchievementsStudent(s)} className="ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-ink/55 active:bg-ink/5" aria-label={`${t('viewAchievements', { defaultValue: 'View achievements' })} — ${s.real_name}`} title={t('viewAchievements', { defaultValue: 'View achievements' })}>
+                      <Trophy size={18} />
+                    </button>
+                    <button
+                      onClick={() => {
+                        setEditingStudent(s);
+                        setFormOpen(true);
+                      }}
+                      className="ap-iconbtn ap-iconbtn-accent inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-brand-600 active:bg-brand-50"
+                      aria-label={`${t('common:edit')} — ${s.real_name}`}
+                      title={t('common:edit')}
+                    >
+                      <Pencil size={18} />
+                    </button>
+                    <button onClick={() => setResettingStudent(s)} className="ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-ink/55 active:bg-ink/5" aria-label={`${t('resetPasswordAction', { defaultValue: 'Reset password' })} — ${s.real_name}`} title={t('resetPasswordTitle', { defaultValue: 'Reset password' })}>
+                      <KeyRound size={18} />
+                    </button>
+                    <button onClick={() => setDeletingStudent(s)} className="ap-iconbtn ap-iconbtn-danger ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-inactive active:bg-inactive/10" aria-label={`${t('common:delete')} — ${s.real_name}`} title={t('common:delete')}>
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
+                )}
               </div>
               );
             })}

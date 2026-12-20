@@ -292,7 +292,37 @@ export default function Exams() {
     return (
       <div className="ap-pagehead mb-4">
         <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-ink/50">{heading}</h2>
-        <div className="overflow-x-auto rounded-xl bg-white shadow-card">
+        <div className="space-y-2 md:hidden">
+          {list.map((e) => {
+            const progress = section === 'active' ? gradedProgressOf(e) : null;
+            return (
+              <div key={e.id} role="button" tabIndex={0} onClick={() => selectExam(e.id)} onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectExam(e.id); } }} className={`rounded-xl bg-white p-3 shadow-card border ${selectedExam?.id === e.id ? 'border-brand-300 ring-1 ring-brand-200' : 'border-transparent'}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-semibold text-ink break-words">{e.title}</span>
+                      {e.level && <LevelBadge level={e.level} />}
+                      {section === 'upcoming' && <span className="inline-flex items-center rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">{t('upcomingBadge')}</span>}
+                      {section === 'completed' && <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600"><CheckCircle2 size={11} /> {t('completedBadge')}</span>}
+                    </div>
+                    <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-ink/65">
+                      <p><span className="text-ink/40">{t('colType')}:</span> {t(`examType.${e.exam_type || 'Written'}`)}</p>
+                      <p><span className="text-ink/40">{t('colDate')}:</span> {e.exam_date}{e.starts_at ? ` ${formatTashkentTime(e.starts_at)}` : ''}</p>
+                      <p className="col-span-2 break-words"><span className="text-ink/40">{t('colLesson')}:</span> {lessonOf(e.lesson_id)?.topic || '�?"'}</p>
+                      <p><span className="text-ink/40">{t('colStudentCount')}:</span> {studentCountOf(e)}</p>
+                      {section === 'active' && <p><span className="text-ink/40">{t('colProgress')}:</span> {progress.total === 0 ? '�?"' : `${progress.graded}/${progress.total}`}</p>}
+                    </div>
+                  </div>
+                  <div className="flex flex-shrink-0 items-center gap-1">
+                    <button onClick={(ev) => { ev.stopPropagation(); startEdit(e); }} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-brand-600 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600" aria-label={t('editExamAria')}><Pencil size={16} /></button>
+                    <button onClick={(ev) => { ev.stopPropagation(); setDeletingExam(e); }} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-red-600 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600" aria-label={t('deleteExamAria')}><Trash2 size={16} /></button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="hidden md:block overflow-x-auto rounded-xl bg-white shadow-card">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-ink/10 text-xs font-semibold uppercase tracking-wide text-ink/40">
@@ -309,68 +339,25 @@ export default function Exams() {
               {list.map((e) => {
                 const progress = section === 'active' ? gradedProgressOf(e) : null;
                 return (
-                <tr
-                  key={e.id}
-                  onClick={() => selectExam(e.id)}
-                  onKeyDown={(ev) => {
-                    if (ev.key === 'Enter' || ev.key === ' ') {
-                      ev.preventDefault();
-                      selectExam(e.id);
-                    }
-                  }}
-                  tabIndex={0}
-                  className={`cursor-pointer border-b border-ink/5 last:border-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600 ${
-                    selectedExam?.id === e.id ? 'bg-brand-50' : 'hover:bg-ink/5'
-                  }`}
-                >
+                <tr key={e.id} onClick={() => selectExam(e.id)} onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectExam(e.id); } }} tabIndex={0} className={`cursor-pointer border-b border-ink/5 last:border-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600 ${selectedExam?.id === e.id ? 'bg-brand-50' : 'hover:bg-ink/5'}`}>
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
                       <FileCheck2 size={15} className="flex-shrink-0 text-brand-500" />
                       <span className="font-semibold text-ink">{e.title}</span>
                       {e.level && <LevelBadge level={e.level} />}
-                      {section === 'upcoming' && (
-                        <span className="flex items-center gap-1 rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">
-                          {t('upcomingBadge')}
-                        </span>
-                      )}
-                      {section === 'completed' && (
-                        <span className="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600">
-                          <CheckCircle2 size={11} /> {t('completedBadge')}
-                        </span>
-                      )}
+                      {section === 'upcoming' && <span className="flex items-center gap-1 rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">{t('upcomingBadge')}</span>}
+                      {section === 'completed' && <span className="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600"><CheckCircle2 size={11} /> {t('completedBadge')}</span>}
                     </div>
                   </td>
                   <td className="px-3 py-2 text-ink/70">{t(`examType.${e.exam_type || 'Written'}`)}</td>
-                  <td className="px-3 py-2 text-ink/70">{lessonOf(e.lesson_id)?.topic || '—'}</td>
-                  <td className="px-3 py-2 text-ink/70">{e.exam_date}{e.starts_at ? ` · ${formatTashkentTime(e.starts_at)}` : ''}</td>
+                  <td className="px-3 py-2 text-ink/70">{lessonOf(e.lesson_id)?.topic || '�?"'}</td>
+                  <td className="px-3 py-2 text-ink/70">{e.exam_date}{e.starts_at ? ` ${formatTashkentTime(e.starts_at)}` : ''}</td>
                   <td className="px-3 py-2 text-ink/70">{studentCountOf(e)}</td>
-                  {section === 'active' && (
-                    <td className="px-3 py-2 text-ink/70">
-                      {progress.total === 0 ? '—' : `${progress.graded}/${progress.total}`}
-                    </td>
-                  )}
+                  {section === 'active' && <td className="px-3 py-2 text-ink/70">{progress.total === 0 ? '�?"' : `${progress.graded}/${progress.total}`}</td>}
                   <td className="px-3 py-2">
                     <div className="flex items-center justify-end gap-3">
-                      <button
-                        onClick={(ev) => {
-                          ev.stopPropagation();
-                          startEdit(e);
-                        }}
-                        className="rounded-lg p-2 text-brand-600 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-1"
-                        aria-label={t('editExamAria')}
-                      >
-                        <Pencil size={14} />
-                      </button>
-                      <button
-                        onClick={(ev) => {
-                          ev.stopPropagation();
-                          setDeletingExam(e);
-                        }}
-                        className="rounded-lg p-2 text-red-600 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-1"
-                        aria-label={t('deleteExamAria')}
-                      >
-                        <Trash2 size={14} />
-                      </button>
+                      <button onClick={(ev) => { ev.stopPropagation(); startEdit(e); }} className="rounded-lg p-2 text-brand-600 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-1" aria-label={t('editExamAria')}><Pencil size={14} /></button>
+                      <button onClick={(ev) => { ev.stopPropagation(); setDeletingExam(e); }} className="rounded-lg p-2 text-red-600 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-1" aria-label={t('deleteExamAria')}><Trash2 size={14} /></button>
                     </div>
                   </td>
                 </tr>

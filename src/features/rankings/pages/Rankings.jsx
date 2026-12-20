@@ -620,7 +620,7 @@ export default function Rankings() {
                   key={lvl}
                   type="button"
                   onClick={() => setBoardLevel(lvl)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-xs font-semibold transition ${
                     boardLevel === lvl ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:text-ink'
                   }`}
                 >
@@ -634,7 +634,7 @@ export default function Rankings() {
                   key={p}
                   type="button"
                   onClick={() => setBoardPeriod(p)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-xs font-semibold transition ${
                     boardPeriod === p ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:text-ink'
                   }`}
                 >
@@ -648,7 +648,7 @@ export default function Rankings() {
         {boardPeriod !== 'all_time' && (
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {boardPeriod !== 'all_time' && boardGroups && boardGroups.length > 1 && (
-              <select value={boardGroupId} onChange={(e) => setBoardGroupId(e.target.value)} className="input w-auto text-xs">
+              <select value={boardGroupId} onChange={(e) => setBoardGroupId(e.target.value)} className="input w-auto min-h-[44px] text-sm">
                 <option value="">Select group...</option>
                 {boardGroups.map((g) => (
                   <option key={g.id} value={g.id}>
@@ -662,14 +662,14 @@ export default function Rankings() {
                 type="date"
                 value={boardReferenceDate}
                 onChange={(e) => setBoardReferenceDate(e.target.value)}
-                className="input w-auto text-xs"
+                className="input w-auto min-h-[44px] text-sm"
               />
             ) : (
               <div className="flex items-center gap-1.5 text-xs text-ink/60">
                 <button
                   type="button"
                   onClick={() => navReferenceDate(boardPeriod === 'week' ? -1 : 0, boardPeriod === 'month' ? -1 : 0)}
-                  className="rounded-lg bg-ink/5 px-2 py-1 font-semibold hover:bg-ink/10"
+                  className="inline-flex min-h-[44px] items-center rounded-lg bg-ink/5 px-3 py-2 font-semibold hover:bg-ink/10"
                 >
                   ← Prev
                 </button>
@@ -681,7 +681,7 @@ export default function Rankings() {
                 <button
                   type="button"
                   onClick={() => navReferenceDate(boardPeriod === 'week' ? 1 : 0, boardPeriod === 'month' ? 1 : 0)}
-                  className="rounded-lg bg-ink/5 px-2 py-1 font-semibold hover:bg-ink/10"
+                  className="inline-flex min-h-[44px] items-center rounded-lg bg-ink/5 px-3 py-2 font-semibold hover:bg-ink/10"
                 >
                   Next →
                 </button>
@@ -696,8 +696,24 @@ export default function Rankings() {
           ) : board.length === 0 ? (
             <p className="py-6 text-center text-sm text-ink/50">No active students in Level {levelToken(boardLevel)}.</p>
           ) : (
-            <div className="ap-tablewrap overflow-x-auto">
-              <table className="w-full min-w-[520px] text-left text-sm">
+            <>
+              <div className="space-y-2 md:hidden">
+                {board.map((row) => (
+                  <div key={row.student_id} className="flex items-center gap-3 rounded-xl border border-ink/10 bg-white p-3">
+                    <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold ${medal(row.rank - 1)} ${medalText(row.rank - 1)}`}>{row.rank}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium text-ink break-words">{row.real_name}</p>
+                      <p className="text-xs text-ink/50">Attendance: {row.attendance_rate != null ? `${row.attendance_rate}%` : '—'}</p>
+                    </div>
+                    <div className="text-right flex-shrink-0">
+                      <p className="text-lg font-bold text-brand-600">{row.points}</p>
+                      <p className="text-[11px] text-ink/40">pts</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="ap-tablewrap hidden overflow-x-auto md:block">
+                <table className="w-full min-w-[520px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-ink/10">
                     <th className="px-3 py-2 font-semibold text-ink/70">Rank</th>
@@ -737,6 +753,7 @@ export default function Rankings() {
                 </tbody>
               </table>
             </div>
+            </>
           )
         ) : !boardGroupId ? (
           <p className="py-6 text-center text-sm text-ink/50">
@@ -833,7 +850,7 @@ export default function Rankings() {
                   key={lvl}
                   type="button"
                   onClick={() => setSessionLevel(lvl)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-xs font-semibold transition ${
                     sessionLevel === lvl ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:text-ink'
                   }`}
                 >
@@ -842,7 +859,7 @@ export default function Rankings() {
               ))}
             </div>
             {sessionClassGroups && sessionClassGroups.length > 1 && (
-              <select value={sessionGroupId} onChange={(e) => setSessionGroupId(e.target.value)} className="input w-auto text-xs">
+              <select value={sessionGroupId} onChange={(e) => setSessionGroupId(e.target.value)} className="input w-auto min-h-[44px] text-sm">
                 <option value="">Select group...</option>
                 {sessionClassGroups.map((g) => (
                   <option key={g.id} value={g.id}>
@@ -866,8 +883,8 @@ export default function Rankings() {
               {classScorePendingStudents.length > 0 && (
                 <div className="grid gap-2 sm:grid-cols-2">
                   {classScorePendingStudents.map((s) => (
-                    <div key={s.id} className="flex items-center justify-between gap-2 rounded-lg bg-ink/5 px-3 py-2">
-                      <span className="text-sm text-ink">{s.real_name}</span>
+                    <div key={s.id} className="flex items-center justify-between gap-3 rounded-lg bg-ink/5 px-3 py-2.5">
+                      <span className="min-w-0 flex-1 text-sm text-ink break-words">{s.real_name}</span>
                       <input
                         type="number"
                         min="0"
@@ -876,7 +893,7 @@ export default function Rankings() {
                         value={classScoreValues[s.id] ?? ''}
                         onChange={(e) => setClassScoreValue(s.id, e.target.value)}
                         placeholder="Score"
-                        className="input w-20 text-right text-sm"
+                        className="input w-24 min-h-[44px] text-right text-sm"
                       />
                     </div>
                   ))}
@@ -897,7 +914,7 @@ export default function Rankings() {
                   type="button"
                   onClick={submitClassScores}
                   disabled={classScorePending || classScorePendingCount === 0}
-                  className="mt-3 w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                  className="mt-3 min-h-[44px] w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                 >
                   {classScorePending
                     ? 'Saving...'

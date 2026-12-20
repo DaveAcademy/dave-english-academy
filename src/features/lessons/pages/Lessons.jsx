@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Pencil, Trash2, MessageSquare, MessageSquareOff, Download, Clock } from 'lucide-react';
+import { Plus, Pencil, Trash2, MessageSquare, MessageSquareOff, Download, Clock, ChevronDown } from 'lucide-react';
 import { useAcademy } from '../../../lib/AcademyDataContext';
 import { LevelBadge } from '../../../components/Badge';
 import { getAttachmentUrl } from '../../../lib/db';
@@ -21,6 +21,7 @@ export default function Lessons() {
   const [selectedLessonId, setSelectedLessonId] = useState(null);
   const [search, setSearch] = useState('');
   const [scopeFilter, setScopeFilter] = useState('all'); // all | curriculum | legacy
+  const [progressOpen, setProgressOpen] = useState(false);
 
   // Permanent curriculum order: every curriculum_lessons row (ascending by
   // lesson_number) becomes one row here - either the real lesson attached to
@@ -168,27 +169,42 @@ export default function Lessons() {
         </button>
       </header>
 
-      <div className="mb-4 grid gap-3 rounded-xl bg-white p-4 shadow-card lg:grid-cols-3">
-        {LEVELS.map((level) => (
-          <div key={level} className="flex flex-wrap items-center gap-2">
-            <LevelBadge level={level} />
-            <span className="text-xs text-ink/50">is on lesson</span>
-            <input
-              type="number"
-              min="0"
-              value={progressDraftFor(level)}
-              onChange={(e) => setProgressDrafts((prev) => ({ ...prev, [level]: e.target.value }))}
-              className="input w-20 px-2 py-2 text-sm min-h-[44px]"
-            />
-            <button
-              onClick={() => handleProgressSave(level)}
-              disabled={progressSaving === level}
-              className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60 min-h-[44px]"
-            >
-              {progressSaving === level ? 'Saving...' : 'Update'}
-            </button>
+      <div className="mb-3 rounded-xl bg-white shadow-card">
+        <button
+          type="button"
+          onClick={() => setProgressOpen((v) => !v)}
+          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left md:hidden"
+          aria-expanded={progressOpen}
+          aria-controls="lesson-progress-editor"
+        >
+          <div>
+            <p className="text-sm font-semibold text-ink">Level progress</p>
+            <p className="text-xs text-ink/45">Set current lesson per level</p>
           </div>
-        ))}
+          <ChevronDown size={18} className={`text-ink/45 transition-transform ${progressOpen ? 'rotate-180' : ''}`} />
+        </button>
+        <div id="lesson-progress-editor" className={`${progressOpen ? 'grid' : 'hidden'} gap-3 border-t border-ink/[0.06] p-4 md:grid md:border-t-0 lg:grid-cols-3`}>
+          {LEVELS.map((level) => (
+            <div key={level} className="flex flex-wrap items-center gap-2">
+              <LevelBadge level={level} />
+              <span className="text-xs text-ink/50">is on lesson</span>
+              <input
+                type="number"
+                min="0"
+                value={progressDraftFor(level)}
+                onChange={(e) => setProgressDrafts((prev) => ({ ...prev, [level]: e.target.value }))}
+                className="input w-20 px-2 py-2 text-sm min-h-[44px]"
+              />
+              <button
+                onClick={() => handleProgressSave(level)}
+                disabled={progressSaving === level}
+                className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60 min-h-[44px]"
+              >
+                {progressSaving === level ? 'Saving...' : 'Update'}
+              </button>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -272,66 +288,59 @@ export default function Lessons() {
         <div className="mb-4 space-y-2">
           {filteredRows.map((row) => {
             if (row.kind === 'placeholder') {
-              const cl = row.curriculum;
-              return (
-                <div key={row.key} className="flex flex-col gap-3 rounded-xl border-2 border-dashed border-ink/10 bg-white/60 p-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-ink/50">
-                      <span className="opacity-70">#{cl.lesson_number} · </span>
-                      {cl.title}
-                    </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs opacity-80">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-ink/10 px-2 py-1 text-xs font-bold text-ink/60">
-                        <Clock size={10} /> Coming Soon
-                      </span>
+                const cl = row.curriculum;
+                return (
+                  <div key={row.key} className="flex items-center gap-2 rounded-xl border border-dashed border-ink/15 bg-white/60 px-3 py-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-ink/45">
+                        <span className="opacity-70">#{cl.lesson_number} </span>{cl.title}
+                      </p>
+                      <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-ink/35"><Clock size={10} /> Coming Soon</span>
                     </div>
+                    <button
+                      onClick={() => {
+                        setForm({ ...EMPTY_FORM, topic: cl.title });
+                        setFormOpen(true);
+                      }}
+                      className="ap-iconbtn inline-flex min-h-[44px] min-w-[44px] flex-shrink-0 items-center justify-center rounded-md text-ink/40 hover:bg-ink/5"
+                      aria-label="Create this lesson"
+                      title="Create this lesson"
+                    >
+                      <Plus size={16} />
+                    </button>
                   </div>
-                  <button
-                    onClick={() => {
-                      setForm({ ...EMPTY_FORM, topic: cl.title });
-                      setFormOpen(true);
-                    }}
-                    className="ap-iconbtn self-start flex-shrink-0 rounded-md p-2 text-ink/40 hover:bg-ink/5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
-                    aria-label="Create this lesson"
-                    title="Create this lesson"
-                  >
-                    <Plus size={15} />
-                  </button>
-                </div>
-              );
-            }
-            const l = row.lesson;
-            return (
-            <div
-              key={row.key}
-              className={`flex flex-col gap-3 rounded-xl p-4 shadow-card sm:flex-row sm:items-center sm:justify-between ${
-                selectedLesson?.id === l.id ? 'bg-brand-600 text-white' : 'bg-white text-ink'
-              }`}
-            >
-              <Link to={`/lessons/${l.id}`} className="min-w-0 flex-1" title="Open Lesson Hub">
-                <p className="font-semibold hover:underline">
-                  {l.curriculum_lessons && <span className="opacity-70">#{l.curriculum_lessons.lesson_number} · </span>}
-                  {l.topic}
-                </p>
-                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs opacity-80">
-                  {l.curriculum_lessons ? (
-                    <span className="inline-flex items-center rounded-full bg-brand-500/20 px-2 py-1 text-xs font-bold">Shared Curriculum</span>
-                  ) : (
-                    <span className="inline-flex items-center rounded-full bg-ink/10 px-2 py-1 text-xs font-bold">Legacy</span>
-                  )}
-                  {l.group_name && <span>{l.group_name}</span>}
-                  {l.level && <LevelBadge level={l.level} />}
-                  {l.discussion_enabled && <span className="inline-flex items-center rounded-full bg-active/20 px-2 py-1 text-xs font-bold">Discussion on</span>}
-                  {l.pdf_path ? (
-                    <span className="inline-flex items-center rounded-full bg-active/20 px-2 py-1 text-xs font-bold">PDF attached</span>
-                  ) : (
-                    <span className="inline-flex items-center rounded-full bg-inactive/20 px-2 py-1 text-xs font-bold">No PDF</span>
-                  )}
-                  <span className="inline-flex items-center rounded-full bg-ink/10 px-2 py-1 text-xs font-bold">{l.vocabulary_count} words</span>
-                </div>
-              </Link>
-              <div className="flex flex-shrink-0 items-center gap-2 self-start sm:self-auto">
-                {l.pdf_path && (
+                );
+              }
+              const l = row.lesson;
+              return (
+              <div
+                key={row.key}
+                className={`rounded-xl px-3 py-2.5 shadow-card sm:p-4 ${selectedLesson?.id === l.id ? 'bg-brand-600 text-white' : 'bg-white text-ink'}`}
+              >
+                <div className="flex items-start gap-2 sm:items-center">
+                  <Link to={`/lessons/${l.id}`} className="min-w-0 flex-1" title="Open Lesson Hub">
+                    <p className="text-sm font-semibold leading-snug hover:underline sm:text-base">
+                      {l.curriculum_lessons && <span className="opacity-70">#{l.curriculum_lessons.lesson_number} </span>}
+                      {l.topic}
+                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs opacity-80">
+                      {l.curriculum_lessons ? (
+                        <span className="inline-flex items-center rounded-full bg-brand-500/15 px-1.5 py-0.5 font-semibold">Shared</span>
+                      ) : (
+                        <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">Legacy</span>
+                      )}
+                      {l.group_name && <span className="max-w-[140px] truncate sm:max-w-none">{l.group_name}</span>}
+                      {l.level && <LevelBadge level={l.level} />}
+                      {l.discussion_enabled && <span className="inline-flex items-center rounded-full bg-active/15 px-1.5 py-0.5 font-semibold">Discussion</span>}
+                      {l.pdf_path ? (
+                        <span className="inline-flex items-center rounded-full bg-active/15 px-1.5 py-0.5 font-semibold">PDF</span>
+                      ) : (
+                        <span className="inline-flex items-center rounded-full bg-inactive/15 px-1.5 py-0.5 font-semibold">No PDF</span>
+                      )}
+                      <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">{l.vocabulary_count} words</span>
+                    </div>
+                  </Link>
+                  <div className="flex flex-shrink-0 items-center gap-0.5 self-start">  {l.pdf_path && (
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -384,7 +393,8 @@ export default function Lessons() {
                   <Trash2 size={15} />
                 </button>
               </div>
-            </div>
+                </div>
+              </div>
             );
           })}
         </div>
