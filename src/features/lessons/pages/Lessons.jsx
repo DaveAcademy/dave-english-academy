@@ -156,7 +156,7 @@ export default function Lessons() {
 
   return (
     <div>
-      <header className="ap-pagehead mb-4 flex flex-wrap items-center justify-between gap-2">
+      <header className="ap-pagehead mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">Lessons</h1>
           <p className="mt-1 text-sm text-ink/50">Create and manage lessons.</p>
@@ -169,7 +169,7 @@ export default function Lessons() {
         </button>
       </header>
 
-      <div className="mb-3 rounded-xl bg-white shadow-card">
+      <div className="mb-2 rounded-xl bg-white shadow-card">
         <button
           type="button"
           onClick={() => setProgressOpen((v) => !v)}
@@ -207,7 +207,7 @@ export default function Lessons() {
         </div>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -285,7 +285,7 @@ export default function Lessons() {
           <p className="font-display text-lg font-semibold text-ink">No lessons yet</p>
         </div>
       ) : (
-        <div className="mb-4 space-y-2">
+        <div className="mb-4 space-y-1.5">
           {filteredRows.map((row) => {
             if (row.kind === 'placeholder') {
                 const cl = row.curriculum;
@@ -315,84 +315,40 @@ export default function Lessons() {
               return (
               <div
                 key={row.key}
-                className={`rounded-xl px-3 py-2.5 shadow-card sm:p-4 ${selectedLesson?.id === l.id ? 'bg-brand-600 text-white' : 'bg-white text-ink'}`}
+                className={`rounded-xl px-3 py-2 shadow-card sm:px-4 sm:py-3 ${selectedLesson?.id === l.id ? 'bg-brand-600 text-white' : 'bg-white text-ink'}`}
               >
-                <div className="flex items-start gap-2 sm:items-center">
+                <div className="flex items-start justify-between gap-2">
                   <Link to={`/lessons/${l.id}`} className="min-w-0 flex-1" title="Open Lesson Hub">
-                    <p className="text-sm font-semibold leading-snug hover:underline sm:text-base">
+                    <p className="text-[15px] font-semibold leading-snug hover:underline sm:text-base">
                       {l.curriculum_lessons && <span className="opacity-70">#{l.curriculum_lessons.lesson_number} </span>}
                       {l.topic}
                     </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs opacity-80">
-                      {l.curriculum_lessons ? (
-                        <span className="inline-flex items-center rounded-full bg-brand-500/15 px-1.5 py-0.5 font-semibold">Shared</span>
-                      ) : (
-                        <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">Legacy</span>
-                      )}
-                      {l.group_name && <span className="max-w-[140px] truncate sm:max-w-none">{l.group_name}</span>}
-                      {l.level && <LevelBadge level={l.level} />}
-                      {l.discussion_enabled && <span className="inline-flex items-center rounded-full bg-active/15 px-1.5 py-0.5 font-semibold">Discussion</span>}
-                      {l.pdf_path ? (
-                        <span className="inline-flex items-center rounded-full bg-active/15 px-1.5 py-0.5 font-semibold">PDF</span>
-                      ) : (
-                        <span className="inline-flex items-center rounded-full bg-inactive/15 px-1.5 py-0.5 font-semibold">No PDF</span>
-                      )}
-                      <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">{l.vocabulary_count} words</span>
-                    </div>
                   </Link>
-                  <div className="flex flex-shrink-0 items-center gap-0.5 self-start">  {l.pdf_path && (
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleOpenPdf(l.pdf_path);
-                    }}
-                    className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
-                    aria-label="Open PDF"
-                    title="Open PDF"
-                  >
-                    <Download size={15} />
-                  </button>
-                )}
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    startEdit(l);
-                  }}
-                  className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
-                  aria-label="Edit lesson"
-                  title="Edit lesson"
-                >
-                  <Pencil size={15} />
-                </button>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    editLesson(l.id, { discussion_enabled: !l.discussion_enabled });
-                  }}
-                  className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
-                  aria-label={l.discussion_enabled ? 'Disable discussion' : 'Enable discussion'}
-                  title={l.discussion_enabled ? 'Disable student discussion' : 'Enable student discussion'}
-                >
-                  {l.discussion_enabled ? <MessageSquareOff size={15} /> : <MessageSquare size={15} />}
-                </button>
-                <Link
-                  to={`/chat?type=lesson&id=${l.id}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`}
-                  aria-label="Open discussion"
-                >
-                  <MessageSquare size={15} />
-                </Link>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDelete(l.id);
-                  }}
-                  className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-inactive hover:bg-inactive/10'}`}
-                >
-                  <Trash2 size={15} />
-                </button>
-              </div>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs opacity-80">
+                  {l.curriculum_lessons ? (
+                    <span className="inline-flex items-center rounded-full bg-brand-500/15 px-1.5 py-0.5 font-semibold">Shared</span>
+                  ) : (
+                    <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">Legacy</span>
+                  )}
+                  {l.group_name && <span className="max-w-[160px] truncate sm:max-w-none">{l.group_name}</span>}
+                  {l.level && <LevelBadge level={l.level} />}
+                  {l.discussion_enabled && <span className="inline-flex items-center rounded-full bg-active/15 px-1.5 py-0.5 font-semibold">Discussion</span>}
+                  {l.pdf_path ? (
+                    <span className="inline-flex items-center rounded-full bg-active/15 px-1.5 py-0.5 font-semibold">PDF</span>
+                  ) : (
+                    <span className="inline-flex items-center rounded-full bg-inactive/15 px-1.5 py-0.5 font-semibold">No PDF</span>
+                  )}
+                  <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">{l.vocabulary_count} words</span>
+                </div>
+                <div className="mt-1 flex items-center justify-end gap-0.5">
+                  {l.pdf_path && (
+                    <button onClick={(e) => { e.stopPropagation(); handleOpenPdf(l.pdf_path); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label="Open PDF" title="Open PDF"><Download size={16} /></button>
+                  )}
+                  <button onClick={(e) => { e.stopPropagation(); startEdit(l); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label="Edit lesson" title="Edit lesson"><Pencil size={16} /></button>
+                  <button onClick={(e) => { e.stopPropagation(); editLesson(l.id, { discussion_enabled: !l.discussion_enabled }); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label={l.discussion_enabled ? 'Disable discussion' : 'Enable discussion'} title={l.discussion_enabled ? 'Disable student discussion' : 'Enable student discussion'}>{l.discussion_enabled ? <MessageSquareOff size={16} /> : <MessageSquare size={16} />}</button>
+                  <Link to={`/chat?type=lesson&id=${l.id}`} onClick={(e) => e.stopPropagation()} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label="Open discussion"><MessageSquare size={16} /></Link>
+                  <button onClick={(e) => { e.stopPropagation(); handleDelete(l.id); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-inactive hover:bg-inactive/10'}`} aria-label="Delete lesson" title="Delete lesson"><Trash2 size={16} /></button>
                 </div>
               </div>
             );
