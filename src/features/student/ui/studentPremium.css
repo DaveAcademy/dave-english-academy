@@ -226,3 +226,12 @@
 /* prevent mobile overflow from dense flex rows */
 .student-premium .min-w-0 { min-width: 0; }
 .student-premium img, .student-premium video, .student-premium canvas { max-width:100%; height:auto; }
+
+/* LessonHub / dense student pages: improve tap targets and spacing */
+.student-premium .rounded-lg.px-3.py-1\.5.text-xs { min-height:44px; display:inline-flex; align-items:center; }
+.student-premium button.rounded-lg, .student-premium a.rounded-lg { min-height:44px; }
+.student-premium .space-y-4 > * + * { margin-top: 1rem; }
+@media (max-width: 767px){
+  .student-premium .sp-pagehead { gap:12px; padding-bottom:14px; margin-bottom:14px; }
+  .student-premium .sp-pagehead h1 { font-size:26px; }
+}
