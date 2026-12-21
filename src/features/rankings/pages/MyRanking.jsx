@@ -240,9 +240,12 @@ export default function MyRanking() {
 
   return (
     <div className="mx-auto max-w-[880px]">
-      <header className="mb-4">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{t('portal:myRankingTitle')}</h1>
-        <p className="mt-1 text-sm leading-relaxed text-ink/50">{t('portal:rankingSubtitle')}</p>
+      <header className="sp-pagehead mb-4">
+        <div>
+          <p className="sp-kicker">{t('nav:rankings', { defaultValue: 'Rankings' })}</p>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-[30px]">{t('portal:myRankingTitle')}</h1>
+          <p className="mt-1 text-sm leading-relaxed text-ink/50">{t('portal:rankingSubtitle')}</p>
+        </div>
       </header>
 
       {/* ── HERO: YOUR RANK ─────────────────────────────────── */}

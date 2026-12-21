@@ -508,9 +508,9 @@ export default function LessonHub() {
         </div>
       )}
 
-      <header>
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <Link to={backHref} className={`inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline ${isAdmin ? 'min-h-[44px] py-2' : ''}`}>
+      <header className="sp-pagehead" style={{paddingBottom:16}}>
+        <div className="mb-2 flex w-full flex-wrap items-center justify-between gap-2">
+          <Link to={backHref} className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">
             <ArrowLeft size={13} /> {t('hubBackToLessons')}
           </Link>
           {navLessons.length > 1 && (
