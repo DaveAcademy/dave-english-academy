@@ -54,7 +54,7 @@ export default function OnlineTests() {
 
   return (
     <div className="min-w-0">
-      <header className="ap-pagehead mb-6">
+      <header className="sp-pagehead mb-6">
         <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{t('title')}</h1>
         <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-ink/55">{t('subtitle')}</p>
       </header>
