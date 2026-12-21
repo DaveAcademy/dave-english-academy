@@ -200,3 +200,18 @@
 .student-premium-shell [class~="text-ink/40"] { color: var(--sp-muted2) !important; }
 .student-premium-shell [class~="bg-ink/10"] { background: rgba(100,116,138,.16) !important; }
 .student-premium-shell [class~="border-ink/10"], .student-premium-shell [class~="border-ink/[0.06]"] { border-color: var(--sp-line) !important; }
+
+/* Shared student page patterns (Batches 2-7) */
+.student-premium .sp-pagehead { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; padding:0 0 18px; margin:0 0 18px; border-bottom:1px solid var(--sp-line); }
+.student-premium .sp-pagehead h1 { margin:0; font-size:30px; line-height:1.15; letter-spacing:-.025em; font-weight:700; color:var(--sp-text); }
+.student-premium .sp-pagehead p { margin:8px 0 0; font-size:14px; line-height:1.55; color:var(--sp-muted); max-width:680px; }
+.student-premium .sp-kicker { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--sp-muted2); margin:0 0 8px; }
+.student-premium .sp-surface { background:var(--sp-glass); border:1px solid var(--sp-glass-border); border-radius:18px; box-shadow:var(--sp-shadow); backdrop-filter:blur(var(--sp-blur)) saturate(var(--sp-sat)); -webkit-backdrop-filter:blur(var(--sp-blur)) saturate(var(--sp-sat)); }
+.student-premium .sp-section { margin-bottom:20px; }
+.student-premium .sp-section-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:14px; }
+.student-premium .sp-section-title { margin:0; font-size:18px; font-weight:700; color:var(--sp-text); letter-spacing:-.01em; }
+.student-premium .sp-section-sub { margin:5px 0 0; font-size:13px; color:var(--sp-muted); }
+.student-premium .sp-link { min-height:44px; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--sp-accent-ink); text-decoration:none; }
+.student-premium .sp-chip { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid var(--sp-line); background:rgba(255,255,255,.45); color:var(--sp-muted); }
+[data-theme="dark"] .student-premium .sp-chip { background:rgba(255,255,255,.05); }
+@media (max-width: 767px){ .student-premium .sp-pagehead h1{ font-size:26px; } }

@@ -94,9 +94,12 @@ export default function MyAchievements() {
 
   return (
     <div>
-      <header className="mb-6">
-        <h1 className="font-display text-2xl font-bold text-ink">{t('myAchievementsTitle')}</h1>
-        <p className="mt-1 text-sm text-ink/50">{t('achievementsSubtitle')}</p>
+      <header className="sp-pagehead mb-6">
+        <div>
+          <p className="sp-kicker">{t('nav:myProgress', { defaultValue: 'Progress' })}</p>
+          <h1 className="font-display text-2xl font-bold text-ink sm:text-[30px]">{t('myAchievementsTitle')}</h1>
+          <p className="mt-1 text-sm text-ink/50">{t('achievementsSubtitle')}</p>
+        </div>
       </header>
 
       {certError && (
