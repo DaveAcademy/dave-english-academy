@@ -110,7 +110,7 @@ function ResultView({ t, dateLocale, items, answers, meta, prevBest }) {
         )}
         <div className="mx-auto mt-4 grid max-w-md grid-cols-2 gap-2 sm:grid-cols-4">
           {STAGE_ORDER.map((s) => (
-            <div key={s} className="rounded-xl bg-paper px-2 py-2.5">
+            <div key={s} className="rounded-xl bg-paper px-2 py-3">
               <p className="text-[10px] font-bold uppercase tracking-wide text-ink/45">{stageKey(t, s)}</p>
               <p className="mt-0.5 font-display text-base font-bold text-ink">{t('stageScore', { correct: byStage[s]?.correct ?? 0, total: byStage[s]?.total ?? 0 })}</p>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink/10" role="presentation">
@@ -131,7 +131,7 @@ function ResultView({ t, dateLocale, items, answers, meta, prevBest }) {
           const flag = answers[String(it.id)]?.is_correct;
           const summary = answerSummary(it, answers[String(it.id)]?.answer);
           return (
-            <li key={it.id} className="flex items-start gap-2.5 rounded-xl border border-ink/[0.06] bg-white px-3 py-2.5 shadow-card">
+            <li key={it.id} className="flex items-start gap-2.5 rounded-xl border border-ink/[0.06] bg-white px-3 py-3 shadow-card">
               {flag === true
                 ? <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-active" aria-label={t('correct')} />
                 : flag === false
@@ -375,7 +375,7 @@ export default function OnlineTestRunner() {
           <p className="mt-2 text-sm font-semibold leading-relaxed text-ink/75">{t('timeLimitInfo')}</p>
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {STAGE_ORDER.map((s) => (
-              <div key={s} className="rounded-xl bg-paper px-2 py-2.5 text-center">
+              <div key={s} className="rounded-xl bg-paper px-2 py-3 text-center">
                 <p className="text-[10px] font-bold uppercase tracking-wide text-ink/45">{stageKey(t, s)}</p>
               </div>
             ))}
@@ -506,7 +506,7 @@ export default function OnlineTestRunner() {
           type="button"
           disabled={qIdx === 0}
           onClick={() => { const n = qIdx - 1; setQIdx(n); }}
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-ink/10 bg-white px-4 py-2.5 text-xs font-bold text-ink disabled:opacity-40"
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-ink/10 bg-white px-4 py-3 text-xs font-bold text-ink disabled:opacity-40"
         >
           <ArrowLeft size={14} /> {t('back')}
         </button>
@@ -515,7 +515,7 @@ export default function OnlineTestRunner() {
           <button
             type="button"
             onClick={() => { const n = qIdx + 1; setQIdx(n); }}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-700"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-brand-600 px-4 py-3 text-xs font-bold text-white hover:bg-brand-700"
           >
             {t('next')} <ArrowRight size={14} />
           </button>
@@ -523,7 +523,7 @@ export default function OnlineTestRunner() {
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-700"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-brand-600 px-4 py-3 text-xs font-bold text-white hover:bg-brand-700"
           >
             <Flag size={14} /> {t('submitTest')}
           </button>

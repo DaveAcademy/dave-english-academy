@@ -290,7 +290,7 @@ export default function PlacementRunner() {
                 })
               }
               disabled={busy}
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
             >
               {busy ? t('common:loading') : t('placement:next')}
             </button>
@@ -298,7 +298,7 @@ export default function PlacementRunner() {
               type="button"
               onClick={() => saveAndAdvance({ answer: null, skipped: true })}
               disabled={busy}
-              className="inline-flex items-center gap-2 rounded-xl border border-ink/10 px-4 py-2.5 text-sm font-medium text-ink/60 hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-ink/10 px-4 py-3 text-sm font-medium text-ink/60 hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-60"
             >
               <SkipForward size={15} aria-hidden="true" />
               {t('placement:skip')}
@@ -340,7 +340,7 @@ export default function PlacementRunner() {
                 })
               }
               disabled={busy}
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
             >
               {busy ? t('common:loading') : t('placement:writingNext')}
             </button>
@@ -367,7 +367,7 @@ export default function PlacementRunner() {
             type="button"
             onClick={() => doSubmit()}
             disabled={busy}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
           >
             {busy ? t('common:loading') : t('placement:finish')}
           </button>
@@ -438,7 +438,7 @@ function McqBody({ question, selectedIndex, onSelect, t }) {
               role="radio"
               aria-checked={checked}
               onClick={() => onSelect(i)}
-              className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+              className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                 checked
                   ? 'border-brand-500 bg-brand-50 text-brand-800'
                   : 'border-ink/10 bg-white text-ink hover:border-brand-200 hover:bg-brand-50/40'
