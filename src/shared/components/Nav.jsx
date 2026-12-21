@@ -129,13 +129,13 @@ function UnreadBadge({ count, floating }) {
 
 // Shared list of nav links, grouped under section headers. Used by both the
 // desktop Sidebar and the mobile drawer so the two stay in sync for free.
-function NavList({ onNavigate }) {
+function NavList({ onNavigate, shortLabels = false }) {
   const { t } = useTranslation('nav');
   const items = useVisibleNavItems();
   const unread = useUnreadCount();
   return (
     <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-2">
-      {items.map(({ to, label, Icon, end, section }, i) => {
+      {items.map(({ to, label, shortLabel, Icon, end, section }, i) => {
         const showHeader = section && items[i - 1]?.section !== section;
         return (
           <div key={to}>
@@ -155,7 +155,7 @@ function NavList({ onNavigate }) {
               }
             >
               <Icon className="h-4 w-4 flex-shrink-0" />
-              {t(label)}
+              {t(shortLabels ? (shortLabel || label) : label)}
               {to === '/chat' && <UnreadBadge count={unread} />}
             </NavLink>
           </div>
@@ -236,7 +236,7 @@ export function AdminMobileDrawer({ open, onClose }) {
           </button>
         </div>
 
-        <NavList onNavigate={onClose} />
+        <NavList onNavigate={onClose} shortLabels />
       </aside>
     </>
   );
