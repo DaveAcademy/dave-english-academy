@@ -333,7 +333,21 @@ export default function PortalHomeV3() {
 
   return (
     <div>
-      <p className="mb-4 text-sm font-medium tracking-wide text-ink/45" style={{ animation: 'fadeIn 0.5s ease-out both' }}>{t('v3Tagline')}</p>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-ink/10 pb-5" style={{ animation: 'fadeIn 0.5s ease-out both' }}>
+        <div>
+          <p className="text-xs font-semibold tracking-[0.02em] text-ink/50">{t('v3Tagline')}</p>
+          <h1 className="mt-2 font-display text-[28px] font-bold leading-tight tracking-[-0.025em] text-ink sm:text-[32px]">
+            <span aria-hidden="true">{greetingEmoji} </span>{t(greetingKey)}, {firstName}
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/60">
+            {t('v3ClassMeta', { level: levelToken(me.level), group: me.group_name || t('v3NoGroup'), points: totalPoints })}
+          </p>
+        </div>
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          <Link to="/progress" className="sp-btn flex-1 sm:flex-none">{t('nav:myProgress')}</Link>
+          <Link to={nextLesson ? `/my-lessons/${nextLesson.id}` : '/my-lessons'} className="sp-btn sp-btn-primary flex-1 sm:flex-none">{nextLesson ? t('v3OpenLesson') : t('nav:myLessonsFull')}</Link>
+        </div>
+      </div>
 
       {/* ── Premium hero ─────────────────────────────────────────────── */}
       <div
@@ -342,21 +356,22 @@ export default function PortalHomeV3() {
       >
         {/* hairline brand accent */}
         <div className="h-[3px] w-full bg-brand-500" aria-hidden="true" />
-        {/* greeting + identity row */}
+        {/* identity / focus row */}
         <div className="px-4 pb-4 pt-4 sm:px-6 sm:pt-6">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[22px] font-bold leading-none tracking-tight text-ink sm:text-[26px]">
-                <span aria-hidden="true">{greetingEmoji} </span>{t(greetingKey)}, {firstName}!
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-brand-600">{t('v3TodaysLearning')}</p>
+              <p className="mt-2 font-display text-[22px] font-bold leading-tight tracking-tight text-ink sm:text-[26px]">
+                {nextLesson ? nextLessonTitle : t('v3AllCaughtUp')}
               </p>
-              <p className="mt-1.5 text-xs font-medium text-ink/45 sm:text-[13px]">
+              <p className="mt-2 text-sm leading-6 text-ink/60">
+                {nextLesson ? t('v3NextGoalFinish', { number: nextLessonNumber }) : t('v3AllCaughtUpHint')}
+              </p>
+              <p className="mt-3 text-xs font-medium text-ink/45">
                 {formatWeekdayName(now, dateLocale)} · {formatFullDateNumeric(now, dateLocale)} · {formatClockTime(now, dateLocale)}
               </p>
-              <p className="mt-1 text-xs text-ink/40">
-                {t('v3ClassMeta', { level: levelToken(me.level), group: me.group_name || t('v3NoGroup'), points: totalPoints })}
-              </p>
             </div>
-            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-ink/[0.06] bg-paper text-sm font-bold tracking-wide text-ink sm:h-12 sm:w-12 sm:text-base" aria-hidden="true">
+            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-brand-100 bg-brand-50 text-sm font-bold tracking-wide text-brand-700 sm:h-14 sm:w-14" aria-hidden="true">
               {initials}
             </div>
           </div>

@@ -13,6 +13,7 @@ import AuthGate from './features/auth/components/AuthGate';
 import RouteErrorBoundary from './shared/components/RouteErrorBoundary';
 import { syncLanguageForRole } from './i18n';
 import './features/admin/ui/adminPremium.css';
+import './features/student/ui/studentPremium.css';
 
 // Route-level code splitting - each page is its own chunk, loaded on
 // first visit rather than all bundled into one file up front. This
@@ -40,7 +41,7 @@ const Reports = lazy(() => import('./features/reports/pages/Reports'));
 const Settings = lazy(() => import('./features/settings/pages/Settings'));
 // Phase 1.13 gated preview: the topic-based Vocabulary Library is a
 // staging/dev-only feature until content approval (O8) and the C1 migration
-// land. The flag is a build-time constant set per environment — production
+// land. The flag is a build-time constant set per environment â€” production
 // bundles exclude this chunk and route entirely (the variable is never set
 // in the production Vercel environment).
 const VOCAB_LIBRARY_PREVIEW = import.meta.env.VITE_VOCAB_LIBRARY_PREVIEW === 'true';
@@ -61,7 +62,7 @@ const OnlineTestRunner = lazy(() => import('./features/onlineTests/pages/OnlineT
 const AdminOnlineTestAnalytics = lazy(() => import('./features/onlineTests/pages/AdminOnlineTestAnalytics'));
 // Reading ships feature-flagged (same pattern as Vocabulary Library): the
 // reading_* migrations are already in production, but the module's own
-// release review concluded NO-GO — so it stays out of the production UI until
+// release review concluded NO-GO â€” so it stays out of the production UI until
 // the owner enables VITE_READING_PREVIEW in the Vercel environment.
 const READING_PREVIEW = import.meta.env.VITE_READING_PREVIEW === 'true';
 const ReadingLibrary = READING_PREVIEW ? lazy(() => import('./features/reading/pages/ReadingLibrary')) : null;
@@ -145,11 +146,11 @@ function AppShell() {
 
   return (
     <AcademyDataProvider key={session.user.id}>
-      <div className="flex min-h-screen bg-paper">
+      <div className={`flex min-h-screen ${isStudent ? 'student-premium-shell bg-transparent' : 'bg-paper'}`}>
         {isStudent ? <PortalSidebar /> : <Sidebar />}
         <div className="min-w-0 flex-1">
           <MobileHeader isStudent={isStudent} isAdmin={role === 'administrator'} onMenu={() => setMobileNavOpen(true)} />
-          <main className={`${isAdminPremium ? 'admin-premium ' : ''}mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6 md:pb-8`}>
+          <main className={`${isAdminPremium ? 'admin-premium ' : ''}${isStudent ? 'student-premium ' : ''}mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6 md:pb-8`}>
             <RoutedContent isStudent={isStudent} />
           </main>
         </div>
@@ -293,7 +294,7 @@ function PageLoading() {
 
 function MobileHeader({ isStudent, isAdmin, onMenu }) {
   return (
-    <header className="sticky top-0 z-30 flex items-center gap-2 bg-brand-700 px-3 py-2 text-white shadow-md md:hidden">
+    <header className={`sticky top-0 z-30 flex items-center gap-3 px-4 py-2.5 md:hidden ${isStudent ? 'sp-mobile-header' : 'bg-brand-700 text-white shadow-md'}`}>
       {!isStudent && (
         <button
           type="button"
@@ -304,8 +305,13 @@ function MobileHeader({ isStudent, isAdmin, onMenu }) {
           <Menu size={20} />
         </button>
       )}
-      <img src="/icons/icon-192.png" alt="" className="h-6 w-6 flex-shrink-0 rounded object-contain" />
-      <p className="text-sm font-semibold leading-tight">Dave Academy</p>
+      <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${isStudent ? 'bg-brand-600/10' : ''}`}>
+        <img src="/icons/icon-192.png" alt="" className="h-7 w-7 flex-shrink-0 rounded-lg object-contain" />
+      </div>
+      <div className="min-w-0">
+        <p className={`text-sm font-semibold leading-tight ${isStudent ? 'text-ink' : ''}`}>Dave Academy</p>
+        {isStudent && <p className="text-[11px] text-ink/50 leading-tight">Student portal</p>}
+      </div>
     </header>
   );
 }

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concept C â€” Dave Premium Glass Student Hybrid | Dave Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1F6FB; --bg2:radial-gradient(ellipse 800px 460px at 12% 0%, #DDEAFF 0%, transparent 62%), radial-gradient(ellipse 600px 380px at 88% 8%, #E7E6FA 0%, transparent 55%), linear-gradient(180deg,#F5F8FC 0%, #EDF3F9 100%);
+    --orb1:#D7E6FB; --orb2:#E2DFF5; --orbO:.45;
+    --glass:rgba(255,255,255,.62); --glass-solid:#F9FBFE; --glass-border:rgba(255,255,255,.74);
+    --text:#182233; --muted:#64748A; --muted2:#8795A8; --line:rgba(150,168,196,.22); --line2:rgba(150,168,196,.16);
+    --accent:#4F6EF7; --accent2:#7390FF; --accent-ink:#3F5EE8; --accent-soft:rgba(79,110,247,.10);
+    --good:#147A63; --good-soft:rgba(31,157,124,.12); --warn:#A15C0A; --warn-soft:rgba(242,169,59,.16);
+    --bad:#BC3F37; --bad-soft:rgba(225,88,75,.12);
+    --shadow:0 8px 24px rgba(36,56,92,.08), 0 1px 2px rgba(36,56,92,.04); --shadow-sm:0 4px 10px rgba(36,56,92,.05);
+    --r:18px; --blur:16px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0F1724; --bg2:radial-gradient(ellipse 800px 460px at 12% 0%, #20365F 0%, transparent 62%), radial-gradient(ellipse 600px 380px at 88% 8%, #2E285E 0%, transparent 55%), linear-gradient(180deg,#121C2C 0%, #0D1522 100%);
+    --orb1:#243C66; --orb2:#332D63; --orbO:.32;
+    --glass:rgba(26,38,58,.58); --glass-solid:#192436; --glass-border:rgba(255,255,255,.10);
+    --text:#EEF3FA; --muted:#9AAABC; --muted2:#7F90A6; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.06);
+    --accent:#8099FF; --accent2:#9DADFF; --accent-ink:#AAB9FF; --accent-soft:rgba(128,153,255,.14);
+    --good:#6BDDB8; --good-soft:rgba(61,213,152,.14); --warn:#F4C36A; --warn-soft:rgba(242,169,59,.16);
+    --bad:#F0938A; --bad-soft:rgba(225,88,75,.16);
+    --shadow:0 12px 30px rgba(0,0,0,.24), 0 1px 2px rgba(0,0,0,.18); --shadow-sm:0 4px 12px rgba(0,0,0,.18);
+  }
+  *{box-sizing:border-box} body{margin:0;font-family:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  .toolbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(15,23,36,.88);color:#EEF3FA;backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .toolbar .title{font-size:13px;font-weight:700}.toolbar .sub{font-size:11px;color:#A8B6C9;margin-top:2px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px}.btn{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#EEF3FA;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+  .btn.active{background:#4F6EF7;border-color:#6F8BFF;color:#fff}
+  .viewport-wrap{padding:24px 16px 40px;display:flex;justify-content:center}
+  .frame{width:min(100%,1180px);background:var(--bg2);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.18);overflow:hidden;border:1px solid var(--line);position:relative;transition:width .25s ease}
+  .frame.mobile{width:390px}
+  .frame::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--orbO);background:radial-gradient(circle 320px at 8% 18%, var(--orb1) 0%, transparent 70%), radial-gradient(circle 270px at 94% 24%, var(--orb2) 0%, transparent 72%)}
+  .shell{position:relative;z-index:1;display:flex;min-height:860px}
+  .sidebar{width:240px;flex-shrink:0;padding:24px 16px;background:linear-gradient(180deg, rgba(24,46,84,.96), rgba(30,58,108,.94));color:#fff;display:flex;flex-direction:column;gap:6px}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7FA0FF,#4F6EF7);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+  .brand-name{font-size:14px;font-weight:700;line-height:1.1}.brand-sub{font-size:11px;color:rgba(255,255,255,.62);margin-top:2px}
+  .nav-group{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:14px 12px 6px}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;color:rgba(255,255,255,.82);font-size:13px;font-weight:500;min-height:44px}
+  .nav-item.active{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .nav-item .ico{width:18px;height:18px;opacity:.9;flex-shrink:0}
+  .main{flex:1;min-width:0;padding:28px 28px 36px}
+  .pagehead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin:0 0 6px}
+  h1{margin:0;font-size:30px;line-height:1.12;letter-spacing:-.025em;font-weight:700}
+  .subhead{margin:8px 0 0;font-size:14px;color:var(--muted);max-width:640px;line-height:1.5}
+  .head-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text);font:inherit;font-size:13px;font-weight:600;box-shadow:var(--shadow-sm);backdrop-filter:blur(8px);cursor:pointer;text-decoration:none;white-space:nowrap}
+  .pill-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:rgba(255,255,255,.18);box-shadow:0 8px 20px rgba(79,110,247,.24)}
+  .card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(var(--blur)) saturate(120%);-webkit-backdrop-filter:blur(var(--blur)) saturate(120%)}
+  @supports not ((backdrop-filter: blur(1px))){.card{background:var(--glass-solid)}}
+  .grid{display:grid;gap:16px}
+  .hero-grid{grid-template-columns:1.55fr 1fr;margin-bottom:16px}
+  .stats-grid{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+  .main-grid{grid-template-columns:1.2fr .8fr;margin-bottom:16px}
+  .bottom-grid{grid-template-columns:1fr 1fr}
+  .hero{padding:22px}
+  .hero-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+  .greet{font-size:13px;font-weight:600;color:var(--accent-ink);margin:0 0 6px}
+  .hero h2{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em}
+  .meta{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+  .avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#DDE8FF,#C9D8FF);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex-shrink:0;border:1px solid rgba(79,110,247,.12)}
+  html[data-theme="dark"] .avatar{background:linear-gradient(135deg,#2A3F68,#314C7A);color:#D7E2FF}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px var(--good-soft)}
+  .next-action{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(135deg, rgba(79,110,247,.96), rgba(115,144,255,.96));color:#fff;border:1px solid rgba(255,255,255,.18)}
+  .next-action .label{color:rgba(255,255,255,.72)}
+  .next-action .action-title{font-size:20px;font-weight:700;line-height:1.25;margin:0}
+  .next-action .action-text{font-size:13px;color:rgba(255,255,255,.82);line-height:1.6;margin:0}
+  .next-action .pill-btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.22);box-shadow:none;width:fit-content}
+  .label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);margin:0 0 10px}
+  .stat{padding:18px}
+  .stat-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}
+  .stat-label{font-size:13px;color:var(--muted);font-weight:500}
+  .stat-icon{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .stat-icon.blue{background:var(--accent-soft);color:var(--accent-ink)} .stat-icon.green{background:var(--good-soft);color:var(--good)} .stat-icon.amber{background:var(--warn-soft);color:var(--warn)}
+  .stat-value{font-size:28px;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .stat-note{margin-top:8px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:22px}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700}
+  .badge.good{background:var(--good-soft);color:var(--good)} .badge.warn{background:var(--warn-soft);color:var(--warn)} .badge.info{background:var(--accent-soft);color:var(--accent-ink)}
+  .pad{padding:22px}
+  .section-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}
+  .section-title{font-size:16px;font-weight:700;margin:0}.section-sub{font-size:13px;color:var(--muted);margin:5px 0 0}
+  .link{font-size:13px;font-weight:600;color:var(--accent-ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  .lesson-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .lesson-row:first-of-type{border-top:0;padding-top:0}
+  .lesson-num{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+  .lesson-num.done{background:var(--good-soft);color:var(--good)} .lesson-num.lock{background:rgba(100,116,138,.10);color:var(--muted)}
+  .lesson-main{flex:1;min-width:0}.lesson-title{font-size:14px;font-weight:600;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lesson-meta{font-size:12px;color:var(--muted);margin-top:3px}
+  .status{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .status.done{background:var(--good-soft);color:var(--good)} .status.next{background:var(--accent-soft);color:var(--accent-ink)} .status.lock{background:rgba(100,116,138,.10);color:var(--muted)}
+  .progress-wrap{margin-top:18px}.progress-track{height:10px;background:rgba(148,166,194,.18);border-radius:999px;overflow:hidden}.progress-bar{height:100%;width:64%;background:linear-gradient(90deg,var(--accent),#8EA4FF);border-radius:999px}
+  .progress-labels{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--muted)}
+  .exam{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)} .exam:first-of-type{border-top:0;padding-top:0}
+  .datebox{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;line-height:1}
+  .datebox .mon{font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.datebox .day{font-size:16px;font-weight:800;margin-top:3px}
+  .exam-title{font-size:14px;font-weight:600;margin:0}.exam-meta{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .quick{display:flex;align-items:center;gap:12px;min-height:56px;padding:14px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.35);text-decoration:none;color:var(--text);font-size:14px;font-weight:600}
+  html[data-theme="dark"] .quick{background:rgba(255,255,255,.04)}
+  .quick .qico{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ach-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .ach-row:first-of-type{border-top:0;padding-top:0}
+  .ach-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .ach-name{font-size:14px;font-weight:600;margin:0}.ach-meta{font-size:12px;color:var(--muted);margin-top:3px}
+  .note{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(79,110,247,.06);border:1px solid rgba(79,110,247,.10);font-size:13px;color:var(--muted);line-height:1.6}
+  .bottom-nav{display:none}
+  @media (max-width:980px){.hero-grid,.main-grid,.bottom-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:760px){.sidebar{display:none}.main{padding:18px 16px 92px}h1{font-size:26px}.hero h2{font-size:24px}.stats-grid{grid-template-columns:1fr 1fr;gap:12px}.stat{padding:16px}.stat-value{font-size:24px}.quick-grid{grid-template-columns:1fr}.bottom-nav{display:flex;position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}html[data-theme="dark"] .bottom-nav{background:rgba(18,28,44,.92)}.bnav{min-width:64px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600;color:var(--muted);text-decoration:none}.bnav.active{color:var(--accent-ink)}.bnav svg{width:20px;height:20px}}
+  @media (max-width:420px){.head-actions{width:100%}.head-actions .pill-btn{flex:1}}
+  .mobile .sidebar{display:none}.mobile .main{padding:18px 16px 92px}.mobile h1{font-size:26px}.mobile .hero h2{font-size:24px}.mobile .hero-grid,.mobile .main-grid,.mobile .bottom-grid{grid-template-columns:1fr}.mobile .stats-grid{grid-template-columns:1fr 1fr;gap:12px}.mobile .stat{padding:16px}.mobile .stat-value{font-size:24px}.mobile .quick-grid{grid-template-columns:1fr}.mobile .bottom-nav{display:flex;position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}html[data-theme="dark"] .mobile .bottom-nav{background:rgba(18,28,44,.92)}.mobile .bnav{min-width:64px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600;color:var(--muted);text-decoration:none}.mobile .bnav.active{color:var(--accent-ink)}.mobile .bnav svg{width:20px;height:20px}.mobile .head-actions{width:100%}.mobile .head-actions .pill-btn{flex:1}
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><div class="title">Concept C â€” Dave Premium Glass Student Hybrid (Recommended)</div><div class="sub">Same Dave Premium Glass DNA as admin â€¢ student-friendly hierarchy â€¢ practical and scalable</div></div>
+    <div class="controls">
+      <button class="btn active" id="btnDesktop" onclick="setViewport('desktop')">Desktop</button>
+      <button class="btn" id="btnMobile" onclick="setViewport('mobile')">Mobile (390px)</button>
+      <button class="btn" id="btnLight" onclick="setTheme('light')">Light</button>
+      <button class="btn" id="btnDark" onclick="setTheme('dark')">Dark</button>
+    </div>
+  </div>
+  <div class="viewport-wrap">
+    <div class="frame" id="frame">
+      <div class="shell">
+        <aside class="sidebar">
+          <div class="brand"><div class="brand-mark">D</div><div><div class="brand-name">Dave</div><div class="brand-sub">English Academy</div></div></div>
+          <div class="nav-item active"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</div>
+          <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>My Progress</div>
+          <div class="nav-group">Lessons</div>
+          <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Lessons</div>
+          <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l2 2 4-4"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg>Homework</div>
+          <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>Exams</div>
+          <div class="nav-group">Practice</div>
+          <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 14 2.5 2.5L16 10"/></svg>Games</div>
+          <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/></svg>Dictionary</div>
+          <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Ranking</div>
+        </aside>
+        <main class="main">
+          <div class="pagehead">
+            <div>
+              <p class="eyebrow">Student portal</p>
+              <h1>Good afternoon, Sevara</h1>
+              <p class="subhead">Your learning plan, progress, and next step â€” all in one clear place.</p>
+            </div>
+            <div class="head-actions">
+              <button class="pill-btn">My progress</button>
+              <button class="pill-btn primary">Continue lesson</button>
+            </div>
+          </div>
+
+          <div class="grid hero-grid">
+            <section class="card hero">
+              <div class="hero-top">
+                <div>
+                  <p class="greet">Today's overview</p>
+                  <h2>Lesson 24: Travel &amp; Directions</h2>
+                  <p class="meta">You're on track. Complete this lesson to keep your weekly momentum going.</p>
+                </div>
+                <div class="avatar" aria-hidden="true">SK</div>
+              </div>
+              <div class="chips">
+                <span class="chip"><span class="dot"></span>On track</span>
+                <span class="chip">Level B1</span>
+                <span class="chip">Group: Evening B1</span>
+                <span class="chip">ðŸ”¥ 6-day streak</span>
+              </div>
+            </section>
+
+            <section class="card next-action">
+              <p class="label">Next learning action</p>
+              <p class="action-title">Review 8 vocabulary words before class</p>
+              <p class="action-text">A quick 5-minute review will strengthen Lesson 23 and make today's class easier.</p>
+              <a class="pill-btn" href="#">Start review â†’</a>
+            </section>
+          </div>
+
+          <div class="grid stats-grid">
+            <div class="card stat"><div class="stat-top"><div class="stat-label">Attendance</div><div class="stat-icon green">âœ“</div></div><div class="stat-value">96%</div><div class="stat-note"><span class="badge good">On track</span></div></div>
+            <div class="card stat"><div class="stat-top"><div class="stat-label">Homework</div><div class="stat-icon blue">âœŽ</div></div><div class="stat-value">8/10</div><div class="stat-note"><span class="badge warn">2 pending</span></div></div>
+            <div class="card stat"><div class="stat-top"><div class="stat-label">Exam average</div><div class="stat-icon blue">â—ˆ</div></div><div class="stat-value">84%</div><div class="stat-note"><span class="badge good">Improving</span></div></div>
+            <div class="card stat"><div class="stat-top"><div class="stat-label">Month points</div><div class="stat-icon amber">â˜…</div></div><div class="stat-value">320</div><div class="stat-note"><span class="badge info">#3 in group</span></div></div>
+          </div>
+
+          <div class="grid main-grid">
+            <section class="card pad">
+              <div class="section-head">
+                <div><h2 class="section-title">Lesson progress</h2><p class="section-sub">Your current course path and next steps.</p></div>
+                <a class="link" href="#">All lessons</a>
+              </div>
+              <div class="lesson-row"><div class="lesson-num done">23</div><div class="lesson-main"><p class="lesson-title">Asking for Help</p><p class="lesson-meta">Completed â€¢ Vocabulary reviewed</p></div><span class="status done">Done</span></div>
+              <div class="lesson-row"><div class="lesson-num">24</div><div class="lesson-main"><p class="lesson-title">Travel &amp; Directions</p><p class="lesson-meta">Current lesson â€¢ Continue where you left off</p></div><span class="status next">Current</span></div>
+              <div class="lesson-row"><div class="lesson-num lock">25</div><div class="lesson-main"><p class="lesson-title">At the Hotel</p><p class="lesson-meta">Unlocks after Lesson 24</p></div><span class="status lock">Locked</span></div>
+              <div class="progress-wrap">
+                <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+                <div class="progress-labels"><span>24 of 38 lessons completed</span><span>64%</span></div>
+              </div>
+            </section>
+
+            <section class="card pad">
+              <div class="section-head">
+                <div><h2 class="section-title">Upcoming</h2><p class="section-sub">Exams and deadlines.</p></div>
+                <a class="link" href="#">My exams</a>
+              </div>
+              <div class="exam"><div class="datebox"><span class="mon">Dec</span><span class="day">22</span></div><div><p class="exam-title">Writing exam: Unit 6</p><p class="exam-meta">Monday, 16:00 â€¢ Classroom A</p></div></div>
+              <div class="exam"><div class="datebox"><span class="mon">Dec</span><span class="day">24</span></div><div><p class="exam-title">Homework due: Travel vocabulary</p><p class="exam-meta">Submit before 18:00</p></div></div>
+              <div class="exam"><div class="datebox"><span class="mon">Dec</span><span class="day">26</span></div><div><p class="exam-title">Speaking practice</p><p class="exam-meta">Friday lesson â€¢ Be ready to speak</p></div></div>
+            </section>
+          </div>
+
+          <div class="grid bottom-grid">
+            <section class="card pad">
+              <div class="section-head"><div><h2 class="section-title">Quick actions</h2><p class="section-sub">Jump to what you need.</p></div></div>
+              <div class="quick-grid">
+                <a class="quick" href="#"><span class="qico">ðŸ“˜</span>Open lessons</a>
+                <a class="quick" href="#"><span class="qico">âœŽ</span>My homework</a>
+                <a class="quick" href="#"><span class="qico">ðŸŽ®</span>Play games</a>
+                <a class="quick" href="#"><span class="qico">ðŸ†</span>My ranking</a>
+              </div>
+              <div class="note"><strong style="color:var(--text)">Small win:</strong> You attended 6 classes in a row. Consistency is building your confidence.</div>
+            </section>
+
+            <section class="card pad">
+              <div class="section-head"><div><h2 class="section-title">Recent achievements</h2><p class="section-sub">Real progress, clearly shown.</p></div><a class="link" href="#">See all</a></div>
+              <div class="ach-row"><div class="ach-icon" style="background:var(--good-soft)">ðŸ”¥</div><div><p class="ach-name">6-Day Streak</p><p class="ach-meta">You kept learning consistently</p></div><span class="badge good">Earned</span></div>
+              <div class="ach-row"><div class="ach-icon" style="background:var(--accent-soft)">ðŸ“˜</div><div><p class="ach-name">24 Lessons Completed</p><p class="ach-meta">Course progress: 64%</p></div><span class="badge info">Progress</span></div>
+              <div class="ach-row"><div class="ach-icon" style="background:var(--warn-soft)">â­</div><div><p class="ach-name">Top 3 This Month</p><p class="ach-meta">Evening B1 group ranking</p></div><span class="badge good">Earned</span></div>
+            </section>
+          </div>
+        </main>
+      </div>
+      <nav class="bottom-nav" aria-label="Mobile navigation">
+        <a class="bnav active" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
+        <a class="bnav" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Progress</a>
+        <a class="bnav" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Lessons</a>
+        <a class="bnav" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 14 2.5 2.5L16 10"/></svg>Games</a>
+        <a class="bnav" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>More</a>
+      </nav>
+    </div>
+  </div>
+<script>
+  function setViewport(v){const f=document.getElementById('frame');f.classList.toggle('mobile',v==='mobile');document.getElementById('btnDesktop').classList.toggle('active',v==='desktop');document.getElementById('btnMobile').classList.toggle('active',v==='mobile');}
+  function setTheme(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('btnLight').classList.toggle('active',t==='light');document.getElementById('btnDark').classList.toggle('active',t==='dark');}
+</script>
+<script>
+(function(){
+  const dict = {
+    uz: {
+      'Student portal':'Talaba portali','Good afternoon, Sevara':'Xayrli kun, Sevara','Keep climbing, Sevara 🚀':'O\'sishda davom et, Sevara 🚀',
+      "A calm space to see what's next, stay on track, and feel your progress every day.":"Keyingi qadamni ko‘rish, yo‘lda qolish va har kuni o‘sishni his qilish uchun tinch maydon.",
+      "You're in the top 3 this month. A little momentum today keeps your streak alive.":"Bu oy siz top-3 dasiz. Bugungi kichik qadam seriyani davom ettiradi.",
+      "Your learning plan, progress, and next step — all in one clear place.":"O‘quv rejangiz, natijangiz va keyingi qadam — barchasi bitta aniq joyda.",
+      'View schedule':'Jadvalni ko‘rish','Continue lesson':"Darsni davom ettirish","Start today's mission":"Bugungi topshiriqni boshlash",'My progress':'Mening natijam',
+      "Today's focus":"Bugungi e'tibor",'Recommended next step':'Tavsiya qilingan keyingi qadam','Start review':'Takrorlashni boshlash',
+      'Lesson 24: Travel & Directions':"24-dars: Sayohat va yo'nalishlar",
+      "You're making steady progress. Finish this lesson and your weekly goal will be complete.":"Siz barqaror o‘smoqdasiz. Bu darsni yakunlasangiz, haftalik maqsadingiz bajariladi.",
+      "You're on track. Complete this lesson to keep your weekly momentum going.":"Siz to‘g‘ri yo‘ldasiz. Haftalik sur'atni saqlash uchun bu darsni yakunlang.",
+      'Review 8 vocabulary words':"8 ta lug'at so'zini takrorlang",
+      'A quick 5-minute review before class will strengthen what you learned in Lesson 23.':"Darsdan oldin 5 daqiqalik takrorlash 23-darsda o‘rganganlaringizni mustahkamlaydi.",
+      'A quick 5-minute review will strengthen Lesson 23 and make today\'s class easier.':"Tezkor 5 daqiqalik takrorlash 23-darsni mustahkamlaydi va bugungi darsni osonlashtiradi.",
+      'Review 8 vocabulary words before class':"Darsdan oldin 8 ta lug'at so'zini takrorlang",
+      'On track this week':'Bu hafta yo‘lda','On track':'Yo‘lda','Level B1':'B1 daraja','Group: Evening B1':'Guruh: Evening B1','Tashkent time: 14:20':'Toshkent vaqti: 14:20',
+      'Attendance':'Davomat','Homework':'Uy vazifasi','Lesson progress':'Dars jarayoni','Points this month':'Bu oydagi ballar','Exam average':'Imtihon o‘rtachasi','Month points':'Oylik ballar',
+      '2 left this week':'Bu hafta 2 ta qoldi','24 of 38 completed':'38 tadan 24 tasi yakunlangan','+40 this week':'Bu hafta +40','6-day streak':'6 kunlik seriya','1,480 total XP':'Jami 1,480 XP','#3 in group':'Guruhda #3',
+      'Your learning path':"O'quv yo'lingiz",'Clear next steps, one lesson at a time.':'Aniq keyingi qadamlar, har safar bitta dars.','All lessons':'Barcha darslar',
+      'Asking for Help':'Yordam so‘rash','Travel & Directions':"Sayohat va yo'nalishlar",'At the Hotel':'Mehmonxonada',
+      'Completed • Vocabulary reviewed':"Yakunlangan • Lug'at takrorlangan",'Current lesson • Continue where you left off':"Joriy dars • To'xtagan joydan davom eting",'Unlocks after Lesson 24':'24-darsdan keyin ochiladi',
+      'Done':'Bajarildi','Current':'Joriy','Locked':'Yopiq','Course progress':'Kurs jarayoni','64% complete':'64% yakunlandi','Coming up':'Yaqinlashayotgan','A calm view of what\'s next.':'Keyingi ishlarning tinch ko‘rinishi.',
+      'Writing exam: Unit 6':'Yozma imtihon: 6-bo‘lim','Monday, 16:00 • Classroom A':'Dushanba, 16:00 • A-xona','Homework due: Travel vocabulary':"Uy vazifasi muddati: Sayohat lug'ati",'Submit before 18:00':'18:00 gacha topshiring','Speaking practice':'Nutq amaliyoti','Friday lesson • Be ready to speak':'Juma darsi • Gapirishga tayyor bo‘ling',
+      'Small win:':'Kichik yutuq:','You attended 6 classes in a row. Consistency is building your confidence.':"Siz 6 ta darsga ketma-ket qatnashdingiz. Izchillik ishonchingizni oshiradi.",
+      "Today's missions":"Bugungi topshiriqlar",'3 quick wins':'3 ta tez yutuq','Small actions, real progress.':'Kichik harakatlar, haqiqiy o‘sish.','Attend class':'Darsga qatnashish','Completed today':'Bugun bajarildi','Review 8 vocabulary words':'8 ta lug‘at so‘zini takrorlash','5 min • +10 XP':'5 daqiqa • +10 XP','Submit homework':'Uy vazifasini topshirish','Due Dec 24 • +20 XP':'Muddat: 24-dek • +20 XP',
+      'Leaderboard snapshot':'Reyting ko‘rinishi','Evening B1 • December':'Evening B1 • Dekabr','Full ranking':'To‘liq reyting','Progress to next milestone':'Keyingi bosqichgacha','Recent achievements':'So‘nggi yutuqlar','Earned by real progress.':"Haqiqiy o'sish orqali qo'lga kiritilgan.",'See all':'Hammasi','6-Day Streak':'6 kunlik seriya','Earned':'Olindi','Lesson Master':'Dars ustasi','24 lessons':'24 ta dars','Top 3':'Top 3','This month':'Bu oy','Next reward':'Keyingi mukofot','Reach 400 monthly points':'400 oylik ballga yeting','80 points to go — you can do this this week.':"Yana 80 ball qoldi — bu haftada uddalaysiz.",
+      "Today's overview":"Bugungi ko‘rinish","Next learning action":"Keyingi o'quv harakati","Start review →":"Takrorlashni boshlash →",'Upcoming':'Yaqinlashayotgan','Exams and deadlines.':'Imtihonlar va muddatlar.','My exams':'Imtihonlarim','Quick actions':'Tezkor amallar','Jump to what you need.':'Kerakli joyga o‘ting.','Open lessons':'Darslarni ochish','My homework':'Uy vazifam','Play games':"O'yinlar",'My ranking':'Mening reytingim','24 Lessons Completed':'24 ta dars yakunlandi','Course progress: 64%':'Kurs jarayoni: 64%','Top 3 This Month':'Bu oy Top 3','Evening B1 group ranking':'Evening B1 guruh reytingi','Progress':'Jarayon','Lessons':'Darslar','Games':"O'yinlar",'More':"Ko'proq",'Home':'Bosh sahifa','Continue where you left off':"To'xtagan joydan davom eting",'You kept learning consistently':'Siz izchil o‘qishni davom ettirdingiz',
+      'Excellent':"A'lo",'2 to finish':'2 tasi qoldi','2 pending':'2 ta kutilmoqda','Improving':'Yaxshilanmoqda','Up 6% from last month':"O'tgan oyga nisbatan +6%",'84%':'84%','96%':'96%','8/10':'8/10','320':'320','64%':'64%','72%':'72%','#3 in group':'Guruhda #3'
+    }
+  };
+  const original = new Map();
+  function walk(node, fn){ if(node.nodeType===3){ fn(node); } else { node.childNodes.forEach(n=>walk(n,fn)); } }
+  function setLang(lang){
+    const map = dict[lang] || {};
+    walk(document.body, (tn)=>{
+      const raw = tn.nodeValue;
+      const key = raw.replace(/\s+/g,' ').trim();
+      if(!key) return;
+      if(!original.has(tn)) original.set(tn, raw);
+      if(lang==='en'){ tn.nodeValue = original.get(tn); return; }
+      if(map[key]) tn.nodeValue = raw.replace(key, map[key]);
+    });
+    document.documentElement.lang = lang;
+  }
+  function setViewport(v){
+    const f=document.getElementById('frame');
+    if(!f) return;
+    f.classList.toggle('mobile', v==='mobile');
+    const bd=document.getElementById('btnDesktop'), bm=document.getElementById('btnMobile');
+    if(bd) bd.classList.toggle('active', v!=='mobile');
+    if(bm) bm.classList.toggle('active', v==='mobile');
+  }
+  function setTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    const bl=document.getElementById('btnLight'), bd=document.getElementById('btnDark');
+    if(bl) bl.classList.toggle('active', t!=='dark');
+    if(bd) bd.classList.toggle('active', t==='dark');
+  }
+  const params = new URLSearchParams(location.search);
+  if(params.get('embed')==='1'){ const tb=document.querySelector('.toolbar'); if(tb) tb.style.display='none'; document.body.style.background='transparent'; }
+  if(params.get('theme')) setTheme(params.get('theme'));
+  if(params.get('viewport')) setViewport(params.get('viewport'));
+  if(params.get('lang')) setLang(params.get('lang'));
+  window.addEventListener('message', (e)=>{
+    const d=e.data||{}; if(d.cmd==='theme') setTheme(d.value); if(d.cmd==='viewport') setViewport(d.value); if(d.cmd==='lang') setLang(d.value);
+  });
+})();
+</script>
+</body>
+</html>

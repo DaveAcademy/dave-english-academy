@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dave Student Dashboard — Design Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0F1724;--panel:#162133;--line:rgba(255,255,255,.10);--text:#EEF3FA;--muted:#9AAABC;--accent:#5C7CFA;--accent2:#7C93FF;}
+  *{box-sizing:border-box} body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:linear-gradient(180deg,#101A2A 0%,#0C1420 100%);color:var(--text);-webkit-font-smoothing:antialiased}
+  .bar{position:sticky;top:0;z-index:20;padding:14px 18px;background:rgba(15,23,36,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar-inner{max-width:1480px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;justify-content:space-between}
+  h1{margin:0;font-size:18px;line-height:1.2;letter-spacing:-.01em}
+  .sub{margin:4px 0 0;font-size:12px;color:var(--muted)}
+  .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+  .group{display:flex;flex-direction:column;gap:6px}
+  .group-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8EA0B8}
+  .seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+  .seg button{min-height:40px;padding:8px 12px;border-radius:9px;border:0;background:transparent;color:#C9D5E3;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 16px rgba(79,110,247,.28)}
+  .seg button:focus-visible{outline:2px solid #9DB2FF;outline-offset:2px}
+  .meta{max-width:1480px;margin:14px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+  .concept-name{font-size:15px;font-weight:700}
+  .concept-desc{font-size:12px;color:var(--muted);margin-top:3px}
+  .badge{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:999px;background:rgba(79,110,247,.14);color:#B9C9FF;font-size:11px;font-weight:700}
+  .stage{max-width:1480px;margin:14px auto 24px;padding:0 18px}
+  .frame-shell{margin:0 auto;transition:width .25s ease;width:100%}
+  .frame-shell.mobile{width:390px;max-width:100%}
+  .frame-wrap{background:#0B1220;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}
+  .frame-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .dots{display:flex;gap:6px}.dots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .frame-label{font-size:11px;color:var(--muted);font-weight:600}
+  iframe{display:block;width:100%;height:1180px;border:0;background:#F1F6FB}
+  .frame-shell.mobile iframe{height:1500px}
+  .note{max-width:1480px;margin:0 auto 18px;padding:0 18px;font-size:11px;color:#8EA0B8}
+  @media (max-width: 700px){ .bar{padding:12px 14px} .stage,.meta,.note{padding:0 14px} h1{font-size:16px} .seg button{padding:8px 10px} }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="bar-inner">
+      <div>
+        <h1>Dave Student Dashboard — Design Comparison</h1>
+        <p class="sub">Compare 3 concepts. Original prototypes preserved. No app changes.</p>
+      </div>
+      <div class="controls" aria-label="Comparison controls">
+        <div class="group">
+          <div class="group-label">Concept</div>
+          <div class="seg" role="radiogroup" aria-label="Concept">
+            <button class="active" data-concept="a" onclick="setConcept('a')">A. Calm</button>
+            <button data-concept="b" onclick="setConcept('b')">B. Engaging</button>
+            <button data-concept="c" onclick="setConcept('c')">C. Hybrid</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-label">View</div>
+          <div class="seg" role="radiogroup" aria-label="Viewport">
+            <button class="active" data-view="desktop" onclick="setView('desktop')">Desktop</button>
+            <button data-view="mobile" onclick="setView('mobile')">Mobile 390px</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-label">Theme</div>
+          <div class="seg" role="radiogroup" aria-label="Theme">
+            <button class="active" data-theme="light" onclick="setTheme('light')">Light</button>
+            <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-label">Language</div>
+          <div class="seg" role="radiogroup" aria-label="Language">
+            <button class="active" data-lang="en" onclick="setLang('en')">EN</button>
+            <button data-lang="uz" onclick="setLang('uz')">UZ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div>
+      <div class="concept-name" id="conceptName">C — Dave Premium Glass Student Hybrid</div>
+      <div class="concept-desc" id="conceptDesc">Same approved Dave Premium Glass DNA as admin, adapted for student motivation and clarity. Recommended base.</div>
+    </div>
+    <div class="badge" id="stateBadge">Desktop • Light • EN</div>
+  </div>
+
+  <div class="stage">
+    <div class="frame-shell" id="frameShell">
+      <div class="frame-wrap">
+        <div class="frame-head">
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="frame-label" id="frameLabel">concept-c-dave-premium-glass-hybrid.html</div>
+        </div>
+        <iframe id="preview" title="Student dashboard concept preview" src="concept-c-dave-premium-glass-hybrid.html?embed=1&theme=light&viewport=desktop&lang=en"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="note">Fictional data is consistent across concepts (Sevara K., B1 Evening, Lesson 24, 96% attendance, 8/10 homework, 84% exam avg, 320 pts). Originals remain unchanged in this folder.</div>
+
+<script>
+  const concepts = {
+    a: { file:'concept-a-calm-premium-learning.html', name:'A — Calm Premium Learning', desc:'Serene, spacious, low cognitive load. Best for calm focus and readability.' },
+    b: { file:'concept-b-engaging-academic-progress.html', name:'B — Engaging Academic Progress', desc:'Momentum-forward: XP, streak, ranking, missions, achievements. More energetic.' },
+    c: { file:'concept-c-dave-premium-glass-hybrid.html', name:'C — Dave Premium Glass Student Hybrid', desc:'Same approved Dave Premium Glass DNA as admin, adapted for student motivation and clarity. Recommended base.' }
+  };
+  const state = { concept:'c', view:'desktop', theme:'light', lang:'en' };
+
+  function syncButtons(){
+    document.querySelectorAll('[data-concept]').forEach(b=>b.classList.toggle('active', b.dataset.concept===state.concept));
+    document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active', b.dataset.view===state.view));
+    document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active', b.dataset.theme===state.theme));
+    document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active', b.dataset.lang===state.lang));
+    document.getElementById('conceptName').textContent = concepts[state.concept].name;
+    document.getElementById('conceptDesc').textContent = concepts[state.concept].desc;
+    document.getElementById('frameLabel').textContent = concepts[state.concept].file;
+    document.getElementById('stateBadge').textContent = (state.view==='mobile'?'Mobile 390px':'Desktop') + ' • ' + (state.theme==='dark'?'Dark':'Light') + ' • ' + state.lang.toUpperCase();
+    document.getElementById('frameShell').classList.toggle('mobile', state.view==='mobile');
+  }
+  function srcFor(){
+    const c = concepts[state.concept];
+    return c.file + '?embed=1&theme=' + encodeURIComponent(state.theme) + '&viewport=' + encodeURIComponent(state.view) + '&lang=' + encodeURIComponent(state.lang);
+  }
+  function apply(reload){
+    syncButtons();
+    const frame = document.getElementById('preview');
+    if(reload){
+      frame.src = srcFor();
+    } else {
+      frame.contentWindow.postMessage({cmd:'theme', value:state.theme}, '*');
+      frame.contentWindow.postMessage({cmd:'viewport', value:state.view}, '*');
+      frame.contentWindow.postMessage({cmd:'lang', value:state.lang}, '*');
+    }
+  }
+  function setConcept(v){ state.concept=v; apply(true); }
+  function setView(v){ state.view=v; apply(false); }
+  function setTheme(v){ state.theme=v; apply(false); }
+  function setLang(v){ state.lang=v; apply(false); }
+
+  // Ensure iframe picks up initial state after load
+  document.getElementById('preview').addEventListener('load', function(){
+    this.contentWindow.postMessage({cmd:'theme', value:state.theme}, '*');
+    this.contentWindow.postMessage({cmd:'viewport', value:state.view}, '*');
+    this.contentWindow.postMessage({cmd:'lang', value:state.lang}, '*');
+  });
+  syncButtons();
+</script>
+</body>
+</html>
