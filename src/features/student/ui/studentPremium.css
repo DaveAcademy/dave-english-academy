@@ -215,3 +215,14 @@
 .student-premium .sp-chip { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid var(--sp-line); background:rgba(255,255,255,.45); color:var(--sp-muted); }
 [data-theme="dark"] .student-premium .sp-chip { background:rgba(255,255,255,.05); }
 @media (max-width: 767px){ .student-premium .sp-pagehead h1{ font-size:26px; } }
+
+/* QA correction: touch targets */
+.student-premium a[class*="text-brand-600"][class*="font-semibold"],
+.student-premium a[class*="text-brand-700"][class*="font-semibold"],
+.student-premium button[class*="text-brand-600"],
+.student-premium .sp-touch { min-height:44px; display:inline-flex; align-items:center; }
+.student-premium .rounded-full.text-xs, .student-premium .rounded-full.text-sm { min-height:32px; }
+.student-premium .sp-pagehead a, .student-premium .sp-pagehead button { min-height:44px; }
+/* prevent mobile overflow from dense flex rows */
+.student-premium .min-w-0 { min-width: 0; }
+.student-premium img, .student-premium video, .student-premium canvas { max-width:100%; height:auto; }
