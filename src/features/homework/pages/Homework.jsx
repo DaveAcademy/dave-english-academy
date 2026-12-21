@@ -159,7 +159,8 @@ const {
             .filter((f) => f.homework_id === h.id && f.student_id === s.id)
             .sort((a, b) => a.position - b.position);
           const hasSubmission = Boolean(hs.answer_file_url) || files.length > 0;
-          if (hs.score == null && !hasSubmission) return null;
+          const isSubmitted = hs.status === 'Submitted' || hs.status === 'Graded' || hs.score != null;
+          if (!isSubmitted && !hasSubmission) return null;
           return {
             source: 'homework',
             id: `hw-${h.id}-${s.id}`,
