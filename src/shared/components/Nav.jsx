@@ -72,7 +72,7 @@ const NAV_ITEMS = [
   // Reports temporarily hidden from nav (2026-08-21) - feature kept intact,
   // just not exposed. Uncomment to re-enable admin navigation.
   // { to: '/reports', label: 'reports', shortLabel: 'reportsShort', Icon: BarChart3, adminOnly: true, section: 'results' },
-  { to: '/dictionary-admin', label: 'dictionaryAdmin', shortLabel: 'dictionaryAdminShort', Icon: BookMarked, section: 'tools' },
+  { to: '/dictionary-admin', label: 'dictionaryAdmin', shortLabel: 'dictionaryAdminShort', Icon: BookMarked, section: 'tools', teacherOnly: true },
   // AI Assistant temporarily hidden from staff nav - page, client, and
   // backend kept intact for later restore. Uncomment to re-expose.
   // { to: '/ai-assistant', label: 'aiAssistant', shortLabel: 'aiAssistantShort', Icon: Sparkles, section: 'tools' },
@@ -95,7 +95,11 @@ const SECTION_LABELS = {
 
 function useVisibleNavItems() {
   const { role } = useAuth();
-  return NAV_ITEMS.filter((item) => !item.adminOnly || role === 'administrator');
+  return NAV_ITEMS.filter((item) => {
+    if (item.adminOnly && role !== 'administrator') return false;
+    if (item.teacherOnly && role !== 'teacher') return false;
+    return true;
+  });
 }
 
 // Count of messages visible to me (already RLS-scoped) that I didn't send
