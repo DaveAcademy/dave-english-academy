@@ -57,8 +57,8 @@ function MasteryOverview({ me }) {
   const pct = total ? Math.round(((stats.mastered_count || 0) / Math.max(1, total)) * 100) : 0;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-ink/[0.06] bg-white shadow-card">
-      <div className="bg-gradient-to-br from-brand-50 via-white to-paper px-4 py-4 sm:px-5">
+    <div className="overflow-hidden rounded-[24px] border border-ink/[0.06] bg-white/85 shadow-card backdrop-blur-sm">
+      <div className="bg-gradient-to-br from-brand-50/90 via-white to-paper px-4 py-5 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-widest text-brand-700">{t('portal:mpMasteryOverview')}</p>
@@ -69,14 +69,14 @@ function MasteryOverview({ me }) {
         <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-ink/[0.06]">
           <div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${Math.max(pct, stats.mastered_count ? 2 : 0)}%` }} />
         </div>
-        <div className="mt-3 grid grid-cols-4 gap-2">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
             { l: t('portal:mpTotalLabel'), v: total },
             { l: t('portal:mpLearningLabel'), v: (stats.learning_count || 0) + (stats.new_count || 0) },
             { l: t('portal:mpNeedsPractice'), v: (stats.due_now || 0) + (stats.reviewing_count || 0) },
             { l: t('portal:mpMastered'), v: stats.mastered_count || 0 },
           ].map((k) => (
-            <div key={k.l} className="rounded-xl bg-white px-2 py-2 text-center ring-1 ring-ink/5">
+            <div key={k.l} className="rounded-2xl bg-white/85 px-3 py-3 text-center ring-1 ring-ink/5 shadow-sm">
               <p className="text-[10px] font-bold uppercase tracking-wide text-ink/40">{k.l}</p>
               <p className="font-display text-base font-bold text-ink">{k.v}</p>
             </div>
@@ -220,21 +220,19 @@ export default function MyVocabulary() {
 
   return (
     <div className="min-w-0">
-      <header className="mb-4">
-        {lesson ? (
-          <Link to="/my-vocabulary" className="mb-2 inline-flex min-h-[44px] items-center gap-1 rounded-full bg-white px-3 py-2 text-xs font-semibold text-brand-700 shadow-sm ring-1 ring-ink/5">
-            <ArrowLeft size={14} /> {t('portal:mpAllVocabulary')}
-          </Link>
-        ) : null}
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{lesson ? lesson.topic : t('portal:mpMyVocabulary')}</h1>
-            <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-ink/55">{lesson ? t('portal:mpVocabJourney') : t('portal:mpDictionaryEmptyDesc')}</p>
-          </div>
-          <Link to="/dictionary" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-brand-700">
-            <Sparkles size={14} /> {t('portal:mpPracticeInDictionary')}
-          </Link>
+      <header className="sp-pagehead mb-4">
+        <div className="min-w-0">
+          {lesson ? (
+            <Link to="/my-vocabulary" className="mb-3 inline-flex min-h-[44px] items-center gap-1 rounded-full bg-white/80 px-3 py-2 text-xs font-semibold text-brand-700 shadow-sm ring-1 ring-ink/5">
+              <ArrowLeft size={14} /> {t('portal:mpAllVocabulary')}
+            </Link>
+          ) : <p className="sp-kicker">{t('nav:myVocabulary', { defaultValue: 'Vocabulary' })}</p>}
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-[30px]">{lesson ? lesson.topic : t('portal:mpMyVocabulary')}</h1>
+          <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-ink/55">{lesson ? t('portal:mpVocabJourney') : t('portal:mpDictionaryEmptyDesc')}</p>
         </div>
+        <Link to="/dictionary" className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">
+          <Sparkles size={15} /> {t('portal:mpPracticeInDictionary')}
+        </Link>
       </header>
 
       {!lessonId && <div className="mb-4"><MasteryOverview me={me} /></div>}

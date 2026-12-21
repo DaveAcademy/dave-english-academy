@@ -251,7 +251,7 @@ export default function MyRanking() {
       {/* ── HERO: YOUR RANK ─────────────────────────────────── */}
       <section aria-labelledby="your-rank-heading" className="mb-4 sm:mb-6">
         <h2 id="your-rank-heading" className="sr-only">Your Rank</h2>
-        <div className="overflow-hidden rounded-[20px] border border-ink/[0.06] bg-white shadow-[0_2px_8px_rgba(27,36,48,0.04),0_8px_24px_rgba(27,36,48,0.06)]">
+        <div className="overflow-hidden rounded-[24px] border border-ink/[0.06] bg-white/85 shadow-[0_8px_28px_rgba(27,36,48,0.06)] backdrop-blur-sm">
           <div className="h-[3px] w-full bg-gradient-to-r from-brand-500 to-brand-400" aria-hidden="true" />
           {summary === null && leaderboard === null ? (
             <div className="px-5 py-6 sm:px-6">

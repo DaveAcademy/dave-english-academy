@@ -36,7 +36,7 @@ function CollectionOverview({ overview }) {
         <p className="font-display text-[13px] font-extrabold tracking-tight text-ink">{t('collectionOverviewTitle')}</p>
         <p className="mt-0.5 text-xs text-ink/55">{t('collectionOverviewSubtitle')}</p>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-px bg-ink/[0.06]">
+      <div className="mt-3 grid grid-cols-1 gap-px bg-ink/[0.06] sm:grid-cols-3">
         <div className="bg-white px-4 py-3.5 sm:px-5">
           <p className="text-[10px] font-bold uppercase tracking-wide text-ink/45">{t('collectionCatalogueLabel')}</p>
           <p className="mt-1 font-display text-lg font-extrabold leading-none text-ink">
