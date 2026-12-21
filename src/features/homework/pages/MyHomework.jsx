@@ -448,31 +448,24 @@ export default function MyHomework() {
 
   return (
     <div className="mx-auto w-full max-w-6xl min-w-0">
-      <header className="mb-6">
-        <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{t('myTitle')}</h1>
-            <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-ink/55">{t('mySubtitle')}</p>
+      <header className="sp-pagehead mb-6">
+        <div className="min-w-0">
+          <p className="sp-kicker">{t('nav:lessons', { defaultValue: 'Lessons' })}</p>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-[30px]">{t('myTitle')}</h1>
+          <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-ink/55">{t('mySubtitle')}</p>
+        </div>
+        <div className="grid w-full grid-cols-3 gap-3 sm:w-auto sm:min-w-[340px]">
+          <div className="rounded-xl border border-ink/[0.06] bg-white/70 p-3 shadow-card">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-ink/40">{t('portal:mpFilterSubmitted')}</p>
+            <p className="mt-1 font-display text-xl font-bold text-ink">{stats.submitted}/{stats.total}</p>
           </div>
-          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:order-2">
-            <div className="flex-1 rounded-xl border border-ink/[0.06] bg-white p-3 shadow-card">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink/40">{t('portal:mpHomeworkProgress')}</p>
-              <p className="mt-1 font-display text-2xl font-bold text-ink">
-                {t('portal:mpFilterSubmitted')}: {stats.submitted} / {stats.total}
-              </p>
-            </div>
-            <div className="flex-1 rounded-xl border border-ink/[0.06] bg-white p-3 shadow-card">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink/40">{t('portal:mpFilterTodo')}</p>
-              <p className="mt-1 font-display text-2xl font-bold text-ink/60">
-                {stats.remaining}
-              </p>
-            </div>
-            <div className="flex-1 rounded-xl border border-ink/[0.06] bg-white p-3 shadow-card">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink/40">{t('portal:mpFilterGraded')}</p>
-              <p className="mt-1 font-display text-2xl font-bold text-brand-600">
-                {stats.graded}
-              </p>
-            </div>
+          <div className="rounded-xl border border-ink/[0.06] bg-white/70 p-3 shadow-card">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-ink/40">{t('portal:mpFilterTodo')}</p>
+            <p className="mt-1 font-display text-xl font-bold text-ink/70">{stats.remaining}</p>
+          </div>
+          <div className="rounded-xl border border-ink/[0.06] bg-white/70 p-3 shadow-card">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-ink/40">{t('portal:mpFilterGraded')}</p>
+            <p className="mt-1 font-display text-xl font-bold text-brand-600">{stats.graded}</p>
           </div>
         </div>
       </header>

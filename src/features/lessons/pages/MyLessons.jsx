@@ -207,9 +207,12 @@ export default function MyLessons() {
 
   return (
     <div>
-      <header className="mb-5">
-        <h1 className="font-display text-2xl font-bold text-ink">{t('title')}</h1>
-        <p className="mt-1 text-sm text-ink/50">{t('subtitle')}</p>
+      <header className="sp-pagehead mb-5">
+        <div>
+          <p className="sp-kicker">{t('nav:lessons', { defaultValue: 'Lessons' })}</p>
+          <h1 className="font-display text-2xl font-bold text-ink sm:text-[30px]">{t('title')}</h1>
+          <p className="mt-1 text-sm text-ink/50">{t('subtitle')}</p>
+        </div>
       </header>
 
       <LessonSectionTabs />
