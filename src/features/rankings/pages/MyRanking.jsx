@@ -373,8 +373,8 @@ export default function MyRanking() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setPeriod(p)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${
-                    isActive ? 'bg-ink text-white shadow-sm' : 'border border-ink/[0.06] bg-white text-ink/60 shadow-card hover:border-ink/15 hover:text-ink'
+                  className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${
+                    isActive ? 'bg-ink text-white shadow-sm' : 'border border-ink/[0.08] bg-white/80 text-ink/65 shadow-sm hover:border-ink/15 hover:text-ink'
                   }`}
                 >
                   {t(`portal:period_${p}`)}

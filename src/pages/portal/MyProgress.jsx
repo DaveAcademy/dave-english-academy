@@ -476,7 +476,7 @@ export default function MyProgress() {
       <div className="mp-stagger mt-6" style={{ animationDelay: '120ms' }}>
         <div className="mb-2 flex items-center justify-between gap-2">
           <h2 className="text-xs font-bold uppercase tracking-wide text-ink/40">{t('portal:mpGamePerformanceTitle')}</h2>
-          <Link to="/games" className="text-xs font-semibold text-brand-600 hover:underline">{t('portal:mpOpenPractice')}</Link>
+          <Link to="/games" className="inline-flex min-h-[44px] items-center text-xs font-semibold text-brand-600 hover:underline">{t('portal:mpOpenPractice')}</Link>
         </div>
 
         {gameStatsLoading ? (
@@ -712,7 +712,7 @@ export default function MyProgress() {
           )}
           {homeworkRows.length > 6 && (
             <div className="border-t border-ink/[0.06] bg-paper/50 px-4 py-2.5 text-center">
-              <Link to="/my-homework" className="text-xs font-semibold text-brand-600 hover:underline">{t('portal:mpViewAllAssignments', { count: homeworkRows.length })}</Link>
+              <Link to="/my-homework" className="inline-flex min-h-[44px] items-center text-xs font-semibold text-brand-600 hover:underline">{t('portal:mpViewAllAssignments', { count: homeworkRows.length })}</Link>
             </div>
           )}
         </div>

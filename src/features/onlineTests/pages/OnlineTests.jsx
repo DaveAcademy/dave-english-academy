@@ -65,7 +65,7 @@ export default function OnlineTests() {
           role="tab"
           aria-selected={tab === 'tests'}
           onClick={() => setTab('tests')}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${tab === 'tests' ? 'bg-white text-ink shadow-sm' : 'text-ink/50 hover:text-ink/70'}`}
+          className={`inline-flex items-center gap-1.5 rounded-full min-h-[44px] inline-flex items-center px-4 py-2 text-xs font-bold transition-colors ${tab === 'tests' ? 'bg-white text-ink shadow-sm' : 'text-ink/50 hover:text-ink/70'}`}
         >
           <ClipboardList size={13} aria-hidden /> {t('testsTab')}
         </button>
@@ -74,7 +74,7 @@ export default function OnlineTests() {
           role="tab"
           aria-selected={tab === 'ranking'}
           onClick={() => setTab('ranking')}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${tab === 'ranking' ? 'bg-white text-ink shadow-sm' : 'text-ink/50 hover:text-ink/70'}`}
+          className={`inline-flex items-center gap-1.5 rounded-full min-h-[44px] inline-flex items-center px-4 py-2 text-xs font-bold transition-colors ${tab === 'ranking' ? 'bg-white text-ink shadow-sm' : 'text-ink/50 hover:text-ink/70'}`}
         >
           <Trophy size={13} aria-hidden /> {t('rankingTab')}
         </button>
