@@ -221,7 +221,7 @@
 .student-premium a[class*="text-brand-700"][class*="font-semibold"],
 .student-premium button[class*="text-brand-600"],
 .student-premium .sp-touch { min-height:44px; display:inline-flex; align-items:center; }
-.student-premium .rounded-full.text-xs, .student-premium .rounded-full.text-sm { min-height:32px; }
+.student-premium button.rounded-full.text-xs, .student-premium a.rounded-full.text-xs, .student-premium button.rounded-full.text-sm, .student-premium a.rounded-full.text-sm, .student-premium [role="tab"].rounded-full { min-height:44px; }
 .student-premium .sp-pagehead a, .student-premium .sp-pagehead button { min-height:44px; }
 /* prevent mobile overflow from dense flex rows */
 .student-premium .min-w-0 { min-width: 0; }
