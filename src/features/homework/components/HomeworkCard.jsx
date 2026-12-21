@@ -106,9 +106,9 @@ export default function HomeworkCard({
     const ctaLabel = lst === 'completed' ? t('ctaReview') : lst === 'in_progress' ? t('ctaContinue') : t('ctaStart');
 
     return (
-      <article className={`overflow-hidden rounded-2xl border bg-white shadow-card transition-shadow hover:shadow-[0_4px_24px_rgba(27,36,48,0.08)] ${locked ? 'border-ink/[0.06] opacity-90' : lst === 'completed' ? 'border-active/20' : 'border-ink/[0.06]'}`}>
-        <div className={`h-1 w-full ${lst === 'completed' ? 'bg-active' : lst === 'in_progress' ? 'bg-brand-500' : 'bg-ink/5'}`} />
-        <div className="p-3 sm:p-4">
+      <article className={`overflow-hidden rounded-[24px] border bg-white/85 shadow-card backdrop-blur-sm transition-all hover:shadow-[0_10px_30px_rgba(27,36,48,0.08)] ${locked ? 'border-ink/[0.06] opacity-90' : lst === 'completed' ? 'border-active/20' : 'border-ink/[0.06]'}`}>
+        <div className={`h-1.5 w-full ${lst === 'completed' ? 'bg-gradient-to-r from-active to-emerald-400' : lst === 'in_progress' ? 'bg-gradient-to-r from-brand-500 to-sky-400' : 'bg-ink/[0.06]'}`} />
+        <div className="p-4 sm:p-5">
           <div className="flex items-start gap-3">
             <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-sm font-bold ring-1 ${locked ? 'bg-ink/5 text-ink/40 ring-ink/10' : lst === 'completed' ? 'bg-active/10 text-active ring-active/20' : 'bg-brand-50 text-brand-700 ring-brand-100'}`}>
               {locked ? (
