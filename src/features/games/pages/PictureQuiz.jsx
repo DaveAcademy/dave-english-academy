@@ -174,7 +174,7 @@ export default function PictureQuiz() {
   return (
     <div className="mx-auto max-w-sm">
       <header className="mb-4 flex items-center gap-2">
-        <Link to="/games" className="rounded-full p-1 text-ink/40 hover:bg-ink/5 hover:text-ink" aria-label={t('backToPortal')}>
+        <Link to="/games" className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-white/70 text-ink/55 ring-1 ring-ink/10 hover:bg-white hover:text-ink" aria-label={t('backToPortal')}>
           <ArrowLeft size={20} aria-hidden="true" />
         </Link>
         <h1 className="font-display text-lg font-bold text-ink">🖼️ {t('pictureQuizTitle')}</h1>
@@ -207,7 +207,7 @@ export default function PictureQuiz() {
                 onClick={() => handleChoose(option)}
                 disabled={!!chosen || submitting}
                 aria-pressed={isChosen}
-                className={`flex min-h-[3.25rem] items-center gap-2.5 rounded-xl border px-4 py-3 text-left text-sm font-semibold shadow-sm transition-transform ${style}`}
+                className={`flex min-h-[3.25rem] items-center gap-2.5 rounded-2xl border px-4 py-3.5 text-left min-h-[52px] text-sm font-semibold shadow-sm transition-transform ${style}`}
               >
                 <span
                   className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold ${

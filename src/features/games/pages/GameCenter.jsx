@@ -305,18 +305,36 @@ export default function GameCenter() {
 
   return (
     <div>
-      <header className="mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 px-5 py-7 text-white shadow-card sm:px-8 sm:py-9">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide">
-          <Gamepad2 size={14} aria-hidden="true" /> {t('gameCenterEyebrow')}
-        </span>
-        <h1 className="mt-3 font-display text-2xl font-bold sm:text-3xl">{t('gameCenterTitle')}</h1>
-        <p className="mt-1.5 max-w-sm text-sm text-white/80">{t('gameCenterSubtitle')}</p>
+      <header className="mb-6 overflow-hidden rounded-[28px] border border-brand-400/20 bg-gradient-to-br from-[#1f5fbf] via-[#3f86df] to-[#6baef0] px-5 py-7 text-white shadow-[0_18px_50px_rgba(37,99,168,0.28)] sm:px-8 sm:py-9">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/14 px-3 py-1.5 text-xs font-bold uppercase tracking-wide backdrop-blur-sm">
+              <Gamepad2 size={14} aria-hidden="true" /> {t('gameCenterEyebrow')}
+            </span>
+            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t('gameCenterTitle')}</h1>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/82 sm:text-base">{t('gameCenterSubtitle')}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:min-w-[220px]">
+            <div className="rounded-2xl bg-white/12 px-4 py-3 backdrop-blur-sm ring-1 ring-white/15">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-white/65">{t('pointsLabel', { points: '' }).replace(/\s*\d+\s*/,'').trim() || 'Points'}</p>
+              <p className="mt-1 font-display text-2xl font-bold">{Object.values(gamePoints||{}).reduce((a,b)=>a+Number(b||0),0)}</p>
+            </div>
+            <div className="rounded-2xl bg-white/12 px-4 py-3 backdrop-blur-sm ring-1 ring-white/15">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-white/65">Games</p>
+              <p className="mt-1 font-display text-2xl font-bold">{GAME_CENTER_ITEMS.length}</p>
+            </div>
+          </div>
+        </div>
       </header>
 
-      <div className="ap-pagehead mb-6">
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-          <h2 className="font-display text-lg font-bold tracking-tight text-ink">{t('overallRankingTitle')}</h2>
-          <div role="tablist" aria-label="Ranking period" className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 -mx-1 px-1">
+      <section className="mb-6 rounded-[24px] border border-ink/[0.06] bg-white/70 p-4 shadow-card backdrop-blur-sm sm:p-5">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="sp-kicker">{t('overallRankingTitle')}</p>
+            <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">{t('overallRankingTitle')}</h2>
+            <p className="mt-1 text-sm text-ink/55">{t('gameCenterSubtitle')}</p>
+          </div>
+          <div role="tablist" aria-label="Ranking period" className="flex gap-2 overflow-x-auto pb-1 sm:pb-0 -mx-1 px-1">
             {['daily', 'weekly', 'monthly', 'all_time'].map((p) => {
               const active = period === p;
               return (
@@ -326,7 +344,7 @@ export default function GameCenter() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setPeriod(p)}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${active ? 'bg-ink text-white shadow-sm' : 'border border-ink/[0.06] bg-white text-ink/60 shadow-card hover:border-ink/15 hover:text-ink'}`}
+                  className={`min-h-[44px] whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${active ? 'bg-ink text-white shadow-sm' : 'border border-ink/[0.08] bg-white/80 text-ink/65 shadow-sm hover:border-ink/15 hover:text-ink'}`}
                 >
                   {t(`period_${p}`)}
                 </button>
@@ -444,7 +462,7 @@ export default function GameCenter() {
             <p className="mx-auto mt-1 max-w-sm text-xs text-ink/50">Play some games to appear on the leaderboard.</p>
           </div>
         )}
-      </div>
+      </section>
 
       {/* Pet Collection — featured card above the game grid */}
       <Link

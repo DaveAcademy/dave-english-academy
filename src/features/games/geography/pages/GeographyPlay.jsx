@@ -147,7 +147,7 @@ export default function GeographyPlay() {
   return (
     <div className="mx-auto max-w-sm">
       <header className="mb-4 flex items-center gap-2">
-        <Link to="/geography" className="rounded-full p-1 text-ink/40 hover:bg-ink/5 hover:text-ink" aria-label={t('backToGames')}>
+        <Link to="/geography" className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-white/70 text-ink/55 ring-1 ring-ink/10 hover:bg-white hover:text-ink" aria-label={t('backToGames')}>
           <ArrowLeft size={20} aria-hidden="true" />
         </Link>
         <h1 className="font-display text-lg font-bold text-ink">
@@ -213,7 +213,7 @@ export default function GeographyPlay() {
                 onClick={() => handleChoose(option)}
                 disabled={!!chosen}
                 aria-pressed={isChosen}
-                className={`flex min-h-[3.25rem] items-center gap-2.5 rounded-xl border px-4 py-3 text-left text-sm font-semibold shadow-sm transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${style}`}
+                className={`flex min-h-[3.25rem] items-center gap-2.5 rounded-2xl border px-4 py-3.5 text-left min-h-[52px] text-sm font-semibold shadow-sm transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${style}`}
               >
                 <span className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold ${badge}`} aria-hidden="true">
                   {OPTION_LETTERS[i]}
