@@ -280,20 +280,20 @@ export default function MyLessons() {
                   aria-label={t('searchPlaceholder')}
                 />
                 {query && (
-                  <button type="button" onClick={() => setQuery('')} className="flex-shrink-0 text-ink/40 hover:text-ink" aria-label={t('common:search')}>
+                  <button type="button" onClick={() => setQuery('')} className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center text-ink/40 hover:text-ink" aria-label={t('common:search')}>
                     <X size={14} />
                   </button>
                 )}
               </label>
 
-              <select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('common:allLevels')}>
+              <select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)} className="input min-h-[44px] w-auto py-2 text-sm" aria-label={t('common:allLevels')}>
                 <option value="all">{t('common:allLevels')}</option>
                 {LEVEL_OPTIONS.map((lv) => (
                   <option key={lv} value={lv}>{t(`common:level${lv}`)}</option>
                 ))}
               </select>
 
-              <select value={monthFilter} onChange={(e) => setMonthFilter(e.target.value)} className="input w-auto py-2 text-sm" aria-label={t('allMonths')}>
+              <select value={monthFilter} onChange={(e) => setMonthFilter(e.target.value)} className="input min-h-[44px] w-auto py-2 text-sm" aria-label={t('allMonths')}>
                 <option value="all">{t('allMonths')}</option>
                 {monthOptions.map((m) => (
                   <option key={m} value={m}>{t('monthN', { n: m })}</option>
@@ -304,7 +304,7 @@ export default function MyLessons() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="flex items-center gap-1 rounded-lg border border-ink/10 px-3 py-2 text-xs font-semibold text-ink/60 transition-colors hover:bg-ink/5"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-ink/10 px-3 py-2 text-xs font-semibold text-ink/60 transition-colors hover:bg-ink/5"
                 >
                   <RotateCcw size={13} /> {t('resetFilters')}
                 </button>
@@ -317,7 +317,7 @@ export default function MyLessons() {
                 <button
                   type="button"
                   onClick={() => setStatusFilter('all')}
-                  className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex min-h-[44px] flex-shrink-0 items-center rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                     statusFilter === 'all' ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:bg-ink/10'
                   }`}
                 >
@@ -328,7 +328,7 @@ export default function MyLessons() {
                     key={value}
                     type="button"
                     onClick={() => setStatusFilter(value)}
-                    className={`flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`inline-flex min-h-[44px] flex-shrink-0 items-center rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                       statusFilter === value ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:bg-ink/10'
                     }`}
                   >
@@ -348,7 +348,7 @@ export default function MyLessons() {
                   key={g.month}
                   type="button"
                   onClick={() => jumpToMonth(g.month)}
-                  className="flex flex-shrink-0 items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3 py-1.5 text-xs font-semibold text-ink/70 shadow-sm transition-colors hover:border-brand-400 hover:text-brand-600"
+                  className="inline-flex min-h-[44px] flex-shrink-0 items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3.5 py-2 text-xs font-semibold text-ink/70 shadow-sm transition-colors hover:border-brand-400 hover:text-brand-600"
                 >
                   {g.label}
                   {g.done > 0 && <span className="text-active">{g.done}/{g.items.length}</span>}
@@ -363,7 +363,7 @@ export default function MyLessons() {
               <Sparkles size={22} className="mx-auto text-ink/30" aria-hidden="true" />
               <p className="mt-2 font-display text-base font-semibold text-ink">{t('noLessonsMatch')}</p>
               {filtersActive && (
-                <button onClick={resetFilters} className="mt-2 text-sm font-semibold text-brand-600 hover:underline">
+                <button onClick={resetFilters} className="mt-2 inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-600 hover:underline">
                   {t('resetFilters')}
                 </button>
               )}

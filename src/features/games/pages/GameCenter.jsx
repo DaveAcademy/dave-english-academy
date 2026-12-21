@@ -344,7 +344,7 @@ export default function GameCenter() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setPeriod(p)}
-                  className={`min-h-[44px] whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${active ? 'bg-ink text-white shadow-sm' : 'border border-ink/[0.08] bg-white/80 text-ink/65 shadow-sm hover:border-ink/15 hover:text-ink'}`}
+                  className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 ${active ? 'bg-ink text-white shadow-sm' : 'border border-ink/[0.08] bg-white/80 text-ink/65 shadow-sm hover:border-ink/15 hover:text-ink'}`}
                 >
                   {t(`period_${p}`)}
                 </button>

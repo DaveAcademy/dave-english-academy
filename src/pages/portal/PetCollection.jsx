@@ -554,7 +554,7 @@ export default function PetCollection() {
   if (loading) {
     return (
       <div className="mx-auto max-w-[720px] px-0">
-        <Link to="/games" className="mb-4 inline-flex items-center gap-1 text-xs font-semibold text-ink/40 hover:text-ink/60">
+        <Link to="/games" className="mb-4 inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-ink/40 hover:text-ink/60">
           <ArrowLeft size={14} /> {t('backToPortal')}
         </Link>
         <Skeleton />
@@ -569,7 +569,7 @@ export default function PetCollection() {
           <AlertCircle size={22} />
         </div>
         <p className="mt-3 text-sm font-medium text-ink/70">{error}</p>
-        <Link to="/games" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline">
+        <Link to="/games" className="mt-4 inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-brand-600 hover:underline">
           <ArrowLeft size={14} /> {t('backToPortal')}
         </Link>
       </div>
@@ -608,7 +608,7 @@ export default function PetCollection() {
       {/* Back */}
       <Link
         to="/games"
-        className="mb-3 inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold text-ink/45 transition-colors hover:bg-white hover:text-ink/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        className="mb-3 inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-ink/45 transition-colors hover:bg-white hover:text-ink/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
       >
         <ArrowLeft size={14} /> {t('backToPortal')}
       </Link>
@@ -620,7 +620,7 @@ export default function PetCollection() {
           role="tab"
           aria-selected={view === 'collection'}
           onClick={() => setView('collection')}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
             view === 'collection' ? 'bg-white text-ink shadow-sm' : 'text-ink/50 hover:text-ink/70'
           }`}
         >
@@ -631,7 +631,7 @@ export default function PetCollection() {
           role="tab"
           aria-selected={view === 'ranking'}
           onClick={() => setView('ranking')}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
             view === 'ranking' ? 'bg-white text-ink shadow-sm' : 'text-ink/50 hover:text-ink/70'
           }`}
         >
@@ -812,7 +812,7 @@ export default function PetCollection() {
             <button
               onClick={handleClaim}
               disabled={!canClaim || claiming}
-              className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold leading-none transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 sm:w-auto
+              className={`inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold leading-none transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 sm:w-auto
                 ${canClaim && !claiming
                   ? 'bg-brand-600 text-white shadow-[0_4px_14px_rgba(61,92,230,0.35)] hover:bg-brand-700 hover:shadow-[0_6px_18px_rgba(61,92,230,0.4)] hover:-translate-y-px active:translate-y-0 active:scale-[0.98]'
                   : 'cursor-not-allowed bg-ink/[0.06] text-ink/30'

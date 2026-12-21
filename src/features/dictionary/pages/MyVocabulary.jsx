@@ -337,12 +337,12 @@ export default function MyVocabulary() {
                         {t('portal:mpStageHint', { label: t(STAGES[stageIdx]?.labelKey || 'portal:mpStageTranslation'), hint: t(STAGES[stageIdx]?.hintKey || 'portal:mpStageTranslation') })}
                       </p>
 
-                      {w.pronunciation && <p className="mt-2 text-xs italic text-ink/45">/{w.pronunciation}/ <button onClick={() => { try { window.speechSynthesis?.speak(new SpeechSynthesisUtterance(w.english)); } catch {} }} className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-ink/40 ring-1 ring-ink/10"><Volume2 size={11} /></button></p>}
+                      {w.pronunciation && <p className="mt-2 text-xs italic text-ink/45">/{w.pronunciation}/ <button onClick={() => { try { window.speechSynthesis?.speak(new SpeechSynthesisUtterance(w.english)); } catch {} }} className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink/40 ring-1 ring-ink/10"><Volume2 size={14} /></button></p>}
                       {w.example && <p className="mt-2 break-words border-t border-ink/5 pt-2 text-xs leading-relaxed text-ink/60">{w.example}</p>}
                       {!w.example && <p className="mt-2 text-xs text-ink/35">{t('portal:mpNoExample')}</p>}
 
                       <div className="mt-3 flex flex-wrap gap-2">
-                        <Link to="/dictionary" className="inline-flex min-h-[36px] items-center rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-white hover:bg-ink/90">{t('portal:mpPracticeWord')}</Link>
+                        <Link to="/dictionary" className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white hover:bg-ink/90">{t('portal:mpPracticeWord')}</Link>
                         <span className="inline-flex items-center text-[11px] text-ink/40">{t('portal:mpDictionaryHint')}</span>
                       </div>
                     </div>

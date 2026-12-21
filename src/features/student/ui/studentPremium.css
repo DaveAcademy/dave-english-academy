@@ -240,3 +240,10 @@
 .student-premium .sp-option, .student-premium label[class*="rounded"][class*="border"][class*="px-"] { min-height:48px; }
 .student-premium [class*="question"] { line-height:1.6; }
 .student-premium button[class*="Start"], .student-premium a[class*="Start"] { min-height:48px; }
+
+/* Phase G5: settings touch targets (student scope only) */
+.student-premium .ap-settings input,
+.student-premium .ap-settings select,
+.student-premium .ap-settings textarea { min-height:44px; }
+.student-premium .ap-settings button { min-height:44px; }
+.student-premium .ap-settings .rounded-lg.border { min-height:44px; }
