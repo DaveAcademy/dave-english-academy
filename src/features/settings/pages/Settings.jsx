@@ -52,11 +52,12 @@ export default function Settings() {
 
   return (
     <div className="ap-settings">
-      <header className="mb-4 sm:mb-6">
-        <h1 className="font-display text-xl font-bold text-ink sm:text-2xl">{t('common:settings')}</h1>
-        <p className="mt-1 text-sm text-ink/50">
-          {isStudent ? t('settings:studentSubtitle') : t('settings:subtitle')}
-        </p>
+      <header className="sp-pagehead mb-4 sm:mb-6">
+        <div>
+          <p className="sp-kicker">{t('common:settings')}</p>
+          <h1 className="font-display text-xl font-bold text-ink sm:text-[30px]">{t('common:settings')}</h1>
+          <p className="mt-1 text-sm text-ink/50">{isStudent ? t('settings:studentSubtitle') : t('settings:subtitle')}</p>
+        </div>
       </header>
 
       {message && <div className="mb-4 rounded-lg border border-brand-500/20 bg-brand-50 px-4 py-3 text-sm text-brand-700">{message}</div>}
