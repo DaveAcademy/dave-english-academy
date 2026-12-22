@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'prompt',
+      registerType: 'autoUpdate',
       includeAssets: ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'favicon.ico'],
       manifest: {
         name: 'Dave Academy',
@@ -35,6 +35,8 @@ export default defineConfig({
         // Never precache build identity; version checks must reach the server.
         globIgnores: ['**/build-info.json'],
         navigateFallbackDenylist: [/^\/build-info\.json$/],
+        clientsClaim: true,
+        skipWaiting: true,
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname === '/build-info.json',

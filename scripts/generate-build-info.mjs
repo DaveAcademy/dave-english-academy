@@ -2,7 +2,7 @@
 import { execSync } from 'child_process';
 import crypto from 'crypto';
 
-const commitSha = process.env.VERCEL_GIT_COMMIT_SHA || (() => { try { return execSync('git rev-parse HEAD', {encoding:'utf8'}).trim(); } catch { return 'unknown'; } })();
+const commitSha = process.env.BUILD_COMMIT_SHA || process.env.VERCEL_GIT_COMMIT_SHA || (() => { try { return execSync('git rev-parse HEAD', {encoding:'utf8'}).trim(); } catch { return 'unknown'; } })();
 const vercelEnv = process.env.VERCEL_ENV || process.env.NODE_ENV || 'local';
 const envClass = vercelEnv === 'production' ? 'production' : vercelEnv === 'preview' ? 'staging-preview' : vercelEnv === 'development' ? 'development' : 'local';
 const deploymentId = process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_URL || '';
