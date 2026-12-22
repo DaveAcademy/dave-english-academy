@@ -49,10 +49,10 @@ function PreviewMock() {
         <span className="ml-3 text-[11px] text-[color:var(--pub-muted)]">Dave English Academy â€” Student Platform</span>
       </div>
       <div className="grid grid-cols-[88px_1fr]">
-        <div className="hidden sm:block bg-[#163E4A] p-3 text-white/70">
+        <div className="hidden sm:block bg-[#202D50] p-3 text-white/70">
           <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-white/12 text-sm font-bold text-white">D</div>
           {['Home','Lessons','Homework','Progress'].map((x,i)=>(
-            <div key={x} className={`mb-1 rounded-lg px-2 py-2 text-[10px] ${i===0?'bg-white text-[#163E4A] font-semibold':'text-white/65'}`}>{x}</div>
+            <div key={x} className={`mb-1 rounded-lg px-2 py-2 text-[10px] ${i===0?'bg-white text-[#202D50] font-semibold':'text-white/65'}`}>{x}</div>
           ))}
         </div>
         <div className="p-4 sm:p-5">
@@ -280,4 +280,5 @@ export default function PublicHome() {
     </PublicLayout>
   );
 }
+
 

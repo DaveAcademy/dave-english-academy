@@ -478,9 +478,7 @@ export default function ExploreApp() {
       <div className="flex min-h-screen">
         <aside className="hidden w-64 flex-none flex-col bg-brand-600 text-white lg:flex">
           <div className="flex items-center gap-2 px-6 py-6">
-            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-white/15">
-              <span className="font-display text-sm font-bold">D</span>
-            </div>
+            <img src="/brand/concept-a-symbol.svg" alt="Dave English Academy" className="h-9 w-9 flex-shrink-0 rounded-lg" />
             <div>
               <p className="font-display text-sm font-bold leading-tight">Dave</p>
               <p className="text-xs text-white/60">Academy</p>
@@ -553,4 +551,5 @@ export default function ExploreApp() {
     </div>
   );
 }
+
 

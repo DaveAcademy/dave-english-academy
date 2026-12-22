@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Sun, Moon, Globe, ArrowRight } from 'lucide-react';
 import { useTheme } from '../../lib/useTheme';
@@ -15,9 +15,7 @@ const navItems = [
 export function BrandMark({ className = '' }) {
   return (
     <Link to="/" className={`inline-flex items-center gap-2.5 font-display font-bold tracking-tight ${className}`}>
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500 text-white shadow-[0_8px_20px_rgba(31,94,107,0.25)]">
-        <span className="text-sm">D</span>
-      </span>
+      <img src="/brand/concept-a-symbol.svg" alt="Dave English Academy" className="h-10 w-10 rounded-xl shadow-[0_8px_20px_rgba(79,110,247,0.22)]" />
       <span className="leading-none text-[color:var(--pub-text)]">
         <span className="block text-[15px]">Dave <span className="text-brand-500">English</span></span>
         <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--pub-muted)]">Academy</span>
@@ -116,3 +114,4 @@ export default function PublicLayout({ children }) {
     </div>
   );
 }
+
