@@ -368,7 +368,7 @@ export default function MyProgress() {
                 <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${lessonStreakVal > 0 ? 'bg-active/10 text-active' : 'bg-ink/[0.06] text-ink/30'}`}><Flame size={16} aria-hidden="true" /></span>
                 <div className="min-w-0">
                   <p className="text-[11px] font-bold uppercase tracking-wide text-ink/40">{t('portal:mpStreakTitle')}</p>
-                  <p className="font-display text-sm font-bold text-ink">{lessonStreakVal === 1 ? t('portal:mpDay', { count: lessonStreakVal }) : t('portal:mpDays', { count: lessonStreakVal })}</p>
+                  <p className="font-display text-base font-bold text-ink">{lessonStreakVal === 1 ? t('portal:mpDay', { count: lessonStreakVal }) : t('portal:mpDays', { count: lessonStreakVal })}</p>
                 </div>
               </div>
               <div className="flex flex-1 items-center gap-2.5 rounded-2xl border border-ink/[0.06] bg-white px-3.5 py-3 shadow-sm sm:py-3.5">

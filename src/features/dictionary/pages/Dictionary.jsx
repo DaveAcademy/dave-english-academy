@@ -30,7 +30,8 @@ const TABS = ['search', 'learn', 'review', 'challenge', 'progress', 'leaderboard
 
 export default function Dictionary() {
   const { t } = useTranslation('dictionary');
-  const { me, students } = useAcademy();
+  const { me, students } = useAcademy();
+
   const [tab, setTab] = useState('search');
   // Scoped action set: { tab: 'learn'|'review', state, rows|null }.
   // Temporary UI state only - cleared on manual tab navigation, so a
@@ -58,9 +59,12 @@ export default function Dictionary() {
 
   return (
     <div className="space-y-4">
-      <header>
-        <h1 className="font-display text-2xl font-bold text-ink">{t('title')}</h1>
-        <p className="mt-1 text-sm text-ink/50">{t('subtitleReference')}</p>
+      <header className="sp-pagehead">
+        <div>
+          <p className="sp-kicker">{t('nav:dictionary', { defaultValue: 'Dictionary' })}</p>
+          <h1 className="font-display text-2xl font-bold text-ink sm:text-[30px]">{t('title')}</h1>
+          <p className="mt-1 text-sm text-ink/50">{t('subtitleReference')}</p>
+        </div>
       </header>
 
       <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
@@ -155,7 +159,7 @@ function LearnTab({ me, t }) {
       {!revealed ? (
         <button
           onClick={() => setRevealed(true)}
-          className="w-full rounded-xl border border-ink/[0.06] bg-brand-50 py-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-ink/[0.06] bg-brand-50 py-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100"
         >
           {t('revealTranslations')}
         </button>
@@ -163,7 +167,7 @@ function LearnTab({ me, t }) {
         <button
           onClick={handleAdd}
           disabled={adding}
-          className="w-full rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:opacity-50"
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:opacity-50"
         >
           {adding ? t('adding') : t('startLearningThese', { count: candidates.length })}
         </button>
@@ -377,7 +381,7 @@ function ScopedLearnContent({ scope, t, onRetry }) {
       {!revealed ? (
         <button
           onClick={() => setRevealed(true)}
-          className="w-full rounded-xl border border-ink/[0.06] bg-brand-50 py-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-ink/[0.06] bg-brand-50 py-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100"
         >
           {t('revealTranslations')}
         </button>
@@ -385,7 +389,7 @@ function ScopedLearnContent({ scope, t, onRetry }) {
         <button
           onClick={handleAdd}
           disabled={adding}
-          className="w-full rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:opacity-50"
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:opacity-50"
         >
           {adding ? t('adding') : t('startLearningThese', { count: list.length })}
         </button>

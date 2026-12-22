@@ -438,9 +438,9 @@ function McqBody({ question, selectedIndex, onSelect, t }) {
               role="radio"
               aria-checked={checked}
               onClick={() => onSelect(i)}
-              className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+              className={`flex min-h-[52px] items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                 checked
-                  ? 'border-brand-500 bg-brand-50 text-brand-800'
+                  ? 'border-brand-500 bg-brand-50 text-brand-800 shadow-sm'
                   : 'border-ink/10 bg-white text-ink hover:border-brand-200 hover:bg-brand-50/40'
               }`}
             >
@@ -513,7 +513,7 @@ function ResultSummary({ result, reviewStatus, finalLevel }) {
 
   if (!result) {
     return (
-      <div className="rounded-2xl border border-ink/[0.06] bg-white p-10 text-center shadow-card">
+      <div className="rounded-[28px] border border-ink/[0.06] bg-white/90 p-10 text-center shadow-card backdrop-blur-sm">
         <p className="font-display text-lg font-semibold text-ink">{t('resultUnavailable')}</p>
         <p className="mt-1 text-sm text-ink/50">{t('resultUnavailableNote')}</p>
       </div>

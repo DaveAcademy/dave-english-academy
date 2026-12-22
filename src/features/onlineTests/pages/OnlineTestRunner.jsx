@@ -363,7 +363,7 @@ export default function OnlineTestRunner() {
   if (mode === 'overview' || !attempt) {
     return (
       <div className="mx-auto max-w-[680px]">
-        <button type="button" onClick={() => navigate('/online-tests')} className="mb-3 inline-flex items-center gap-1 text-xs font-bold text-ink/60 hover:text-ink">
+        <button type="button" onClick={() => navigate('/online-tests')} className="mb-3 inline-flex min-h-[44px] items-center gap-1 text-xs font-bold text-ink/60 hover:text-ink">
           <ArrowLeft size={14} /> {t('back')}
         </button>
         <div className="overflow-hidden rounded-2xl border border-ink/[0.06] bg-white p-5 shadow-card sm:p-6">
@@ -396,14 +396,14 @@ export default function OnlineTestRunner() {
     const flags = attempt._flags || {};
     return (
       <div className="mx-auto max-w-[680px]">
-        <button type="button" onClick={() => navigate('/online-tests')} className="mb-3 inline-flex items-center gap-1 text-xs font-bold text-ink/60 hover:text-ink">
+        <button type="button" onClick={() => navigate('/online-tests')} className="mb-3 inline-flex min-h-[44px] items-center gap-1 text-xs font-bold text-ink/60 hover:text-ink">
           <ArrowLeft size={14} /> {t('back')}
         </button>
         <ResultView t={t} dateLocale={dateLocale} items={items} answers={flags} meta={attempt} prevBest={prevBest} />
         <button
           type="button"
           onClick={async () => { setQIdx(0); await start(); }}
-          className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-brand-200 bg-white px-4 py-3 text-sm font-bold text-brand-700 hover:bg-brand-50"
+          className="mt-4 inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl border border-brand-200 bg-white px-4 py-3.5 text-sm font-bold text-brand-700 hover:bg-brand-50"
         >
           {t('retake')}
         </button>
@@ -464,8 +464,8 @@ export default function OnlineTestRunner() {
               role="tab"
               aria-selected={idx === stagePos}
               onClick={() => goStage(idx)}
-              className={`flex-1 rounded-xl px-2 py-2 text-center ring-1 transition-colors ${
-                idx === stagePos ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-ink/60 ring-ink/10 hover:bg-ink/[0.03]'
+              className={`min-h-[52px] flex-1 rounded-2xl px-2 py-2 text-center ring-1 transition-colors ${
+                idx === stagePos ? 'bg-brand-600 text-white ring-brand-600 shadow-sm' : 'bg-white/85 text-ink/60 ring-ink/10 hover:bg-ink/[0.03]'
               }`}
             >
               <span className="block text-[10px] font-bold uppercase tracking-wide">{stageKey(t, s.stage)}</span>
@@ -484,7 +484,7 @@ export default function OnlineTestRunner() {
         />
       )}
       {current && (
-        <div key={current.id} className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
+        <div key={current.id} className="rounded-[28px] border border-ink/[0.06] bg-white/90 p-4 shadow-[0_10px_30px_rgba(27,36,48,0.06)] backdrop-blur-sm sm:p-6">
           <div className="mb-1 flex items-center gap-1.5">
             <StatusPill tone="info">{stageKey(t, currentStage)}</StatusPill>
           </div>
@@ -501,33 +501,38 @@ export default function OnlineTestRunner() {
           />
         </div>
       )}
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <button
-          type="button"
-          disabled={qIdx === 0}
-          onClick={() => { const n = qIdx - 1; setQIdx(n); }}
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-ink/10 bg-white px-4 py-3 text-xs font-bold text-ink disabled:opacity-40"
-        >
-          <ArrowLeft size={14} /> {t('back')}
-        </button>
-        <span className="text-[11px] font-semibold text-ink/40 tabular-nums">{answeredCount}/{flat.length}</span>
-        {qIdx < flat.length - 1 ? (
+      <div className="sticky bottom-3 z-10 mt-4 rounded-2xl border border-ink/[0.06] bg-white/92 p-2 shadow-[0_8px_24px_rgba(27,36,48,0.10)] backdrop-blur-md">
+        <div className="flex items-center justify-between gap-2">
           <button
             type="button"
-            onClick={() => { const n = qIdx + 1; setQIdx(n); }}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-brand-600 px-4 py-3 text-xs font-bold text-white hover:bg-brand-700"
+            disabled={qIdx === 0}
+            onClick={() => { const n = qIdx - 1; setQIdx(n); }}
+            className="inline-flex min-h-[48px] items-center gap-1 rounded-xl border border-ink/10 bg-white px-4 py-3 text-xs font-bold text-ink disabled:opacity-40"
           >
-            {t('next')} <ArrowRight size={14} />
+            <ArrowLeft size={14} /> {t('back')}
           </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setConfirming(true)}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-brand-600 px-4 py-3 text-xs font-bold text-white hover:bg-brand-700"
-          >
-            <Flag size={14} /> {t('submitTest')}
-          </button>
-        )}
+          <div className="text-center">
+            <span className="block text-[11px] font-semibold text-ink/40 tabular-nums">{answeredCount}/{flat.length}</span>
+            <span className="block text-[10px] text-ink/35">{t('saved')}</span>
+          </div>
+          {qIdx < flat.length - 1 ? (
+            <button
+              type="button"
+              onClick={() => { const n = qIdx + 1; setQIdx(n); }}
+              className="inline-flex min-h-[48px] items-center gap-1 rounded-xl bg-brand-600 px-4 py-3 text-xs font-bold text-white hover:bg-brand-700"
+            >
+              {t('next')} <ArrowRight size={14} />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirming(true)}
+              className="inline-flex min-h-[48px] items-center gap-1 rounded-xl bg-brand-600 px-4 py-3 text-xs font-bold text-white hover:bg-brand-700"
+            >
+              <Flag size={14} /> {t('submitTest')}
+            </button>
+          )}
+        </div>
       </div>
       {confirming && (
         <ConfirmDialog

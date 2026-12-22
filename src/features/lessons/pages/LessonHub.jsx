@@ -70,14 +70,18 @@ const gradeT = (key, opts) => {
 };
 const HW_STATUS_LABELS = { Assigned: 'Assigned', Submitted: 'Submitted', Graded: 'Graded' };
 
-function HubCard({ icon: Icon, title, action, className = '', children }) {
+function HubCard({ icon: Icon, title, action, className = '', children, subtitle }) {
   return (
-    <section className={`rounded-xl bg-white p-4 shadow-card ${className}`}>
-      <div className="ap-pagehead mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 font-display text-base font-bold text-ink">
-          <Icon size={18} className="text-brand-500" /> {title}
-        </h2>
-        {action}
+    <section className={`rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-6 ${className}`}>
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-ink/[0.06] pb-4">
+        <div className="min-w-0">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold tracking-tight text-ink">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100"><Icon size={18} /></span>
+            <span>{title}</span>
+          </h2>
+          {subtitle && <p className="mt-1 text-sm text-ink/50">{subtitle}</p>}
+        </div>
+        {action ? <div className="flex flex-shrink-0 items-center gap-2">{action}</div> : null}
       </div>
       {children}
     </section>
@@ -88,8 +92,9 @@ function HubCard({ icon: Icon, title, action, className = '', children }) {
 // view) so a typical lesson isn't a wall of "nothing here yet" boxes.
 function EmptyHint({ icon: Icon, text, className = '' }) {
   return (
-    <div className={`flex items-center gap-2.5 rounded-xl border border-dashed border-ink/10 bg-ink/[0.03] px-4 py-3 text-sm text-ink/40 ${className}`}>
-      <Icon size={16} className="flex-shrink-0 text-ink/30" aria-hidden="true" /> {text}
+    <div className={`flex items-center gap-3 rounded-2xl border border-dashed border-ink/10 bg-white/50 px-4 py-4 text-sm text-ink/45 ${className}`}>
+      <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-ink/[0.04] text-ink/35"><Icon size={18} aria-hidden="true" /></span>
+      <span className="leading-relaxed">{text}</span>
     </div>
   );
 }
@@ -635,13 +640,13 @@ export default function LessonHub() {
           {lesson.pdf_path && (
             <button
               onClick={handleOpenPdf}
-              className="flex flex-shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-50"
+              className="inline-flex min-h-[48px] flex-shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-50"
             >
               <Download size={16} /> {t('hubOpenPdf')}
             </button>
           )}
           {!isStudent && lesson.pdf_path && (
-            <button onClick={() => setDeletingPdf(true)} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-2 text-xs font-semibold text-white hover:bg-white/20">
+            <button onClick={() => setDeletingPdf(true)} className="inline-flex min-h-[44px] flex-shrink-0 items-center gap-1 rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-white/20">
               <X size={13} /> Remove
             </button>
           )}

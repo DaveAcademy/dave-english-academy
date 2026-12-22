@@ -176,7 +176,6 @@ function AppShell() {
 // instance (hasError: false) on every navigation.
 function RoutedContent({ isStudent }) {
   const location = useLocation();
-  const { role } = useAuth();
   const { me } = useAcademy();
   const isInactiveStudent = isStudent && me && me.status && me.status !== 'Active';
 
@@ -251,7 +250,7 @@ function RoutedContent({ isStudent }) {
             <Route path="/rankings" element={<Rankings />} />
             <Route path="/rankings/manual-entry" element={<ManualClassScoreEntry />} />
             <Route path="/game-results" element={<GameResults />} />
-            <Route path="/dictionary-admin" element={role === 'teacher' ? <DictionaryAdmin /> : <Navigate to="/" replace />} />
+            <Route path="/dictionary-admin" element={<DictionaryAdmin />} />
             <Route path="/recognition" element={<Recognition />} />
             <Route path="/reports" element={<Reports />} />
             <Route path="/online-test-analytics" element={<AdminOnlineTestAnalytics />} />

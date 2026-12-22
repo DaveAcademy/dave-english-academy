@@ -76,7 +76,7 @@ export default function PlacementTest() {
   return (
     <div className="space-y-4">
       {/* Explanation / rules */}
-      <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+      <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-5 shadow-card backdrop-blur-sm sm:p-6">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
             <ClipboardList size={20} aria-hidden="true" />
@@ -87,7 +87,7 @@ export default function PlacementTest() {
           </div>
         </div>
 
-        <div className="mt-4 flex items-start gap-2 rounded-xl bg-brand-50/60 p-3 text-sm text-ink/70">
+        <div className="mt-4 flex items-start gap-2 rounded-2xl bg-brand-50/70 p-4 text-sm text-ink/70">
           <Info size={16} className="mt-0.5 flex-shrink-0 text-brand-600" aria-hidden="true" />
           <p>{t('placement:about')}</p>
         </div>
@@ -102,7 +102,7 @@ export default function PlacementTest() {
         </ul>
 
         {limitReached && (
-          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">
+          <p className="mt-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">
             {t('placement:limitReached', { limit: usage?.limit ?? 10 })}
           </p>
         )}
@@ -144,7 +144,7 @@ export default function PlacementTest() {
       </section>
 
       {/* Previous attempts */}
-      <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+      <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-5 shadow-card backdrop-blur-sm sm:p-6">
         <h2 className="font-display text-base font-semibold text-ink">{t('placement:history')}</h2>
         {!attempts ? (
           <div className="mt-3">
