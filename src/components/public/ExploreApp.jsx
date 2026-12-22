@@ -46,39 +46,87 @@ function Stat({ label, value, icon: Icon }) {
   );
 }
 function Notice({ children }) { return <div className="mt-3 rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/70 px-3 py-2.5 text-xs text-[color:var(--pub-muted)]">{children}</div>; }
+function StatusPill({ tone = 'neutral', children }) {
+  const tones = {
+    good: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
+    watch: 'bg-amber-500/10 text-amber-700 border-amber-500/20',
+    attention: 'bg-rose-500/10 text-rose-700 border-rose-500/20',
+    neutral: 'bg-brand-500/10 text-brand-600 border-brand-500/20',
+  };
+  return <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold ${tones[tone] || tones.neutral}`}>{children}</span>;
+}
 
 function DashboardView({ t, go }) {
+  const mastery = [
+    { label: 'Vocabulary', value: 82, tone: 'good', note: 'On track' },
+    { label: 'Grammar', value: 68, tone: 'watch', note: 'Practice more' },
+    { label: 'Speaking', value: 74, tone: 'good', note: 'Good progress' },
+  ];
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Points" value={demoStudent.points.toLocaleString()} icon={Star} />
-        <Stat label="Rank" value={`#${demoStudent.rank}`} icon={Trophy} />
+        <Stat label="Ranking" value={`#${demoStudent.rank}`} icon={Trophy} />
         <Stat label="Attendance" value={`${demoStudent.attendance}%`} icon={CheckCircle2} />
-        <Stat label="Streak" value={`${demoStudent.streak} days`} icon={Flame} />
+        <Stat label="Learning streak" value={`${demoStudent.streak} days`} icon={Flame} />
       </div>
+
+      <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
+        <Card>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">Next step</p>
+              <h3 className="mt-2 font-display text-lg font-semibold text-[color:var(--pub-text)]">Keep your momentum going</h3>
+              <p className="mt-1 text-sm text-[color:var(--pub-muted)]">You’re doing well. Complete today’s vocabulary practice and review one grammar lesson.</p>
+            </div>
+            <StatusPill tone="good">On track</StatusPill>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button onClick={() => go('vocab')} className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-600">Practice vocabulary <ChevronRight className="h-4 w-4" /></button>
+            <button onClick={() => go('lessons')} className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--pub-border)] px-4 py-2.5 text-sm font-medium text-[color:var(--pub-text)] hover:bg-[color:var(--pub-bg)]">View lessons</button>
+          </div>
+        </Card>
+
+        <Card>
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="font-display text-base font-semibold text-[color:var(--pub-text)]">Upcoming lesson</h3>
+            <StatusPill tone="neutral">Today</StatusPill>
+          </div>
+          <div className="mt-4 rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/50 p-4">
+            <p className="text-sm font-semibold text-[color:var(--pub-text)]">{demoLessons[0].title}</p>
+            <p className="mt-1 text-xs text-[color:var(--pub-muted)]">{demoLessons[0].date} · {demoLessons[0].time} · {demoLessons[0].topic}</p>
+            <button onClick={() => go('lessons')} className="mt-3 text-sm font-medium text-brand-600 hover:text-brand-700">Open lessons →</button>
+          </div>
+        </Card>
+      </div>
+
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <h3 className="font-display text-base font-semibold text-[color:var(--pub-text)]">Upcoming lessons</h3>
-          <div className="mt-3 space-y-3">
-            {demoLessons.slice(0, 2).map((l) => (
-              <button key={l.id} onClick={() => go('lessons')} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/50 p-3 text-left hover:border-brand-500/30">
-                <div><p className="text-sm font-medium text-[color:var(--pub-text)]">{l.title}</p><p className="text-xs text-[color:var(--pub-muted)]">{l.date} · {l.time}</p></div>
-                <span className="rounded-full bg-brand-500/10 px-2.5 py-1 text-[10px] font-semibold text-brand-600">{l.status}</span>
-              </button>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-display text-base font-semibold text-[color:var(--pub-text)]">Lesson mastery</h3>
+            <span className="text-xs text-[color:var(--pub-muted)]">Demo overview</span>
+          </div>
+          <div className="mt-4 space-y-4">
+            {mastery.map((m) => (
+              <div key={m.label}>
+                <div className="mb-1.5 flex items-center justify-between gap-3 text-sm"><span className="font-medium text-[color:var(--pub-text)]">{m.label}</span><div className="flex items-center gap-2"><span className="text-[color:var(--pub-muted)]">{m.value}%</span><StatusPill tone={m.tone}>{m.note}</StatusPill></div></div>
+                <div className="h-2 rounded-full bg-[color:var(--pub-border)]"><div className="h-2 rounded-full bg-brand-500" style={{ width: `${m.value}%` }} /></div>
+              </div>
             ))}
           </div>
         </Card>
         <Card>
           <h3 className="font-display text-base font-semibold text-[color:var(--pub-text)]">Weekly progress</h3>
-          <div className="mt-4 flex h-32 items-end gap-2">{demoProgress.weekly.map((h, i) => <div key={i} className="flex-1 rounded-t-md bg-brand-500/70" style={{ height: `${h}%`, opacity: 0.45 + i * 0.07 }} />)}</div>
+          <div className="mt-4 flex h-36 items-end gap-2">{demoProgress.weekly.map((h, i) => <div key={i} className="flex-1 rounded-t-md bg-brand-500" style={{ height: `${h}%`, opacity: 0.35 + i * 0.08 }} />)}</div>
           <div className="mt-2 flex justify-between text-[10px] text-[color:var(--pub-muted)]"><span>Mon</span><span>Sun</span></div>
         </Card>
       </div>
+
       <Card>
         <h3 className="font-display text-base font-semibold text-[color:var(--pub-text)]">Quick explore</h3>
         <div className="mt-3 flex flex-wrap gap-2">
-          {[['lessons','Lessons'],['homework','Homework'],['games','Game'],['tests','Quiz'],['pets','Pets']].map(([id,label]) => (
-            <button key={id} onClick={() => go(id)} className="rounded-lg border border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/50 px-3 py-2 text-xs font-medium text-[color:var(--pub-text)] hover:border-brand-500/30">{label}</button>
+          {[['lessons','Lessons'],['homework','Homework'],['vocab','Vocabulary'],['games','Game'],['tests','Quiz'],['pets','Pets']].map(([id,label]) => (
+            <button key={id} onClick={() => go(id)} className="rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/50 px-3.5 py-2 text-xs font-medium text-[color:var(--pub-text)] hover:border-brand-500/30 hover:bg-brand-500/5">{label}</button>
           ))}
         </div>
       </Card>
