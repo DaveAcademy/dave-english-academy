@@ -826,13 +826,13 @@ export function SearchTab({ me, t }) {
           enterKeyHint="search"
           autoComplete="off"
           spellCheck={false}
-          className="input dictionary-search-input w-full py-3.5 pl-11 pr-11 text-base shadow-sm"
+          className="input dictionary-search-input min-h-[52px] w-full rounded-2xl bg-white/85 py-3.5 pl-11 pr-12 text-base shadow-sm backdrop-blur-sm"
         />
         {query && (
           <button
             onClick={() => setQuery('')}
             aria-label={t('clearSearch')}
-            className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-ink/40 hover:bg-ink/5 hover:text-ink"
+            className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-ink/40 hover:bg-ink/5 hover:text-ink"
           >
             <X size={16} />
           </button>
@@ -909,7 +909,7 @@ function SearchResultRow({ entry, t, started, saved, canAct, limitReached, busy,
 
 function SearchResultCard({ entry, t, added, saved, canAct, limitReached, busy, status, onAdd, onToggleSave }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card">
+    <div className="overflow-hidden rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
         <h3 className="break-words font-display text-lg font-bold text-ink">{entry.english}</h3>
         {entry.part_of_speech && <Pill text={entry.part_of_speech} />}
@@ -921,7 +921,7 @@ function SearchResultCard({ entry, t, added, saved, canAct, limitReached, busy, 
           onClick={() => { if (!playAudio(entry.entry_id ?? entry.id, entry.source_type, entry.english)) showSpeechFallback(); }}
           aria-label={t('pronunciation')}
           title={t('pronunciation')}
-          className="ml-auto flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 hover:bg-brand-100"
+          className="ml-auto inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 hover:bg-brand-100"
         >
           <Volume2 size={15} />
         </button>
@@ -937,7 +937,7 @@ function SearchResultCard({ entry, t, added, saved, canAct, limitReached, busy, 
         </div>
       )}
       {canAct && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink/5 pt-3">
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink/5 pt-4">
           {added ? (
             <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-emerald-50 px-4 text-sm font-semibold text-emerald-700">
               <Check size={15} aria-hidden /> {status === 'added' ? t('addedToLearning') : t('alreadyLearning')}

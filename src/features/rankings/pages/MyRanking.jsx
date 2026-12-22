@@ -83,7 +83,7 @@ function MedalsPodium({ leaderboard }) {
   return (
     <div className="mb-6">
       <p className="mb-3 px-1 text-[11px] font-bold uppercase tracking-[0.12em] text-ink/40">Top 3</p>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {positions.map((pos, idx) => {
           const row = top3[idx];
           if (!row) return (
@@ -96,7 +96,7 @@ function MedalsPodium({ leaderboard }) {
           return (
             <div
               key={row.student_id}
-              className={`relative overflow-hidden rounded-2xl border ${positionBorders[idx]} ${positionBg[idx]} p-4 shadow-card transition-all hover:-translate-y-1`}
+              className={`relative min-w-0 overflow-hidden rounded-2xl border ${positionBorders[idx]} ${positionBg[idx]} p-3 sm:p-4 shadow-card transition-all hover:-translate-y-1`}
             >
               <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${positionColors[idx]}`} aria-hidden="true" />
               <div className="flex flex-col items-center text-center">
@@ -106,8 +106,8 @@ function MedalsPodium({ leaderboard }) {
                   {pos === 3 && <Medal size={18} className="text-amber-700" />}
                 </div>
                 <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-ink/40">{positionLabels[idx]}</span>
-                <span className="mt-0.5 truncate text-xs font-semibold text-ink">{displayName(row)}</span>
-                <span className="font-display text-lg font-extrabold text-ink">{formatPoints(row.points)}</span>
+                <span className="mt-1 w-full truncate text-[11px] sm:text-xs font-semibold text-ink">{displayName(row)}</span>
+                <span className="mt-0.5 font-display text-base sm:text-lg font-extrabold text-ink">{formatPoints(row.points)}</span>
                 <span className="text-[10px] text-ink/40">pts</span>
               </div>
             </div>
@@ -431,7 +431,7 @@ export default function MyRanking() {
                 return (
                   <li
                     key={row.student_id}
-                    className={`relative grid grid-cols-[40px_1fr_auto] items-center gap-2 px-3 py-2.5 transition-all sm:grid-cols-[48px_1fr_100px] sm:px-4 sm:py-3 ${
+                    className={`relative grid min-h-[56px] grid-cols-[40px_1fr_auto] items-center gap-2 px-3 py-3 transition-all sm:grid-cols-[48px_1fr_100px] sm:px-4 sm:py-3.5 ${
                       isMe
                         ? 'bg-brand-50/70 ring-1 ring-brand-200/60'
                         : isTop3

@@ -293,7 +293,7 @@ function PremiumCatalogue() {
               return (
                 <div
                   key={p.key}
-                  className={`relative flex aspect-[3/4] flex-col overflow-hidden rounded-2xl border bg-white shadow-sm motion-safe:transition-all motion-safe:duration-150 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-card ${p.owned ? 'border-ink/[0.06]' : p.can_unlock ? 'border-violet-200' : 'border-ink/[0.06]'}`}
+                  className={`relative flex aspect-[3/4] flex-col overflow-hidden rounded-[22px] border bg-white/90 shadow-sm motion-safe:transition-all motion-safe:duration-150 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-card ${p.owned ? 'border-ink/[0.06]' : p.can_unlock ? 'border-violet-200 ring-1 ring-violet-100' : 'border-ink/[0.06]'}`}
                 >
                   {/* 2px rarity foil top edge */}
                   <span aria-hidden className={`absolute inset-x-0 top-0 z-10 h-[2px] ${p.owned ? '' : 'bg-ink/15'}`} style={foil ? { backgroundColor: foil } : undefined} />
@@ -329,7 +329,7 @@ function PremiumCatalogue() {
                           type="button"
                           onClick={() => handleUnlock(p)}
                           disabled={isBusy}
-                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-violet-600 px-3 py-1.5 text-[10px] font-extrabold text-white shadow-sm transition-colors hover:bg-violet-700 active:scale-[0.98] disabled:opacity-70"
+                          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-violet-600 px-3 py-2 text-[11px] font-extrabold text-white shadow-sm transition-colors hover:bg-violet-700 active:scale-[0.98] disabled:opacity-70"
                         >
                           {isBusy ? (
                             <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-white/25 border-t-white" aria-hidden />
@@ -340,10 +340,10 @@ function PremiumCatalogue() {
                         </button>
                       ) : (
                         <>
-                          <p className="inline-flex items-center justify-center gap-1 rounded-full bg-ink/[0.05] px-2 py-1 text-[10px] font-extrabold text-ink/45">
+                          <p className="inline-flex min-h-[32px] items-center justify-center gap-1 rounded-full bg-ink/[0.05] px-2.5 py-1.5 text-[10px] font-extrabold text-ink/45">
                             <Lock size={10} /> {t('premiumLocked')}
                           </p>
-                          <p className="mt-1 line-clamp-2 text-[9.5px] leading-snug text-ink/45">{reasons}</p>
+                          <p className="mt-1.5 line-clamp-3 text-[10px] leading-snug text-ink/55">{reasons}</p>
                         </>
                       )}
                     </div>

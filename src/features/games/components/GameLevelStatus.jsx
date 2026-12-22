@@ -24,10 +24,10 @@ export default function GameLevelStatus({ level, pass, leveledUp, gamePointsAwar
 
   if (pass) {
     return (
-      <div className="mt-4 rounded-xl bg-emerald-50 p-3 text-center animate-[scaleIn_0.3s_ease-out]">
+      <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/90 p-4 text-center shadow-sm animate-[scaleIn_0.3s_ease-out]">
         {leveledUp ? (
           <>
-            <div className="flex items-center justify-center gap-1.5 animate-[bounceIn_0.5s_ease-out]">
+            <div className="flex items-center justify-center gap-2 animate-[bounceIn_0.5s_ease-out]">
               <Trophy size={18} className="text-amber-500" aria-hidden="true" />
               <p className="text-sm font-bold text-emerald-700">
                 {t('levelCompleteTitle', { level })}
@@ -41,7 +41,7 @@ export default function GameLevelStatus({ level, pass, leveledUp, gamePointsAwar
             </div>
           </>
         ) : (
-          <p className="flex items-center justify-center gap-1.5 text-sm font-bold text-emerald-700">
+          <p className="flex items-center justify-center gap-2 text-sm font-bold text-emerald-700">
             <PartyPopper size={16} aria-hidden="true" />
             {t('levelCompleteTitle', { level })}
           </p>
@@ -56,8 +56,8 @@ export default function GameLevelStatus({ level, pass, leveledUp, gamePointsAwar
   }
 
   return (
-    <div className="mt-4 rounded-xl bg-amber-50 p-3 text-center animate-[fadeIn_0.3s_ease-out]">
-      <p className="flex items-center justify-center gap-1.5 text-sm font-bold text-amber-700">
+    <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-center shadow-sm animate-[fadeIn_0.3s_ease-out]">
+      <p className="flex items-center justify-center gap-2 text-sm font-bold text-amber-700">
         <RefreshCw size={16} aria-hidden="true" />
         {t('levelRetryBody')}
       </p>
