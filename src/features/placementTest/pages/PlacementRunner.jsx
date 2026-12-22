@@ -207,7 +207,7 @@ export default function PlacementRunner() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+      <div className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
         <SkeletonList rows={3} />
       </div>
     );
@@ -245,7 +245,7 @@ export default function PlacementRunner() {
 
       {/* Scored question */}
       {phase === 'question' && question && (
-        <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+        <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
           <p className="text-xs font-bold uppercase tracking-wide text-brand-600">
             {t('placement:questionHeader', {
               level: cefrLabel(question.cefr_level),
@@ -309,7 +309,7 @@ export default function PlacementRunner() {
 
       {/* Writing */}
       {phase === 'writing' && question && (
-        <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+        <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
           <p className="text-xs font-bold uppercase tracking-wide text-brand-600">
             {t('placement:skillNames.writing')}
           </p>
@@ -350,7 +350,7 @@ export default function PlacementRunner() {
 
       {/* Speaking: prompts for the teacher-conducted assessment */}
       {phase === 'speaking' && (
-        <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+        <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
           <p className="text-xs font-bold uppercase tracking-wide text-brand-600">
             {t('placement:skillNames.speaking')}
           </p>
@@ -535,7 +535,7 @@ function Fixed60Result({ result, reviewStatus, finalLevel }) {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+      <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
         <p className="text-sm text-ink/50">{t('resultTitle')}</p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <p className="font-display text-4xl font-bold text-brand-700" aria-live="polite">
@@ -584,7 +584,7 @@ function Fixed60Result({ result, reviewStatus, finalLevel }) {
       </section>
 
       {/* Per-level scores */}
-      <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+      <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
         <h2 className="font-display text-base font-semibold text-ink">{t('levelBreakdown')}</h2>
         <ul className="mt-3 space-y-2.5">
           {Object.entries(perLevel).map(([lvl, v]) => (
@@ -610,7 +610,7 @@ function Fixed60Result({ result, reviewStatus, finalLevel }) {
       </section>
 
       {/* Per-skill scores */}
-      <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+      <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
         <h2 className="font-display text-base font-semibold text-ink">{t('skillBreakdown')}</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {Object.entries(perSkill).map(([skill, v]) => (
@@ -637,7 +637,7 @@ function LegacyResult({ result, reviewStatus, finalLevel }) {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+      <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
         <p className="text-sm text-ink/50">{t('resultTitle')}</p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <p className="font-display text-4xl font-bold text-brand-700">{cefrLabel(result.overall_level)}</p>
@@ -669,7 +669,7 @@ function LegacyResult({ result, reviewStatus, finalLevel }) {
       </section>
 
       {Object.keys(perLevel).length > 0 && (
-        <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+        <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
           <h2 className="font-display text-base font-semibold text-ink">{t('levelBreakdown')}</h2>
           <ul className="mt-3 space-y-2.5">
             {Object.entries(perLevel).map(([lvl, v]) => (
@@ -686,7 +686,7 @@ function LegacyResult({ result, reviewStatus, finalLevel }) {
         </section>
       )}
 
-      <section className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+      <section className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
         <h2 className="font-display text-base font-semibold text-ink">{t('skillBreakdown')}</h2>
         <ul className="mt-3 space-y-2.5">
           {Object.entries(skills)

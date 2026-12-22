@@ -91,7 +91,7 @@ function ResultView({ t, dateLocale, items, answers, meta, prevBest }) {
   }, [byStage]);
   return (
     <div className="space-y-4">
-      <div className="overflow-hidden rounded-2xl border border-brand-200 bg-white p-5 text-center shadow-card sm:p-6">
+      <div className="overflow-hidden rounded-[24px] border border-brand-200 bg-white/90 p-5 sm:p-6 backdrop-blur-sm text-center shadow-card sm:p-6">
         <h2 className="font-display text-lg font-bold text-ink">{t('resultTitle')}</h2>
         <p className="mt-2 font-display text-3xl font-extrabold text-brand-600">
           {t('rawScore', { correct: meta.raw_score ?? correct, total })} <span className="text-xl">{t('percentScore', { pct: meta.percentage ?? Math.round((correct / Math.max(total, 1)) * 100) })}</span>
@@ -484,7 +484,7 @@ export default function OnlineTestRunner() {
         />
       )}
       {current && (
-        <div key={current.id} className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
+        <div key={current.id} className="rounded-[24px] border border-ink/[0.06] bg-white/85 p-4 shadow-card backdrop-blur-sm sm:p-5 sm:p-5">
           <div className="mb-1 flex items-center gap-1.5">
             <StatusPill tone="info">{stageKey(t, currentStage)}</StatusPill>
           </div>

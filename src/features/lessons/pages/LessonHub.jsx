@@ -541,12 +541,12 @@ export default function LessonHub() {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {lessonStatus === 'completed' ? (
               <>
-                <span className="flex items-center gap-1.5 rounded-lg bg-active/10 px-3 py-1.5 text-sm font-semibold text-active">
+                <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-active/10 px-4 py-2.5 text-sm font-semibold text-active">
                   <CheckCircle2 size={15} /> {t('statusCompleted')}
                 </span>
                 <button
                   onClick={handleMarkInProgress}
-                  className="flex items-center gap-1 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-ink/10 bg-white/70 px-4 py-2 text-xs font-semibold text-ink/65 hover:bg-ink/5"
                 >
                   <RotateCcw size={13} /> {t('hubMarkInProgress')}
                 </button>
@@ -554,7 +554,7 @@ export default function LessonHub() {
             ) : (
               <button
                 onClick={handleMarkCompleted}
-                className="flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
               >
                 <CheckCircle2 size={15} /> {t('hubMarkCompleted')}
               </button>
@@ -570,7 +570,7 @@ export default function LessonHub() {
               <button
                 onClick={() => goToLesson(prevLesson)}
                 title={prevLabel}
-                className="flex min-w-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-ink/70 hover:bg-ink/5"
+                className="inline-flex min-h-[44px] min-w-0 items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold text-ink/70 hover:bg-ink/5"
               >
                 <ChevronLeft size={15} />
                 <span className="hidden sm:inline">{t('hubPrevious')}</span>
@@ -605,7 +605,7 @@ export default function LessonHub() {
                 <button
                   onClick={() => goToLesson(nextLesson)}
                   title={nextLabel}
-                  className="flex min-w-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-brand-600 hover:bg-brand-50"
+                  className="inline-flex min-h-[44px] min-w-0 items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold text-brand-600 hover:bg-brand-50"
                 >
                   <span className="text-ink/40">#{nextLesson.curriculum_lessons?.lesson_number ?? ''}</span>
                   <span className="hidden sm:inline">{t('hubNext')}</span>
@@ -618,7 +618,7 @@ export default function LessonHub() {
       </header>
 
       {/* PDF - the core learning material, always first and prominent */}
-      <section className="rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 p-4 shadow-card sm:p-5">
+      <section className="rounded-[24px] bg-gradient-to-r from-brand-600 to-brand-500 p-5 shadow-[0_14px_36px_rgba(37,99,168,0.22)] sm:p-6">
         <div className="flex flex-wrap items-center gap-3">
           <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white" aria-hidden="true">
             <FileText size={24} />

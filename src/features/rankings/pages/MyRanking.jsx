@@ -387,7 +387,7 @@ export default function MyRanking() {
           {levelToken(me.level)}{me.group_name ? ` · ${me.group_name}` : ''} · {t(`portal:period_${period}`)}
         </p>
 
-        <div className="overflow-hidden rounded-2xl border border-ink/[0.06] bg-white shadow-card">
+        <div className="overflow-hidden rounded-[24px] border border-ink/[0.06] bg-white/85 shadow-card backdrop-blur-sm">
           <div className="grid grid-cols-[40px_1fr_auto] items-center gap-2 border-b border-ink/[0.06] bg-paper/60 px-3 py-2.5 text-[10px] font-bold uppercase tracking-wide text-ink/40 sm:grid-cols-[48px_1fr_100px] sm:px-4" aria-hidden="true">
             <span className="text-center">Rank</span>
             <span>Player</span>
