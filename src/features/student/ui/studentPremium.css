@@ -149,7 +149,7 @@
 .student-premium-shell .sp-nav-item:hover { background:rgba(255,255,255,.12); color:#fff; }
 .student-premium-shell .sp-nav-item.active { background:rgba(255,255,255,.18); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 4px 10px rgba(0,0,0,.06); }
 .student-premium-shell .sp-nav-item.grouped { padding-left:22px; }
-.student-premium-shell .sp-nav-group { margin:14px 0 6px; padding:0 12px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.52); }
+.student-premium-shell .sp-nav-group { margin:14px 0 6px; padding:0 12px; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(196,205,240,.58); }
 
 /* Mobile bottom nav */
 .student-premium-shell .sp-bottom-nav {
@@ -159,7 +159,7 @@
   -webkit-backdrop-filter: blur(16px) saturate(120%);
   box-shadow: 0 -8px 24px rgba(36,56,92,.06);
 }
-[data-theme="dark"] .student-premium-shell .sp-bottom-nav { background: rgba(18,28,44,.90) !important; }
+
 .student-premium-shell .sp-bottom-nav-item {
   min-height:52px; min-width:44px; color: var(--sp-muted); border-radius:12px; margin:4px 2px;
 }
@@ -247,3 +247,59 @@
 .student-premium .ap-settings textarea { min-height:44px; }
 .student-premium .ap-settings button { min-height:44px; }
 .student-premium .ap-settings .rounded-lg.border { min-height:44px; }
+
+/* === Menu refinement (owner feedback) === */
+.student-premium-shell .sp-sidebar {
+  background: linear-gradient(180deg, #1e2f5f 0%, #243a7a 38%, #2a4490 100%) !important;
+  color: #eef2ff;
+  box-shadow: 4px 0 28px rgba(15,23,48,.22);
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.student-premium-shell .sp-sidebar::after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(ellipse 90% 40% at 20% 0%, rgba(120,140,255,.18), transparent 60%),
+              radial-gradient(ellipse 60% 30% at 80% 100%, rgba(99,102,241,.12), transparent 60%);
+}
+.student-premium-shell .sp-brand-mark {
+  background: rgba(255,255,255,.12) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.student-premium-shell .sp-nav-item {
+  color:rgba(226,232,255,.78) !important;
+  border-radius:12px !important;
+  transition:all .18s ease !important;
+  position:relative;
+}
+.student-premium-shell .sp-nav-item:hover { background:rgba(255,255,255,.10) !important; color:#fff !important; transform:translateX(2px); }
+.student-premium-shell .sp-nav-item.active {
+  background: linear-gradient(135deg, rgba(255,255,255,.20), rgba(139,156,255,.16)) !important;
+  color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 8px 18px rgba(10,15,35,.16) !important;
+}
+.student-premium-shell .sp-nav-item.active::before {
+  content:''; position:absolute; left:0; top:18%; bottom:18%; width:3px; border-radius:999px;
+  background: linear-gradient(180deg, #a5b4fc, #818cf8);
+  box-shadow: 0 0 10px rgba(129,140,248,.55);
+}
+.student-premium-shell .sp-nav-group { color:rgba(196,205,240,.58) !important; letter-spacing:.1em; }
+.student-premium-shell .sp-bottom-nav {
+  background: rgba(246,248,255,.92) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  border-top: 1px solid rgba(67,86,160,.10) !important;
+  box-shadow: 0 -10px 28px rgba(27,36,48,.07) !important;
+}
+.student-premium-shell .sp-bottom-nav-item { border-radius:14px !important; color:#64708a; }
+.student-premium-shell .sp-bottom-nav-item.active {
+  color: #3f51b8 !important;
+  background: linear-gradient(180deg, rgba(99,102,241,.12), rgba(79,110,247,.08)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+[data-theme="dark"] .student-premium-shell .sp-bottom-nav {
+  background: rgba(20,28,48,.94) !important;
+  border-top: 1px solid rgba(129,140,248,.16) !important;
+  box-shadow: 0 -10px 28px rgba(0,0,0,.25) !important;
+}
+[data-theme="dark"] .student-premium-shell .sp-bottom-nav-item { color:#a8b3c8; }
+[data-theme="dark"] .student-premium-shell .sp-bottom-nav-item.active { color:#c7d2fe !important; background: rgba(99,102,241,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }

@@ -249,8 +249,8 @@
   "v3NextStepHomeworkText": "Finish your next assignment to improve your progress score.",
   "v3NextStepExamTitle": "Review recent lessons",
   "v3NextStepExamText": "Practice vocabulary and grammar before the next test.",
-  "v3NextStepMomentumTitle": "Keep your momentum",
-  "v3NextStepMomentumText": "You are close to your next achievement.",
+  "v3NextStepMomentumTitle": "Keep your progress going",
+  "v3NextStepMomentumText": "You're doing well. Continue with your next lesson or practice to keep improving.",
   "v3SmartInsightsTitle": "Smart insights",
   "v3ClassLeaderboardTitle": "Class leaderboard",
   "v3YouLabel": "You",
@@ -407,5 +407,9 @@
   "homeworkSubmissionsDetail": "Student submissions ready for review",
   "examGradingDetail": "Exam answers awaiting grading",
   "loading": "Loading...",
-  "qaRecordPayment": "Record Payment"
+  "qaRecordPayment": "Record Payment",
+  "v3NextStepOpenProgress": "View progress",
+  "v3NextStepOpenHomework": "Open homework",
+  "v3NextStepOpenExams": "View exams",
+  "v3NextStepOpenRanking": "View ranking"
 }

@@ -249,8 +249,8 @@
   "v3NextStepHomeworkText": "Natijangizni yaxshilash uchun keyingi topshiriqni bajaring.",
   "v3NextStepExamTitle": "O'tilgan darslarni takrorlang",
   "v3NextStepExamText": "Keyingi test oldidan lug'at va grammatikani mashq qiling.",
-  "v3NextStepMomentumTitle": "Sur'atingizni saqlang",
-  "v3NextStepMomentumText": "Siz keyingi yutug'ingizga yaqinsiz.",
+  "v3NextStepMomentumTitle": "O'sishda davom eting",
+  "v3NextStepMomentumText": "Siz yaxshi ketyapsiz. Keyingi dars yoki mashq bilan rivojlanishni davom eting.",
   "v3SmartInsightsTitle": "Aqlli tavsiyalar",
   "v3ClassLeaderboardTitle": "Guruh reytingi",
   "v3YouLabel": "Siz",
@@ -407,5 +407,9 @@
   "homeworkSubmissionsDetail": "O'quvchilar topshirgan ishlar tekshiruvga tayyor",
   "examGradingDetail": "Imtihon javoblari baholashni kutmoqda",
   "loading": "Yuklanmoqda...",
-  "qaRecordPayment": "To'lov kiritish"
+  "qaRecordPayment": "To'lov kiritish",
+  "v3NextStepOpenProgress": "Natijalarni ko'rish",
+  "v3NextStepOpenHomework": "Uy vazifasini ochish",
+  "v3NextStepOpenExams": "Imtihonlarni ko'rish",
+  "v3NextStepOpenRanking": "Reytingni ko'rish"
 }

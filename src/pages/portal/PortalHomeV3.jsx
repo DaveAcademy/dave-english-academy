@@ -410,14 +410,17 @@ export default function PortalHomeV3() {
           </div>
         </div>
 
-        <Link to={nextStep.to} className="group flex min-h-[220px] flex-col justify-between rounded-[20px] border border-white/20 bg-gradient-to-br from-brand-600 to-brand-500 p-5 text-white shadow-[0_12px_28px_rgba(79,110,247,0.28)] transition-transform hover:-translate-y-0.5 sm:p-6" style={{ animation: 'fadeIn 0.55s ease-out .05s both' }}>
+        <Link to={nextStep.to} className="group flex min-h-[220px] flex-col justify-between rounded-[24px] border border-brand-200/60 bg-gradient-to-br from-[#f7f9ff] via-[#eef3ff] to-[#e8efff] p-5 text-ink shadow-[0_14px_34px_rgba(44,72,140,0.10)] transition-transform hover:-translate-y-0.5 dark:border-[#30466f] dark:from-[#1a2540] dark:via-[#1b2a4a] dark:to-[#22345a] dark:text-slate-100 sm:p-6" style={{ animation: 'fadeIn 0.55s ease-out .05s both' }}>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/72">{t('v3YourNextStepLabel')}</p>
-            <p className="mt-3 font-display text-[24px] font-bold leading-tight tracking-tight">{t(nextStep.titleKey)}</p>
-            <p className="mt-3 text-sm leading-6 text-white/82">{t(nextStep.textKey)}</p>
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand-600/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-700 dark:bg-indigo-400/12 dark:text-indigo-200">
+              <span aria-hidden="true">{nextStep.icon}</span>
+              {t('v3YourNextStepLabel')}
+            </div>
+            <p className="mt-4 font-display text-[24px] font-bold leading-tight tracking-tight text-ink dark:text-slate-50">{t(nextStep.titleKey)}</p>
+            <p className="mt-3 max-w-[34ch] text-sm leading-6 text-ink/68 dark:text-slate-300">{t(nextStep.textKey)}</p>
           </div>
-          <div className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-xl bg-white/14 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20 backdrop-blur-sm">
-            <span aria-hidden="true">{nextStep.icon}</span> {t('v3OpenLesson')}
+          <div className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(47,95,215,0.22)] transition-all group-hover:bg-brand-700">
+            {t(nextStep.ctaKey || 'v3OpenLesson')}
             <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
           </div>
         </Link>
