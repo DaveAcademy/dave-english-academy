@@ -34,6 +34,9 @@ export const demoDict = [
   { word: 'curious', pos: 'adjective', meaning: 'wanting to know or learn something', example: 'Students are curious about new words.' },
   { word: 'effort', pos: 'noun', meaning: 'physical or mental energy used to do something', example: 'Success takes effort.' },
   { word: 'practice', pos: 'verb', meaning: 'to do something repeatedly to improve', example: 'Practice speaking every day.' },
+  { word: 'confident', pos: 'adjective', meaning: 'feeling sure about your abilities', example: 'She felt confident during the speaking test.' },
+  { word: 'achieve', pos: 'verb', meaning: 'to succeed in doing something', example: 'He worked hard to achieve his goal.' },
+  { word: 'progress', pos: 'noun', meaning: 'forward movement toward a goal', example: 'Her progress this month was great.' },
 ];
 
 export const demoGames = [

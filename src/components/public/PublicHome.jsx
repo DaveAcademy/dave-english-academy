@@ -200,8 +200,29 @@ export default function PublicHome() {
         </Container>
       </Section>
 
-      {/* Benefits */}
+      {/* How it works */}
       <Section>
+        <Container>
+          <Eyebrow>{t('nav_features')}</Eyebrow>
+          <SectionTitle title={t('how_title')} sub={t('how_sub')} />
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              { n: '01', title: t('how_1_t'), desc: t('how_1_d') },
+              { n: '02', title: t('how_2_t'), desc: t('how_2_d') },
+              { n: '03', title: t('how_3_t'), desc: t('how_3_d') },
+            ].map((s) => (
+              <div key={s.n} className="pub-glass rounded-2xl p-6">
+                <p className="font-display text-sm font-bold text-brand-500">{s.n}</p>
+                <h3 className="mt-3 font-display text-lg font-semibold text-[color:var(--pub-text)]">{s.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[color:var(--pub-muted)]">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* Benefits */}
+      <Section className="bg-[color:var(--pub-surface-solid)]/40">
         <Container className="grid gap-6 lg:grid-cols-2">
           <div className="pub-glass rounded-2xl p-6 sm:p-8">
             <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600"><GraduationCap className="h-5 w-5" /></div>
