@@ -12,31 +12,14 @@ import { initSiteTheme } from './lib/siteTheme';
 initWebsiteFont();
 initSiteTheme();
 
-const updateSW = registerSW({
-  onNeedRefresh() {
-    if (confirm('New version available. Reload to update?')) {
-      window.location.reload();
-    }
-  },
+registerSW({
   onOfflineReady() {
     console.log('App ready to work offline');
   },
 });
 
-if ('serviceWorker' in navigator) {
-  let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloaded) return;
-    reloaded = true;
-    window.location.reload();
-  });
-  navigator.serviceWorker.addEventListener('updatefound', () => {
-    const registration = navigator.serviceWorker.controller;
-    if (registration) {
-      updateSW();
-    }
-  });
-}
+// Build/version updates are handled by UpdateAvailableBanner (no-store build-info.json check).
+// Avoid automatic reloads that can interrupt active exam/homework/game workflows.
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

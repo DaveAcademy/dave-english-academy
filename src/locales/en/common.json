@@ -28,5 +28,10 @@
   "inactive": "Inactive",
   "administrator": "Administrator",
   "teacher": "Teacher",
-  "student": "Student"
+  "student": "Student",
+  "updateAvailableTitle": "Website update available",
+  "updateAvailableBody": "A new version is ready.",
+  "updateAvailableBusy": "A new version is ready. Update after you finish your current activity.",
+  "updateNow": "Update now",
+  "later": "Later"
 }

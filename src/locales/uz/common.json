@@ -28,5 +28,10 @@
   "inactive": "Nofaol",
   "administrator": "Administrator",
   "teacher": "O'qituvchi",
-  "student": "O'quvchi"
+  "student": "O'quvchi",
+  "updateAvailableTitle": "Sayt yangilanishi mavjud",
+  "updateAvailableBody": "Yangi versiya tayyor.",
+  "updateAvailableBusy": "Yangi versiya tayyor. Joriy faoliyatingizdan so'ng yangilang.",
+  "updateNow": "Hozir yangilash",
+  "later": "Keyinroq"
 }

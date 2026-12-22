@@ -159,6 +159,7 @@ function AppShell() {
         ) : (
           <AdminMobileDrawer open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
         )}
+        <UpdateAvailableBanner />
       </div>
     </AcademyDataProvider>
   );

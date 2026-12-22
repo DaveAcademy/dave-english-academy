@@ -26,3 +26,8 @@ lesson-library/production-release/backups/
 
 # Full production data backup (never commit)
 lesson-library/backups/
+
+# generated build identity
+public/build-info.json
+src/generated/
+.env.preview.local
