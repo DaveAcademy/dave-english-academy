@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LogIn } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { signInWithPassword } from '../../lib/auth';
 
 export default function Login() {
@@ -25,12 +26,12 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-paper px-4">
-      <div className="w-full max-w-sm rounded-xl bg-white p-6 shadow-card">
+    <div className="flex min-h-screen items-center justify-center bg-[color:var(--pub-bg)] px-4">
+      <div className="w-full max-w-sm rounded-xl bg-[color:var(--pub-surface-solid)] p-6 shadow-card border border-[color:var(--pub-border)]">
         <div className="mb-5 text-center">
           <LogIn className="mx-auto mb-2 h-10 w-10 text-brand-500" />
-          <h1 className="font-display text-lg font-bold text-ink">Dave Academy</h1>
-          <p className="mt-1 text-sm text-ink/60">{t('auth:signInToContinue')}</p>
+          <h1 className="font-display text-lg font-bold text-[color:var(--pub-text)]">Dave English Academy</h1>
+          <p className="mt-1 text-sm text-[color:var(--pub-muted)]">{t('auth:signInToContinue')}</p>
         </div>
 
         {error && (
@@ -69,6 +70,9 @@ export default function Login() {
             {submitting ? t('auth:signingIn') : t('common:signIn')}
           </button>
         </form>
+        <p className="mt-5 text-center text-xs text-[color:var(--pub-muted)]">
+          <Link to="/" className="hover:text-brand-600 underline-offset-2 hover:underline">← Back to website</Link>
+        </p>
       </div>
     </div>
   );
