@@ -112,6 +112,7 @@ export default function App() {
               <AuthGate>
                 <AppShell />
               </AuthGate>
+              <UpdateAvailableBanner />
             </AuthProvider>
           }
         />
