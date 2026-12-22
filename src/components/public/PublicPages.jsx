@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ClipboardCheck, Languages, BookMarked, Gamepad2, GraduationCap, TrendingUp, Award, Trophy, PawPrint, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import PublicLayout from './PublicLayout';
 import { usePublicLang } from '../../lib/publicI18n';
@@ -36,7 +36,7 @@ export function FeaturesPage() {
       <section className="px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <div key={f.title} className="pub-glass rounded-2xl p-6">
+            <div key={f.title} className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
               <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600"><f.icon className="h-5 w-5" /></div>
               <h2 className="font-display text-lg font-semibold text-[color:var(--pub-text)]">{f.title}</h2>
               <p className="mt-2 text-sm leading-6 text-[color:var(--pub-muted)]">{f.desc}</p>
@@ -44,7 +44,7 @@ export function FeaturesPage() {
           ))}
         </div>
         <div className="mx-auto mt-10 max-w-7xl">
-          <div className="pub-glass rounded-2xl p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
             <div>
               <p className="font-display text-lg font-semibold text-[color:var(--pub-text)]">{t('explore_title')}</p>
               <p className="mt-1 text-sm text-[color:var(--pub-muted)]">{t('explore_sub')}</p>
@@ -72,7 +72,7 @@ export function AboutPage() {
       <section className="px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-7xl grid gap-6 lg:grid-cols-3">
           {values.map((v) => (
-            <div key={v.title} className="pub-glass rounded-2xl p-6">
+            <div key={v.title} className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
               <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600"><v.icon className="h-5 w-5" /></div>
               <p className="text-sm font-medium leading-6 text-[color:var(--pub-text)]">{v.title}</p>
             </div>
@@ -93,7 +93,7 @@ export function ContactPage() {
       <PageHero eyebrow="Contact" title={t('contact_title')} sub={t('contact_sub')} />
       <section className="px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
-          <div className="pub-glass rounded-2xl p-6 sm:p-8">
+          <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
             <h2 className="font-display text-xl font-semibold text-[color:var(--pub-text)]">{t('contact_cta')}</h2>
             <p className="mt-3 text-sm leading-6 text-[color:var(--pub-muted)]">{t('contact_note')}</p>
             <div className="mt-6 space-y-4">
@@ -114,7 +114,7 @@ export function ContactPage() {
             </div>
             <p className="mt-6 text-xs text-[color:var(--pub-muted)]">Contact details shown here are limited to verified public information available in this project.</p>
           </div>
-          <div className="pub-glass rounded-2xl p-6 sm:p-8">
+          <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
             <h2 className="font-display text-xl font-semibold text-[color:var(--pub-text)]">Already a student?</h2>
             <p className="mt-3 text-sm leading-6 text-[color:var(--pub-muted)]">Enrolled students, teachers, and administrators can sign in to access the full platform.</p>
             <Link to="/login" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-600">
@@ -133,3 +133,4 @@ export function ContactPage() {
     </PublicLayout>
   );
 }
+

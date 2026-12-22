@@ -25,18 +25,27 @@ const sections = [
 
 function DemoBadge({ t }) {
   return (
-    <div className="demo-badge mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs">
+    <div className="demo-badge mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-amber-400/25 bg-amber-400/10 px-4 py-2.5 text-xs">
       <span className="inline-flex items-center gap-1.5 font-semibold"><Lock className="h-3.5 w-3.5" />{t('explore_badge')}</span>
     </div>
   );
 }
-function Card({ children, className = '' }) { return <div className={`pub-glass rounded-2xl p-4 sm:p-5 ${className}`}>{children}</div>; }
+function Card({ children, className = '' }) {
+  return <div className={`rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.04)] sm:p-5 ${className}`}>{children}</div>;
+}
 function Stat({ label, value, icon: Icon }) {
   return (
-    <Card><div className="flex items-start justify-between gap-3"><div><p className="text-xs text-[color:var(--pub-muted)]">{label}</p><p className="mt-1 font-display text-2xl font-bold text-[color:var(--pub-text)]">{value}</p></div><div className="rounded-xl bg-brand-500/10 p-2 text-brand-600"><Icon className="h-5 w-5" /></div></div></Card>
+    <div className="group relative overflow-hidden rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.04)] sm:p-5">
+      <span className="absolute left-0 top-0 h-full w-1 bg-brand-500" />
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-xs font-medium text-[color:var(--pub-muted)] sm:text-sm">{label}</p>
+        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600"><Icon className="h-4 w-4" /></span>
+      </div>
+      <p className="mt-2 font-display text-2xl font-bold text-[color:var(--pub-text)] sm:text-3xl">{value}</p>
+    </div>
   );
 }
-function Notice({ children }) { return <div className="mt-3 rounded-lg border border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/60 px-3 py-2 text-xs text-[color:var(--pub-muted)]">{children}</div>; }
+function Notice({ children }) { return <div className="mt-3 rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/70 px-3 py-2.5 text-xs text-[color:var(--pub-muted)]">{children}</div>; }
 
 function DashboardView({ t, go }) {
   return (
@@ -429,51 +438,73 @@ export default function ExploreApp() {
   return (
     <div className="min-h-screen bg-[color:var(--pub-bg)] text-[color:var(--pub-text)]">
       <div className="flex min-h-screen">
-        <aside className="hidden w-64 flex-none border-r border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)]/60 backdrop-blur lg:block">
-          <div className="flex h-16 items-center gap-2 border-b border-[color:var(--pub-border)] px-5">
-            <Link to="/" className="inline-flex items-center gap-2 font-display font-bold"><span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-sm text-white">D</span><span>Dave <span className="text-brand-500">Academy</span></span></Link>
+        <aside className="hidden w-[272px] flex-none flex-col bg-[#163E4A] text-white lg:flex">
+          <div className="flex items-center gap-3 px-6 py-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/12 ring-1 ring-white/15">
+              <span className="font-display text-sm font-bold">D</span>
+            </div>
+            <div>
+              <p className="font-display text-sm font-bold leading-tight">Dave English</p>
+              <p className="text-xs text-white/55">Academy</p>
+            </div>
           </div>
-          <div className="p-3">
-            <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-wider text-[color:var(--pub-muted)]">{t('explore_nav')}</p>
-            <nav className="space-y-0.5">{sections.map((s) => { const Icon = s.icon; const on = s.id === active; return (
-              <button key={s.id} onClick={() => go(s.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${on ? 'bg-brand-500/12 text-brand-600 font-medium' : 'text-[color:var(--pub-muted)] hover:bg-[color:var(--pub-surface)] hover:text-[color:var(--pub-text)]'}`}><Icon className="h-4 w-4 flex-none" /><span>{t(s.key)}</span></button>
+          <div className="px-4 pb-2">
+            <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/35">{t('explore_nav')}</p>
+            <nav className="space-y-1">{sections.map((s) => { const Icon = s.icon; const on = s.id === active; return (
+              <button key={s.id} onClick={() => go(s.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${on ? 'bg-white text-[#163E4A] shadow-sm font-semibold' : 'text-white/72 hover:bg-white/8 hover:text-white'}`}>
+                <Icon className="h-4 w-4 flex-none" /><span>{t(s.key)}</span>
+              </button>
             ); })}</nav>
           </div>
-          <div className="mt-auto p-4"><Link to="/login" className="flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-600">{t('nav_login')} <ChevronRight className="h-4 w-4" /></Link></div>
+          <div className="mt-auto p-4">
+            <div className="mb-3 rounded-2xl bg-white/8 p-3 ring-1 ring-white/10">
+              <p className="text-xs font-medium text-white/90">{demoStudent.name}</p>
+              <p className="text-[11px] text-white/55">{demoStudent.group} · Demo</p>
+            </div>
+            <Link to="/login" className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#163E4A] hover:bg-white/92">{t('nav_login')} <ChevronRight className="h-4 w-4" /></Link>
+          </div>
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/85 px-4 backdrop-blur-xl sm:px-6">
+          <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/82 px-4 backdrop-blur-xl sm:px-6">
             <div className="flex min-w-0 items-center gap-3">
-              <button onClick={() => setMobileNav((v) => !v)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--pub-border)] lg:hidden" aria-label="Menu"><LayoutDashboard className="h-4 w-4" /></button>
+              <button onClick={() => setMobileNav((v) => !v)} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] lg:hidden" aria-label="Menu"><LayoutDashboard className="h-4 w-4" /></button>
               <Link to="/" className="inline-flex items-center gap-2 text-sm text-[color:var(--pub-muted)] hover:text-[color:var(--pub-text)]"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">{t('login_back')}</span></Link>
-              <span className="hidden text-[color:var(--pub-border)] sm:inline">|</span>
+              <span className="hidden text-[color:var(--pub-border)] sm:inline">/</span>
               <div className="min-w-0"><p className="truncate font-display text-sm font-semibold text-[color:var(--pub-text)]">{t(activeItem.key)}</p><p className="truncate text-[10px] text-[color:var(--pub-muted)]">{t('demo_fictional')}</p></div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="hidden items-center gap-2 rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface)] px-3 py-1.5 sm:flex"><div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500/15 text-xs font-bold text-brand-600">S</div><div className="leading-tight"><p className="text-xs font-medium text-[color:var(--pub-text)]">{demoStudent.name}</p><p className="text-[10px] text-[color:var(--pub-muted)]">{demoStudent.group}</p></div></div>
-              <button onClick={toggleLang} className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--pub-border)] px-2.5 py-2 text-xs font-semibold text-[color:var(--pub-muted)]" aria-label="Toggle language"><Globe className="h-4 w-4" /><span className="hidden sm:inline">{lang === 'en' ? 'UZ' : 'EN'}</span></button>
-              <button onClick={toggle} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--pub-border)] text-[color:var(--pub-muted)]" aria-label="Toggle theme">{isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}</button>
+              <div className="hidden items-center gap-2 rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] px-3 py-1.5 sm:flex"><div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500/12 text-xs font-bold text-brand-600">S</div><div className="leading-tight"><p className="text-xs font-medium text-[color:var(--pub-text)]">{demoStudent.name}</p><p className="text-[10px] text-[color:var(--pub-muted)]">{demoStudent.group}</p></div></div>
+              <button onClick={toggleLang} className="inline-flex items-center gap-1.5 rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] px-2.5 py-2 text-xs font-semibold text-[color:var(--pub-muted)]" aria-label="Toggle language"><Globe className="h-4 w-4" /><span className="hidden sm:inline">{lang === 'en' ? 'UZ' : 'EN'}</span></button>
+              <button onClick={toggle} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] text-[color:var(--pub-muted)]" aria-label="Toggle theme">{isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}</button>
             </div>
           </header>
 
           {mobileNav && (
             <div className="border-b border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] px-4 py-3 lg:hidden">
-              <div className="grid grid-cols-2 gap-1 sm:grid-cols-3">{sections.map((s) => { const Icon = s.icon; const on = s.id === active; return (
-                <button key={s.id} onClick={() => go(s.id)} className={`flex items-center gap-2 rounded-lg px-3 py-2 text-left text-xs ${on ? 'bg-brand-500/12 text-brand-600 font-medium' : 'text-[color:var(--pub-muted)]'}`}><Icon className="h-3.5 w-3.5 flex-none" /> <span className="truncate">{t(s.key)}</span></button>
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">{sections.map((s) => { const Icon = s.icon; const on = s.id === active; return (
+                <button key={s.id} onClick={() => go(s.id)} className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-xs ${on ? 'bg-brand-500/10 text-brand-600 font-semibold ring-1 ring-brand-500/20' : 'text-[color:var(--pub-muted)] bg-[color:var(--pub-bg)]/50'}`}><Icon className="h-3.5 w-3.5 flex-none" /> <span className="truncate">{t(s.key)}</span></button>
               ); })}</div>
             </div>
           )}
 
-          <main className="flex-1 px-4 py-5 sm:px-6 sm:py-6">
+          <main className="flex-1 px-4 py-5 sm:px-6 sm:py-7">
             <div className="mx-auto max-w-6xl">
               <DemoBadge t={t} />
-              <div className="mb-5">
-                <h1 className="font-display text-2xl font-bold tracking-tight text-[color:var(--pub-text)]">{t(activeItem.key)}</h1>
-                <p className="mt-1 text-sm text-[color:var(--pub-muted)]">{demoStudent.name} · {demoStudent.group} · <span className="text-brand-600">{t('demo_fictional')}</span></p>
+              <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-sm font-medium text-[color:var(--pub-muted)]">{demoStudent.group} · Demo student</p>
+                  <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[color:var(--pub-text)] sm:text-3xl">{t(activeItem.key)}</h1>
+                  <p className="mt-1.5 text-sm text-[color:var(--pub-muted)]">{demoStudent.name} · <span className="text-brand-600">{t('demo_fictional')}</span></p>
+                </div>
+                <div className="flex items-center gap-2 rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] px-4 py-3 shadow-sm">
+                  <div><p className="text-[10px] uppercase tracking-wide text-[color:var(--pub-muted)]">Demo points</p><p className="font-display text-lg font-bold text-[color:var(--pub-text)]">{demoStudent.points.toLocaleString()}</p></div>
+                  <div className="mx-2 h-8 w-px bg-[color:var(--pub-border)]" />
+                  <div><p className="text-[10px] uppercase tracking-wide text-[color:var(--pub-muted)]">Rank</p><p className="font-display text-lg font-bold text-brand-600">#{demoStudent.rank}</p></div>
+                </div>
               </div>
               {render()}
-              <div className="mt-8 pub-glass flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <div><p className="text-sm font-semibold text-[color:var(--pub-text)]">Ready for the real experience?</p><p className="text-xs text-[color:var(--pub-muted)]">Enrolled students can log in to access their real lessons, progress, and rewards.</p></div>
                 <Link to="/login" className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-600">{t('nav_login')} <ChevronRight className="h-4 w-4" /></Link>
               </div>

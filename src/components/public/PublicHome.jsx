@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import {
   ArrowRight, BookOpen, ClipboardCheck, Languages, BookMarked, Gamepad2,
   GraduationCap, TrendingUp, Award, Trophy, PawPrint, CheckCircle2,
@@ -30,8 +30,8 @@ function SectionTitle({ title, sub, center }) {
 
 function FeatureCard({ icon: Icon, title, desc }) {
   return (
-    <div className="pub-glass rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5">
-      <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600">
+    <div className="group rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+      <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 ring-1 ring-brand-500/10">
         <Icon className="h-5 w-5" />
       </div>
       <h3 className="font-display text-base font-semibold text-[color:var(--pub-text)]">{title}</h3>
@@ -41,50 +41,48 @@ function FeatureCard({ icon: Icon, title, desc }) {
 }
 
 function PreviewMock() {
-  // Decorative product preview (not real data) to show the platform feel.
   const bars = [40, 65, 55, 80, 72, 90, 78];
   return (
-    <div className="pub-glass rounded-2xl p-4 shadow-xl sm:p-5" aria-hidden="true">
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <p className="text-xs text-[color:var(--pub-muted)]">Student dashboard</p>
-          <p className="font-display text-sm font-semibold text-[color:var(--pub-text)]">Welcome back, Sara</p>
-        </div>
-        <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-600">Demo preview</span>
+    <div className="overflow-hidden rounded-[28px] border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] shadow-[0_20px_60px_rgba(15,23,42,0.12)]" aria-hidden="true">
+      <div className="flex items-center gap-2 border-b border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/70 px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-rose-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
+        <span className="ml-3 text-[11px] text-[color:var(--pub-muted)]">Dave English Academy â€” Student Platform</span>
       </div>
-      <div className="grid grid-cols-3 gap-3">
-        {[
-          { l: 'Points', v: '1,240' },
-          { l: 'Attendance', v: '96%' },
-          { l: 'Level', v: 'B1' },
-        ].map((s) => (
-          <div key={s.l} className="rounded-xl bg-[color:var(--pub-surface-solid)]/70 p-3 border border-[color:var(--pub-border)]">
-            <p className="text-[10px] uppercase tracking-wide text-[color:var(--pub-muted)]">{s.l}</p>
-            <p className="mt-1 font-display text-lg font-bold text-[color:var(--pub-text)]">{s.v}</p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 rounded-xl bg-[color:var(--pub-surface-solid)]/70 p-3 border border-[color:var(--pub-border)]">
-        <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs font-medium text-[color:var(--pub-text)]">Weekly progress</p>
-          <p className="text-[10px] text-[color:var(--pub-muted)]">This week</p>
-        </div>
-        <div className="flex h-24 items-end gap-1.5">
-          {bars.map((h, i) => (
-            <div key={i} className="flex-1 rounded-t-md bg-brand-500/70" style={{ height: `${h}%`, opacity: 0.45 + i * 0.07 }} />
+      <div className="grid grid-cols-[88px_1fr]">
+        <div className="hidden sm:block bg-[#163E4A] p-3 text-white/70">
+          <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-white/12 text-sm font-bold text-white">D</div>
+          {['Home','Lessons','Homework','Progress'].map((x,i)=>(
+            <div key={x} className={`mb-1 rounded-lg px-2 py-2 text-[10px] ${i===0?'bg-white text-[#163E4A] font-semibold':'text-white/65'}`}>{x}</div>
           ))}
         </div>
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-xl bg-[color:var(--pub-surface-solid)]/70 p-3 border border-[color:var(--pub-border)]">
-          <p className="text-[10px] text-[color:var(--pub-muted)]">Next lesson</p>
-          <p className="mt-1 text-xs font-semibold text-[color:var(--pub-text)]">Speaking Practice</p>
-          <p className="text-[10px] text-brand-600 mt-1">Today, 17:00</p>
-        </div>
-        <div className="rounded-xl bg-[color:var(--pub-surface-solid)]/70 p-3 border border-[color:var(--pub-border)]">
-          <p className="text-[10px] text-[color:var(--pub-muted)]">Achievement</p>
-          <p className="mt-1 text-xs font-semibold text-[color:var(--pub-text)]">7-day streak</p>
-          <p className="text-[10px] text-amber-600 mt-1">Keep it going!</p>
+        <div className="p-4 sm:p-5">
+          <div className="mb-4 flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs text-[color:var(--pub-muted)]">Good afternoon</p>
+              <p className="font-display text-lg font-bold text-[color:var(--pub-text)]">Welcome back, Sara</p>
+              <p className="mt-1 text-xs text-[color:var(--pub-muted)]">Your learning progress is looking great this week.</p>
+            </div>
+            <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">Live preview</span>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            {[{ l: 'Points', v: '1,240' },{ l: 'Attendance', v: '96%' },{ l: 'Rank', v: '#3' }].map((s) => (
+              <div key={s.l} className="relative overflow-hidden rounded-xl border border-[color:var(--pub-border)] bg-white p-3">
+                <span className="absolute left-0 top-0 h-full w-1 bg-brand-500" />
+                <p className="text-[10px] uppercase tracking-wide text-[color:var(--pub-muted)]">{s.l}</p>
+                <p className="mt-1 font-display text-lg font-bold text-[color:var(--pub-text)]">{s.v}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-[color:var(--pub-border)] bg-white p-3">
+              <div className="mb-2 flex items-center justify-between"><p className="text-xs font-medium text-[color:var(--pub-text)]">Weekly progress</p><p className="text-[10px] text-[color:var(--pub-muted)]">This week</p></div>
+              <div className="flex h-24 items-end gap-1.5">{bars.map((h, i) => (<div key={i} className="flex-1 rounded-t-md bg-brand-500" style={{ height: `${h}%`, opacity: 0.35 + i * 0.08 }} />))}</div>
+            </div>
+            <div className="space-y-3">
+              <div className="rounded-xl border border-[color:var(--pub-border)] bg-white p-3"><p className="text-[10px] text-[color:var(--pub-muted)]">Next lesson</p><p className="mt-1 text-xs font-semibold text-[color:var(--pub-text)]">Speaking Practice</p><p className="mt-1 text-[10px] text-brand-600">Today, 17:00</p></div>
+              <div className="rounded-xl border border-[color:var(--pub-border)] bg-white p-3"><p className="text-[10px] text-[color:var(--pub-muted)]">Achievement</p><p className="mt-1 text-xs font-semibold text-[color:var(--pub-text)]">7-day streak ðŸ”¥</p><p className="mt-1 text-[10px] text-amber-600">Keep it going</p></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -181,7 +179,7 @@ export default function PublicHome() {
               {t('hero_cta')} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="pub-glass rounded-2xl p-6 sm:p-8">
+          <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
             <div className="grid gap-4 sm:grid-cols-2">
               {[
                 { icon: BookOpen, label: t('f_lessons'), val: 'Structured' },
@@ -211,7 +209,7 @@ export default function PublicHome() {
               { n: '02', title: t('how_2_t'), desc: t('how_2_d') },
               { n: '03', title: t('how_3_t'), desc: t('how_3_d') },
             ].map((s) => (
-              <div key={s.n} className="pub-glass rounded-2xl p-6">
+              <div key={s.n} className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
                 <p className="font-display text-sm font-bold text-brand-500">{s.n}</p>
                 <h3 className="mt-3 font-display text-lg font-semibold text-[color:var(--pub-text)]">{s.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[color:var(--pub-muted)]">{s.desc}</p>
@@ -224,7 +222,7 @@ export default function PublicHome() {
       {/* Benefits */}
       <Section className="bg-[color:var(--pub-surface-solid)]/40">
         <Container className="grid gap-6 lg:grid-cols-2">
-          <div className="pub-glass rounded-2xl p-6 sm:p-8">
+          <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
             <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600"><GraduationCap className="h-5 w-5" /></div>
             <h3 className="font-display text-xl font-bold text-[color:var(--pub-text)]">{t('ben_students_title')}</h3>
             <p className="mt-2 text-sm text-[color:var(--pub-muted)]">{t('ben_students_sub')}</p>
@@ -234,7 +232,7 @@ export default function PublicHome() {
               ))}
             </ul>
           </div>
-          <div className="pub-glass rounded-2xl p-6 sm:p-8">
+          <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
             <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600"><ShieldCheck className="h-5 w-5" /></div>
             <h3 className="font-display text-xl font-bold text-[color:var(--pub-text)]">{t('ben_parents_title')}</h3>
             <p className="mt-2 text-sm text-[color:var(--pub-muted)]">{t('ben_parents_sub')}</p>
@@ -250,7 +248,7 @@ export default function PublicHome() {
       {/* About */}
       <Section id="about" className="bg-[color:var(--pub-surface-solid)]/40">
         <Container className="max-w-4xl">
-          <div className="pub-glass rounded-2xl p-6 sm:p-10 text-center">
+          <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-10 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
             <Eyebrow>Dave English Academy</Eyebrow>
             <h2 className="font-display text-2xl font-bold tracking-tight text-[color:var(--pub-text)] sm:text-4xl">{t('about_title')}</h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[color:var(--pub-muted)]">{t('about_body')}</p>
@@ -262,7 +260,7 @@ export default function PublicHome() {
       {/* Contact / CTA */}
       <Section id="contact">
         <Container>
-          <div className="pub-glass rounded-2xl p-6 sm:p-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
             <div>
               <h2 className="font-display text-2xl font-bold text-[color:var(--pub-text)] sm:text-3xl">{t('contact_title')}</h2>
               <p className="mt-2 max-w-xl text-sm leading-6 text-[color:var(--pub-muted)]">{t('contact_sub')}</p>
@@ -282,3 +280,4 @@ export default function PublicHome() {
     </PublicLayout>
   );
 }
+
