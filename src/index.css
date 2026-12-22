@@ -122,3 +122,19 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pub-animate { animation: none !important; transition: none !important; }
 }
+[data-theme="dark"] .bg-paper\/70 { background-color: rgba(11,18,32,0.7); }
+[data-theme="dark"] .bg-paper\/60 { background-color: rgba(11,18,32,0.6); }
+[data-theme="dark"] .bg-paper\/50 { background-color: rgba(11,18,32,0.5); }
+[data-theme="dark"] .bg-paper\/85 { background-color: rgba(11,18,32,0.85); }
+[data-theme="dark"] .bg-paper\/82 { background-color: rgba(11,18,32,0.82); }
+[data-theme="dark"] .bg-white\/80 { background-color: rgba(22,33,58,0.8); }
+[data-theme="dark"] .bg-white\/60 { background-color: rgba(22,33,58,0.6); }
+[data-theme="dark"] .text-ink\/55 { color: rgba(232,237,246,0.55); }
+[data-theme="dark"] .text-ink\/45 { color: rgba(232,237,246,0.45); }
+[data-theme="dark"] .border-ink\/\[0\.06\] { border-color: rgba(255,255,255,0.08); }
+[data-theme="dark"] .border-ink\/\[0\.08\] { border-color: rgba(255,255,255,0.1); }
+[data-theme="dark"] .bg-ink\/\[0\.06\] { background-color: rgba(255,255,255,0.08); }
+[data-theme="dark"] .bg-ink\/\[0\.03\] { background-color: rgba(255,255,255,0.04); }
+[data-theme="dark"] .hover\:bg-ink\/\[0\.03\]:hover { background-color: rgba(255,255,255,0.05); }
+[data-theme="dark"] .hover\:bg-paper:hover { background-color: #0B1220; }
+[data-theme="dark"] .bg-brand-50 { background-color: #1A2650; }
