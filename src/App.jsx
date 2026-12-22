@@ -142,7 +142,11 @@ async function _fetchServerBuild() {
   catch { return { status: 'invalid' }; }
 }
 async function _applyUpdate() {
-  try { const last = Number(sessionStorage.getItem(_RELOAD_GUARD) || '0'); if (Date.now() - last < 30000) return; sessionStorage.setItem(_RELOAD_GUARD, String(Date.now())); } catch {}
+  try {
+    const last = Number(sessionStorage.getItem(_RELOAD_GUARD) || '0');
+    if (Date.now() - last < 10000) return;
+    sessionStorage.setItem(_RELOAD_GUARD, String(Date.now()));
+  } catch {}
   try {
     if ('serviceWorker' in navigator) {
       const regs = await navigator.serviceWorker.getRegistrations();
