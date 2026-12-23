@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Eye, EyeOff, Loader2, Lock } from 'lucide-react';
 import { signInWithPassword, requestPasswordReset } from '../../../lib/auth';
@@ -188,6 +189,9 @@ export default function Login({ notice = false }) {
               </div>
               <p className="text-center text-[11px] leading-relaxed text-ink/40">
                 {t('auth:trustNote')}
+              </p>
+              <p className="text-center text-xs text-ink/45">
+                <Link to="/" className="underline-offset-2 hover:text-brand-600 hover:underline">← {t('auth:backToWebsite', 'Back to website')}</Link>
               </p>
             </form>
         </div>

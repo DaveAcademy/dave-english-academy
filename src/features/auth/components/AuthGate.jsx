@@ -1,14 +1,17 @@
 import { useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation, Navigate } from 'react-router-dom';
 import { useAuth } from '../../../lib/AuthContext';
 import { isSetupComplete, claimFirstAdmin, signOut } from '../../../lib/auth';
 import FirstTimeSetup from './FirstTimeSetup';
 import Login from './Login';
 import SetNewPassword from './SetNewPassword';
+import PublicHome from '../../../components/public/PublicHome';
 
 export default function AuthGate({ children }) {
   const { t } = useTranslation(['auth', 'common']);
   const { session, profile, profileError, role, loading: authLoading, refreshProfile, isRecovery } = useAuth();
+  const location = useLocation();
   const [setupComplete, setSetupComplete] = useState(null);
   const [checkingSetup, setCheckingSetup] = useState(true);
   const [resetNotice, setResetNotice] = useState(false);
@@ -66,7 +69,14 @@ export default function AuthGate({ children }) {
   }
 
   if (!session) {
-    return setupComplete ? <Login notice={resetNotice} /> : <FirstTimeSetup onSetupComplete={() => setSetupComplete(true)} />;
+    const path = location.pathname;
+    // Public website: visitors see the public homepage at /.
+    if (path === '/') return <PublicHome />;
+    // Login / setup flow.
+    if (!setupComplete) return <FirstTimeSetup onSetupComplete={() => setSetupComplete(true)} />;
+    if (path === '/login') return <Login notice={resetNotice} />;
+    // Preserve protected bookmarks: keep intended destination for post-login redirect if desired.
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
   // Password-recovery session (user arrived via the emailed reset link):

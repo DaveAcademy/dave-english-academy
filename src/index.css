@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -411,3 +411,64 @@ body,
 [data-theme="dark"] .to-violet-100 { --tw-gradient-to: color-mix(in srgb, #8B5CF6 24%, rgb(11 18 32)); }
 [data-theme="dark"] .to-violet-50 { --tw-gradient-to: color-mix(in srgb, #8B5CF6 16%, rgb(11 18 32)); }
 [data-theme="dark"] .to-yellow-100 { --tw-gradient-to: color-mix(in srgb, #EAB308 24%, rgb(11 18 32)); }
+
+/* ---- Public site theme tokens (used by public pages / guest demo) ---- */
+:root {
+  --pub-bg: #F5F7FC;
+  --pub-surface: rgba(255,255,255,0.74);
+  --pub-surface-solid: #FFFFFF;
+  --pub-border: rgba(16,24,40,0.10);
+  --pub-text: #101828;
+  --pub-muted: rgba(16,24,40,0.62);
+  --pub-accent: #4F6EF7;
+  --pub-accent-2: #A5B4FC;
+  --pub-glow: rgba(79,110,247,0.16);
+  --pub-gold: #D4B77A;
+}
+[data-theme="dark"] {
+  --pub-bg: #0B1120;
+  --pub-surface: rgba(20,29,50,0.74);
+  --pub-surface-solid: #141D32;
+  --pub-border: rgba(255,255,255,0.10);
+  --pub-text: #EDF2FF;
+  --pub-muted: rgba(237,242,255,0.68);
+  --pub-accent: #7C93F9;
+  --pub-accent-2: #A5B4FC;
+  --pub-glow: rgba(124,147,249,0.16);
+  --pub-gold: #D4B77A;
+}
+
+/* ---- Public site glass utilities ---- */
+.pub-glass {
+  background: var(--pub-surface);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--pub-border);
+}
+.pub-glass-soft {
+  background: var(--pub-surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--pub-border);
+}
+.pub-hero-bg {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 10%, rgba(79,110,247,0.24), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, rgba(31,94,107,0.18), transparent 60%),
+    linear-gradient(180deg, var(--pub-bg) 0%, var(--pub-bg) 100%);
+}
+[data-theme="dark"] .pub-hero-bg {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 10%, rgba(79,110,247,0.20), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, rgba(124,147,249,0.14), transparent 60%),
+    linear-gradient(180deg, #0B1120 0%, #0F1830 100%);
+}
+.pub-grid {
+  background-image: linear-gradient(var(--pub-border) 1px, transparent 1px), linear-gradient(90deg, var(--pub-border) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.demo-badge { color: #b45309; }
+[data-theme="dark"] .demo-badge { color: #fbbf24; }
+@media (prefers-reduced-motion: reduce) {
+  .pub-animate { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" fill="none">
+<rect x="4" y="8" width="56" height="56" rx="16" fill="#2A3A66"/>
+<path d="M18 24h18a7 7 0 0 1 0 14H27l-7 7v-7.2A7 7 0 0 1 18 24z" stroke="#A5B4FC" stroke-width="2.1"/>
+<path d="M25 31h5m-5 4h9" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round"/>
+<path d="M38 41l4 4 7-9" stroke="#4F6EF7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="46" cy="21" r="2" fill="#D4B77A"/>
+<text x="76" y="38" font-family="Sora,Arial,sans-serif" font-size="28" font-weight="700" fill="#EDF2FF">Dave</text>
+<text x="146" y="38" font-family="Sora,Arial,sans-serif" font-size="28" font-weight="700" fill="#4F6EF7">English</text>
+<text x="76" y="56" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="4" fill="#A5B4FC">ACADEMY</text>
+</svg>

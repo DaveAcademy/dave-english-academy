@@ -15,6 +15,10 @@ import { syncLanguageForRole } from './i18n';
 import './features/admin/ui/adminPremium.css';
 import './features/student/ui/studentPremium.css';
 
+import PublicHome from './components/public/PublicHome';
+import { FeaturesPage, AboutPage, ContactPage } from './components/public/PublicPages';
+import ExploreApp from './components/public/ExploreApp';
+
 // Route-level code splitting - each page is its own chunk, loaded on
 // first visit rather than all bundled into one file up front. This
 // matters most for Reports.jsx/Certificates.jsx, which pull in jsPDF (a
@@ -104,6 +108,10 @@ export default function App() {
             </Suspense>
           }
         />
+        <Route path="/features" element={<FeaturesPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/explore/*" element={<ExploreApp />} />
         <Route
           path="/*"
           element={
