@@ -84,9 +84,9 @@ export default function HomeworkGradingRoster({
     return scoreSet;
   }, [selectedStudents, statusOf]);
 
-  const canBulkSetQuality = selectedCount > 0;
-  const canBulkSetScore = selectedCount > 0 && selectedStudents.every((s) => statusOf(s.id)?.score != null);
-  const canBulkAwardPoints = selectedCount > 0 && selectedStudents.every((s) => {
+  const canBulkSetQuality = selectedCount > 0 && !!onSetStatusBulk;
+  const canBulkSetScore = selectedCount > 0 && !!onSetStatusBulk && selectedStudents.every((s) => statusOf(s.id)?.score != null);
+  const canBulkAwardPoints = selectedCount > 0 && !!onAwardPointsBulk && selectedStudents.every((s) => {
     const st = statusOf(s.id);
     return st?.score != null && st?.submission_quality === 'valid' && st?.points_awarded == null;
   });
@@ -98,15 +98,22 @@ export default function HomeworkGradingRoster({
     if (!pendingAction) return;
     try {
       if (pendingAction.type === 'quality') {
-        const updates = selectedStudents.map((s) => ({
-          studentId: s.id,
-          status: 'Graded',
-          score: statusOf(s.id)?.score ?? 0,
-          feedback: statusOf(s.id)?.feedback ?? '',
-          submissionQuality: pendingAction.quality,
-        }));
-        const result = await onSetStatusBulk(homeworkId, updates);
-        setBulkResults(result);
+        // Quality marks an already-graded submission — the DB CHECK requires
+        // Graded ⇒ score NOT NULL, so pending (unscored) rows are skipped
+        // instead of being silently stamped Graded/0 (audit finding B14).
+        const updates = selectedStudents
+          .filter((s) => statusOf(s.id)?.score != null)
+          .map((s) => ({
+            studentId: s.id,
+            status: 'Graded',
+            score: statusOf(s.id)?.score,
+            feedback: statusOf(s.id)?.feedback ?? '',
+            submissionQuality: pendingAction.quality,
+          }));
+        if (updates.length > 0) {
+          const result = await onSetStatusBulk(homeworkId, updates);
+          setBulkResults(result);
+        }
       } else if (pendingAction.type === 'score') {
         const score = parseInt(pendingAction.score);
         const updates = selectedStudents.map((s) => ({
@@ -119,9 +126,10 @@ export default function HomeworkGradingRoster({
         const result = await onSetStatusBulk(homeworkId, updates);
         setBulkResults(result);
       } else if (pendingAction.type === 'points') {
-        const ids = selectedStudents.map((s) => s.id);
-        const score = statusOf(selectedStudents[0]?.id)?.score ?? 0;
-        const result = await onAwardPointsBulk(homeworkId, ids, score, 'Homework points awarded by teacher', awardedBy);
+        // Each student receives their OWN homework score (audit finding B14:
+        // the first student's score was paid to everyone).
+        const awards = selectedStudents.map((s) => ({ studentId: s.id, points: statusOf(s.id)?.score ?? 0 }));
+        const result = await onAwardPointsBulk(homeworkId, awards, 'Homework points awarded by teacher', awardedBy);
         setBulkResults(result);
       }
       setPendingAction(null);
@@ -146,15 +154,14 @@ export default function HomeworkGradingRoster({
 
   const handleBulkAwardPoints = () => {
     if (!canBulkAwardPoints) return;
-    const score = statusOf(selectedStudents[0]?.id)?.score ?? 0;
-    setPendingAction({ type: 'points', score });
+    setPendingAction({ type: 'points' });
     setShowConfirm(true);
   };
 
   if (showConfirm && pendingAction) {
-    const actionLabel = pendingAction.type === 'quality' ? `Set quality to "${pendingAction.quality}"` :
+    const actionLabel = pendingAction.type === 'quality' ? `Set quality to "${pendingAction.quality}" (scored submissions only)` :
                          pendingAction.type === 'score' ? `Set score to ${pendingAction.score}/100` :
-                         `Award ${pendingAction.score} points to ${selectedCount} student${selectedCount !== 1 ? 's' : ''}`;
+                         `Award each student their own homework score (${selectedCount} student${selectedCount !== 1 ? 's' : ''})`;
     return (
       <div className="sticky top-0 z-30 rounded-xl border border-amber-300 bg-amber-50 p-4 shadow-lg" role="dialog" aria-modal="true">
         <p className="text-sm font-bold text-amber-900">{t('bulkConfirmTitle')}</p>
@@ -225,7 +232,7 @@ export default function HomeworkGradingRoster({
           const fileCount = filesOf(s.id).length;
           const submissionQuality = current.submission_quality || 'pending_review';
           const hasAwardedPoints = current.points_awarded != null;
-          const canAwardPoints = graded && submissionQuality === 'valid' && !hasAwardedPoints;
+          const canAwardPoints = !!onAwardPoints && graded && submissionQuality === 'valid' && !hasAwardedPoints;
           const isSelected = selectedIds.has(s.id);
           const qColor = QUALITY_COLORS[submissionQuality] || QUALITY_COLORS.pending_review;
           return (

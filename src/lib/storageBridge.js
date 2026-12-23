@@ -2459,8 +2459,12 @@ export async function setHomeworkStatusBulk(homeworkId, updates) {
           submission_quality: u.submissionQuality,
         })
         .eq('homework_id', homeworkId)
-        .eq('student_id', u.studentId);
+        .eq('student_id', u.studentId)
+        .select('student_id');
       if (error) throw new Error(error.message);
+      // A 0-row update used to count as success — masking RLS denials and
+      // no-op writes on students without a row (audit finding B14).
+      if (!data || data.length === 0) throw new Error('No matching submission (out of scope or not yet started)');
       success.push(u.studentId);
     })
   );
@@ -2472,25 +2476,27 @@ export async function setHomeworkStatusBulk(homeworkId, updates) {
   return { success, failed };
 }
 
-export async function awardHomeworkPointsBulk(homeworkId, studentIds, points, reason, awardedBy) {
+export async function awardHomeworkPointsBulk(homeworkId, awards, reason, awardedBy) {
+  // awards: [{ studentId, points }] — each student receives their own score
+  // (audit finding B14: one shared value was paid to every selected student).
   const success = [];
   const failed = [];
   const results = await Promise.allSettled(
-    studentIds.map(async (sid) => {
+    awards.map(async (a) => {
       const { data, error } = await supabase.rpc('award_homework_points', {
         p_homework_id: homeworkId,
-        p_student_id: sid,
-        p_points: points,
+        p_student_id: a.studentId,
+        p_points: a.points,
         p_reason: reason,
         p_awarded_by: awardedBy,
       });
       if (error) throw new Error(error.message);
-      success.push(sid);
+      success.push(a.studentId);
     })
   );
   results.forEach((r, i) => {
     if (r.status === 'rejected') {
-      failed.push({ studentId: studentIds[i], error: r.reason?.message || String(r.reason) });
+      failed.push({ studentId: awards[i].studentId, error: r.reason?.message || String(r.reason) });
     }
   });
   return { success, failed };

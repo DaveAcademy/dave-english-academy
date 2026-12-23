@@ -775,7 +775,16 @@ export function useAcademyData() {
           const idx = next.findIndex((s) => s.homework_id === homeworkId && s.student_id === sid);
           if (idx >= 0) {
             const update = updates.find((u) => u.studentId === sid);
-            next[idx] = { ...next[idx], ...update };
+            // map the camelCase update onto the snake_case row (bulk results
+            // previously spread camelCase keys onto the row, leaving the real
+            // columns stale — audit finding B14)
+            next[idx] = {
+              ...next[idx],
+              status: update.status,
+              score: update.score,
+              feedback: update.feedback,
+              submission_quality: update.submissionQuality,
+            };
           }
         }
         return next;
@@ -787,13 +796,17 @@ export function useAcademyData() {
     }
   }, []);
 
-  const awardHomeworkPointsBulkForStudent = useCallback(async (homeworkId, studentIds, points, reason, awardedBy) => {
+  const awardHomeworkPointsBulkForStudent = useCallback(async (homeworkId, awards, reason, awardedBy) => {
     try {
-      const result = await db.awardHomeworkPointsBulk(homeworkId, studentIds, points, reason, awardedBy);
+      // awards: [{ studentId, points }] — each student receives their own
+      // score (audit finding B14: one shared value was paid to everyone).
+      const result = await db.awardHomeworkPointsBulk(homeworkId, awards, reason, awardedBy);
+      const pointsByStudent = Object.fromEntries(awards.map((a) => [a.studentId, a.points]));
       setHomeworkStatusState((prev) =>
         prev.map((s) => {
-          const awarded = result.success.find((r) => r.studentId === s.student_id);
-          if (awarded) return { ...s, points_awarded: points };
+          if (result.success.includes(s.student_id)) {
+            return { ...s, points_awarded: pointsByStudent[s.student_id] };
+          }
           return s;
         })
       );

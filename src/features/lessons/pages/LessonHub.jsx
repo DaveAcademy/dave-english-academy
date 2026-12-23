@@ -843,7 +843,7 @@ export default function LessonHub() {
                         filesOf={(studentId) => hwFilesOf(h.id, studentId)}
                         gradingStateOf={(studentId) => hwGradingStateOf(h.id, studentId)}
                         onOpenFile={handleOpenAnswerFile}
-                        onSetStatus={(studentId, status, score, feedback) => setHomeworkStatusForStudent(h.id, studentId, status, score, feedback)}
+                        onSetStatus={(studentId, status, score, feedback, submissionQuality) => setHomeworkStatusForStudent(h.id, studentId, status, score, feedback, submissionQuality)}
                         statusLabels={HW_STATUS_LABELS}
                         t={gradeT}
                       />
