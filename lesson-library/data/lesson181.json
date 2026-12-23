@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 181,
+      "title": "Life Plans and Milestones",
+      "sub": "181-dars: Hayot rejalari va bosqichlar",
+      "icon": "🗓️",
+      "accent": "3949ab",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["🗓️ Describe imminent life events", "Yaqqol yaqinlashayotgan hayot voqealari"],
+        ["⏰ Use be about to / on the point of", "'be about to / on the point of' ishlatish"],
+        ["🎯 Plan and share real milestones", "Haqiqiy bosqichlarni rejalashtirish"]
+      ],
+      "warmup": [
+        ["🗓️ Next milestone", "One milestone in the next 12 months — exam, trip, first job? / Kelasi yilda bitta muhim bosqich?"],
+        ["⏰ Almost now", "What were you about to do when I interrupted? Answer fast! / Uzilgan paytda nimа qilayotgan edingiz?"]
+      ],
+      "vocab": [
+        {"w": "milestone", "p": "/MAYL-stohn/", "u": "muhim bosqich", "i": "🚩", "x": ["The driving licence was a milestone.", "Haydovchilik guvohnomasi — muhim bosqich edi."]},
+        {"w": "engagement", "p": "/en-GAYJ-ment/", "u": "nishonlash (to'y oldi)", "i": "💍", "x": ["The engagement party is next month.", "Nishonlash oyogʻi kelasi oy."]},
+        {"w": "promotion", "p": "/pre-MOH-shen/", "u": "lavozim ko'tarilish", "i": "📈", "x": ["She is on the point of getting a promotion.", "U lavozim olish arafasida."]},
+        {"w": "retire", "p": "/ri-TY-er/", "u": "nafaqaga chiqmoq", "i": "🌅", "x": ["My grandfather retires this spring.", "Buvam bu bahor nafaqaga chiqadi."]},
+        {"w": "settle down", "p": "/SET-el down/", "u": "hayotni tartibga solmoq (bir joyda)", "i": "🏡", "x": ["They want to settle down near their parents.", "Ular ota-onalari yaqinida tinch hayotni boshlamoqchi."]},
+        {"w": "emigrate", "p": "/EM-e-grayt/", "u": "mamlakatdan ko'chmoq", "i": "✈️", "x": ["His family emigrated in the nineties.", "Uning oilasi toʻqsoninchi yillarda koʻchgan."]},
+        {"w": "achieve", "p": "/e-CHEEV/", "u": "erishmoq", "i": "🏁", "x": ["What do you hope to achieve by thirty?", "O'ttizgacha nimaga erishmoqchisiz?"]},
+        {"w": "turn (an age)", "p": "/tern/", "u": "yoshga to'lmoq", "i": "🎂", "x": ["She is about to turn eighteen.", "U o'n sakkizga to'lash arafasida."]},
+        {"w": "ceremony", "p": "/SER-e-moh-nee/", "u": "tantana", "i": "🎓", "x": ["The graduation ceremony starts at ten.", "Bitiruv tantanasi oʻntada boshlanadi."]},
+        {"w": "chapter", "p": "/CHAP-ter/", "u": "hayot bob", "i": "📖", "x": ["University opens a new chapter of life.", "Universitet hayotning yangi bobini ochadi."]}
+      ],
+      "grammar": {
+        "rule": "**be about to + verb** = the very next moment: *Hurry — the ceremony **is about to start**.* **on the point of + -ing** = same idea, more formal/emphatic: *She **is on the point of signing** the contract.*",
+        "uz": "'be about to + fe'l' — shu zahoti bo'ladi; 'on the point of + -ing' — aynan shu arafada (rasmiyroq).",
+        "ex": [
+          ["The bus **is about to leave** — run!", "Avtobus jo'nash arafasida — yuguring!"],
+          ["He **is on the point of accepting** the offer.", "U taklifni qabul qilish arafasida."],
+          ["I **was about to call** you when you messaged.", "Sen yozganingda men qo'ng'iroq qilish arafasida edim."]
+        ],
+        "mistake": ["Wrong: *The film is about start.*", "Right: *The film is about to start.*", "'About'dan keyin 'to' shart."]
+      },
+      "practice": [
+        {"t": "fill", "title": "About to / on the point of", "items": [
+          "Quick — the train ___ ___ ___ leave!",
+          "She is ___ ___ ___ ___ (sign / -ing) her first contract.",
+          "Don't worry — the meeting ___ ___ ___ begin. (very soon)",
+          "He was ___ ___ ___ ___ (accept / -ing) when the offer changed."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Milestone", "Bosqich"],
+          ["Promotion", "Lavozim ko'tarilish"],
+          ["Retire", "Nafaqaga chiqmoq"],
+          ["Settle down", "Tinch hayot boshlamoq"],
+          ["Ceremony", "Tantana"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "It happens in the very next moment: → a) It is about to happen. b) It happened. c) It might happen someday."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "about / The ceremony / is / to start / .",
+          "of / She / is / on / the point / signing / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Week of Three Milestones",
+        "passage": "This week, our family stands at three doors at once. My sister is about to defend her thesis — the ceremony is on Thursday, and her gown is already ironed. My father is on the point of retiring after thirty-one years at the railway; his colleagues have planned a farewell that he doesn't know about yet. And me? I am about to turn eighteen, which means the driving course I have been postponing finally matters. What links three such different milestones is a feeling we noticed at dinner: every door makes the others realer. My father says retirement is not an ending but a chapter change; my sister says a thesis is a door you build brick by brick; I say the driving licence is proof that postponed things still wait. By Sunday, three doors will have opened. We are about to find out what is behind them.",
+        "qs": [
+          "What three milestones are mentioned?",
+          "What is the father's colleagues' secret?",
+          "What does the writer say about postponed things?",
+          "What will have happened by Sunday?"
+        ]
+      },
+      "listening": {
+        "title": "Announcements at the Ceremony",
+        "qs": [
+          "1. What is about to begin?",
+          "2. Who is on the point of receiving an award?",
+          "3. What must guests do before the doors close?",
+          "4. When will photos be taken?",
+          "5. What is about to play?"
+        ],
+        "script": "Announcer: Families, please — the ceremony is about to begin. Seating must finish now. Our first award: a student who is on the point of graduating with the year's highest marks — Dilnoza Karimova! Photos will be taken on the steps at noon. Please stand — the anthem is about to play."
+      },
+      "writing": {
+        "title": "Milestone Letter",
+        "task": "Write 110–130 words: a letter to yourself about your next milestone. Use be about to / on the point of twice.",
+        "uz": "110-130 so'z: kelasi bosqich haqida o'zingizga xat. Ikkala tuzilmani ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Milestone Interview", "table": [
+          ["A: 'What milestone are you closest to?'", "B: answer with about to / on the point of"],
+          ["B: 'What must happen first?'", "A: list two conditions"],
+          ["A: 'How will you celebrate?'", "B: answer and ask back"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask an adult about their biggest milestone. Report it with one 'about to' or 'on the point of' sentence about their next step. / Kattaning bosqichi haqida so'rang va keyingi qadamini yangi tuzilma bilan ayting."}
+      ],
+      "quiz": [
+        "Hurry! The results ___ ___ ___ be announced. (very soon)",
+        "She is ___ ___ ___ ___ (move / -ing) to Tashkent.",
+        "Retiring means starting a new: a) milestone b) chapter c) ceremony",
+        "Order: about / We / are / to graduate / !",
+        "Correct: 'The bus is about leaving.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 sentences about your family's next milestones. / 10 ta so'zni o'rganing. Oila bosqichlari haqida 3 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 is about to, 2 on the point of moving, 3 is about to, 4 on the point of accepting | circle: a | order: The ceremony is about to start. / She is on the point of signing.",
+        "Quiz answers: 1 are about to, 2 on the point of moving, 3 b, 4 We are about to graduate!, 5 The bus is about to leave.",
+        "Opens the final band — frame it as the 'polish' band: fewer new rules, finer control.",
+        "Contrast with L122 (future continuous = in progress at a time) vs 'about to' (the next moment)."
+      ]
+    }
+  ]
+}

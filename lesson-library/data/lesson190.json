@@ -1,0 +1,278 @@
+{
+ "lessons": [
+  {
+   "n": 190,
+   "title": "Travel Writing",
+   "sub": "190-dars: Sayohat yozuvlari",
+   "icon": "🧳",
+   "accent": "0277bd",
+   "band": "b2conf",
+   "type": "normal",
+   "goals": [
+    [
+     "🧳 Write vivid travel description",
+     "Jonli sayohat tasviri yozish"
+    ],
+    [
+     "🔀 Use inversion for emphasis (Never have I...)",
+     "Inversiya bilan dramatik urg'u"
+    ],
+    [
+     "🖼️ Capture one honest detail",
+     "Bitta halol detalni ushlang"
+    ]
+   ],
+   "warmup": [
+    [
+     "🧳 Postcard from home",
+     "Describe your street as a tourist would — one breathtaking detail. / Ko'changizni sayyoh ko'zi bilan tasvirlang."
+    ],
+    [
+     "🧵 Participle warm-up",
+     "Rewrite: 'The bridge was built in 1780. It connects...' → 'Built in 1780, the bridge...'. / Gapni qisqartiring."
+    ]
+   ],
+   "vocab": [
+    {
+     "w": "journal",
+     "p": "/JER-nel/",
+     "u": "sayohat daftari",
+     "i": "📓",
+     "x": [
+      "Write the journal the same evening.",
+      "Daftarni shu kechqurun to'ldiring."
+     ]
+    },
+    {
+     "w": "itinerary",
+     "p": "/eye-TIN-e-rer-ee/",
+     "u": "yo'l xaritasi",
+     "i": "🗺️",
+     "x": [
+      "The itinerary bends; the journal holds.",
+      "Reja egiladi, daftar saqlaydi."
+     ]
+    },
+    {
+     "w": "vivid",
+     "p": "/VIV-id/",
+     "u": "jonli (tasvir)",
+     "i": "🎨",
+     "x": [
+      "Vivid details beat grand adjectives.",
+      "Jonli detallar ulkan sifatlardan kuchli."
+     ]
+    },
+    {
+     "w": "wander",
+     "p": "/WON-der/",
+     "u": "maqsadsiz yurmoq",
+     "i": "🚶",
+     "x": [
+      "Wandering found what the plan missed.",
+      "Maqsadsiz yurish rejadan qochgan narsani topdi."
+     ]
+    },
+    {
+     "w": "hidden gem",
+     "p": "/HID-en JEM/",
+     "u": "yashirin durdona",
+     "i": "💎",
+     "x": [
+      "The teahouse is a hidden gem.",
+      "Choyxona — yashirin durdona."
+     ]
+    },
+    {
+     "w": "bustling",
+     "p": "/BUS-ling/",
+     "u": "gavjum",
+     "i": "👥",
+     "x": [
+      "The bazaar was bustling by eight.",
+      "Bozor sakkizda gavjum edi."
+     ]
+    },
+    {
+     "w": "off the beaten track",
+     "p": "/ov thee BEE-ten trak/",
+     "u": "siralardan uzoq yo'l",
+     "i": "🥾",
+     "x": [
+      "The village is off the beaten track.",
+      "Qishloq sayyoh yo'llaridan uzoq."
+     ]
+    },
+    {
+     "w": "capture",
+     "p": "/KAP-cher/",
+     "u": "ushlamoq (suratga/so'zga)",
+     "i": "📷",
+     "x": [
+      "One sentence can capture a whole morning.",
+      "Bitta gap butun ertalabni ushlaydi."
+     ]
+    },
+    {
+     "w": "souvenir",
+     "p": "/soo-ve-NIER/",
+     "u": "esdalik",
+     "i": "🎁",
+     "x": [
+      "The best souvenirs are sentences.",
+      "Eng yaxshi esdaliklar — gaplar."
+     ]
+    },
+    {
+     "w": "local",
+     "p": "/LOH-kel/",
+     "u": "mahalliy",
+     "i": "📍",
+     "x": [
+      "Ask a local — the map lies politely.",
+      "Mahalliydan so'rang — xarita muloyim yolg'on aytyapti."
+     ]
+    }
+   ],
+   "grammar": {
+    "rule": "**Inversion** after negative/restrictive adverbials adds drama: **Never have I seen** such a sunset. **Only in Samarkand can you** hear four languages at once. **Rarely does** a bazaar feel so endless. Word order: adverbial first, then the **auxiliary** (have I / can you / does it), then the subject.",
+    "uz": "Inversiya — 'Never have I...', 'Only in Samarkand can you...', 'Rarely does...' — yordamchi fe'l olga chiqadi va nutqga dramatik urg'u beradi.",
+    "ex": [
+     [
+      "**Never have I felt** more alive than on that mountain road.",
+      "O'sha tog' yo'lida hech qachon bunday jonli his qilmaganman."
+     ],
+     [
+      "**Only at dawn can you hear** the caravanserai breathe.",
+      "Faqat tandir paytida karvon saroyning nafasini eshitishingiz mumkin."
+     ],
+     [
+      "**Rarely does** a bazaar feel so endless.",
+      "Bozorning bu qadar cheksiz his qilinishi kamdan-kam."
+     ]
+    ],
+    "mistake": [
+     "Wrong: *Never I have seen such stars.* → Right: *Never have I seen such stars.*",
+     "Inversiyada yordamchi fe'l (have/can/does) ergashuvchidan oldin keladi."
+    ]
+   },
+   "practice": [
+    {
+     "t": "fill",
+     "title": "Make it Dramatic (Inversion)",
+     "items": [
+      "Never ___ I seen such stars. (have)",
+      "Only in Khiva ___ you hear that silence. (can)",
+      "Rarely ___ the bazaar feel so calm. (does)"
+     ]
+    },
+    {
+     "t": "match",
+     "title": "Match the Pairs",
+     "pairs": [
+      [
+       "Vivid",
+       "Jonli"
+      ],
+      [
+       "Wander",
+       "Maqsadsiz yurmoq"
+      ],
+      [
+       "Hidden gem",
+       "Yashirin durdona"
+      ],
+      [
+       "Bustling",
+       "Gavjum"
+      ],
+      [
+       "Off the beaten track",
+       "Sir yo'lda"
+      ]
+     ]
+    },
+    {
+     "t": "circle",
+     "title": "Circle the Inversion",
+     "items": [
+      "Which is correct?  a) Never I have felt so free  b) Never have I felt so free"
+     ]
+    },
+    {
+     "t": "order",
+     "title": "Build the Emphasis",
+     "items": [
+      "have / Never / such / I / sunsets / seen / .",
+      "can / Only / you / there / the tulips / in spring / see / ."
+     ]
+    }
+   ],
+   "reading": {
+    "title": "Seven Streets from the Hotel",
+    "passage": "Travel writers repeat one secret: put the map away on day two. Built for traders and still built for them, the bazaar behind my hotel does not appear in guidebooks; it appears in breakfast queues. Walking through it at seven, I counted four kinds of bread, three barbers, and one barber's cat with a white moustache of flour. Known only to locals, a teahouse hides above the pharmacy — climb the stairs and the city folds itself into a teacup. An old man there told me, without being asked, that the best apricots come from the valley his grandmother was born in, and that his grandson now sells them online, 'with photos, of course'. I captured none of this on camera. Located seven streets from a perfectly good hotel, the morning happened anyway — the way mornings do, slightly off the beaten track and entirely worth the wandering.",
+    "qs": [
+     "What is the secret travel writers repeat?",
+     "What did the writer count in the bazaar?",
+     "What did the old man say about apricots?",
+     "What does 'located seven streets away' emphasise?"
+    ]
+   },
+   "listening": {
+    "title": "Travel Podcast: Field Notes",
+    "qs": [
+     "1. When should the map be put away?",
+     "2. What was captured by the sentence about the cat?",
+     "3. What do participles do to prose?",
+     "4. What is the honest detail test?",
+     "5. What is next week's theme?"
+    ],
+    "script": "Host: Field notes! Put the map away on day two — wandering writes better sentences. One sentence captured my whole morning: 'the barber's cat wore a white moustache of flour'. Participles keep prose light: 'Built in 1780, the bridge still hums.' The honest-detail test: could it only be THIS place? If yes, keep it. Next week: markets at dawn — bring earplugs and appetite."
+   },
+   "writing": {
+    "title": "The 150-Word Place",
+    "task": "Write 150 words describing a place you know as a travel writer would. Use two participle clauses and one detail only a local would know.",
+    "uz": "150 so'z: joyni sayohat yozuvchisi ko'zi bilan. Ikkita participle clause va bitta mahalliy detal."
+   },
+   "speaking": [
+    {
+     "t": "partner",
+     "title": "Guidebook Editors",
+     "table": [
+      [
+       "Writer: read your place in 45 seconds",
+       "Editor: 'Which detail could ONLY be there?'"
+      ],
+      [
+       "Editor: flag one adjective to cut",
+       "Writer: replace it with an action or object"
+      ],
+      [
+       "Editor: choose the star sentence",
+       "Writer: rewrite the opening around it"
+      ]
+     ]
+    },
+    {
+     "t": "mission",
+     "title": "Real-Life Mission",
+     "body": "Walk one street you always rush through. Write three lines about it tonight. / Doimo shoshiladigan bitta ko'chada yuring va uch qator yozing."
+    }
+   ],
+   "quiz": [
+    "Never ___ I tasted such sweet grapes. (have)",
+    "Only at dawn ___ the desert cool down. (does)",
+    "'Rarely does a place feel so timeless' is: a) inversion b) passive c) reported speech",
+    "Order: have / Never / I / such / seen / mosaics / .",
+    "Correct: 'Only there you can find blue tiles.'"
+   ],
+   "homework": "Learn the 10 new words. Polish your 150-word place and add two inversions; the best travel pieces go on the class wall. / 10 ta so'zni o'rganing. Yozuvga ikkita inversiya qo'shib keling.",
+   "teacher": [
+    "Answer key — fill: 1 Located/Sitting, 2 Built, 3 Known, 4 Wandering | circle: b | order: Built in 1780, the bridge still hums. / Known only to locals, the spring never dries.",
+    "Quiz answers: 1 Built, 2 Wandering, 3 honest, 4 Located above the valley, the teahouse sits., 5 Built in 1780, the bridge connects two banks.",
+    "'Could it only be this place?' is the honest-detail test — it instantly kills generic adjectives.",
+    "Recycles L169 participle clauses and L155 tourism in a writing frame."
+   ]
+  }
+ ]
+}

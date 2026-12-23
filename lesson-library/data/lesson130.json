@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 130,
+      "title": "Reporting Questions and Orders",
+      "sub": "130-dars: Savol va buyruqlarni yetkazish",
+      "icon": "❓",
+      "accent": "6d4c41",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["❓ Report questions correctly", "Savollarni to'g'ri yetkazish"],
+        ["🫡 Report orders and requests", "Buyruq va so'rovlarni yetkazish"],
+        ["🧭 Use ask/tell/warn/advise structures", "'ask/tell/warn/advise' tuzilmalarini ishlatish"]
+      ],
+      "warmup": [
+        ["🎭 Command game", "Give a classmate an order. Report it: 'She told me to...'. / Do'stingizga buyruq bering va yetkazing."],
+        ["❓ Two types", "What is the difference between 'Where is...?' and 'Do you like...?' when you report them? / Ikki tur savolni yetkazishdagi farq?"]
+      ],
+      "vocab": [
+        {"w": "remind", "p": "/ri-MYND/", "u": "eslatmoq", "i": "🔔", "x": ["He reminded me to bring the book.", "U kitobni olib kelishni eslatdi."]},
+        {"w": "warn", "p": "/worn/", "u": "ogohlantirmoq", "i": "⚠️", "x": ["She warned us not to swim there.", "U u yerda suzmaslikni ogohlantirdi."]},
+        {"w": "order", "p": "/OR-der/", "u": "buyruq bermoq", "i": "🫡", "x": ["The captain ordered everyone to leave.", "Kapitan hammaga chiqishni buyurdi."]},
+        {"w": "advise", "p": "/ed-VAYZ/", "u": "maslahat bermoq", "i": "🧭", "x": ["The doctor advised him to rest.", "Shifokor dam olishni maslahat berdi."]},
+        {"w": "beg", "p": "/beg/", "u": "yolvormoq", "i": "🙏", "x": ["They begged him to stay.", "Ular qolishini yolvordi."]},
+        {"w": "wonder", "p": "/WUN-der/", "u": "qiziqmoq, bilmоqchi bo'lmoq", "i": "🤔", "x": ["She wondered where the keys were.", "U kalitlar qayerdaligini bilmоqchi edi."]},
+        {"w": "explain", "p": "/eks-PLAYN/", "u": "tushuntirmoq", "i": "🗣️", "x": ["He explained how the machine worked.", "U mashina qanday ishlashini tushuntirdi."]},
+        {"w": "promise", "p": "/PROM-is/", "u": "va'da bermoq", "i": "🤞", "x": ["She promised to help the next day.", "U ertaga yordam berishga va'da berdi."]},
+        {"w": "refuse", "p": "/ri-FYOOZ/", "u": "rad etmoq", "i": "🚫", "x": ["He refused to answer.", "U javob berishdan bosh tortdi."]},
+        {"w": "request", "p": "/ri-KWEST/", "u": "so'rov", "i": "📝", "x": ["The teacher made a simple request.", "O'qituvchi oddiy so'rov berdi."]}
+      ],
+      "grammar": {
+        "rule": "**Reported questions** lose the question form: *'Where do you live?' → She **asked where I lived**.* *'Do you like tea?' → He **asked if/whether I liked** tea.* **Orders/requests:** *told/asked/ordered + object + to + verb*; negative: *not to*. *'Don't be late!' → She **told me not to be** late.*",
+        "uz": "Ko'chirma savolda savol tartibi yo'qoladi ('asked where I lived'); 'if/whether' — ha/yo'q savollarida. Buyruqlar: 'told + obyekt + to + fe'l', inkor uchun 'not to'.",
+        "ex": [
+          ["'What time does it start?' → He **asked what time it started**.", "U qachon boshlanishini so'radi."],
+          ["'Can you help me?' → She **asked me to help** her.", "U yordam berishni so'radi."],
+          ["'Don't touch it!' → He **warned us not to touch** it.", "U tegmaslikni ogohlantirdi."]
+        ],
+        "mistake": ["Wrong: *She asked me where did I live.*", "Right: *She asked me where I lived.*", "Ko'chirma savolda 'do/did' va savol tartibi yo'qoladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Report the Questions", "items": [
+          "'Where is the station?' → He asked where the station ___.",
+          "'Do you speak English?' → She asked ___ I spoke English.",
+          "'Why are you late?' → The teacher asked why I ___ late.",
+          "'When will the train leave?' → We asked when the train ___ leave."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Remind", "Eslatmoq"],
+          ["Warn", "Ogohlantirmoq"],
+          ["Refuse", "Rad etmoq"],
+          ["Advise", "Maslahat bermoq"],
+          ["Wonder", "Bilmоqchi bo'lmoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "'Sit down, please.' → The teacher: → a) asked us sit down b) asked us to sit down c) asked to us sit down"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "asked / She / where / I / lived / .",
+          "told / He / not to worry / me / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Misunderstanding",
+        "passage": "On Monday, our class received a strange message: 'Meet at the museum at eight.' Nobody asked who had sent it, and nobody wondered why eight in the morning — school starts at eight! Twenty students arrived at the museum. The guard asked us what we were doing there and warned us not to enter the closed hall. Finally, Dilnoza called our teacher, who explained that the message meant eight in the EVENING — a museum evening event. She also told us to be careful with group messages and advised us to check the sender first. We begged her not to tell the whole school, but she promised to keep it as a lesson — and, of course, told the story at the teachers' meeting.",
+        "qs": [
+          "What did the message say?",
+          "What did the guard ask and warn?",
+          "What did the teacher explain?",
+          "What did the students beg her not to do?"
+        ]
+      },
+      "listening": {
+        "title": "A Phone Call Home",
+        "qs": [
+          "1. What did the mother ask her son to buy?",
+          "2. What did she remind him about?",
+          "3. What did she warn him not to do?",
+          "4. What did the son promise?",
+          "5. What did he ask his mother in return?"
+        ],
+        "script": "Mother: Could you buy bread on the way home? Son: Sure. Mother: And remember to take your keys — I go out at six. Son: OK. Mother: And don't forget the money on the table! Son: I won't. I promise to be home by seven. Mother: Lovely. Son: Mum — where did you put my headphones? I've looked everywhere!"
+      },
+      "writing": {
+        "title": "The Day's Orders",
+        "task": "Write 70–90 words: report a busy day using at least four structures (asked... to, told... not to, warned, promised, wondered).",
+        "uz": "70-90 so'z: band bir kunni yetkazing. Kamida to'rtta tuzilma ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Spy Report", "table": [
+          ["A: give B an instruction ('Open the window!')", "B: report it to the class ('She told me to open the window.')"],
+          ["A: ask B a question", "B: report it ('He asked me where...')"],
+          ["A: give B a warning", "B: report it with 'warned me not to...'"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Tomorrow morning, report to your partner one instruction your parent gave you yesterday. / Ertalab ota-onangiz bergan bitta ko'rsatmani aytib bering."}
+      ],
+      "quiz": [
+        "'Do you like music?' → She asked ___ I liked music.",
+        "'Don't run!' → The coach told us ___ run.",
+        "'Where are you going?' → He asked where ___. (you were going / are you going)",
+        "Order: warned / She / not to touch / us / the wire / .",
+        "Report it: 'Help me, please!' said my sister. → '___'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 reported questions and 2 reported orders from real life. / 10 ta so'zni o'rganing. 4 ta ko'chirma savol va 2 ta buyruq yozing.",
+      "teacher": [
+        "Answer key — fill: 1 was, 2 if/whether, 3 was, 4 would | circle: b | order: She asked where I lived. / He told me not to worry.",
+        "Quiz answers: 1 if/whether, 2 not to, 3 I was going, 4 She warned us not to touch the wire., 5 My sister asked me to help her.",
+        "Contrast directly with L112 indirect questions — same 'normal word order' principle.",
+        "The Spy Report game generates dozens of reps in three minutes — use it as the lesson core."
+      ]
+    }
+  ]
+}

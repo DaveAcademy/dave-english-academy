@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 122,
+      "title": "University Life",
+      "sub": "122-dars: Universitet hayoti",
+      "icon": "🎓",
+      "accent": "5e35b1",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🎓 Talk about university plans and studies", "Universitet rejalari haqida gapirish"],
+        ["📅 Describe this time next year with the Future Continuous", "'Kelasi yil shu vaqtda'ni Future Continuous bilan bildirish"],
+        ["🏫 Compare school and university life", "Maktab va universitet hayotini solishtirish"]
+      ],
+      "warmup": [
+        ["🎓 Dream campus", "What would your perfect university have? Name three things. / Ideald universitetda nimalar bo'ladi?"],
+        ["⏰ Freedom vs discipline", "What will be easier and what will be harder at university? / Nimа oson, nimа qiyin bo'ladi?"]
+      ],
+      "vocab": [
+        {"w": "campus", "p": "/KAM-pes/", "u": "universitet hududi", "i": "🏫", "x": ["Our campus has two libraries.", "Hududimizda ikkita kutubxona bor."]},
+        {"w": "lecture", "p": "/LEK-cher/", "u": "ma'ruza", "i": "👨‍🏫", "x": ["The physics lecture starts at nine.", "Fizika ma'ruzasi soat to'qqizda."]},
+        {"w": "degree", "p": "/di-GREE/", "u": "daraja (bakalavr...)", "i": "📜", "x": ["She wants a degree in biology.", "U biologiya bo'yicha daraja olmoqchi."]},
+        {"w": "dormitory", "p": "/DOR-mi-toh-ree/", "u": "talabalar turar joyi", "i": "🛏️", "x": ["First-year students live in a dormitory.", "Birinchi kurs talabalari yotoqxonasada yashaydi."]},
+        {"w": "scholarship", "p": "/SKOL-er-ship/", "u": "stipendiya", "i": "🏅", "x": ["He won a full scholarship.", "U to'liq stipendiya yutdi."]},
+        {"w": "major", "p": "/MAY-der/", "u": "asosiy yo'nalish", "i": "🎯", "x": ["My major will be computer science.", "Yo'nalishim — kompyuter fanlari."]},
+        {"w": "graduate", "p": "/GRAJ-oo-ayt/", "u": "tamomlamoq; bitiruvchi", "i": "🎓", "x": ["She will graduate in 2030.", "U 2030-yilda tamomlaydi."]},
+        {"w": "apply", "p": "/e-PLY/", "u": "hujjat topshirmoq", "i": "📨", "x": ["Apply before the first of July.", "Bir iyulgacha hujjat topshiring."]},
+        {"w": "semester", "p": "/se-MES-ter/", "u": "semestr", "i": "🗓️", "x": ["The first semester ends in December.", "Birinchi semestr dekabrda tugaydi."]},
+        {"w": "professor", "p": "/pro-FES-er/", "u": "professor", "i": "🧑‍🏫", "x": ["The professor answers questions after class.", "Professor darsdan keyin savollarga javob beradi."]}
+      ],
+      "grammar": {
+        "rule": "**Future Continuous** = an action in progress at a future time: **This time next year, I will be studying at university.** (will be + -ing) — often with *this time tomorrow / at 8 p.m. on Friday*.",
+        "uz": "Future Continuous — kelajakdagi bir vaqtda davom etayotgan harakat: 'Kelasi yil shu vaqtda universitetda o'qiy bo'laman'.",
+        "ex": [
+          ["This time next year, I **will be studying** at university.", "Kelasi yil shu vaqtda universitetda o'qiy bo'laman."],
+          ["At ten tomorrow, she **will be attending** a lecture.", "Ertaga soat o'nta ma'ruzada bo'ladi."],
+          ["We **will be moving** into the dormitory in September.", "Sentyabrda yotoqxongа ko'chamiz."]
+        ],
+        "mistake": ["Wrong: *I will being study at university.*", "Right: *I will be studying at university.*", "Tuzilma: will + be + -ing."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Future", "items": [
+          "This time next month, I ___ (sit) my first exam.",
+          "At noon on Sunday, we ___ (travel) to Samarkand.",
+          "Don't call at eight — he ___ (have) a lecture.",
+          "This time next year, they ___ (live) in the dormitory."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Campus", "Universitet hududi"],
+          ["Degree", "Daraja"],
+          ["Scholarship", "Stipendiya"],
+          ["Dormitory", "Yotoqxona"],
+          ["Semester", "Semestr"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Money that pays for your studies because you are excellent: → a) degree b) scholarship c) semester"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "be / I / will / studying / next year / engineering / .",
+          "be / They / will / applying / in June / ."
+        ]}
+      ],
+      "reading": {
+        "title": "This Time Next Year",
+        "passage": "Malika is in her final year of school, and she has a clear picture of this time next year. She will be waking up in a Tashkent dormitory, and her first lecture will be starting at nine. She will be studying biotechnology — a major she chose after winning a school science contest. By October, she will have applied for a scholarship; if it arrives, her parents will not need to pay. Her brother teases her: 'You will be missing home-cooked food by September!' Malika laughs. 'Probably. But I will be making new friends, joining the robotics club and — one day — graduating with a degree that matters.'",
+        "qs": [
+          "Where will Malika be living next year?",
+          "What is her major, and why?",
+          "What will have happened by October?",
+          "What does her brother joke about?"
+        ]
+      },
+      "listening": {
+        "title": "Open Day Questions",
+        "qs": [
+          "1. What will students be doing during the tour?",
+          "2. What time will the chemistry demonstration be starting?",
+          "3. Where will visitors be having lunch?",
+          "4. What will the professor be explaining at two?",
+          "5. What must students bring tomorrow?"
+        ],
+        "script": "Guide: Welcome to Open Day! During the tour, you will be visiting three laboratories. At eleven, the chemistry demonstration will be starting in Building B. Lunch: you will be eating in the student canteen — it's free today. At two, Professor Rustamov will be explaining how to apply for scholarships. Bring your ID tomorrow — the gates check it."
+      },
+      "writing": {
+        "title": "This Time Next Year",
+        "task": "Write 70–90 words about your life this time next year. Use the Future Continuous at least three times.",
+        "uz": "70-90 so'z: kelasi yil shu vaqtdagi hayotingiz. Kamida uch marta Future Continuous ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Future Interview", "table": [
+          ["What will you be doing this time next year?", "I will be ..."],
+          ["What will you be studying?", "I will be studying ... because ..."],
+          ["Where will you be living?", "I will be living ..."]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one real university website (any country). Tell your partner two facts about its campus in English. / Bitta universitet saytini topib, hududi haqida ikki fakt aytib bering."}
+      ],
+      "quiz": [
+        "This time tomorrow, I ___ (fly) to Nukus.",
+        "She ___ (graduate) — prediction about completion: will have or will be? Choose Future Continuous form: 'She will ___ in 2030.'",
+        "Where first-year students often live: a) campus b) dormitory c) major",
+        "Order: be / will / She / a lecture / attending / at nine / .",
+        "Correct: 'I will being study next year.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 Future Continuous sentences about your friends' lives next year. / 10 ta so'zni o'rganing. Do'stlaringiz kelasi yilgi hayoti haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 will be sitting, 2 will be travelling, 3 will be having, 4 will be living | circle: b | order: I will be studying engineering next year. / They will be applying in June.",
+        "Quiz answers: 1 will be flying, 2 be (She will graduate in 2030 — simple; 'will be graduating' also fine for the process), 3 b, 4 She will be attending a lecture at nine., 5 I will be studying next year.",
+        "Anchor with 'this time...' phrases — they are the natural trigger for Future Continuous.",
+        "Link to Lesson 50 ('going to' = intention) and L106 (Present Continuous = arrangement) with one comparison line each."
+      ]
+    }
+  ]
+}

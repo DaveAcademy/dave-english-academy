@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 135,
+      "title": "Art and Artists",
+      "sub": "135-dars: San'at va rassomlar",
+      "icon": "🎨",
+      "accent": "e91e63",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🎨 Describe artworks and exhibitions", "San'at asarlarini va ko'rgazmalarni tasvirlash"],
+        ["🔗 Use defining relative clauses precisely", "Ta'riflovchi qurilmalarni aniq ishlatish"],
+        ["🗣️ Express what a picture makes you feel", "Rasm sizda qanday his uyg'otishini ayting"]
+      ],
+      "warmup": [
+        ["🎨 Gallery walk", "Two famous paintings on the board. Which do you prefer and why? / Ikki mashhur rasm. Qaysi biri yoqadi?"],
+        ["✏️ Mini sketch", "Draw your 'favourite place' in 60 seconds. Partner describes it in English. / 60 sekundda sevimli joyingizni chizing, do'stingiz inglizcha tasvirlasın."]
+      ],
+      "vocab": [
+        {"w": "gallery", "p": "/GAL-e-ree/", "u": "galereya", "i": "🖼️", "x": ["The gallery opens at ten.", "Galereya soat o'ntda ochiladi."]},
+        {"w": "exhibition", "p": "/ek-si-BISH-en/", "u": "ko'rgazma", "i": "🏛️", "x": ["The exhibition shows young artists.", "Ko'rgazma yosh rassomlarni ko'rsatadi."]},
+        {"w": "canvas", "p": "/KAN-ves/", "u": "xolst", "i": "🎨", "x": ["She painted the mountains on a huge canvas.", "U tog'larni ulkan xolstga chizdi."]},
+        {"w": "sculpture", "p": "/SKULP-cher/", "u": "haykal", "i": "🗿", "x": ["The garden has six modern sculptures.", "Bog'da oltita zamonaviy haykal bor."]},
+        {"w": "portrait", "p": "/POR-trit/", "u": "portret", "i": "🧑‍🎨", "x": ["This portrait shows my grandmother at twenty.", "Bu portret buvamni yigirmasida ko'rsatadi."]},
+        {"w": "masterpiece", "p": "/MAS-ter-pees/", "u": "shoh asar", "i": "💎", "x": ["The painting became a national masterpiece.", "Rasm milliy shoh asarga aylandi."]},
+        {"w": "sketch", "p": "/skech/", "u": "eskiz", "i": "✏️", "x": ["He made three sketches before the painting.", "Rasmgа qadar uch eskiz chizdi."]},
+        {"w": "shade", "p": "/shayd/", "u": "soya (rang tusi)", "i": "🌗", "x": ["The artist used light and shade brilliantly.", "Rassom yorug'lik va soyani mohir ishlatgan."]},
+        {"w": "brush", "p": "/brush/", "u": "cho'tka", "i": "🖌️", "x": ["A thin brush paints the details.", "Ingichka cho'tka detallarni chizadi."]},
+        {"w": "draw", "p": "/dro/", "u": "chizmoq", "i": "✍️", "x": ["The child who drew this picture is only six.", "Bu rasmni chizgan bola atigi olti yoshda."]}
+      ],
+      "grammar": {
+        "rule": "**Defining relative clauses** identify exactly which one: *The painter **who** made this **was** blind.* *It's the gallery **which/that** shows modern art.* No commas — the clause is essential information.",
+        "uz": "Ta'riflovchi qurilma aynan qaysi ekanligini aniqlaydi; vergulsiz yoziladi, chunki ma'lumot shart.",
+        "ex": [
+          ["The artist **who painted** this **lived** a hundred years ago.", "Buni chizgan rassom yuz yil oldin yashagan."],
+          ["This is the gallery **that** shows young Uzbek artists.", "Bu yosh rassomlarni ko'rsatadigan galereya."],
+          ["The colour **which** catches your eye is called 'ultramarine'.", "Ko'zingizni tortadigan rang 'ultramarin' deyiladi."]
+        ],
+        "mistake": ["Wrong: *The man, who painted this, was famous.* (wrong meaning)", "Right: *The man who painted this was famous.*", "Ta'riflovchi qurilmada vergul yo'q."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Clause", "items": [
+          "The gallery ___ we visited yesterday has 200 works.",
+          "An artist ___ works with stone is a sculptor.",
+          "The painting ___ hangs in the centre is the masterpiece.",
+          "People ___ love colour should see this exhibition."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Gallery", "Galereya"],
+          ["Canvas", "Xolst"],
+          ["Sculpture", "Haykal"],
+          ["Sketch", "Eskiz"],
+          ["Masterpiece", "Shoh asar"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A painting of a person is a: → a) sketch b) portrait c) shade"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "who / The artist / painted / this / was blind / .",
+          "that / It's / the gallery / modern art / shows / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Painter of the Chimgan Light",
+        "passage": "Every city has an artist who paints the same view for years. In Chimgan, that artist is Zarina Yusupova, whose small gallery stands beside the old bridge. The paintings which made her famous show the mountains at five different hours of one day: dawn, morning, noon, sunset, night. Critics who visited last spring said that her sunset canvas, which measures two metres, is a masterpiece of light and shade. Zarina, who never studied abroad, learned by drawing every day for fifteen years. 'The mountain is the same,' she laughs. 'I am the one who keeps changing.' Her next exhibition, which opens in March, will show the valley in winter.",
+        "qs": [
+          "Where is Zarina's gallery?",
+          "What do the five famous paintings show?",
+          "What did critics say about the sunset canvas?",
+          "How did she learn to paint?"
+        ]
+      },
+      "listening": {
+        "title": "At the Exhibition",
+        "qs": [
+          "1. Which painting does the visitor like most?",
+          "2. Who painted it, according to the guide?",
+          "3. What had the artist done before painting it?",
+          "4. What does the guide say about the colours?",
+          "5. Where can people buy small sketches?"
+        ],
+        "script": "Guide: This way, please. The canvas that visitors love most is 'Blue Morning'. The artist who painted it spent a whole year in the mountains — she had hiked the same path thirty times before she chose this view. Notice the shades of blue which change as you move. Small sketches, which are perfect souvenirs, are sold at the front desk."
+      },
+      "writing": {
+        "title": "Picture Description",
+        "task": "Write 70–90 words describing a painting you know or invent. Use two relative clauses (who/which/that).",
+        "uz": "70-90 so'z: bilgan yoki o'ylab topgan rasmni tasvirlang. Ikkita ta'riflovchi qurilma ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Gallery Guides", "table": [
+          ["Guide: present one painting (who/which/that clause)", "Visitor: ask one question"],
+          ["Visitor: say what the painting makes you feel", "Guide: agree and add a detail"],
+          ["Visitor: 'Which painting must I see?'", "Guide: recommend with must/might"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find any artwork online (any culture). Describe it to your family in English in three sentences. / Onlayn bitta asar topib, oilangizga uch gapda tasvirlab bering."}
+      ],
+      "quiz": [
+        "The artist ___ painted this was blind. (who/which)",
+        "The brush ___ she uses is very thin. (who/which)",
+        "Art made from stone or metal: a) canvas b) sculpture c) sketch",
+        "Order: that / This / the gallery / is / young artists / shows / .",
+        "Correct: 'The picture, which hangs here, is my favourite.' (make it defining!)"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about an artist you admire with two relative clauses. / 10 ta so'zni o'rganing. Hurmat qilgan rassom haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 that/which, 2 who, 3 that/which, 4 who | circle: b | order: The artist who painted this was blind. / It's the gallery that shows young artists.",
+        "Quiz answers: 1 who, 2 which, 3 b, 4 This is the gallery that shows young artists., 5 The picture which hangs here is my favourite.",
+        "Non-defining (comma) clauses are explicitly delayed to L136 — don't teach them early.",
+        "Recycle L110 (personality who-clauses) in the warm-up as a two-minute review."
+      ]
+    }
+  ]
+}

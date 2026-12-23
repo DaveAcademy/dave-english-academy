@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 133,
+      "title": "Mystery Workshop",
+      "sub": "133-dars: Sirli ish ustaxonasi",
+      "icon": "🎭",
+      "accent": "5c6bc0",
+      "band": "b1strong",
+      "type": "workshop",
+      "goals": [
+        ["🎭 Write and perform the ending of a mystery", "Sirni yakunini yozish va sahnalashtirish"],
+        ["🧠 Reuse deduction language and past tenses", "Xulosa va o'tmish zamonlarini qayta ishlatish"],
+        ["👥 Collaborate as a detective team", "Detektivlar jamoasi bo'lib ishlash"]
+      ],
+      "warmup": [
+        ["🎭 Freeze frames", "In groups, make a frozen picture of the crime scene. Class guesses the clues! / Guruhlarda jinoyat joyini muzlatilgan rasm qilib ko'rsating."],
+        ["🧠 Evidence board", "Collect every clue from Lessons 131–132 on one poster. / Barcha dalillarni bitta posterga yig'ing."]
+      ],
+      "vocab": [
+        {"w": "script", "p": "/skript/", "u": "sahnalar matni", "i": "📜", "x": ["The script has three short scenes.", "Matn uchta qisqa sahnadan iborat."]},
+        {"w": "role", "p": "/rohl/", "u": "rol", "i": "🎭", "x": ["Choose your role before you write.", "Yozishdan oldin rolni tanlang."]},
+        {"w": "rehearse", "p": "/ri-HERS/", "u": "mashq qilmoq (sahnani)", "i": "🔁", "x": ["We rehearsed the ending twice.", "Yakunni ikki marta mashq qildik."]},
+        {"w": "suspense", "p": "/ses-PENS/", "u": "tarang kutish", "i": "😨", "x": ["Good mysteries keep suspense until the last line.", "Yaxshi sir oxirgi qatorgacha taranglik saqlaydi."]},
+        {"w": "alibi", "p": "/AL-e-by/", "u": "boshqa joydalik dalili", "i": "🕐", "x": ["Every suspect needs an alibi in your script.", "Har shubhali personajga alibi kerak."]},
+        {"w": "climax", "p": "/KLY-maks/", "u": "eng tarang moment", "i": "⚡", "x": ["The climax must reveal the thief.", "Eng tarang moment o'grini ochadi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Write the Ending", "items": [
+          "Teams of four: two detectives, one suspect, one narrator. Decide WHO took the trophy and WHY.",
+          "Write a 3-scene script (about 12 lines): the interview, the clue, the confession. Use must have + V3 once and two past tenses correctly.",
+          "Rehearse and perform. Audience: which team's solution is the most logical AND the most surprising?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Script", "Sahna matni"],
+          ["Rehearse", "Mashq qilmoq"],
+          ["Suspense", "Tarang kutish"],
+          ["Climax", "Eng tarang moment"],
+          ["Role", "Rol"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The part of the story where everything is revealed: → a) alibi b) climax c) role"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "The Interview", "body": "Detectives question the suspect: three questions, one must be a trap ('You were in Tashkent, weren't you?'). / Detektivlar shubhali shaxsni so'roq qiladi."},
+        {"t": "partner", "title": "The Confession", "table": [
+          ["Detective: present the key evidence", "Suspect: deny once, then confess"],
+          ["Detective: ask 'Why did you do it?'", "Suspect: explain the motive"],
+          ["Narrator: close the case with a moral", "All: freeze frame!"]
+        ]},
+        {"t": "mission", "title": "Twist Master", "body": "Add one surprise the audience doesn't expect (a second thief! a kind reason!). One line is enough. / Bitta kutilmagan burilish qo'shing."}
+      ],
+      "quiz": [
+        "Give one 'trap' question a detective might ask.",
+        "Complete: 'The thief ___ have hidden it behind the shelf.' (must/might/can't)",
+        "What makes a mystery satisfying? Answer in one sentence."
+      ],
+      "homework": "Polish your team's script and illustrate the evidence poster. / Skriptni to'ldirib, dalillar posterini chizing.",
+      "teacher": [
+        "Answer key — quiz: 1 e.g. 'But the camera was broken that night, wasn't it?', 2 must/might, 3 e.g. 'When logic and surprise meet at the climax.'",
+        "Scripts must be short — the workshop's product is a PERFORMANCE, not an essay.",
+        "Require the trap question — it practises tags from L103 in a fresh context.",
+        "Performances: 90 seconds max per team; applause is part of the assessment."
+      ]
+    }
+  ]
+}

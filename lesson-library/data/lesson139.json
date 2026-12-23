@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 139,
+      "title": "Story Project Workshop",
+      "sub": "139-dars: Hikoya loyihasi ustaxonasi",
+      "icon": "🖋️",
+      "accent": "c2185b",
+      "band": "b1strong",
+      "type": "workshop",
+      "goals": [
+        ["🖋️ Create an original story in a team", "Jamoa bilan original hikoya yaratish"],
+        ["🧵 Weave together the band's grammar", "Butun band grammatikasini birlashtirish"],
+        ["🎤 Perform the story with confidence", "Hikoyani ishonch bilan ijro etish"]
+      ],
+      "warmup": [
+        ["🎲 Story dice", "Roll ideas: a place, an object, a weather, a problem. First sentence, go! / G'ildirakdan g'oyalar olib, birinchi jumlani ayting."],
+        ["🧵 Grammar checklist", "Your story must include: past perfect, a relative clause, 'although', and a question tag. / Hikoyada shu to'rtta unsur bo'lishi shart."]
+      ],
+      "vocab": [
+        {"w": "draft", "p": "/draft/", "u": "qoralama", "i": "📝", "x": ["Write a rough draft first.", "Avval qoralama yozing."]},
+        {"w": "narrator", "p": "/NA-rey-ter/", "u": "hikoyachi (ovoz)", "i": "🎙️", "x": ["The narrator sets the scene.", "Hikoyachi voqeani boshlaydi."]},
+        {"w": "scene", "p": "/seen/", "u": "sahna", "i": "🎬", "x": ["The story has three scenes.", "Hikoyada uch sahna bor."]},
+        {"w": "climax", "p": "/KLY-maks/", "u": "eng tarang moment", "i": "⚡", "x": ["Save the secret for the climax.", "Sirni eng tarang momentga qoldiring."]},
+        {"w": "moral", "p": "/MOR-el/", "u": "ma'naviy xulosa", "i": "🕊️", "x": ["Every good story has a moral.", "Har yaxshi hikoyada xulosa bor."]},
+        {"w": "collaborate", "p": "/ke-LAB-e-rayt/", "u": "hamkorlik qilmoq", "i": "🤝", "x": ["Four writers collaborated on one ending.", "To'rt yozuvchi bitta yakunda hamkorlik qildi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Team Story Machine", "items": [
+          "Teams of four: narrator, two characters, director. Choose a setting from Lessons 121–138 (a lab, a reserve, a concert, a library...).",
+          "Write a 3-scene story (12–15 lines): opening, problem, climax + moral. Include all four grammar checklist items.",
+          "Perform it: narrator narrates, characters act, director manages. Class awards: Best Twist, Best English, Best Teamwork."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Draft", "Qoralama"],
+          ["Narrator", "Hikoyachi"],
+          ["Climax", "Eng tarang moment"],
+          ["Moral", "Xulosa"],
+          ["Collaborate", "Hamkorlik qilmoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A first, quick version of your story is the: → a) climax b) draft c) moral"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Opening Line Duel", "body": "Each team delivers their opening line in maximum suspense. The class chooses the story it wants to hear. / Har jamoa birinchi satrni eng tarang aytsin."},
+        {"t": "partner", "title": "Director's Notes", "table": [
+          ["Director: 'Say that line with more suspense.'", "Character: repeat it with feeling"],
+          ["Director: 'Add a question tag here.'", "Character: adapt the line"],
+          ["Narrator: close with the moral", "All: bow together"]
+        ]},
+        {"t": "mission", "title": "Story Wall", "body": "Post your team's final story on the class wall. Read two other teams' stories and leave one English compliment. / Hikoyani devorga iling va ikki jamoaning hikoyasini o'qib, bitta inglizcha maqtov qoldiring."}
+      ],
+      "quiz": [
+        "Which checklist item is missing here: 'Although the night was cold, the girl opened the door... who had waited for years... didn't she?' — name it and fix it.",
+        "Write your team's moral in one sentence.",
+        "Order: had / Before the concert / nobody / rehearsed / ."
+      ],
+      "homework": "Finish and illustrate your team's story. The best three are read at the next speaking circle. / Hikoyani tugatib, rasmini chizing.",
+      "teacher": [
+        "Answer key — quiz: 1 past perfect is missing — e.g. '...opened the door that nobody had unlocked for years.'; 2 open answer; 3 Before the concert, nobody had rehearsed.",
+        "The grammar checklist is the QC tool — stories missing items go back for one quick fix, not a rewrite.",
+        "Time-box: 10 min planning, 15 min writing, 10 min rehearsal, rest for performance.",
+        "Photograph the best stories for the class archive and the Lesson 140 warm-up."
+      ]
+    }
+  ]
+}

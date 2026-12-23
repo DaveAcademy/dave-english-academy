@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 148,
+      "title": "Remote Work",
+      "sub": "148-dars: Masofadan ishlash",
+      "icon": "💻",
+      "accent": "3949ab",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["💻 Describe remote working life", "Masofadan ishlash hayotini tasvirlash"],
+        ["🔗 Use verb + preposition combinations correctly", "Fe'l + predlog kombinatsiyalarini to'g'ri ishlatish"],
+        ["⏰ Design your own productive day", "O'z unumdor kuningizni loyihalash"]
+      ],
+      "warmup": [
+        ["💻 Home office", "Where would your desk be at home? What would you need? / Uydagi ish stolingiz qayerda bo'lardi?"],
+        ["⏰ Focus test", "Could you work without a boss watching? Honestly! / Sganingizcha, rahsisz ishlay olasizmi?"]
+      ],
+      "vocab": [
+        {"w": "remote", "p": "/ri-MOHT/", "u": "masofaviy", "i": "🏠", "x": ["She works remotely from Samarkand.", "U Samarqanddan masofadan ishlaydi."]},
+        {"w": "productivity", "p": "/pro-duk-TIV-e-tee/", "u": "unumdorlik", "i": "📈", "x": ["Quiet mornings boost my productivity.", "Osoyishta ertalab unumdorlikni oshiradi."]},
+        {"w": "schedule", "p": "/SKED-jool/", "u": "jadval", "i": "🗓️", "x": ["My schedule depends on my team's calls.", "Jadvalim jamoa qo'ng'iroqlariga bog'liq."]},
+        {"w": "distraction", "p": "/dis-TRAK-shen/", "u": "chalg'ituvchi narsa", "i": "🧲", "x": ["Phones are the biggest distraction.", "Telefonlar — eng katta chalg'ituvchi."]},
+        {"w": "video call", "p": "/VID-e-oh kawl/", "u": "video qo'ng'iroq", "i": "📹", "x": ["We deal with problems over video calls.", "Muammolarni video qo'ng'iroqda hal qilamiz."]},
+        {"w": "workload", "p": "/WERK-lohd/", "u": "ish hajmi", "i": "📚", "x": ["My workload depends on the season.", "Ish hajmi mavsumga bog'liq."]},
+        {"w": "deadline", "p": "/DED-layn/", "u": "muddat", "i": "⏰", "x": ["The deadline depends on the client.", "Muddat mijozga bog'liq."]},
+        {"w": "work-life balance", "p": "/werk lyf BAL-ens/", "u": "ish-hayot muvozanati", "i": "⚖️", "x": ["Remote work improved my work-life balance.", "Masofaviy ish muvozanatni yaxshiladi."]},
+        {"w": "colleague", "p": "/KOL-eeg/", "u": "hamkasb", "i": "👥", "x": ["I applied for a role with friendly colleagues.", "Men samimiy hamkasblar bilan lavozimga ariza topshirdim."]},
+        {"w": "focus", "p": "/FOH-kes/", "u": "e'tiborni jamlamoq", "i": "🎯", "x": ["Focus depends on your environment.", "E'tibor muhitingizga bog'liq."]}
+      ],
+      "grammar": {
+        "rule": "**Verb + preposition** pairs stay together: **depend on, deal with, apply for, belong to, wait for, agree with, suffer from, invest in**. *My salary **depends on** results. / She **deals with** client emails.*",
+        "uz": "Fe'l + predlog juftliklari birga yuradi: 'depend on, deal with, apply for...'.",
+        "ex": [
+          ["My day **depends on** two fixed calls.", "Kunim ikkita aniq qo'ng'iroqqa bog'liq."],
+          ["He **deals with** technical problems.", "U texnik muammolarni hal qiladi."],
+          ["She **applied for** a remote role **and invested in** a good chair.", "U masofaviy lavozimga ariza topshirdi va yaxshi stulga sarmoya kiritdi."]
+        ],
+        "mistake": ["Wrong: *It depends of the weather.*", "Right: *It depends on the weather.*", "'Depend' bilan 'on' keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Pair", "items": [
+          "Success depends ___ your habits.",
+          "She deals ___ customer questions all morning.",
+          "He applied ___ a job in a Berlin start-up.",
+          "Many people suffer ___ too many notifications."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Productivity", "Unumdorlik"],
+          ["Distraction", "Chalg'ituvchi narsa"],
+          ["Workload", "Ish hajmi"],
+          ["Work-life balance", "Ish-hayot muvozanati"],
+          ["Colleague", "Hamkasb"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Something that pulls your attention away: → a) schedule b) distraction c) deadline"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "on / My schedule / depends / two calls / .",
+          "for / She / a remote role / applied / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Chair That Changed Everything",
+        "passage": "When Ravshan applied for a remote support role, he believed success depended only on discipline. Three months later, his back disagreed: he had been dealing with eight hours of calls from a kitchen chair. His workload suffered from the pain, and his productivity dropped by a fifth. So he invested in a proper chair and redesigned his schedule around two fixed video calls, with deep work before nine. Distractions — the phone, the fridge, the neighbours' dog — were dealt with by rules, not willpower: phone in a drawer, walks at noon. His manager, whose own home office is famously tidy, noticed the change immediately. 'Remote work doesn't fail because of distance,' Ravshan says. 'It fails because of details.'",
+        "qs": [
+          "What did Ravshan believe at first?",
+          "What happened to his workload and productivity?",
+          "How did he deal with distractions?",
+          "What does he say remote work fails because of?"
+        ]
+      },
+      "listening": {
+        "title": "The Team Stand-up",
+        "qs": [
+          "1. What does Dilnoza's schedule depend on?",
+          "2. What is she dealing with this week?",
+          "3. What has Bobur applied for?",
+          "4. What does the manager ask them to invest in?",
+          "5. When is the next full-team video call?"
+        ],
+        "script": "Manager: Quick stand-up! Dilnoza? Dilnoza: My morning depends on the client call at nine — I'm dealing with their report this week. Bobur: I applied for the design course you shared. Manager: Great — invest in it, the company will cover half. Full-team video call: Friday, ten o'clock. Don't depend on your memory — it's in the calendar!"
+      },
+      "writing": {
+        "title": "My Remote Day",
+        "task": "Write 80–100 words: design your perfect remote workday. Use four verb + preposition pairs.",
+        "uz": "80-100 so'z: ideald masofaviy kuningiz. To'rtta fe'l+predlog juftligini ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Remote Interview", "table": [
+          ["Interviewer: 'What does a good remote worker depend on?'", "Candidate: answer with two pairs (depend on, focus on...)"],
+          ["Interviewer: 'How do you deal with distractions?'", "Candidate: give two concrete rules"],
+          ["Interviewer: 'What have you invested in for your home office?'", "Candidate: answer + one trade-off"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask a working adult: 'Could you do your job remotely?' Report their answer and reasons. / Kattadan so'rang va javobini ayting."}
+      ],
+      "quiz": [
+        "It depends ___ the internet speed. (of/on)",
+        "She deals ___ angry customers politely. (with/for)",
+        "I applied ___ three remote jobs. (for/to)",
+        "Order: on / Success / depends / habits / good / .",
+        "Correct: 'I'm waiting my colleague.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences with verb + preposition pairs about your study life. / 10 ta so'zni o'rganing. O'qish hayotingiz haqida 4 ta juftlik bilan gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 on, 2 with, 3 for, 4 from | circle: b | order: My schedule depends on two calls. / She applied for a remote role.",
+        "Quiz answers: 1 on, 2 with, 3 for, 4 Success depends on good habits., 5 I'm waiting for my colleague.",
+        "These pairs are memory items, not rules — drill as fixed chunks with rhythm.",
+        "Collect errors like 'depends of' from earlier writing — today's lesson is the natural fix point."
+      ]
+    }
+  ]
+}

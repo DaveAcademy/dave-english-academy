@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 137,
+      "title": "Film Reviews",
+      "sub": "137-dars: Film taqrizlari",
+      "icon": "🎞️",
+      "accent": "ad1457",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🎞️ Write balanced reviews with contrast", "Zidlar bilan muvozanatli taqriz yozish"],
+        ["🔗 Connect ideas with although / however", "G'oyalarini 'although/however' bilan bog'lash"],
+        ["⭐ Build a critical, fair opinion", "Tanqidiy va adolatli fikr shakllantirish"]
+      ],
+      "warmup": [
+        ["⭐ One-star, five-star", "Describe a film you loved and one you hated — 20 seconds each. / Yoqtirgan va yoqtirmagan filmmi tasvirlang."],
+        ["🔗 Contrast starters", "How do we say 'lekin' in a strong way in English? Collect 3 forms. / 'Lekin'ning kuchli 3 shaklini yig'ing."]
+      ],
+      "vocab": [
+        {"w": "critic", "p": "/KRIT-ik/", "u": "tanqidchi", "i": "🧑‍⚖️", "x": ["Critics praised the young director.", "Tanqidchilar yosh rejissorni maqtashdi."]},
+        {"w": "award", "p": "/e-WORD/", "u": "mukofot", "i": "🏆", "x": ["The film won three international awards.", "Film uch xalqaro mukofot oldi."]},
+        {"w": "disappointing", "p": "/dis-e-POYN-ting/", "u": "umidsiz qoldiruvchi", "i": "😞", "x": ["The second half was disappointing.", "Ikkinchi yarmi umidsizlikka uchratdi."]},
+        {"w": "gripping", "p": "/GRIP-ing/", "u": "qiziqtirib tortuvchi", "i": "🧲", "x": ["The first hour is absolutely gripping.", "Birinchi soat butunlay qiziqtiradi."]},
+        {"w": "performance", "p": "/per-FOR-mens/", "u": "akterlik o'yini", "i": "🎭", "x": ["Her performance deserved an award.", "Uning o'yini mukofotga arzir edi."]},
+        {"w": "direction", "p": "/di-REK-shen/", "u": "rejissyorlik", "i": "🎬", "x": ["The direction was creative but slow.", "Rejissyorlik ijodiy, lekin sekin edi."]},
+        {"w": "recommend", "p": "/rek-e-MEND/", "u": "tavsiya etmoq", "i": "👍", "x": ["I recommend it for patient viewers.", "Sabrli tomoshabinlarga tavsiya qilaman."]},
+        {"w": "visual effects", "p": "/VIZH-oo-el e-FEKTS/", "u": "vizual effektlar", "i": "✨", "x": ["The visual effects were astonishing.", "Vizual effektlar hayratlanarli edi."]},
+        {"w": "script", "p": "/skript/", "u": "ssenariy", "i": "📜", "x": ["The script had one weak scene.", "Ssenariyda bitta kuchsiz sahna bor edi."]},
+        {"w": "surprising", "p": "/ser-PRAY-zing/", "u": "kutilmagan", "i": "😲", "x": ["The ending was surprising but fair.", "Yakun kutilmagan, lekin adolatli edi."]}
+      ],
+      "grammar": {
+        "rule": "**although + clause** and **however** (new sentence, comma) join contrasting ideas: ***Although** the plot is slow, the acting is superb.* *The plot is slow. **However,** the acting is superb.* **despite + noun/-ing** = 'ga qaramay'.",
+        "uz": "Qarama-qarshi g'oyalarni bog'lash: 'although + gap', 'however' (yangi gap, vergul bilan), 'despite + ot/-ing'.",
+        "ex": [
+          ["**Although** the film is long, it **never feels** boring.", "Film uzun bo'lsa-da, zerikarli tuyulmaydi."],
+          ["The effects are amazing. **However**, the story is weak.", "Effektlar zo'r. Biroq, hikoya kuchsiz."],
+          ["**Despite** the weak script, the actors **save** the film.", "Kuchsiz ssenariyga qaramay, akterlar filmmi qutqaradi."]
+        ],
+        "mistake": ["Wrong: *Although the plot was slow, but the acting was superb.*", "Right: *Although the plot was slow, the acting was superb.*", "'Although' bilan 'but' birga ishlatilmaydi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "although / however / despite", "items": [
+          "___ the great cast, the film flopped.",
+          "The film is funny. ___, some jokes feel old.",
+          "___ the music is beautiful, the ending is flat.",
+          "It was gripping from start to finish ___ its slow start."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Critic", "Tanqidchi"],
+          ["Award", "Mukofot"],
+          ["Gripping", "Qiziqtiruvchi"],
+          ["Disappointing", "Umidsiz qoldiruvchi"],
+          ["Script", "Ssenariy"]
+        ]},
+        {"t": "circle", "title": "Circle the Correct Sentence", "items": [
+          "→ a) Although the acting was great, but I slept. b) Although the acting was great, I slept. c) Despite the acting was great, I slept."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "is / However / weak / the plot / the acting / superb / , / .",
+          "despite / saved / The actors / the script / the film / weak / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Review: 'The Lantern of Samarkand'",
+        "passage": "It is rare for a local film to win international awards, but 'The Lantern of Samarkand' manages it. The story follows a young lamp-maker whose workshop burns down; despite losing everything, he rebuilds his life around teaching children. Although the first hour is gripping, the middle section sags, and some viewers will check their watches. However, the final twenty minutes recover brilliantly: the performance of the old actor who plays the lamp-maker's teacher deserves every award. The direction is ambitious; however, two visual effects scenes look unfinished. Overall, despite its flaws, this is a warm, surprising film that I recommend to anyone who has ever rebuilt something from zero.",
+        "qs": [
+          "What is the film's story?",
+          "What happens in the middle section?",
+          "Whose performance deserves awards?",
+          "What is the reviewer's final recommendation?"
+        ]
+      },
+      "listening": {
+        "title": "Two Critics Disagree",
+        "qs": [
+          "1. What does critic A praise?",
+          "2. What does critic A criticize?",
+          "3. What does critic B think of the script?",
+          "4. What do they both agree on?",
+          "5. What star ratings do they give?"
+        ],
+        "script": "Critic A: Gripping from minute one — although the ending disappoints. I give it four stars. Critic B: Interesting! However, I found the middle slow but the script clever. The young actress, though — stunning. Both: She must win an award. Critic B: I'd say three and a half. The visual effects, despite the budget, look cheap. Critic A: Agreed — but what a heart this film has!"
+      },
+      "writing": {
+        "title": "My Balanced Review",
+        "task": "Write 80–100 words: a review of a film you know. Use although, however and despite once each; give one strength and one weakness.",
+        "uz": "80-100 so'z: bilgan filmmingiz taqrizi. 'although', 'however', 'despite' har birini ishlating; bir kuch, bir kuchsizlik."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Critics' Table", "table": [
+          ["Critic A: review the film (positive + however...)", "Critic B: disagree politely with although..."],
+          ["Critic A: defend your opinion despite...", "Critic B: end with your star rating"],
+          ["Both: agree on one thing the film must improve", "Shake hands like professionals!"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Read one English film review online. Bring back one although/however sentence from it. / Onlayn bitta inglizcha taqrizdan bitta gap olib keling."}
+      ],
+      "quiz": [
+        "___ the rain, the concert continued. (despite/although)",
+        "The film is short. ___, it feels long. (However/Although)",
+        "___ I liked the book, the film was better. (Despite/Although)",
+        "Order: however / is / the plot / weak / the effects / amazing / , / .",
+        "Correct: 'Despite the acting was weak, I enjoyed it.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 contrast sentences about anything (school, sport, music). / 10 ta so'zni o'rganing. Uchta zid bog'lovchili gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 Despite, 2 However, 3 Although, 4 despite | circle: b | order: However, the plot is weak, the acting is superb. / The actors saved the film despite the weak script.",
+        "Quiz answers: 1 despite, 2 However, 3 Although, 4 However, the plot is weak, the acting is amazing., 5 Despite the weak acting, I enjoyed it. (or Although the acting was weak, ...)",
+        "The classic error is 'although...but' — hunt it in students' writing this week.",
+        "These connectors carry into essays at 141+ — keep a class 'connector bank' poster."
+      ]
+    }
+  ]
+}

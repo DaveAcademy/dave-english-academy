@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 121,
+      "title": "Learning and Exams",
+      "sub": "121-dars: O'qish va imtihonlar",
+      "icon": "📚",
+      "accent": "3949ab",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["📚 Talk about how long you have been studying", "Qancha vaqtdan beri o'qiyotganingizni aytish"],
+        ["⏳ Use the Present Perfect Continuous", "Present Perfect Continuous'ni ishlatish"],
+        ["🧪 Share real study techniques", "Haqiqiy o'qish usullarini bo'lishish"]
+      ],
+      "warmup": [
+        ["⏳ Study time", "How long have you been preparing for your next exam? / Keyingi imtihoningizga qancha vaqt tayyorlanyapsiz?"],
+        ["🧠 Stress check", "What helps you most the night before an exam? / Imtihondan oldingi kechada nimа yordam beradi?"]
+      ],
+      "vocab": [
+        {"w": "revise", "p": "/ri-VAYZ/", "u": "takrorlamoq", "i": "📖", "x": ["I have been revising vocabulary all week.", "Butun hafta lug'atni takrorlayapman."]},
+        {"w": "exam", "p": "/eg-ZAM/", "u": "imtihon", "i": "📝", "x": ["The exam starts at nine sharp.", "Imtihon soat to'qqizda aniq boshlanadi."]},
+        {"w": "mark", "p": "/mark/", "u": "baho", "i": "💯", "x": ["She got the highest mark in the class.", "U sinfda eng baland bahoni oldi."]},
+        {"w": "cheat", "p": "/cheet/", "u": "ko'chirb yozmoq", "i": "🙈", "x": ["Never cheat — it only cheats you.", "Hech qachon ko'chirmang — bu faqat o'zingizni aldash."]},
+        {"w": "notes", "p": "/nohts/", "u": "daftar yozuvlari", "i": "🗒️", "x": ["My notes from March are still useful.", "Martdagi yozuvlarim hali ham foydali."]},
+        {"w": "memorize", "p": "/MEM-e-rayz/", "u": "yod olmoq", "i": "🧠", "x": ["Memorize the formulas in small groups.", "Formulalarni kichik guruhlarda yod oling."]},
+        {"w": "stress", "p": "/stres/", "u": "stress", "i": "😮‍💨", "x": ["Short walks reduce my stress.", "Qisqa yurish stressimni kamaytiradi."]},
+        {"w": "deadline", "p": "/DED-layn/", "u": "topshirish muddati", "i": "⏰", "x": ["The deadline is Friday at noon.", "Muddat juma kuni tush."]},
+        {"w": "confident", "p": "/KON-fi-dent/", "u": "ishonchli", "i": "💪", "x": ["After three weeks of practice, I feel confident.", "Uch haftalik mashqdan keyin ishonchim ortdi."]},
+        {"w": "progress", "p": "/PROH-gres/", "u": "taraqqiyot", "i": "📈", "x": ["You have been making great progress.", "Siz katta taraqqiyot qilyapsiz."]}
+      ],
+      "grammar": {
+        "rule": "**Present Perfect Continuous** = an activity over a period, still happening or very recent: **How long have you been studying? — I've been studying for two hours.** (have/has been + -ing)",
+        "uz": "Present Perfect Continuous — davom etayotgan jarayon: 'Qancha vaqt o'qiyapsiz? — Ikki soatdan beri o'qiyapman.'",
+        "ex": [
+          ["I **have been revising** for two hours.", "Men ikki soatdan beri takrorlayapman."],
+          ["She **has been learning** English since 2022.", "U 2022 yildan beri ingliz tilini o'rganmoqda."],
+          ["**How long have** you **been preparing** for the exam?", "Imtihonga qancha vaqt tayyorlanmoqdasiz?"]
+        ],
+        "mistake": ["Wrong: *I am studying English since 2022.*", "Right: *I have been studying English since 2022.*", "'Since/for' bilan Present Perfect Continuous kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Tense", "items": [
+          "I ___ (revise) all morning — my head is tired!",
+          "How long ___ you ___ (learn) English?",
+          "She ___ (not/sleep) well this week.",
+          "They ___ (prepare) for the exam since Monday."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Revise", "Takrorlamoq"],
+          ["Mark", "Baho"],
+          ["Deadline", "Muddat"],
+          ["Memorize", "Yod olmoq"],
+          ["Progress", "Taraqqiyot"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Your friend looks tired after studying all night. You say: → a) You have been studying too long! b) You study too long! c) You studied too long!"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "been / I / vocabulary / have / revising / .",
+          "has / How long / she / been / teaching / ?"
+        ]}
+      ],
+      "reading": {
+        "title": "Two Students, Two Methods",
+        "passage": "Aziza and Otabek have been preparing for the same English exam, but their methods are completely different. Aziza has been revising in short 25-minute sessions with five-minute breaks, because she read that the brain remembers better in small blocks. Otabek has been studying for three hours every evening without stopping. 'I have been covering everything at once,' he says, but by Friday he was exhausted. Aziza has also been making voice notes and listening to them on the bus. Their teacher compared their practice test marks: Aziza got 84, Otabek 71. 'The lesson,' says the teacher, 'is not how long you study — it is how you study.'",
+        "qs": [
+          "How does Aziza organize her study time?",
+          "Why was Otabek exhausted by Friday?",
+          "What does Aziza listen to on the bus?",
+          "What is the teacher's lesson?"
+        ]
+      },
+      "listening": {
+        "title": "Before the Exam",
+        "qs": [
+          "1. How long has the boy been studying maths?",
+          "2. Why is he worried?",
+          "3. What has his sister been doing since March?",
+          "4. What does she advise him to do tonight?",
+          "5. What time does she tell him to stop?"
+        ],
+        "script": "Sister: You look tired. Brother: I have been studying maths since four o'clock. Sister: How long is that? Five hours?! Brother: I'm worried about the formulas. Sister: I've been using flashcards since March — they work. Tonight, review for one hour, then STOP at nine and sleep. Brother: Really? Sister: Really. A tired brain forgets; a rested brain remembers."
+      },
+      "writing": {
+        "title": "My Study Story",
+        "task": "Write 70–90 words about your exam preparation. Answer: How long have you been studying? What have you been using (notes, cards, apps)? What will you change?",
+        "uz": "70-90 so'z: imtihonga tayyorlanishingiz haqida yozing. Qancha vaqt, nimаdan foydalanyapsiz va nimani o'zgartirasiz?"
+      },
+      "speaking": [
+        {"t": "partner", "title": "Study Swap", "table": [
+          ["How long have you been learning English?", "I have been learning it for/since ..."],
+          ["What have you been using to memorize words?", "I have been using ..."],
+          ["What is one study tip from your experience?", "My tip is ... because ..."]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Try the 25+5 method for one evening. Tomorrow, report: how long did you last, and what did you notice? / 25+5 usulini bir kecha sinab ko'ring va natijani aytib bering."}
+      ],
+      "quiz": [
+        "I ___ (study) English for four years.",
+        "How long ___ she ___ (revise)?",
+        "You cannot copy answers. That is called: a) progress b) cheating c) revising",
+        "Order: been / since / They / preparing / Monday / have / .",
+        "Correct: 'I am learning English since three years.'"
+      ],
+      "homework": "Learn the 10 new words. Track tomorrow's study in a table (time + subject) and write 3 Present Perfect Continuous sentences about it. / 10 ta so'zni o'rganing. Ertaga o'qish jadvalini yuritib, 3 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 have been revising, 2 have / been learning, 3 hasn't been sleeping, 4 have been preparing | circle: a | order: I have been revising vocabulary. / How long has she been teaching?",
+        "Quiz answers: 1 have been studying, 2 has / been revising, 3 b, 4 They have been preparing since Monday., 5 I have been learning English for three years.",
+        "Contrast quickly with Present Perfect result forms ('I have revised 20 words') vs process ('I have been revising all morning').",
+        "The 25+5 mission is the homework hook — ask for reports at the start of the next lesson."
+      ]
+    }
+  ]
+}

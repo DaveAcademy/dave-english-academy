@@ -1,0 +1,115 @@
+{
+  "lessons": [
+    {
+      "n": 113,
+      "title": "Past Habits",
+      "sub": "113-dars: O'tmishdagi odatlar",
+      "icon": "🕰️",
+      "accent": "8d6e63",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["🕰️ Talk about habits you had in the past", "O'tmishdagi odatlaringiz haqida gapirish"],
+        ["⚖️ Contrast 'used to' with the Past Simple", "'used to' va Past Simple farqini tushunish"],
+        ["🧒 Compare childhood with life now", "Bolalikni hozirgi hayot bilan solishtirish"]
+      ],
+      "warmup": [
+        ["🧒 Then and now", "Name one thing you did every day as a child but don't do now. / Bolaligida har kuni qilgan, endi qilmaydigan bitta ishingiz."],
+        ["📜 Family history", "Ask your partner: what games did your parents use to play? / Ota-onalaringiz qanday o'yinlar o'ynagan?"]
+      ],
+      "vocab": [
+        {"w": "childhood", "p": "/CHAYLD-hood/", "u": "bolalik", "i": "🧒", "x": ["My childhood was full of games outside.", "Bolaligim tashqaridagi o'yinlar bilan to'la edi."]},
+        {"w": "memory", "p": "/MEM-e-ree/", "u": "xotira, esdalik", "i": "🖼️", "x": ["That song brings back happy memories.", "O'sha qo'shiq baxtli xotiralarni uyg'otadi."]},
+        {"w": "habit", "p": "/HAB-it/", "u": "odat", "i": "🔁", "x": ["Reading at night was his favourite habit.", "Kechqurun o'qish — uning sevimli odati edi."]},
+        {"w": "playground", "p": "/PLAY-grownd/", "u": "o'yin maydonchasi", "i": "🛝", "x": ["We met at the playground every evening.", "Har kechqurun maydonchada uchrashardik."]},
+        {"w": "cassette", "p": "/ka-SET/", "u": "kasseta", "i": "📼", "x": ["We listened to fairy tales on cassettes.", "Ertaklarni kassetadan tinglardik."]},
+        {"w": "collect", "p": "/ko-LEKT/", "u": "yig'moq", "i": "🧷", "x": ["I used to collect bus tickets.", "Avtobus chiptalarini yig'ib yurardim."]},
+        {"w": "ache", "p": "/ayk/", "u": "og'rimoq (bezovta qilmoq)", "i": "🤕", "x": ["My legs used to ache after football.", "Futboldan keyin oyog'im og'rardi."]},
+        {"w": "sneak", "p": "/sneek/", "u": "pichirlab kirmoq/chiqmoq", "i": "😼", "x": ["We used to sneak into the garden at night.", "Kechqurun bog'ga pichirlab kirardik."]},
+        {"w": "chore", "p": "/chor/", "u": "uy ishi", "i": "🧹", "x": ["Washing dishes was my childhood chore.", "Idish yuvish — bolaligidagi uy ishim edi."]},
+        {"w": "grow up", "p": "/groh up/", "u": "o'smoq, kattalashmoq", "i": "🌱", "x": ["I grew up in a small village.", "Men kichik qishloqda o'sganman."]}
+      ],
+      "grammar": {
+        "rule": "**used to + verb** = past habit or state that is not true now: *We **used to play** outside every day.* In negatives and questions use **did**: *I **didn't use to** like vegetables. **Did** you **use to** collect stamps?* Past Simple alone is fine for one-time events; 'used to' stresses repetition in the past.",
+        "uz": "'used to + fe'l' — endi amal qilmaydigan o'tmish odati. Inkor va savolda 'did' ishlatiladi: 'didn't use to', 'Did you use to...?'",
+        "ex": [
+          ["We **used to play** outside until dark.", "Biz qorong'ilashgacha tashqarida o'ynardik."],
+          ["I **didn't use to** drink coffee.", "Men qahva ichmas edim."],
+          ["**Did** you **use to** visit your grandmother every summer?", "Har yozda buvangingiznikiga borar edingizmi?"]
+        ],
+        "mistake": ["Wrong: *I didn't used to like homework.*", "Right: *I didn't use to like homework.*", "'did'dan keyin 'use to' (d'siz) keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete with used to", "items": [
+          "We ___ (play) hide-and-seek every evening.",
+          "I ___ (not/like) spicy food, but now I love it.",
+          "___ you ___ (walk) to school when you were small?",
+          "There ___ (be) a cassette shop near our school."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Childhood", "Bolalik"],
+          ["Memory", "Xotira"],
+          ["Playground", "O'yin maydonchasi"],
+          ["Chore", "Uy ishi"],
+          ["Collect", "Yig'moq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "One completed action yesterday: → a) I used to visit b) I visited c) I use to visit"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "to / We / outside / used / play / .",
+          "use / didn't / She / to / to like / carrots / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Summer at Grandmother's",
+        "passage": "Every summer, Jasur used to spend two months in his grandmother's village. He used to wake up with the chickens and help water the garden — a chore he secretly enjoyed. In the evenings, the neighbours' children used to gather near the old walnut tree and play until it was too dark to see. He used to collect interesting stones and keep them in a shoebox. Life was slower then: nobody used to check a phone, because nobody had one. Now Jasur is a university student in the city, and his weekends are busy with study and sport. But when he smells fresh bread, he remembers those mornings — and smiles.",
+        "qs": [
+          "How long did Jasur stay at his grandmother's?",
+          "What chore did he enjoy?",
+          "Where did the children play?",
+          "Why didn't anyone check a phone?"
+        ]
+      },
+      "listening": {
+        "title": "Grandfather Remembers",
+        "qs": [
+          "1. Where did grandfather grow up?",
+          "2. How did they get water?",
+          "3. What did they use to play with?",
+          "4. Did they use to have a TV?",
+          "5. What does he say children do now?"
+        ],
+        "script": "Grandfather: I grew up in a mountain village. There was no running water, so we used to carry buckets from the spring. In winter, we used to play with walnuts and a piece of rope — that was our football! We didn't use to have a TV; in the evenings we told stories. Children nowadays use to... hmm, they watch videos, right? But when they visit, I still show them the walnut game."
+      },
+      "writing": {
+        "title": "Then and Now",
+        "task": "Write 70–90 words: three things you used to do as a child and three things you do now. Use 'used to' at least four times.",
+        "uz": "70-90 so'z: bolaligida qilgan uchta ish va hozir qiladigan uchta ishingiz. Kamida to'rt marta 'used to' ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Childhood Interview", "table": [
+          ["Where did you use to spend your summers?", "I used to ..."],
+          ["Did you use to collect anything?", "Yes, I used to collect... / No, but my brother used to..."],
+          ["What didn't you use to like eating?", "I didn't use to like ..."],
+          ["What do you miss most?", "I miss ..."]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask an adult in your family: 'What did you use to do after school?' Report one memory in English. / Kattaga savol bering va bitta xotirani inglizcha aytib bering."}
+      ],
+      "quiz": [
+        "She ___ (use to / used to) live in Andijan.",
+        "___ you ___ (use to) swim in the canal? (question form)",
+        "I ___ (not/use to) eat breakfast at school.",
+        "Order: used / outside / to / play / We / .",
+        "True or false: 'used to' can describe one single past event."
+      ],
+      "homework": "Learn the 10 new words. Interview a family member about their childhood; write 4 'used to' sentences from their answers. / 10 ta so'zni o'rganing. Oila a'zosidan so'rang va javoblari bilan 4 ta 'used to' gapini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 used to play, 2 didn't use to like, 3 Did / use to walk, 4 used to be | circle: b | order: We used to play outside. / She didn't use to like carrots.",
+        "Quiz answers: 1 used to, 2 Did / use to swim, 3 didn't use to eat, 4 We used to play outside., 5 False (repeated habits/states only).",
+        "Highlight spelling: question/negative = 'use to' (no -d), positive = 'used to'.",
+        "The grandfather script deliberately contains a learner slip ('use to watch') — great listening catch for observant students."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+ "lessons": [
+  {
+   "n": 161,
+   "title": "Technology and AI",
+   "sub": "161-dars: Texnologiya va sun'iy intellekt",
+   "icon": "🤖",
+   "accent": "3949ab",
+   "band": "b2found",
+   "type": "normal",
+   "goals": [
+    [
+     "🤖 Discuss AI's promises and risks",
+     "Sun'iy intellekt imkoniyatlari va xavflari"
+    ],
+    [
+     "🔁 Contrast used to / be used to / get used to",
+     "'used to', 'be used to', 'get used to' farqi"
+    ],
+    [
+     "⚖️ Take a position on automation",
+     "Avtomatlashsihtga munosabat bildirish"
+    ]
+   ],
+   "warmup": [
+    [
+     "🤖 AI in your day",
+     "Where did AI already touch your day? List three moments. / Bugun AI qayerda uchradi? Uch moment yozing."
+    ],
+    [
+     "🔮 Mystery device",
+     "Your phone updated itself overnight and changed something. What must have happened? / Telefon tunda yangilandi. Nimа bo'lgan bo'lishi kerak?"
+    ]
+   ],
+   "vocab": [
+    {
+     "w": "artificial intelligence",
+     "p": "/ar-te-FISH-el in-TEL-i-jens/",
+     "u": "sun'iy intellekt",
+     "i": "🧠",
+     "x": [
+      "Artificial intelligence must have been trained on millions of texts.",
+      "Sun'iy intellekt millionlab matnlarda o'qitilgan bo'lishi kerak."
+     ]
+    },
+    {
+     "w": "algorithm",
+     "p": "/AL-go-rith-em/",
+     "u": "algoritm",
+     "i": "🧮",
+     "x": [
+      "The algorithm decides what you see first.",
+      "Algoritm nimani birinchi ko'rishingizni hal qiladi."
+     ]
+    },
+    {
+     "w": "automate",
+     "p": "/OR-te-mayt/",
+     "u": "avtomatlashtirmoq",
+     "i": "⚙️",
+     "x": [
+      "The factory automated its packing line.",
+      "Zavod qadoq liniyasini avtomatlashtirdi."
+     ]
+    },
+    {
+     "w": "chatbot",
+     "p": "/CHAT-bot/",
+     "u": "chat-bot",
+     "i": "💬",
+     "x": [
+      "The chatbot answered at 3 a.m.",
+      "Chat-bot soat uchda javob berdi."
+     ]
+    },
+    {
+     "w": "prediction",
+     "p": "/pri-DIK-shen/",
+     "u": "bashorat",
+     "i": "🔮",
+     "x": [
+      "Its prediction was accurate.",
+      "Bashorati aniq chiqdi."
+     ]
+    },
+    {
+     "w": "device",
+     "p": "/de-VYS/",
+     "u": "qurilma",
+     "i": "📱",
+     "x": [
+      "Sync the device before you travel.",
+      "Sayohatdan oldin qurilmani sinxronlang."
+     ]
+    },
+    {
+     "w": "data",
+     "p": "/DAY-te/",
+     "u": "ma'lumotlar",
+     "i": "🗃️",
+     "x": [
+      "Your data might be stored abroad.",
+      "Ma'lumotlaringiz chetda saqlangan bo'lishi mumkin."
+     ]
+    },
+    {
+     "w": "replace",
+     "p": "/ri-PLAYS/",
+     "u": "almashtirmoq",
+     "i": "🔁",
+     "x": [
+      "Machines replaced some jobs forever.",
+      "Mashinalar ba'zi kasblarni butunlay almashtirdi."
+     ]
+    },
+    {
+     "w": "retrain",
+     "p": "/ree-TRAYN/",
+     "u": "qayta o'qitmoq",
+     "i": "🎓",
+     "x": [
+      "Workers will need retraining.",
+      "Ishchilarni qayta o'qitish kerak bo'ladi."
+     ]
+    },
+    {
+     "w": "ethics",
+     "p": "/ETH-iks/",
+     "u": "axloq qoidalari",
+     "i": "⚖️",
+     "x": [
+      "AI ethics must be taught in schools.",
+      "AI axloqi maktablarda o'qitilishi kerak."
+     ]
+    }
+   ],
+   "grammar": {
+    "rule": "**used to + verb** = a past habit, not true now: *People **used to keep** paper files.* · **be used to + -ing/noun** = familiar, normal for you: *I **am used to** cloud storage.* · **get used to + -ing/noun** = the process of adapting: *Grandad **can't get used to** voice assistants.*",
+    "uz": "'used to + fe'l' — o'tgan odat (endi yo'q); 'be used to + -ing' — ko'nikkan (oddiy holat); 'get used to + -ing' — ko'nikmoqda (jarayon).",
+    "ex": [
+     [
+      "People **used to keep** paper files; now everything is digital.",
+      "Odamlar qog'oz fayllarni saqlardilar; endi hammasi raqamli."
+     ],
+     [
+      "I **am used to** checking my phone first thing in the morning.",
+      "Men ertalab telefonga qarashga ko'nikkanman."
+     ],
+     [
+      "Grandad **can't get used to** voice assistants.",
+      "Boboa ovozli yordamchilarga ko'nikolmayapti."
+     ]
+    ],
+    "mistake": [
+     "Wrong: *I am used to wake up early.* → Right: *I am used to waking up early.*",
+     "'be/get used to' dan keyin -ing keladi ('used to + fe'l' emas)."
+    ]
+   },
+   "practice": [
+    {
+     "t": "fill",
+     "title": "used to / be used to / get used to",
+     "items": [
+      "People ___ ___ (keep) paper receipts before apps. (used to keep)",
+      "I ___ ___ ___ (check) my phone first thing in the morning. (am used to checking)",
+      "She can't ___ ___ ___ (work) with the new system yet. (get used to working)",
+      "___ you ___ (live) in a smart home as a child? (Did you use to live)"
+     ]
+    },
+    {
+     "t": "match",
+     "title": "Match the Pairs",
+     "pairs": [
+      [
+       "Algorithm",
+       "Algoritm"
+      ],
+      [
+       "Automate",
+       "Avtomatlashtirmoq"
+      ],
+      [
+       "Prediction",
+       "Bashorat"
+      ],
+      [
+       "Replace",
+       "Almashtirmoq"
+      ],
+      [
+       "Ethics",
+       "Axloq"
+      ]
+     ]
+    },
+    {
+     "t": "circle",
+     "title": "Circle the Answer",
+     "items": [
+      "He ___ smoke, but he stopped last year.  a) used to  b) is used to",
+      "I ___ working nights — it feels normal now.  a) used to  b) am used to"
+     ]
+    },
+    {
+     "t": "order",
+     "title": "Build the Sentence",
+     "items": [
+      "used / People / to / paper files / keep / .",
+      "am / I / used to / waking up early / ."
+     ]
+    }
+   ],
+   "reading": {
+    "title": "The Mark That Wasn't Human",
+    "passage": "When Ravshan's history essay came back with a perfect score and a note — 'excellent use of sources' — his teacher began to doubt. Ravshan, whose drafts had always been messy, must have used some tool; a human couldn't have improved that fast. But the truth was stranger: he had written it himself, then asked an AI to critique every paragraph, rewritten each one, and asked again. 'The machine can't have done the thinking,' his teacher admitted after he showed her the draft history. 'But it might have done the nagging.' The school now has a rule: AI may be used for feedback, but the final text must be typed in class. Ravshan's verdict, months later: the tool taught him to see his own weak sentences — a skill, he insists, that can't be automated.",
+    "qs": [
+     "Why did the teacher doubt the essay?",
+     "What had Ravshan actually done?",
+     "What rule did the school create?",
+     "What does Ravshan say can't be automated?"
+    ]
+   },
+   "listening": {
+    "title": "The Podcast About Jobs",
+    "qs": [
+     "1. What must have happened to the ticket office?",
+     "2. Which jobs can't be automated, according to the guest?",
+     "3. What might disappear in ten years?",
+     "4. What must workers learn to do?",
+     "5. What will the next episode be about?"
+    ],
+    "script": "Host: The ticket office must have closed — there's a vending machine now. Guest: Machines can't have replaced care work — humans need humans. But translation? It might disappear in ten years. Host: So what must workers learn? Guest: To work WITH the machines — and to keep learning. Host: Next week: can a robot write poetry? Send your verdicts!"
+   },
+   "writing": {
+    "title": "AI and My Future Job",
+    "task": "Write 100–120 words: how AI might change your dream job. Use two past deductions and one prediction.",
+    "uz": "100-120 so'z: AI orzu kasbingizni qanday o'zgartirishi mumkin. Ikkita o'tmish xulosasi va bitta bashorat bilan."
+   },
+   "speaking": [
+    {
+     "t": "partner",
+     "title": "The Debate",
+     "table": [
+      [
+       "A: 'AI must have taken jobs already — true?'",
+       "B: agree/disagree with one example"
+      ],
+      [
+       "A: 'Which job can't be automated?'",
+       "B: defend your choice with reasons"
+      ],
+      [
+       "A: predict one change by 2040",
+       "B: respond with 'It might... / It can't...'"
+      ]
+     ]
+    },
+    {
+     "t": "mission",
+     "title": "Real-Life Mission",
+     "body": "Test one AI tool this week (any). Report: what it must have been trained to do, and one thing it can't do. / Bitta AI vositasini sinab, ikki xulosa bilan xabar bering."
+    }
+   ],
+   "quiz": [
+    "People ___ ___ (rely) on paper maps before GPS. (used to rely)",
+    "I can't ___ ___ ___ (use) this voice assistant. (get used to using)",
+    "'I am used to working remotely' means: a) it is normal for me b) I did it before c) I am adapting",
+    "Order: used / She / to / voice commands / hate / .",
+    "Correct: 'I am used to wake up early.'"
+   ],
+   "homework": "Learn the 10 new words. Write 3 sentences about technology in your home: one with used to, one with be used to, one with get used to. / 10 ta so'zni o'rganing. Uydagi texnologiya haqida 3 gap: used to, be used to va get used to bilan.",
+   "teacher": [
+    "Answer key — fill: 1 must have tried, 2 can't have written, 3 must have learned, 4 must have been caused (might also defensible — accept with reason) | circle: b | order: The reply must have been generated. / She can't have written that code.",
+    "Quiz answers: 1 can't have been taken, 2 can't have made, 3 a, 4 The text must have been translated., 5 She might have used a chatbot.",
+    "Opens the B2 Foundation band — recalibrate expectations: longer texts (100-120 words), deduction chains.",
+    "Recycles L131/132 deduction modals; the past-passive combination (must have been + V3) is the new step."
+   ]
+  }
+ ]
+}

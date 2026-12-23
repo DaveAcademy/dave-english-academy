@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 168,
+      "title": "Speaking Circle: Global Citizens",
+      "sub": "168-dars: Gapirish to'garagi — Global fuqarolar",
+      "icon": "🌐",
+      "accent": "00838f",
+      "band": "b2found",
+      "type": "speaking",
+      "goals": [
+        ["🌐 Discuss world problems and solutions", "Jahon muammolari va yechimlarini muhokama"],
+        ["🎯 Argue with facts and fair contrasts", "Fakt va adolatli zidlar bilan bahslashish"],
+        ["👂 Build on others' ideas", "Boshqalar g'oyasini rivojlantirish"]
+      ],
+      "warmup": [
+        ["🌐 One world problem", "The problem you would solve first, and why. / Birinchi bo'lib qaysi muammoni hal qilgan bo'lardingiz?"],
+        ["🧩 Build-on drill", "Reply with 'Yes, and...' — no new topic, build on the last idea! / 'Ha, va...' bilan javob bering — g'oyani davom ettiring!"]
+      ],
+      "vocab": [
+        {"w": "global", "p": "/GLOH-bel/", "u": "global, jahon", "i": "🌍", "x": ["Global problems need local habits.", "Jahon muammolari mahalliy odatlar talab qiladi."]},
+        {"w": "solution", "p": "/so-LOO-shen/", "u": "yechim", "i": "💡", "x": ["Every solution has a price.", "Har yechimning narxi bor."]},
+        {"w": "responsibility", "p": "/ris-pon-se-BIL-e-tee/", "u": "mas'uliyat", "i": "🎖️", "x": ["Responsibility starts with one person.", "Mas'uliyat bitta odamdan boshlanadi."]},
+        {"w": "sustainable", "p": "/ser-STAY-ne-bel/", "u": "barqaror", "i": "♻️", "x": ["A sustainable solution outlives the campaign.", "Barqaror yechim kampaniyadan uzoq yashaydi."]},
+        {"w": "cooperate", "p": "/koh-OP-e-rayt/", "u": "hamkorlik qilmoq", "i": "🤝", "x": ["Nations cooperated on the vaccine.", "Davlatlar vaksina bo'yida hamkorlik qildi."]},
+        {"w": "generation", "p": "/jen-e-RAY-shen/", "u": "avlod", "i": "👪", "x": ["Our generation will inherit these choices.", "Bizning avlod bu tanlovlarni meros oladi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Council of Two", "items": [
+          "Card 1: 'Plastic or poverty — which should our class campaign target next?' Use whereas/while.",
+          "Card 2: 'One solution that failed. Why did it fail?' Use a gerund subject.",
+          "Card 3: 'A solution only our generation can deliver.' Defend it with one number."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Global", "Global"],
+          ["Solution", "Yechim"],
+          ["Responsibility", "Mas'uliyat"],
+          ["Sustainable", "Barqaror"],
+          ["Generation", "Avlod"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "One Minute on One Problem", "body": "State the problem, one cause, one realistic solution, one obstacle. No notes. / Muammo, sabab, yechim, to'siq — qog'ozsiz."},
+        {"t": "partner", "title": "Summit Table", "table": [
+          ["A: present your solution", "B: build on it ('Yes, and...') then raise one objection"],
+          ["B: propose a compromise", "A: accept or counter with a purpose clause"],
+          ["Both: write the joint two-line statement", "Read it to the circle"]
+        ]},
+        {"t": "mission", "title": "Listening Loop", "body": "Report one idea from each speaker and name whose idea it was. / Har bir gapirdan g'oyani muallifi bilan aytib bering."}
+      ],
+      "quiz": [
+        "Give one gerund-subject sentence about solving a problem.",
+        "Ask the circle one whereas/while question.",
+        "Correct: 'Cooperate with each others is important.'"
+      ],
+      "homework": "Write your 'global citizen pledge': 5 sentences with one gerund subject and one purpose clause. / 'Global fuqaro va'dasi'ni yozing: 5 gap.",
+      "teacher": [
+        "Answer key — quiz: 1 any correct; 2 e.g. 'While our street has bins, the next one has none — why?'; 3 'Cooperating with each other is important.'",
+        "The build-on rule transforms discussion quality — enforce 'Yes, and' for the first ten minutes.",
+        "Recycles 161-167 grammar: deductions, modal perfects, passives, gerunds, contrasts.",
+        "Keep politics observational, not partisan: solutions and systems, not parties."
+      ]
+    }
+  ]
+}

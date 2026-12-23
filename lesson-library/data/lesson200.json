@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 200,
+      "title": "Final Presentations and Next Steps",
+      "sub": "200-dars: Yakuniy taqdimotlar va keyingi qadamlar",
+      "icon": "🎓",
+      "accent": "f9a825",
+      "band": "b2conf",
+      "type": "speaking",
+      "goals": [
+        ["🎓 Deliver your capstone presentation", "Bitiruv taqdimotingizni ijro etish"],
+        ["📊 Show evidence of 200 lessons of growth", "200 darslik o'sish dalilini ko'rsatish"],
+        ["🧭 Plan your next learning chapter", "Keyingi o'quv bobini rejalashtirish"]
+      ],
+      "warmup": [
+        ["🎓 The room", "Chairs in semicircle, guests seated, run order on the door. Breathe — four in, four out. / Zalni tayyorlang va nafas mashqi."],
+        ["🧭 First line", "Deliver your opening line to the wall. Once. Then trust your rehearsal. / Birinchi satrni bir marta ayting va ishonchingizni qo'ying."]
+      ],
+      "vocab": [
+        {"w": "graduation", "p": "/graj-oo-AY-shen/", "u": "bitiruv", "i": "🎓", "x": ["Graduation is a beginning wearing a hat.", "Bitiruv — shoyini kiyingan boshlanish."]},
+        {"w": "presentation", "p": "/prez-en-TAY-shen/", "u": "taqdimot", "i": "🎤", "x": ["Your presentation is three minutes of evidence.", "Taqdimot — uch daqiqalik dalil."]},
+        {"w": "growth", "p": "/grohth/", "u": "o'sish", "i": "📈", "x": ["Growth hides in old notebooks.", "O'sish eski daftarlarda yashirinadi."]},
+        {"w": "celebrate", "p": "/SEL-e-brayt/", "u": "nishonlamoq", "i": "🎉", "x": ["Celebrate the work, not just the finish.", "Faqat tugashni emas, mehnatni nishonlang."]},
+        {"w": "next chapter", "p": "/nekst CHAP-ter/", "u": "keyingi bob", "i": "📖", "x": ["Every graduation opens a next chapter.", "Har bitiruv keyingi bobni ochadi."]},
+        {"w": "keep going", "p": "/keep GOH-ing/", "u": "davom etmoq", "i": "🚀", "x": ["The certificate is paper; keep going is the skill.", "Sertifikat — qog'oz; davom etish — ko'nikma."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "The Ceremony", "items": [
+          "Each graduate: 3-minute capstone presentation (evidence included) + one Q&A answer.",
+          "The panel (teacher + two guests + one peer) scores with the class rubric: content, English, delivery, evidence.",
+          "Closing circle: one sentence of gratitude, one next step, one group photo. Certificates!"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Graduation", "Bitiruv"],
+          ["Growth", "O'sish"],
+          ["Celebrate", "Nishonlamoq"],
+          ["Next chapter", "Keyingi bob"],
+          ["Keep going", "Davom etmoq"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "The Capstone", "body": "Three minutes: your project, your evidence, your turning points, your next step. Signposts throughout. / Uch daqiqa: loyiha, dalillar, burilishlar, keyingi qadam."},
+        {"t": "partner", "title": "The Q&A", "table": [
+          ["Panel: one prepared question", "Graduate: full answer with a number"],
+          ["Panel: one surprise question", "Graduate: 'Good question — my first thought is...'"],
+          ["Panel: one thanks + one challenge for the next chapter", "Graduate: accept both with grace"]
+        ]},
+        {"t": "mission", "title": "The Letter to Future Me", "body": "Write a letter to yourself to open in one year: what you achieved here, what you promise next. Seal it. / Bir yildan keyin ochiladigan xat yozib, muhrlang."}
+      ],
+      "quiz": [
+        "Deliver your closing line aloud, right now.",
+        "Name the single strongest piece of evidence in your presentation.",
+        "What is your next chapter — name the first step and its date."
+      ],
+      "homework": "No homework — except the letter to future you, and keep going. / Uy vazifasi yo'q — faqat xat va davom etish.",
+      "teacher": [
+        "Answer key — quiz: open; listen for the closing line, one concrete evidence item, and a dated next step.",
+        "This is the summit: run the ceremony with full formality — guests, certificates, applause by name.",
+        "Score with the class rubric; read every certificate aloud with the student's best moment.",
+        "Suggest next steps honestly: B2+ courses, exams (IELTS/CEFR), reading clubs — the curriculum ends, the habit continues."
+      ]
+    }
+  ]
+}

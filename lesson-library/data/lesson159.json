@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 159,
+      "title": "City Project Workshop",
+      "sub": "159-dars: Shahar loyihasi ustaxonasi",
+      "icon": "🏗️",
+      "accent": "00838f",
+      "band": "b2bridge",
+      "type": "workshop",
+      "goals": [
+        ["🏗️ Design and pitch a city project", "Shahar loyihasini loyihalash va taqdim etish"],
+        ["🧵 Reuse passives, purposes and trends language", "Passiv, maqsad va trend tilini qayta ishlatish"],
+        ["🗳️ Vote like a city council", "Shahar kengashi kabi ovoz bering"]
+      ],
+      "warmup": [
+        ["🏗️ Team roles", "Mayor, engineer, ecologist, citizen. Choose and defend your first idea in 30 seconds. / Rollarni tanlab, birinchi g'oyangizni ayting."],
+        ["🗺️ Map it", "Mark one problem zone on the class map. What will be built there? / Xaritada muammo zonasini belgilang."]
+      ],
+      "vocab": [
+        {"w": "proposal", "p": "/pre-POH-zel/", "u": "taklif (loyiha)", "i": "📄", "x": ["Our proposal will be presented on Friday.", "Taklif juma kuni taqdim etiladi."]},
+        {"w": "budget", "p": "/BU-jit/", "u": "byudjet", "i": "💰", "x": ["Half the budget will be spent on transport.", "Byudjetning yarmi transportga sarflanadi."]},
+        {"w": "benefit", "p": "/BEN-e-fit/", "u": "foyda, manfaat", "i": "🌱", "x": ["Every resident will benefit from the park.", "Har qo'shni bog'dan foyda oladi."]},
+        {"w": "objection", "p": "/eb-JEK-shen/", "u": "qarshi fikr", "i": "✋", "x": ["Objections will be heard after the pitch.", "Qarshi fikrlar taqdimotdan keyin eshitiladi."]},
+        {"w": "vote", "p": "/voht/", "u": "ovoz bermoq", "i": "🗳️", "x": ["The best project will be voted on.", "Eng yaxshi loyiha ovozga qo'yiladi."]},
+        {"w": "timeline", "p": "/TYM-layn/", "u": "muddatlar jadvali", "i": "📅", "x": ["The timeline must be realistic.", "Muddatlar real bo'lishi kerak."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Design & Pitch", "items": [
+          "Teams of four design ONE project for a real problem zone: what will be built, what will be planted, how will traffic be reduced.",
+          "Write the pitch card: 5 sentences (2 future passives, 1 purpose clause, 1 number, 1 benefit).",
+          "Pitch in 90 seconds. The council (class) hears objections, asks one question per team, then votes."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Proposal", "Loyiha taklifi"],
+          ["Budget", "Byudjet"],
+          ["Benefit", "Foyda"],
+          ["Objection", "Qarshi fikr"],
+          ["Vote", "Ovoz"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A spoken 'against' argument is: → a) a benefit b) an objection c) a vote"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "The Pitch", "body": "Open like a mayor: 'A market will be opened here so that residents...' — use signposts from L150. / Mer kabi boshlang: taqdimot yo'nalishlari bilan."},
+        {"t": "partner", "title": "The Council", "table": [
+          ["Team: present the project (2 future passives)", "Council: one objection"],
+          ["Council: 'How will... be paid for?'", "Team: answer with a number + purpose"],
+          ["Council: vote — each member explains their vote", "Team: accepts the result gracefully"]
+        ]},
+        {"t": "mission", "title": "Press Release", "body": "Write the 3-line press release for the winning project. / G'olib loyiha uchun 3 qatorli matbuot bayonoti yozing."}
+      ],
+      "quiz": [
+        "Give one future-passive promise from your pitch.",
+        "Give one purpose clause explaining WHY your project will be built.",
+        "What makes a pitch convincing? One sentence."
+      ],
+      "homework": "Polish your pitch card and press release; the winning project goes on the class wall. / Taqdimot kartani va bayonotni to'ldirib keling.",
+      "teacher": [
+        "Answer key — quiz: 1 any correct future passive, 2 any correct in order to / so that, 3 e.g. 'A clear problem, a number, and a benefit for the audience.'",
+        "This workshop integrates 155-158 — grammar checklist first, creativity second.",
+        "The vote must be justified ('I vote for... because...') — that's the speaking assessment.",
+        "Keep the winning 'press release' as a model; compare with L153's data stories."
+      ]
+    }
+  ]
+}

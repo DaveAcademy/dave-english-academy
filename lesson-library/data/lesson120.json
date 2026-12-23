@@ -1,0 +1,66 @@
+{
+  "lessons": [
+    {
+      "n": 120,
+      "title": "Speaking Circle: Consolidation 101-119",
+      "sub": "120-dars: Gapirish to'garagi — 101-119 darslar takrori",
+      "icon": "🎯",
+      "accent": "ef6c00",
+      "band": "b1cons",
+      "type": "speaking",
+      "goals": [
+        ["🎯 Use the whole band's language in real talk", "Butun band tilini real suhbatda qo'llash"],
+        ["🔄 Switch between topics smoothly", "Mavzular orasida erkin o'tish"],
+        ["🏆 Show what you can do without preparation", "Tayyorlansiz nima qila olishingizni ko'rsatish"]
+      ],
+      "warmup": [
+        ["🎲 Topic wheel", "Spin the topics: money, shopping online, hotels, sport, friendship, phone calls, films, news. Speak 20 seconds on each! / G'ildirakni aylantiring va 20 sekund gapiring."],
+        ["🧠 Grammar hunt", "Whisper challenge: use a tag, a 'used to', and 'yet' before the minute ends. / Bir daqiqada 'tag', 'used to' va 'yet' ishlang."]
+      ],
+      "vocab": [
+        {"w": "combine", "p": "/kom-BAYN/", "u": "birlashtirmoq", "i": "🧩", "x": ["Combine two topics in one story.", "Ikki mavzuni bitta hikoyada birlashtiring."]},
+        {"w": "smoothly", "p": "/SMOOTH-lee/", "u": "silliq, ravon", "i": "🌊", "x": ["She speaks smoothly without notes.", "U qog'ozsiz ravon gapiradi."]},
+        {"w": "confidently", "p": "/KON-fi-dent-lee/", "u": "ishonch bilan", "i": "💪", "x": ["Answer confidently, even if you're not sure!", "Ishonch bilan javob bering!"]},
+        {"w": "improve", "p": "/im-PROOV/", "u": "yaxshilamoq", "i": "📈", "x": ["My speaking has improved a lot.", "Gapirishim juda yaxshilandi."]},
+        {"w": "achieve", "p": "/e-CHEEV/", "u": "erishmoq", "i": "🏁", "x": ["What have you achieved this term?", "Bu chorakda nimаga erishdingiz?"]},
+        {"w": "goal", "p": "/gohl/", "u": "maqsad", "i": "🎯", "x": ["My next goal is a 5-minute talk.", "Keyingi maqsadim — 5 daqiqalik nutq."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Speed Chairs", "items": [
+          "Inner circle, outer circle, facing partners. 90 seconds per question, then rotate.",
+          "Q1: 'What is the most useful thing you have bought online? Why?' (L101–104)",
+          "Q2: 'Describe a trip problem and its solution.' (L106–107)",
+          "Q3: 'How have your hobbies changed? What did you use to do?' (L113, 118)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Combine", "Birlashtirmoq"],
+          ["Improve", "Yaxshilamoq"],
+          ["Achieve", "Erishmoq"],
+          ["Goal", "Maqsad"],
+          ["Confidently", "Ishonch bilan"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "My Term in 120 Lessons", "body": "Two minutes: what can you do now that you couldn't do before Lesson 101? Give three examples with evidence ('For example, last week I...'). / Ikki daqiqa: 101-darsdan oldin qila olmagan nimalaringizni aytib bering."},
+        {"t": "partner", "title": "The Hot Seat", "table": [
+          ["Class asks the hot-seat student any question from 101–119", "Student answers with full sentences"],
+          ["Class must include one tag question", "Student must answer, then ask back"],
+          ["Class must use 'yet' or 'just'", "Student responds with 'already'"]
+        ]},
+        {"t": "mission", "title": "Feedback Circle", "body": "Tell the person on your right one thing they did well this term — in English, with a specific example. / O'ng tomondagi do'stingizga bu chorakda yaxshi qilgan ishini ayting."}
+      ],
+      "quiz": [
+        "Give the band's five grammar stars: for/since, verb patterns, tags, ..., ..., just/already/yet.",
+        "Ask a partner one question combining two topics ('Have you... while you...?').",
+        "Self-check: which lesson's language feels easiest for you? Which is hardest?"
+      ],
+      "homework": "Write your own 10-sentence 'term report' in English: achievements, favourite lesson, goals for 121+. / O'zingiz uchun 10 gaplik chorak hisobotini inglizcha yozing.",
+      "teacher": [
+        "Answer key — quiz: 1 zero conditional, relative clauses (who/which/that), used to (accept any three of the band's points), 2–3 open answers.",
+        "This consolidation circle closes the band — keep energy high, correct gently, celebrate progress.",
+        "Record 3-4 'hot seat' answers (with permission) to compare with recordings from Lesson 100 if you keep them.",
+        "Preview the next band: 'In Lesson 121 we go deeper — how long have you been studying English?'"
+      ]
+    }
+  ]
+}

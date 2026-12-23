@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 158,
+      "title": "Cities of Tomorrow",
+      "sub": "158-dars: Ertangi shaharlar",
+      "icon": "🌆",
+      "accent": "283593",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["🌆 Describe future city projects", "Kelajak shahar loyihalarini tasvirlash"],
+        ["🏗️ Use the future passive (will be + V3)", "Kelajak passivini ishlatish"],
+        ["🚇 Predict and prioritise city needs", "Shahar ehtiyojlarini bashorat qilish"]
+      ],
+      "warmup": [
+        ["🌆 City wish", "One thing our city will be given in 10 years — what? / Shahrimizga 10 yilda nimа beriladi?"],
+        ["🚇 Problem rank", "Rank: traffic, waste, heat, housing. Which is most urgent? / Muammolarni reytinglang."]
+      ],
+      "vocab": [
+        {"w": "infrastructure", "p": "/IN-fre-struk-cher/", "u": "infratuzilma", "i": "🏗️", "x": ["The infrastructure will be upgraded by 2035.", "Infratuzilma 2035-yilgа yangilanadi."]},
+        {"w": "smart city", "p": "/smart SI-tee/", "u": "aqlli shahar", "i": "🏙️", "x": ["In a smart city, lights are controlled by sensors.", "Aqlli shaharda chiroqlar sensorlar bilan boshqariladi."]},
+        {"w": "renewable", "p": "/ri-NYOO-e-bel/", "u": "qayta tiklanuvchi", "i": "☀️", "x": ["Buses will be powered by renewable energy.", "Avtobuslar quyosh energiyasi bilan harakatlanadi."]},
+        {"w": "autonomous", "p": "/or-TON-e-mes/", "u": "o'z-o'zini boshqaruvchi", "i": "🚗", "x": ["Autonomous taxis will be tested here.", "O'zi yuruvchi taksilar sinovdan o'tkaziladi."]},
+        {"w": "sensor", "p": "/SEN-ser/", "u": "sensor", "i": "📡", "x": ["Air sensors will be installed on every street.", "Har ko'chaga havo sensorlari o'rnatiladi."]},
+        {"w": "congestion", "p": "/kon-JES-chen/", "u": "tirbandlik (yo'lda)", "i": "🚦", "x": ["Congestion will be reduced by new ring roads.", "Yangi halqa yo'llar bilan tirbandlik kamayadi."]},
+        {"w": "eco-district", "p": "/EE-koh DIS-trikt/", "u": "eko-mahalla", "i": "🌿", "x": ["A green eco-district will be built near the river.", "Daryo yonida yashil eko-mahalla quriladi."]},
+        {"w": "commute", "p": "/ke-MYOOT/", "u": "ishga borish", "i": "🚈", "x": ["Half of commutes will be made by metro.", "Yarim ish yo'llari metroida bo'ladi."]},
+        {"w": "tend", "p": "/tend/", "u": "moyil bo'lmoq", "i": "📈", "x": ["Cities tend to grow along transport lines.", "Shaharlar transport yo'llari bo'ylab o'sadi."]},
+        {"w": "forecast", "p": "/FOR-karst/", "u": "bashorat", "i": "🔮", "x": ["The forecast says traffic will be halved by rail.", "Bashoratga ko'ra tirbandlik temir yo'l bilan yarmga kamayadi."]}
+      ],
+      "grammar": {
+        "rule": "**Future passive** = will be + V3: *A new line **will be opened** in 2029. / Sensors **will be installed** on every bus.* Use it when the plan matters, not the doer.",
+        "uz": "Kelajak passiv: 'will be + 3-shakl' — 'ochiladi', 'o'rnatiladi'.",
+        "ex": [
+          ["Twenty km of bike lanes **will be built** next year.", "Kelasi yili yigirma km velosiped yo'li quriladi."],
+          ["Streetlights **will be powered** by solar panels.", "Ko'cha chiroqlari quyosh panellaridan quvvat oladi."],
+          ["The old depot **won't be demolished**; it **will be converted** into a market.", "Eski depo buzilmaydi — bozorga aylantiriladi."]
+        ],
+        "mistake": ["Wrong: *The line will opened in 2029.*", "Right: *The line will be opened in 2029.*", "'Will'dan keyin 'be' shart."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Future Passive", "items": [
+          "A new metro loop ___ ___ ___ (build) by 2032.",
+          "Streetlights ___ ___ ___ (power) by the sun.",
+          "Old buses ___ ___ ___ (not/keep); electric ones ___ ___ ___ (buy).",
+          "Air quality ___ ___ ___ (monitor) every hour."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Infrastructure", "Infratuzilma"],
+          ["Renewable", "Qayta tiklanuvchi"],
+          ["Autonomous", "O'z-o'zini boshqaruvchi"],
+          ["Congestion", "Yo'l tirbandligi"],
+          ["Eco-district", "Eko-mahalla"]
+        ]},
+        {"t": "circle", "title": "Circle the Correct Sentence", "items": [
+          "→ a) Sensors will install next year. b) Sensors will be installed next year. c) Sensors will be install next year."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "be / A bike lane / will / built / on Main Street / .",
+          "will / Traffic / be reduced / by the new line / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Plan for Yangi Shahar",
+        "passage": "The master plan for Yangi Shahar was published last week, and its promises are bold. A light-rail loop will be completed by 2032, so half of all commutes will be made by rail. The riverbank will be protected by a flood park — grass and willows, not concrete. In the new eco-district, roofs will be covered with solar panels, and rainwater will be collected so that gardens can be watered for free. Traffic will be monitored by hundreds of sensors; congestion, the forecast says, will be cut by a third. Not everyone believes the timetable, and opposition voices will be heard at public meetings in March. 'Plans tend to shrink,' one engineer admits, 'but the direction will be kept.'",
+        "qs": [
+          "What will be completed by 2032?",
+          "How will the riverbank be protected?",
+          "How will congestion be cut?",
+          "When will opposition voices be heard?"
+        ]
+      },
+      "listening": {
+        "title": "City Hall Briefing",
+        "qs": [
+          "1. What will be opened next spring?",
+          "2. How many sensors will be installed?",
+          "3. What will be planted along the avenue?",
+          "4. What won't be demolished?",
+          "5. What will be decided by the mayor's office?"
+        ],
+        "script": "Engineer: Brief highlights. The first electric bus line will be opened next spring. Three hundred air sensors will be installed across the centre. Two thousand trees will be planted along Navoi Avenue. The old tram depot won't be demolished — it will be converted into a covered market. And the final eco-district design will be chosen by the mayor's office in June."
+      },
+      "writing": {
+        "title": "My City Manifesto",
+        "task": "Write 90–110 words: five promises for your city in 2040, all in the future passive.",
+        "uz": "90-110 so'z: shahringiz uchun 2040-yilgi besh va'da — hammasi future passive'da."
+      },
+      "speaking": [
+        {"t": "partner", "title": "City Council", "table": [
+          ["Mayor: announce one project ('A park will be opened...')", "Citizen: ask one practical question"],
+          ["Citizen: demand a change ('Pedestrians must be protected!')", "Mayor: answer with a future passive"],
+          ["Both: agree the project's first step", "Report it to the class in one sentence"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one real city project online. Report: what will be built, when, and where. / Haqiqiy loyiha topib, uch faktini ayting."}
+      ],
+      "quiz": [
+        "A new bridge ___ ___ ___ (open) in 2030.",
+        "Buses ___ ___ ___ (charge) at night.",
+        "Solar and wind energy are: a) autonomous b) renewable c) congested",
+        "Order: be / will / The park / completed / by 2029 / .",
+        "Correct: 'The sensors will installed soon.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 future-passive sentences about real plans in your city. / 10 ta so'zni o'rganing. Shahar rejalari haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 will be built, 2 will be powered, 3 won't be kept / will be bought, 4 will be monitored | circle: b | order: A bike lane will be built on Main Street. / Traffic will be reduced by the new line.",
+        "Quiz answers: 1 will be opened, 2 will be charged, 3 b, 4 The park will be completed by 2029., 5 The sensors will be installed soon.",
+        "Chain passives across lessons: L125/126 (present/past) → L156 (modal) → L158 (future). One wall timeline works wonders.",
+        "The manifesto writing doubles as exam-style task practice — insist on passive in every sentence."
+      ]
+    }
+  ]
+}

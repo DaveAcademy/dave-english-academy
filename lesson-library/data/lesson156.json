@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 156,
+      "title": "Cultural Heritage",
+      "sub": "156-dars: Madaniy meros",
+      "icon": "🕌",
+      "accent": "00695c",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["🕌 Discuss why heritage must be protected", "Meros nimа uchun muhofaza qilinishi kerak"],
+        ["🛡️ Use passive with modals (must be / can be + V3)", "Modal bilan passivni ishlatish"],
+        ["🏛️ Present one monument's story", "Bitta yodgorlik hikoyasini taqdim etish"]
+      ],
+      "warmup": [
+        ["🕌 Name it", "One monument every Uzbek must see once. Why? / Har o'zbek ko'rishі kerak bo'lgan bitta yodgorlik?"],
+        ["🛡️ Protection talk", "What rules should exist for old buildings? / Eski binolarga qanday qoidalar bo'lishi kerak?"]
+      ],
+      "vocab": [
+        {"w": "heritage", "p": "/HER-i-tij/", "u": "meros", "i": "🏛️", "x": ["Our heritage must be protected.", "Merosimiz muhofaza qilinishi kerak."]},
+        {"w": "monument", "p": "/MON-yoo-ment/", "u": "yodgorlik", "i": "🗿", "x": ["The monument can be visited free on Fridays.", "Yodgorlikni juma kunlari bepul ko'rish mumkin."]},
+        {"w": "restoration", "p": "/res-te-RAY-shen/", "u": "ta'mirlash (aslni)", "i": "🛠️", "x": ["The restoration must be finished carefully.", "Ta'mir ehtiyotkorlik bilan tugatilishi kerak."]},
+        {"w": "artifact", "p": "/AR-te-fakt/", "u": "arxeologik buyum", "i": "🏺", "x": ["Ancient artifacts are kept in glass cases.", "Qadimgi buyumlar shisha vitrinalarda saqlanadi."]},
+        {"w": "preserve", "p": "/pri-ZERV/", "u": "asl holida saqlamoq", "i": "🛡️", "x": ["Original tiles should be preserved.", "Asl koshinalar saqlanishi kerak."]},
+        {"w": "ancient", "p": "/AYN-shent/", "u": "qadimiy", "i": "📜", "x": ["This city is an ancient crossroads.", "Bu shahar qadimiy chorrahа."]},
+        {"w": "legacy", "p": "/LEG-e-see/", "u": "meros (ma'naviy)", "i": "🌠", "x": ["The scholars left a scientific legacy.", "Olimlar ilmiy meros qoldirdi."]},
+        {"w": "UNESCO", "p": "/yoo-NES-koh/", "u": "YUNESKO", "i": "🌐", "x": ["The centre was listed by UNESCO.", "Markaz YUNESKO ro'yxatiga kiritilgan."]},
+        {"w": "tourist", "p": "/TOOR-ist/", "u": "sayyoh", "i": "🧳", "x": ["Tourists must be told the rules politely.", "Sayyohlarga qoidalar muloyim aytilishi kerak."]},
+        {"w": "craftsman", "p": "/KRAFTS-men/", "u": "usta (hunarmand)", "i": "🧑‍🏭", "x": ["Old techniques can be taught by master craftsmen.", "Eski usullarni ustalar o'rgatishi mumkin."]}
+      ],
+      "grammar": {
+        "rule": "**Passive with modals** = modal + be + V3: *Old tiles **must be preserved**. / Tickets **can be bought** online. / The rules **should be explained** clearly.*",
+        "uz": "Modal bilan passiv: 'modal + be + 3-shakl' — 'saqlanishi kerak', 'onlayn olish mumkin'.",
+        "ex": [
+          ["Fragments **must be stored** in special boxes.", "Bo'laklar maxsus qutilarda saqlanishi kerak."],
+          ["Visitors **can be guided** in three languages.", "Mehmonlarga uch tilda gidlik qilish mumkin."],
+          ["Damaged walls **should not be touched**.", "Shikastlangan devorga tegmaslik kerak."]
+        ],
+        "mistake": ["Wrong: *The tiles must preserved.*", "Right: *The tiles must be preserved.*", "'Modal'dan keyin 'be' shart."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Modal + be + V3", "items": [
+          "The mosaics ___ ___ ___ (must / restore) by experts.",
+          "Tickets ___ ___ ___ (can / buy) at the gate or online.",
+          "Photos ___ ___ ___ (should / take) without flash.",
+          "Local guides ___ ___ ___ (must / train) every year."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Heritage", "Meros"],
+          ["Monument", "Yodgorlik"],
+          ["Restoration", "Ta'mirlash"],
+          ["Artifact", "Arxeologik buyum"],
+          ["Craftsman", "Hunarmand usta"]
+        ]},
+        {"t": "circle", "title": "Circle the Correct Sentence", "items": [
+          "→ a) The wall should be not touched. b) The wall should not be touched. c) The wall should not touched."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "be / must / The dome / restored / carefully / .",
+          "can / Tickets / be bought / online / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Tiles of Shah-i-Zinda",
+        "passage": "Every morning before the gates open, the restorers of Samarkand's Shah-i-Zinda walk the corridor and look up. The turquoise tiles, which were made eight centuries ago, must be monitored daily; a single cracked fragment should be reported the same day. Restoration here follows one rule: nothing can be replaced unless the original method is known. Modern cement, therefore, must not be used; traditional mortar is mixed by hand, and young craftsmen must be trained by masters whose families have worked here for generations. Visitors can be proud of their photographs, but the true achievement cannot be seen: behind one restored wall lies a notebook where every intervention is recorded. Heritage survives when it is watched, recorded and respected — tile by tile.",
+        "qs": [
+          "What must be monitored daily?",
+          "What is the one rule of restoration here?",
+          "Why must cement not be used?",
+          "What cannot be seen by visitors?"
+        ]
+      },
+      "listening": {
+        "title": "Museum Rules Announcement",
+        "qs": [
+          "1. What must be left at the entrance?",
+          "2. Where can photos be taken?",
+          "3. What should not be touched?",
+          "4. What can be bought at the gift shop?",
+          "5. When must groups be back?"
+        ],
+        "script": "Attention, please. Large bags must be left at the entrance. Photos can be taken in the main hall, but flash should not be used near the manuscripts. The ancient tools should not be touched, even gently. Replicas can be bought in the gift shop. All groups must be back at the bus by four o'clock. Enjoy the museum!"
+      },
+      "writing": {
+        "title": "Heritage Charter",
+        "task": "Write 80–100 words: rules for visitors to an ancient site. Use modal + be + V3 in at least five sentences.",
+        "uz": "80-100 so'z: qadimiy joy mehmonlari uchun qoidalar. Kamida besh marta modal passiv ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Site Guide", "table": [
+          ["Guide: welcome and give two 'must be' rules", "Visitor: ask why one rule exists"],
+          ["Visitor: 'Can ... be ...?'", "Guide: answer with a modal passive"],
+          ["Guide: close with one 'should be' recommendation", "Visitor: thank and promise to follow"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Choose one monument in Uzbekistan. Present its story in five sentences, two with modal passives. / Bitta yodgorlikni besh gapda taqdim eting."}
+      ],
+      "quiz": [
+        "The manuscripts ___ ___ ___ (must / keep) in cool rooms.",
+        "Photos ___ ___ ___ (can / take) from the path only.",
+        "Very old things are: a) modern b) ancient c) crowded",
+        "Order: be / should / The walls / not touched / .",
+        "Correct: 'The dome must restored by experts.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 rules for a museum you know, all modal passives. / 10 ta so'zni o'rganing. Muzey uchun 4 ta qoida yozing.",
+      "teacher": [
+        "Answer key — fill: 1 must be restored, 2 can be bought, 3 should be taken, 4 must be trained | circle: b | order: The dome must be restored carefully. / Tickets can be bought online.",
+        "Quiz answers: 1 must be kept, 2 can be taken, 3 b, 4 The walls should not be touched., 5 The dome must be restored by experts.",
+        "Recycle L125/126 passives first — this adds modals on top of a known structure.",
+        "Heritage is an emotional topic — invite one Uzbek example per exercise."
+      ]
+    }
+  ]
+}

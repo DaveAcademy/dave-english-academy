@@ -1,0 +1,115 @@
+{
+  "lessons": [
+    {
+      "n": 101,
+      "title": "Money and Banking",
+      "sub": "101-dars: Pul va bank",
+      "icon": "💰",
+      "accent": "43a047",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["💰 Talk about money and banking", "Pul va bank haqida gapirish"],
+        ["⏳ Say how long you have had something with for / since", "'for' va 'since' bilan davrni bildirish"],
+        ["🧾 Describe your saving and spending habits", "Tejamkorlik va sarflash odatlarini tasvirlash"]
+      ],
+      "warmup": [
+        ["💰 Money talk", "How do you usually pay — cash or card? Why? / Siz odatda qanday to'lovsiz — naqd yoki karta? Nega?"],
+        ["🏦 Bank experience", "Have you got a bank account? When did you open it? / Bank hisobingiz bormi? Qachon ochgansiz?"]
+      ],
+      "vocab": [
+        {"w": "bank account", "p": "/bank a-KOWNT/", "u": "bank hisobi", "i": "🏦", "x": ["I have had this bank account for three years.", "Bu bank hisobi menga uch yildan beri tegishli."]},
+        {"w": "save", "p": "/sayv/", "u": "tejamoq", "i": "🐖", "x": ["She has saved money since January.", "U yanvardan beri pul tejamoqda."]},
+        {"w": "spend", "p": "/spend/", "u": "sarflamoq", "i": "💸", "x": ["He spends too much on snacks.", "U gazaklarga juda ko'p sarflaydi."]},
+        {"w": "cash", "p": "/kash/", "u": "naqd pul", "i": "💵", "x": ["I prefer to pay in cash.", "Men naqd pul bilan to'lashni afzal ko'raman."]},
+        {"w": "coin", "p": "/koyn/", "u": "tanga", "i": "🪙", "x": ["My wallet is full of coins.", "Hamyonim tangalarga to'la."]},
+        {"w": "note", "p": "/nowt/", "u": "banknot", "i": "💰", "x": ["Can you change this ten-dollar note?", "Bu o'n dollarlik banknotni almashtira olasizmi?"]},
+        {"w": "budget", "p": "/BU-jit/", "u": "byudjet", "i": "📊", "x": ["We have a monthly budget for food.", "Bizda ovqat uchun oylik byudjet bor."]},
+        {"w": "afford", "p": "/a-FORD/", "u": "imkoni yetmoq", "i": "🤔", "x": ["I can't afford a new phone now.", "Hozir yangi telefon olishga imkonim yetmaydi."]},
+        {"w": "owe", "p": "/oh/", "u": "qarz bo'lmoq", "i": "🙇", "x": ["He owes me ten dollars.", "U menga o'n dollar qarz."]},
+        {"w": "currency", "p": "/KUR-en-see/", "u": "valyuta", "i": "💱", "x": ["The dollar is a strong currency.", "Dollar — kuchli valyuta."]}
+      ],
+      "grammar": {
+        "rule": "Use **for + period** (for two years) and **since + starting point** (since 2022) with the Present Perfect: **I have had** this account **for** three years.",
+        "uz": "'For' davrni (uch yil), 'since' boshlanish nuqtasini (2022 yildan) bildiradi.",
+        "ex": [
+          ["I **have had** this account **for** five years.", "Bu hisob menga besh yildan beri tegishli."],
+          ["She **has saved** money **since** January.", "U yanvardan beri pul tejamoqda."],
+          ["How long **have** you **worked** at the bank?", "Bankda qancha vaqtdan beri ishlaysiz?"]
+        ],
+        "mistake": ["Wrong: *I live here since 2020.*", "Right: *I have lived here since 2020.*", "'Since' bilan Present Perfect kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Fill in the Gaps", "items": [
+          "I have had this wallet ___ 2021. (for/since)",
+          "She has saved money ___ six months. (for/since)",
+          "He has worked at the bank ___ 2019. (for/since)",
+          "We have used this budget ___ a long time. (for/since)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Bank account", "Bank hisobi"],
+          ["Save", "Tejamoq"],
+          ["Cash", "Naqd pul"],
+          ["Budget", "Byudjet"],
+          ["Currency", "Valyuta"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You have no money for a new bike. You say: → a) I can't afford it. b) I owe it. c) I spend it."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "had / I / for / this card / have / two years / .",
+          "since / saved / She / has / March / money / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Dilnoza's Money Plan",
+        "passage": "Dilnoza has had a bank account since she was sixteen. Every month she keeps a simple budget. First, she saves thirty percent of her money — she has followed this rule for two years now. She spends the rest on transport, food and books. Last month her phone broke, but she didn't worry: she had savings. 'My friends spend everything at once,' she says. 'I prefer to have money for problems. For me, saving is not about being rich — it is about being calm.'",
+        "qs": [
+          "How long has Dilnoza had a bank account?",
+          "How much of her money does she save?",
+          "Why didn't she worry when her phone broke?",
+          "What does saving mean for her?"
+        ]
+      },
+      "listening": {
+        "title": "At the Bank",
+        "qs": [
+          "1. How long has the customer had the account?",
+          "2. What does he want to start?",
+          "3. How much can he put in each month?",
+          "4. When will the card arrive?",
+          "5. What must he bring next time?"
+        ],
+        "script": "Clerk: Good morning! How can I help? Customer: I have had an account here for two years, and I want to start saving. Clerk: Excellent. How much can you put in each month? Customer: About two hundred thousand sums. Clerk: Perfect. Your new savings card will arrive next Friday. Customer: Great! Clerk: Please bring your passport next time — we need a copy."
+      },
+      "writing": {
+        "title": "My Money Rules",
+        "task": "Write 60–80 words about your money habits. Use **for/since** at least twice. What do you save for? What do you spend too much on?",
+        "uz": "60-80 so'z: pul odatlaringiz haqida yozing. Kamida ikki marta 'for/since' ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Money Interview", "table": [
+          ["How long have you had a phone?", "I have had it for..."],
+          ["How long have you known your best friend?", "Since..."],
+          ["Have you ever saved for something special?", "Yes, I saved for..."],
+          ["What do you spend too much on?", "I spend too much on..."]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask an adult at home two questions about money: 'How long have you worked there?' and 'What do you save for?' Report their answers next lesson. / Uyda kattaga ikkita savol bering va javoblarini aytib bering."}
+      ],
+      "quiz": [
+        "I have had this account ___ 2020. (for/since)",
+        "She has saved money ___ three months. (for/since)",
+        "'You have no money for it' means: a) you owe it b) you can't afford it c) you spend it",
+        "Order: since / has / worked / He / here / 2021 / .",
+        "Translate: 'Men uni uch yildan beri taniman.' → I have ___ him for three years."
+      ],
+      "homework": "Learn the 10 new words. Write 5 sentences about your family's habits with for/since. / 10 ta so'zni o'rganing. Oilangiz odatlari haqida 'for/since' bilan 5 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 since, 2 for, 3 since, 4 for | circle: a | order: I have had this card for two years. / She has saved money since March.",
+        "Quiz answers: 1 since, 2 for, 3 b, 4 He has worked here since 2021., 5 known.",
+        "Drill the for/since contrast chorally; common error is present simple after since (see mistake card).",
+        "Fast finishers: rewrite the reading passage from Dilnoza's mother's point of view."
+      ]
+    }
+  ]
+}

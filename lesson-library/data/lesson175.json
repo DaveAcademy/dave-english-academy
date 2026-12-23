@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 175,
+      "title": "Natural Wonders",
+      "sub": "175-dars: Tabiat mo'jizalari",
+      "icon": "🏞️",
+      "accent": "00897b",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["🏞️ Describe dramatic landscapes", "Ajoyib manzaralarni tasvirlash"],
+        ["✨ Emphasise with cleft sentences (What... is...)", "Cleft gaplar bilan urg'u bermoq"],
+        ["🧭 Pitch one wonder to visit", "Bitta mo'jizaga borishga undang"]
+      ],
+      "warmup": [
+        ["🏞️ Wonder list", "Name three natural wonders you have seen or dream of. / Uchta tabiat mo'jizasini ayting."],
+        ["✨ Emphasis drill", "Say it twice: 'The colour surprised me.' → 'What surprised me was...' / Urg'u bilan qayta ayting."]
+      ],
+      "vocab": [
+        {"w": "canyon", "p": "/KAN-yen/", "u": "kanyon", "i": "🏔️", "x": ["What takes your breath away is the depth of the canyon.", "Nafasni tiqiltiradigan narsa — kanyon chuqurligi."]},
+        {"w": "waterfall", "p": "/WOR-ter-fawl/", "u": "sharshara", "i": "💦", "x": ["The waterfall roars all year.", "Sharshara yil bo'yi g'ildiraydi."]},
+        {"w": "glacier", "p": "/GLAY-ser/", "u": "muzlik", "i": "🧊", "x": ["The glacier moves centimetres a day.", "Muzlik kuniga santimetrlab siljiydi."]},
+        {"w": "volcano", "p": "/vol-KAY-noh/", "u": "vulqon", "i": "🌋", "x": ["The volcano hasn't erupted for centuries.", "Vulqon asrlardan beri portlamagan."]},
+        {"w": "reef", "p": "/reef/", "u": "rif", "i": "🐠", "x": ["The reef shelters a thousand species.", "Rif minglab turlarga boshpana."]},
+        {"w": "dune", "p": "/dewn/", "u": "qumtepа", "i": "🏜️", "x": ["Dunes move with the wind.", "Qumtepalar shamol bilan siljiydi."]},
+        {"w": "cliff", "p": "/klif/", "u": "qoya", "i": "🧗", "x": ["The cliff drops two hundred metres.", "Qoya ikki yuz metrga tushadi."]},
+        {"w": "peak", "p": "/peek/", "u": "cho'qqi", "i": "⛰️", "x": ["We reached the peak at dawn.", "Cho'qqiga tongda yetdik."]},
+        {"w": "vast", "p": "/varst/", "u": "beponoy", "i": "🌌", "x": ["The desert is vast and silent.", "Cho'l beponoy va osoyishta."]},
+        {"w": "breathtaking", "p": "/BRETH-tay-king/", "u": "nafasni tiqiltiruvchi", "i": "😮", "x": ["It was a breathtaking view — no photo does it justice.", "Bu nafasni tiqiltiruvchi manzara — surat yetmaydi."]}
+      ],
+      "grammar": {
+        "rule": "**Cleft sentences** emphasise one part: **What + clause + is/was + focus**: *What surprises me **is** the silence. / What I remember **is** the colour.* Also **It was X that...**: *It was the height that scared me.*",
+        "uz": "Cleft gaplar bir qismga urg'u beradi: 'Meni hayron qilgan narsa — sukut', 'Meni qo'rqitgani — balandlik edi'.",
+        "ex": [
+          ["**What** impressed me most **was** the vastness.", "Meni eng ko'p hayron qilgan narsa — kenglik edi."],
+          ["**It was** the sound **that** stayed with me.", "Menda qolgan narsa — ovoz edi."],
+          ["**What** I love about mountains **is** the weather's moods.", "Toglarda yoqqani — havoning kayfiyatlari."]
+        ],
+        "mistake": ["Wrong: *What surprised me it was the depth.*", "Right: *What surprised me was the depth.*", "'What'-qismdan keyin 'was/is' yetarli."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Build the Cleft", "items": [
+          "___ surprised me ___ the size of the dunes.",
+          "___ ___ the cold that woke us at night.",
+          "___ I remember most is the silence.",
+          "___ ___ the colours that made me stop."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Canyon", "Kanyon"],
+          ["Waterfall", "Sharshara"],
+          ["Glacier", "Muzlik"],
+          ["Dune", "Qumtepа"],
+          ["Breathtaking", "Nafasni tiqiltiruvchi"]
+        ]},
+        {"t": "circle", "title": "Circle the Correct Cleft", "items": [
+          "→ a) What I loved was the view. b) What I loved the view was. c) That I loved was the view."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "was / What / amazed / us / the height / .",
+          "that / It / was / the silence / calmed us / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Lake That Changes Colour",
+        "passage": "Ask anyone who has camped beside the high-mountain lake what they remember, and nobody mentions the fish. What impresses visitors first is the colour: at dawn the water is steel, by noon it is turquoise, and at sunset it burns copper. What the guides love, however, is something quieter — the way sound behaves there. It was the silence that surprised our group most: shouts disappear into the vast amphitheatre of cliffs, and a whisper travels further than it should. What kept us awake was neither cold nor wind but the glacier at the far end, calving with a boom like distant thunder. Photos exist, but what they fail to capture is scale: the shore that takes an hour to walk is fifty metres in the picture. 'Go and stand there,' our guide said, 'and the lake will explain itself.'",
+        "qs": [
+          "What impresses visitors first?",
+          "What surprised the group most about sound?",
+          "What kept them awake?",
+          "What do photos fail to capture?"
+        ]
+      },
+      "listening": {
+        "title": "Ranger's Welcome",
+        "qs": [
+          "1. What is the most photographed spot?",
+          "2. What is it that changes hourly?",
+          "3. What should stay in your bag?",
+          "4. What is it that the ranger asks visitors to take away?",
+          "5. What will be closed at five?"
+        ],
+        "script": "Ranger: Welcome to the reserve! The bridge is the most photographed spot — expect a queue. It's the light that changes hourly, not the lake. Keep water and a jacket in your bag. And it's your rubbish that I ask you to take away — every wrapper. The trail will be closed at five; questions at the cabin."
+      },
+      "writing": {
+        "title": "Wonder Postcard",
+        "task": "Write 100–120 words describing a natural place (real or dreamed). Use two cleft sentences.",
+        "uz": "100-120 so'z: tabiat joyi. Ikkita cleft gap ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Wonder Pitch", "table": [
+          ["A: pitch your wonder in 45 seconds (one cleft)", "B: ask one practical question"],
+          ["B: 'What is it that makes it special?'", "A: answer with a second cleft"],
+          ["B: decide — book or skip", "A: accept gracefully"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Describe one real place you know with one cleft sentence to your family tonight. / Kechqurun tanish joyni bitta cleft gap bilan tasvirlang."}
+      ],
+      "quiz": [
+        "___ impressed me was the silence.",
+        "It was the height ___ scared me. (what/that)",
+        "A moving wall of ice: a) dune b) glacier c) reef",
+        "Order: What / me / surprised / was / the colour / .",
+        "Correct: 'What surprised me it was the view.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 cleft sentences about a place you love. / 10 ta so'zni o'rganing. Yoqtirgan joy haqida 4 ta cleft gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 What / was, 2 It was, 3 What, 4 It was | circle: a | order: What amazed us was the height. / It was the silence that calmed us.",
+        "Quiz answers: 1 What, 2 that, 3 b, 4 What surprised me was the colour., 5 What surprised me was the view.",
+        "Clefts look exotic but students already SAY them in Uzbek — bridge with a literal translation first.",
+        "The reading is deliberately long (B2 length) — pre-teach 'calving' only if asked."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 114,
+      "title": "Articles: a, an, the",
+      "sub": "114-dars: Artikllar — a, an, the",
+      "icon": "🌍",
+      "accent": "0288d1",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["🌍 Choose a, an, the or no article correctly", "a, an, the yoki artiklsiz variantni to'g'ri tanlash"],
+        ["🗺️ Talk about countries, cities and places", "Mamlakat, shahar va joylar haqida gapirish"],
+        ["✍️ Self-correct your own writing", "O'z yozuvlaringizni tekshirib tuzatish"]
+      ],
+      "warmup": [
+        ["🗺️ Quick list", "Name: a country, the biggest ocean you know, a unique place in Uzbekistan. / Mamlakat, okean va O'zbekistondagi noyob joyni ayting."],
+        ["❓ Spot the article", "Why do we say 'the Sun' but 'Mars' (no article)? / Nega 'the Sun', lekin 'Mars' artiklsiz?"]
+      ],
+      "vocab": [
+        {"w": "capital", "p": "/KAP-e-tel/", "u": "poytaxt", "i": "🏙️", "x": ["Tashkent is the capital of Uzbekistan.", "Toshkent — O'zbekiston poytaxti."]},
+        {"w": "continent", "p": "/KON-ti-nent/", "u": "qit'a", "i": "🌍", "x": ["Asia is the largest continent.", "Osiyo — eng katta qit'a."]},
+        {"w": "ocean", "p": "/OH-shen/", "u": "okean", "i": "🌊", "x": ["The Pacific Ocean is enormous.", "Tinch okeani juda katta."]},
+        {"w": "desert", "p": "/DEZ-et/", "u": "cho'l", "i": "🏜️", "x": ["The Kyzylkum is a huge desert.", "Qizilqum — ulkan cho'l."]},
+        {"w": "border", "p": "/BOR-der/", "u": "chegara", "i": "🚧", "x": ["Our village is near the border.", "Qishlog'imiz chegaraga yaqin."]},
+        {"w": "unique", "p": "/yoo-NEEK/", "u": "noyob", "i": "💎", "x": ["It is a unique building — there is no other like it.", "Bu noyob bino — boshqasi yo'q."]},
+        {"w": "invent", "p": "/in-VENT/", "u": "ixtiro qilmoq", "i": "💡", "x": ["The telephone was invented in the nineteenth century.", "Telefon o'tgan asrda ixtiro qilingan."]},
+        {"w": " landmark", "p": "/LAND-mark/", "u": "mashhur joy, diqqatga sazovor", "i": "🗼", "x": ["The Registan is Samarkand's most famous landmark.", "Registon — Samarqandning eng mashhur joyi."]},
+        {"w": "journey", "p": "/JER-nee/", "u": "sayohat, safar", "i": "🚞", "x": ["The train journey took two days.", "Poyezd sayohati ikki kun oldi."]},
+        {"w": "map", "p": "/map/", "u": "xarita", "i": "🗺️", "x": ["Open the map and find the lake.", "Xaritani ochib, ko'lni toping."]}
+      ],
+      "grammar": {
+        "rule": "**a/an** = one of many, first mention (*a beautiful city*). **the** = we both know which one, second mention, unique things (*the Sun, the Internet, the Registan*). **No article** = most countries, cities, meals, general plurals (*Uzbekistan, lunch, mountains*).",
+        "uz": "'a/an' — ko'plab ichdan bittasi, birinchi eslatish; 'the' — ma'lum/noyob narsa; artiklsiz — ko'pchilik mamlakatlar, shaharlar, ovqat vaqtlari, umumiy ko'plik.",
+        "ex": [
+          ["I saw **a** film last night. **The** film was about **the** Silk Road.", "Kechqurun film ko'rdim. Film Buyuk Ipak Yo'li haqida edi."],
+          ["**The** Amu Darya flows into **the** Aral Sea region.", "Amudaryo Orol dengizi hududiga oqadi."],
+          ["We had **lunch** in **Tashkent** and visited **museums**.", "Toshkentda tushlik qildik va muzeylarga bordik."]
+        ],
+        "mistake": ["Wrong: *I went to the Tashkent.*", "Right: *I went to Tashkent.*", "Shahar nomlari artiklsiz."]
+      },
+      "practice": [
+        {"t": "fill", "title": "a, an, the or — ?", "items": [
+          "My uncle lives in ___ old house near ___ Syr Darya.",
+          "___ Everest is in ___ Asia.",
+          "We had ___ dinner at ___ nice café.",
+          "She wants to be ___ engineer."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Continent", "Qit'a"],
+          ["Desert", "Cho'l"],
+          ["Border", "Chegara"],
+          ["Landmark", "Diqqatga sazovor joy"],
+          ["Journey", "Safar"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Second time you mention something, use: → a) a b) the c) no article"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "unique / It / a / is / place / .",
+          "longest / The / is / river / the / Amu Darya / ."
+        ]}
+      ],
+      "reading": {
+        "title": "A Day in Samarkand",
+        "passage": "Last spring, my cousin and I took a train to Samarkand, a city with a long history. We arrived in the morning and went straight to the Registan, the famous landmark which every tourist knows. After lunch at a small café near the square, we visited a museum about the Silk Road. In the museum there was a map showing the journey of traders from Asia to Europe. My cousin took hundreds of photos, but the best photo of the day was an accident: a cat which was sleeping on an ancient wall. We returned to Tashkent in the evening, tired but happy.",
+        "qs": [
+          "How did they travel to Samarkand?",
+          "What is the Registan?",
+          "What did the museum's map show?",
+          "What was the best photo of the day?"
+        ]
+      },
+      "listening": {
+        "title": "Where Should We Go?",
+        "qs": [
+          "1. Which city does the woman suggest first?",
+          "2. What does the man remember about the desert trip?",
+          "3. What do they decide about the mountains?",
+          "4. When do they want to travel?",
+          "5. What will the man book?"
+        ],
+        "script": "Woman: Let's plan the trip! What about Khiva? Man: We used to go every year... Let's try something new. Woman: The desert? Man: Last time it was too hot! Woman: OK — the mountains in Chimgan? Man: In autumn, when the air is fresh. Woman: Deal. Man: I'll book the hotel — a small one near the river."
+      },
+      "writing": {
+        "title": "My Perfect Day Trip",
+        "task": "Write 70–90 words about an imaginary day trip in Uzbekistan. Use 'a/an', 'the' and no-article places correctly — at least six articles in total.",
+        "uz": "70-90 so'z: O'zbekistondagi tasavvuriy bir kunlik sayohat. Kamida olti marta turli artikllarni to'g'ri ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Postcard Game", "table": [
+          ["A: describe a place ('It's a city which...')", "B: guess the place ('Is it the...?')"],
+          ["A: 'Have you been to the ...?'", "B: 'Yes, the ... was amazing' / 'No, but I've been to a ...'"],
+          ["A: 'What is the most famous landmark in Uzbekistan?'", "B: answer with a full sentence"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Describe your neighbourhood to your partner using 'the' for places you both know (the shop, the school...). / Mahallangizni 'the' bilan tasvirlang (the shop, the school...)."}
+      ],
+      "quiz": [
+        "___ Registan is in ___ Samarkand. (the / — / a)",
+        "I want to be ___ artist. (a / an / the)",
+        "Unique things take: a) a b) the c) no article",
+        "Order: is / the / Where / ocean / biggest / ?",
+        "Correct: 'We visited the London and saw a Buckingham Palace.'"
+      ],
+      "homework": "Learn the 10 new words. Write 6 sentences about a famous place using different articles. / 10 ta so'zni o'rganing. Mashhur joy haqida har xil artiklli 6 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 an / the, 2 — / —, 3 — / a, 4 an | circle: b | order: It is a unique place. / The longest river is the Amu Darya.",
+        "Quiz answers: 1 The / —, 2 an, 3 b, 4 Where is the biggest ocean?, 5 We visited London and saw Buckingham Palace.",
+        "Articles are corrected best in context — run the writing task twice (write, then article-check pass in pairs).",
+        "Keep the rule table on the board for the rest of the year; students self-correct using it."
+      ]
+    }
+  ]
+}

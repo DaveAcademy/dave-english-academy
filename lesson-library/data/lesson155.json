@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 155,
+      "title": "Travel and Tourism",
+      "sub": "155-dars: Sayohat va turizm",
+      "icon": "🧭",
+      "accent": "0277bd",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["🧭 Plan and describe a real trip", "Haqiqiy sayohatni rejalashtirib tasvirlash"],
+        ["⏳ Compare Present Perfect Continuous and Present Perfect", "Ikkala perfect zamonini farqlash"],
+        ["🗺️ Give travel recommendations", "Sayohat tavsiyalarini bering"]
+      ],
+      "warmup": [
+        ["🧭 Dream itinerary", "Five days in Uzbekistan for a foreign friend. What's on day one? / Xorijlik do'st uchun besh kun. Birinchi kun nimа bo'ladi?"],
+        ["⏳ How long?", "How long have you been dreaming about one particular trip? / Bir sayohat haqida qancha vaqt orzu qilyapsiz?"]
+      ],
+      "vocab": [
+        {"w": "destination", "p": "/des-ti-NAY-shen/", "u": "boradigan joy", "i": "📍", "x": ["Khiva is a dream destination.", "Xiva — orzu manzili."]},
+        {"w": "souvenir", "p": "/soo-ve-NIER/", "u": "esdalik sovg'a", "i": "🎁", "x": ["We bought silk souvenirs in Bukhara.", "Buxoroda ipak esdaliklar oldik."]},
+        {"w": "itinerary", "p": "/eye-TIN-e-rer-ee/", "u": "sayohat rejasi", "i": "🗺️", "x": ["Our itinerary depends on the train times.", "Reja poyezd vaqtlariga bog'liq."]},
+        {"w": "sightseeing", "p": "/SYT-see-ing/", "u": "diqqatga sazovor joylarni ko'rish", "i": "👀", "x": ["We have been sightseeing since morning.", "Ertalabdan beri shaharni ko'rib yuramiz."]},
+        {"w": "hostel", "p": "/HOS-tel/", "u": "arzon yotoqxona (hostel)", "i": "🛏️", "x": ["The hostel has been hosting travellers for years.", "Hostel yillardan beri sayyohlarni qabul qiladi."]},
+        {"w": "excursion", "p": "/eks-KER-zhen/", "u": "ekskursiya", "i": "🚌", "x": ["The excursion includes three monuments.", "Ekskursiyaga uchta yodgorlik kiradi."]},
+        {"w": "guide", "p": "/gyd/", "u": "gid", "i": "🧑‍🏫", "x": ["Our guide has been telling stories for two hours.", "Gid ikki soatdan beri hikoya qilmoqda."]},
+        {"w": "crowded", "p": "/KROW-ded/", "u": "gavjum", "i": "👨‍👩‍👧‍👦", "x": ["The square gets crowded at sunset.", "Maydon quyosh botishida gavjum bo'ladi."]},
+        {"w": "book (v)", "p": "/book/", "u": "band qilmoq", "i": "🎫", "x": ["I have been booking trains all evening.", "Butun kechqurun poyezd band qilyapman."]},
+        {"w": "phrasebook", "p": "/FRAYZ-book/", "u": "iboralar lug'ati", "i": "📖", "x": ["A phrasebook has saved me many times.", "Iboralar lug'ati ko'p marta qutqardi."]}
+      ],
+      "grammar": {
+        "rule": "**Present Perfect Continuous** (have been + -ing) = the activity over time; **Present Perfect** = the result or amount. *I **have been planning** the trip for weeks. / I **have booked** the hotels.*",
+        "uz": "Present Perfect Continuous — jarayon davomi; Present Perfect — natija yoki miqdor: 'Rejalashtiryapman' vs 'band qildim'.",
+        "ex": [
+          ["We **have been travelling** for six hours, and we **have visited** two cities.", "Olti soatdan beri yo'dalaymiz va ikki shaharni ko'rdik."],
+          ["She **has been saving** for the trip since March; she **has already saved** enough.", "U martdan beri tejamoqda; allaqachon yetarli tejadi."],
+          ["How long **have** you **been waiting**? — Twenty minutes; two trains **have passed**.", "Qancha kutmoqdasiz? — Yigirma daqiqa; ikki poyezd o'tdi."]
+        ],
+        "mistake": ["Wrong: *I have been booking three hotels.* (count!)", "Right: *I have booked three hotels.*", "Aniq miqdor bilan oddiy Present Perfect ishlatiladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Continuous or Simple?", "items": [
+          "We ___ (plan) this itinerary since Monday.",
+          "I ___ (book) two hostels and one train.",
+          "How long ___ you ___ (learn) Uzbek phrases?",
+          "She ___ (visit) Khiva three times."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Itinerary", "Sayohat rejasi"],
+          ["Souvenir", "EsdaLIK sovg'a"],
+          ["Sightseeing", "Shaharni ko'rish"],
+          ["Hostel", "Arzon yotoqxona"],
+          ["Excursion", "Ekskursiya"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You emphasize the process, not the result: → a) I have booked it. b) I have been booking all day. c) I booked it."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "been / We / travelling / have / for six hours / .",
+          "have / They / the tickets / already / booked / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Two Weeks on the Silk Road",
+        "passage": "My aunt has been travelling along the Silk Road every autumn for a decade, and she has never repeated an itinerary. This year she has been planning a reverse route — from Termez to Khiva — since June, and she has already booked every train and three family-run hostels. Her rule is simple: two days of sightseeing, then one day of doing nothing. She has collected souvenirs from every city, but the one she values is a wooden spoon from a market in Bukhara. 'Tourism is not a race,' she told me when I asked why she travels slowly. 'The places you remember are the ones where you sat down, drank tea, and let the city come to you.' Next year, she has been told, the high-speed line may reach Khiva — she has been laughing about that since Monday.",
+        "qs": [
+          "How long has she been travelling the Silk Road?",
+          "What has she already booked?",
+          "Which souvenir does she value most?",
+          "What is her travel rule?"
+        ]
+      },
+      "listening": {
+        "title": "Tourist Information",
+        "qs": [
+          "1. How long has the visitor been in Uzbekistan?",
+          "2. How many cities has he already seen?",
+          "3. What has the clerk been recommending for Samarkand?",
+          "4. What has the visitor been worrying about?",
+          "5. What has been booked for him?"
+        ],
+        "script": "Clerk: Welcome! How long have you been in Uzbekistan? Visitor: Ten days — I've already seen Tashkent and Bukhara. Clerk: For Samarkand, I've been recommending the morning train to all my guests; it has sold out twice this week. Visitor: My worry has been the heat — is noon sightseeing OK? Clerk: Museums are cool; I've booked you the 7 a.m. train and a guide for the evening."
+      },
+      "writing": {
+        "title": "Trip Diary",
+        "task": "Write 90–110 words: a diary entry from day three of a trip. Use Present Perfect Continuous twice and Present Perfect twice.",
+        "uz": "90-110 so'z: sayohatning uchinchi kuni. Ikkala zamonnі ikki marta ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Travel Desk", "table": [
+          ["Tourist: 'How long have you been working here?'", "Agent: answer + one recommendation"],
+          ["Tourist: 'What have you already booked for me?'", "Agent: list two items"],
+          ["Tourist: ask one worry ('I've been worrying about...')", "Agent: reassure with a fact"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Plan a real two-day trip for your family. Present the itinerary in English in 45 seconds. / Oila uchun ikki kunlik reja tuzib, 45 sekundda taqdim eting."}
+      ],
+      "quiz": [
+        "I ___ (wait) for the guide for twenty minutes.",
+        "She ___ (take) over a hundred photos.",
+        "A small gift from a trip: a) itinerary b) souvenir c) hostel",
+        "Order: been / How long / you / planning / have / ?",
+        "Correct: 'I have been visiting three museums.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about a trip you have been dreaming of. / 10 ta so'zni o'rganing. Orzu qilingan sayohat haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 have been planning, 2 have booked, 3 have / been learning, 4 has visited | circle: b | order: We have been travelling for six hours. / They have already booked the tickets.",
+        "Quiz answers: 1 have been waiting, 2 has taken, 3 b, 4 How long have you been planning?, 5 I have visited three museums.",
+        "The count vs process contrast is the whole lesson — 'three hotels' can never be continuous.",
+        "Recycle this material lightly in the L159 workshop; keep the two-tense table visible."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 117,
+      "title": "Film Review Workshop",
+      "sub": "117-dars: Film sharhi ustaxonasi",
+      "icon": "📝",
+      "accent": "f06292",
+      "band": "b1cons",
+      "type": "workshop",
+      "goals": [
+        ["📝 Write a structured film review", "Tuzilgan film sharhi yozish"],
+        ["⭐ Give balanced opinions (good and bad points)", "Muvozanatli fikr bildirish (yaxshi va yomon tomonlari)"],
+        ["🎤 Present your review in one minute", "Sharhingizni bir daqiqada taqdim etish"]
+      ],
+      "warmup": [
+        ["🧱 Review skeleton", "Order the parts: opinion, title, recommendation, plot (no spoilers!), details. / Sharh qismlarini tartiblang."],
+        ["⭐ Star language", "Collect phrases: 'The best part was...', 'I would give it ... stars because...' / Sharh iboralarini yig'ing."]
+      ],
+      "vocab": [
+        {"w": "review", "p": "/ri-VYOO/", "u": "sharh", "i": "📝", "x": ["Write a review of 60 words.", "60 so'zlik sharh yozing."]},
+        {"w": "recommend", "p": "/rek-e-MEND/", "u": "tavsiya qilmoq", "i": "👍", "x": ["I recommend it for families.", "Oilalar uchun tavsiya qilaman."]},
+        {"w": "performance", "p": "/per-FOR-mens/", "u": "o'yin (akterlik)", "i": "🎭", "x": ["The main actor's performance was brilliant.", "Bosh akterning o'yini ajoyib edi."]},
+        {"w": "gripping", "p": "/GRIP-ing/", "u": "qiziqtiruvchi, tortib oluvchi", "i": "🧲", "x": ["It was so gripping that I forgot dinner.", "Shunchalik qiziqtirikki, kechki ovqatni unutdim."]},
+        {"w": "disappointing", "p": "/dis-e-POYN-ting/", "u": "umidsizlikka uchratuvchi", "i": "😞", "x": ["The second half was disappointing.", "Ikkinchi yarmi umidsizlikka uchratdi."]},
+        {"w": "rating", "p": "/RAY-ting/", "u": "baho, reyting", "i": "⭐", "x": ["I give it four stars out of five.", "Besh yulduzdan to'rttasini beraman."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Build Your Review", "items": [
+          "Choose a film everyone in your pair knows. Agree on 2 strengths and 1 weakness.",
+          "Write a 50–60 word review with a clear structure: title → plot (no spoilers) → best point → weak point → rating.",
+          "Swap reviews with another pair: can they guess the film without the title?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Gripping", "Qiziqtiruvchi"],
+          ["Disappointing", "Umidsiz qoldiruvchi"],
+          ["Performance", "Akterlik o'yini"],
+          ["Recommend", "Tavsiya qilmoq"],
+          ["Rating", "Baho"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A review says 'the plot is slow and the ending is weak'. This part is: → a) a strength b) a weakness c) a spoiler"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "One-Minute Pitch", "body": "Present your review aloud in 60 seconds: no reading word-by-word, use the structure as your map. / Sharhingizni 60 sekundda og'zaki ayting: qog'ozga qaramasdan."},
+        {"t": "partner", "title": "The Panel", "table": [
+          ["Presenter: give your review", "Panel: one polite question ('What did you think of the music?')"],
+          ["Presenter: answer the question", "Panel: give your own star rating and say why"],
+          ["All: agree a final class rating for the film", "Presenter: thanks the panel"]
+        ]},
+        {"t": "mission", "title": "Post It", "body": "Turn your written review into a 3-line 'poster version' for the class wall. / Sharhingizni 3 qatorli 'poster' ko'rinishiga keltirib, devorga iling."}
+      ],
+      "quiz": [
+        "Which is NOT in a no-spoiler review: a) the ending b) the genre c) your rating",
+        "Give a positive phrase and a negative phrase for reviews.",
+        "Order: it / I / families / recommend / for / ."
+      ],
+      "homework": "Finish your review neatly and post your poster version. Optional: record your one-minute pitch and listen to yourself. / Sharhingizni to'ldiring va posterini iling. Istasangiz, ovozga olib tinglang.",
+      "teacher": [
+        "Answer key — quiz: 1 a (never reveal the ending), 2 e.g. 'gripping / brilliant' and 'disappointing / slow', 3 I recommend it for families.",
+        "Model one 50-word review on the board first; keep it about a film NOBODY knows well so structure (not knowledge) is the point.",
+        "Push for balance: every review needs one weakness — that's what makes it credible.",
+        "Take photos of the posters for a class 'review wall' if you run this workshop yearly."
+      ]
+    }
+  ]
+}

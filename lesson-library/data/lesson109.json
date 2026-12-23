@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 109,
+      "title": "Sports and Fitness",
+      "sub": "109-dars: Sport va fitnes",
+      "icon": "🏅",
+      "accent": "3949ab",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["🏅 Talk about sport, training and results", "Sport, mashg'ulot va natijalar haqida gapirish"],
+        ["😮 React with 'so + adjective' and 'such + noun phrase'", "'so + sifat' va 'such + otlash' bilan reaksiya bildirish"],
+        ["📈 Describe a match from beginning to end", "O'yinni boshidan oxirigacha tasvirlash"]
+      ],
+      "warmup": [
+        ["⚽ Your sport", "Which sport do you play or watch? How often? / Qaysi sport bilan shug'ullanasiz yoki tomosha qilasiz?"],
+        ["🎉 Big moment", "Describe the most exciting sports moment you have seen. / Eng hayajonli sport lahzasini tasvirlab bering."]
+      ],
+      "vocab": [
+        {"w": "training", "p": "/TRAY-ning/", "u": "mashg'ulot", "i": "🏋️", "x": ["We have training on Tuesdays and Thursdays.", "Mashg'ulotlarimiz seshanba va payshanba kunlari."]},
+        {"w": "coach", "p": "/kohch/", "u": "murabbiy", "i": "📣", "x": ["Our coach plans every exercise.", "Murabbiyimiz har bir mashqni rejalashtiradi."]},
+        {"w": "score", "p": "/skor/", "u": "hisob", "i": "🔢", "x": ["The final score was 2–1.", "Yakuniy hisob 2–1 bo'ldi."]},
+        {"w": "fit", "p": "/fit/", "u": "chaqqon, yaxshi tayyorlangan", "i": "💪", "x": ["Cycling keeps me fit.", "Velosiped meni chaqqon qilib turadi."]},
+        {"w": "league", "p": "/leeg/", "u": "liga", "i": "🏆", "x": ["Our team is second in the league.", "Bizning jamoa ligada ikkinchi."]},
+        {"w": "match", "p": "/mach/", "u": "o'yin (bahs)", "i": "⚽", "x": ["The match starts at six.", "O'yin soat oltida boshlanadi."]},
+        {"w": "stamina", "p": "/STAM-e-na/", "u": "chidamlilik", "i": "🫁", "x": ["Running builds stamina.", "Yugurish chidamlilikni oshiradi."]},
+        {"w": "fan", "p": "/fan/", "u": "muxlis", "i": "🥳", "x": ["Ten thousand fans watched the final.", "Finalni o'n ming muxlis tomosha qildi."]},
+        {"w": "victory", "p": "/VIK-te-ree/", "u": "g'alaba", "i": "🥇", "x": ["It was our first victory this season.", "Bu mavsumdagi ilk g'alabamiz edi."]},
+        {"w": "compete", "p": "/kom-PEET/", "u": "musobaqalashmoq", "i": "🤼", "x": ["Athletes from 40 countries compete here.", "Qirq mamlakat sportchilari shu yerda bellashadi."]}
+      ],
+      "grammar": {
+        "rule": "React and intensify: **so + adjective** (*The match was **so exciting**!*) and **such + (a/an) + adjective + noun** (*It was **such an exciting match**!*). Never use 'so' before a noun.",
+        "uz": "Kuchaytirish: 'so + sifat' (juda qiziqarli edi) va 'such + (a/an) + sifat + ot' (qanday hayajonli o'yin!). 'So' otdan oldin kelmaydi.",
+        "ex": [
+          ["The final was **so close**!", "Final juda qiziq (yaqin) bo'ldi!"],
+          ["It was **such a close final**!", "Bu qanday yaqin final edi!"],
+          ["Our fans were **so loud** after the victory.", "G'alabadan keyin muxlislar juda shovqin qilishdi."]
+        ],
+        "mistake": ["Wrong: *It was so exciting match.*", "Right: *It was such an exciting match.*", "Otdan oldin 'such' kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "so or such?", "items": [
+          "The goalkeeper was ___ amazing.",
+          "It was ___ an amazing game.",
+          "The fans made ___ a lot of noise.",
+          "Training is ___ hard before a final."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Coach", "Murabbiy"],
+          ["Score", "Hisob"],
+          ["League", "Liga"],
+          ["Stamina", "Chidamlilik"],
+          ["Victory", "G'alaba"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You can run and play for hours without getting tired. You have good: → a) score b) stamina c) league"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "was / The / so / match / exciting / .",
+          "such / It / a / was / great / victory / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Last Five Minutes",
+        "passage": "Nobody expected much from our school team this year. We were sixth in the league, and our training was only twice a week. But on Friday we competed against the leaders, and the first half finished 0–0. In the second half our coach sent on Jasur, and he scored in the ninetieth minute. The fans were so happy that they sang for ten minutes. It was such an important victory — our first against that school in five years. Now we train three times a week, because everyone wants to stay in the top three.",
+        "qs": [
+          "Where was the team in the league before the match?",
+          "Who scored, and when?",
+          "How did the fans react?",
+          "Why does the team train more now?"
+        ]
+      },
+      "listening": {
+        "title": "A Match Report",
+        "qs": [
+          "1. Which two teams are playing?",
+          "2. What was the score at half-time?",
+          "3. What happened in minute 84?",
+          "4. Who saved the penalty?",
+          "5. What does the reporter call the match?"
+        ],
+        "script": "Reporter: Welcome to the city stadium — Pakhtakor versus Navbahor. Half-time: nil-nil, but what a first half! In minute 84, Navbahor's captain scored — the stadium was so loud! Then in the last minute, a penalty for Pakhtakor... and the young goalkeeper saved it! It finishes one-one. What a match — the fans got such a show tonight."
+      },
+      "writing": {
+        "title": "Match Report",
+        "task": "Write 70–90 words about a match or competition you watched or played in. Include the result, one 'so' reaction and one 'such' reaction.",
+        "uz": "70-90 so'z: ko'rgan yoki qatnashgan musobaqangiz haqida yozing. Natijani, bitta 'so' va bitta 'such' reaksiyasini yozing."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Sports Interview", "table": [
+          ["Reporter: 'How often do you train?'", "Athlete: answer + add a detail"],
+          ["Reporter: 'Describe your best victory.'", "Athlete: use 'such' in the answer"],
+          ["Reporter: 'Why is fitness important for teenagers?'", "Athlete: give two reasons"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Watch one minute of any sports video in English. Write down two reaction phrases you hear (e.g. 'so fast!', 'what a goal!'). / Inglizcha sport videoklipidan ikkita reaksiya iborasini yozib oling."}
+      ],
+      "quiz": [
+        "The stadium was ___ full. (so/such)",
+        "It was ___ a full stadium! (so/such)",
+        "The person who trains a team is the: a) fan b) coach c) league",
+        "Order: such / was / It / match / an / exciting / .",
+        "Correct: 'We were so tired players after the match.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 reaction sentences about a game you know (2 with so, 2 with such). / 10 ta so'zni o'rganing. O'yin haqida 2 ta 'so' va 2 ta 'such' gapini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 so, 2 such, 3 such, 4 so | circle: b | order: The match was so exciting. / It was such a great victory.",
+        "Quiz answers: 1 so, 2 such, 3 b, 4 It was such an exciting match., 5 We were so tired after the match. (or 'such tired players').",
+        "'Such a lot of noise' appears in the fill exercise — accept 'so much noise' and compare both.",
+        "Sport vocabulary recycles L10 (abilities) and L57 (frequency) — warm up with a quick review game."
+      ]
+    }
+  ]
+}

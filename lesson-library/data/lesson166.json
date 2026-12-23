@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 166,
+      "title": "Volunteering and Community",
+      "sub": "166-dars: Ko'ngillilik va jamoa",
+      "icon": "🤲",
+      "accent": "2e7d32",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["🤲 Talk about volunteering and community action", "Ko'ngillilik va jamoa ishlari haqida gapirish"],
+        ["🧩 Use gerund subjects and succeed in + -ing", "Ot sifatida gerund va 'succeed in + -ing'"],
+        ["📋 Plan a small community project", "Kichik jamoa loyihasini rejalashtirish"]
+      ],
+      "warmup": [
+        ["🤲 Have you ever?", "Have you ever helped organise something? What succeeded? / Biror ishni uyushtirishga yordam berganmisiz?"],
+        ["🧩 -ing opener", "Complete: '______ (Help) neighbours is...' — gerunds as subjects! / Gapni to'ldiring: gerund egа sifatida."]
+      ],
+      "vocab": [
+        {"w": "volunteer", "p": "/vol-en-TEER/", "u": "ko'ngilli", "i": "🙋", "x": ["Volunteering teaches faster than watching.", "Ko'ngillilik kuzatishdan tez o'rgatadi."]},
+        {"w": "donate", "p": "/doh-NAYT/", "u": "ehson qilmoq", "i": "🎁", "x": ["They donated books to the village library.", "Ular qishloq kutubxonasiga kitob ehson qilishdi."]},
+        {"w": "fundraiser", "p": "/FUND-ray-zer/", "u": "xayriya tadbiri", "i": "🎪", "x": ["The fundraiser succeeded in collecting two million.", "Tadbir ikki million yig'ishga erishdi."]},
+        {"w": "cause", "p": "/koz/", "u": "sabab (maqsad)", "i": "🎯", "x": ["Clean rivers are our cause this year.", "Bu yilgi maqsadimiz — toza daryolar."]},
+        {"w": "campaign", "p": "/kam-PAYN/", "u": "kampaniya", "i": "📣", "x": ["The campaign persuaded shops to reuse boxes.", "Kampaniya do'konlarni qutilarni qayta ishlatishga ko'ndirdi."]},
+        {"w": "shift", "p": "/shift/", "u": "smena", "i": "⏰", "x": ["Volunteers take two-hour shifts.", "Ko'ngillilar ikki soatlik smena oladi."]},
+        {"w": "shelter", "p": "/SHEL-ter/", "u": "boshpana", "i": "🏠", "x": ["The animal shelter needs weekend helpers.", "Hayvonlar boshpanasiga dam olish kunlari yordam kerak."]},
+        {"w": "commit", "p": "/ke-MIT/", "u": "o'zini bag'ishlamoq, majburiy olish", "i": "🤝", "x": ["She committed to two evenings a week.", "U haftada ikki kechga majburiy oldi."]},
+        {"w": "benefit", "p": "/BEN-e-fit/", "u": "foyda ko'rmоq; foyda", "i": "🌱", "x": ["Both sides benefit from volunteering.", "Ikkala tomon foyda ko'radi."]},
+        {"w": "reliable", "p": "/ri-LAY-e-bel/", "u": "ishonchli", "i": "🛡️", "x": ["Organisers need volunteers who turn up — reliable ones.", "Tashkilotchilar keladigan, ishonchli ko'ngillilarga muhtoj."]}
+      ],
+      "grammar": {
+        "rule": "**Gerund as subject**: *Volunteering **builds** skills.* And **succeed in + -ing**: *We **succeeded in collecting** a thousand books.* (Also: be interested in / be good at / instead of + -ing.)",
+        "uz": "Gerund egа bo'ladi: 'Ko'ngillilik ko'nikma beradi'. 'succeed in + -ing' — nimaga erishdi.",
+        "ex": [
+          ["**Cleaning** the canal took two weekends.", "Kanalni tozalash ikki dam olish kuni oldi."],
+          ["We **succeeded in planting** 200 trees.", "Ikkі yuz daraxt ekishga erishdik."],
+          ["**Being reliable** matters more than being brilliant.", "Ishonchli bo'lish aqlli bo'lishdan muhimroq."]
+        ],
+        "mistake": ["Wrong: *We succeeded to collect books.*", "Right: *We succeeded in collecting books.*", "'Succeed' bilan 'in + -ing' keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Gerunds in Action", "items": [
+          "___ (Organise) a fundraiser taught us patience.",
+          "We succeeded ___ ___ (raise) enough for ten desks.",
+          "___ (Turn up) on time is the first skill.",
+          "Instead of ___ (complain), she started a campaign."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Volunteer", "Ko'ngilli"],
+          ["Fundraiser", "Xayriya tadbiri"],
+          ["Cause", "Maqsad (sabab)"],
+          ["Shift", "Smena"],
+          ["Benefit", "Foyda"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A planned series of actions for a cause: → a) shift b) campaign c) shelter"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "in / We / succeeded / planting / 200 trees / .",
+          "is / Volunteering / a skill / , not a hobby / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Shelf That Became a Library",
+        "passage": "It began with one shelf of donated books and a group of six students who kept succeeding in small things. Organising a book swap taught them logistics; collecting books taught them patience; painting the room taught them that being reliable matters more than being brilliant. When the mahalla offered an empty room, the group committed to opening it every Saturday, with two-hour shifts so nobody burned out. Fundraising succeeded in paying for shelves and a kettle, and a retired teacher, whose evenings were free, volunteered as librarian. Two years later, the room holds 3,000 books, hosts a homework club and — the group's proudest statistic — has registered 140 regular readers. 'Community work is not charity from above,' their leader says. 'It is neighbours deciding that waiting is boring.'",
+        "qs": [
+          "What did the group learn from small successes?",
+          "How did they avoid burnout?",
+          "Who volunteered as librarian?",
+          "What is their proudest statistic?"
+        ]
+      },
+      "listening": {
+        "title": "Volunteer Coordinator",
+        "qs": [
+          "1. What does the shelter need help with?",
+          "2. What succeeded last month?",
+          "3. What must volunteers commit to?",
+          "4. Who benefits, according to the coordinator?",
+          "5. When is the training session?"
+        ],
+        "script": "Coordinator: We need dog-walkers and weekend cleaners. Last month, we succeeded in rehoming twelve animals — thanks to reliability, not luck. Can you commit to one shift a week for a month? Both sides benefit: the animals get care, and you get references for university. Training: this Saturday at ten."
+      },
+      "writing": {
+        "title": "Project One-Pager",
+        "task": "Write 100–120 words: a plan for a small community project (what, who, when, money, success measure). Use two gerund subjects and 'succeed in + -ing'.",
+        "uz": "100-120 so'z: jamoa loyihasi rejasi. Ikkita gerund egа va 'succeed in + -ing' bilan."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Recruiting Desk", "table": [
+          ["Organiser: pitch your cause in 30 seconds", "Volunteer: ask two practical questions"],
+          ["Volunteer: 'What do volunteers benefit from?'", "Organiser: answer honestly (including the hard parts)"],
+          ["Volunteer: commit or decline politely", "Organiser: confirm the shift"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one real volunteering opportunity in your city. Report: the cause, the time needed, and one benefit. / Shahringizdagi bitta imkoniyat topib, uch faktini ayting."}
+      ],
+      "quiz": [
+        "___ (Read) to children is a joy.",
+        "We succeeded ___ ___ (organise) the swap.",
+        "A planned series of actions for a cause: a) shift b) campaign c) shelter",
+        "Order: in / They / succeeded / cleaning / the yard / .",
+        "Correct: 'We succeeded to plant trees.'"
+      ],
+      "homework": "Learn the 10 new words. Do one 30-minute helpful action this week and report it with a gerund subject. / 10 ta so'zni o'rganing. Haftada 30 daqiqa yordam qilib, gerund bilan xabar bering.",
+      "teacher": [
+        "Answer key — fill: 1 Organising, 2 in raising, 3 Turning up, 4 complaining | circle: b | order: We succeeded in planting 200 trees. / Volunteering is a skill, not a hobby.",
+        "Quiz answers: 1 Reading, 2 in organising, 3 b, 4 They succeeded in cleaning the yard., 5 We succeeded in planting trees.",
+        "Gerund subjects sound academic — pair them with the students' real project plans so they hear themselves using them.",
+        "Recycles L141 persuade + L157 purpose clauses in the recruiting role-play."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "q1_apply_recommendations": true,
+  "q2_batch_approvals": { "B1": true, "B2": true, "B3": true, "B4": true, "B5": true },
+  "q3_engagement": "approve",
+  "q4_tip": "approve",
+  "d1_final_approval": true,
+  "d2_o8_closure": true,
+  "batch6_approved": true,
+  "recorded_at": "2026-11-26T00:00:00Z",
+  "recorded_by": "owner (Phase 1.17 explicit authorization: Q1 yes, Q2 yes, Q3 approved fotixa toʻy, Q4 approved choychaqa with note, Q5 yes conditional on verification, Batch 6 approved conditional on validation)"
+}

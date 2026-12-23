@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 165,
+      "title": "Global Issues: Inequality",
+      "sub": "165-dars: Global muammolar — tengsizlik",
+      "icon": "🌍",
+      "accent": "00897b",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["🌍 Contrast living conditions worldwide", "Turli hayot sharoitlarini taqqoslash"],
+        ["🔗 Contrast with whereas / while", "'whereas / while' bilan zidlash"],
+        ["💡 Propose one realistic improvement", "Bitta real yaxshilanish taklif qilish"]
+      ],
+      "warmup": [
+        ["🌍 Two photos", "Two lives, one planet: describe both in one sentence each. Then connect them with 'while'. / Ikki hayot: har birini bitta gapda tasvirlab, 'while' bilan bog'lang."],
+        ["💡 Local inequality", "Where does inequality show in our city? Transport? Schools? Internet? / Shahrimizda tengsizlik qayerda ko'rinadi?"]
+      ],
+      "vocab": [
+        {"w": "poverty", "p": "/POV-e-tee/", "u": "qashshoqlik", "i": "🏚️", "x": ["Poverty has fallen globally, but slowly.", "Qashshoqlik kamaymoqda, lekin sekin."]},
+        {"w": "inequality", "p": "/in-e-KWOL-e-tee/", "u": "tengsizlik", "i": "⚖️", "x": ["Inequality grows when schools differ.", "Maktablar farq qilganda tengsizlik o'sadi."]},
+        {"w": "access", "p": "/AK-ses/", "u": "kirish imkoni", "i": "🚪", "x": ["Rural students lack access to fast internet.", "Qishloq o'quvchilarida tez internet yo'q."]},
+        {"w": "opportunity", "p": "/op-er-TYOO-ne-tee/", "u": "imkoniyat", "i": "🌅", "x": ["A scholarship can change a life's opportunities.", "Stipendiya hayot imkoniyatlarini o'zgartiradi."]},
+        {"w": "wage", "p": "/wayj/", "u": "ish haqi", "i": "💵", "x": ["Minimum wages vary by region.", "Minimal ish haqi hududga qarab o'zgaradi."]},
+        {"w": "gap", "p": "/gap/", "u": "farq, bo'shliq", "i": "↔️", "x": ["The gap between rich and poor areas is widening.", "Boy va kambag'al hududlar farqi kengaymoqda."]},
+        {"w": "aid", "p": "/ayd/", "u": "yordam (rasmiy)", "i": "🤲", "x": ["Aid reached the village within days.", "Yordam bir necha kunda yetib keldi."]},
+        {"w": "charity", "p": "/CHAR-e-tee/", "u": "xayriya", "i": "❤️", "x": ["The charity funds school libraries.", "Xayriya maktab kutubxonalarini moliyalaydi."]},
+        {"w": "baseline", "p": "/BAYS-layn/", "u": "boshlang'ich daraja", "i": "📏", "x": ["The baseline was measured in 2020.", "Boshlang'ich daraja 2020-yilda o'lchangan."]},
+        {"w": "thrive", "p": "/thryv/", "u": "yaxshi rivojlanmoq", "i": "🌿", "x": ["With good schooling, every child can thrive.", "Yaxshi ta'lim bilan har bola ravnaq topadi."]}
+      ],
+      "grammar": {
+        "rule": "**whereas / while** contrast two facts in ONE sentence: *City schools have labs, **whereas** village schools often don't. ***While** one region invests in broadband, another waits.* Formal and written — stronger than 'but'.",
+        "uz": "'whereas/while' ikki fakti bitta gapda qarama-qarshi qo'yadi; rasmiy uslub, 'but'dan kuchli.",
+        "ex": [
+          ["Urban rent is high, **whereas** rural housing is cheap.", "Shahar ijara qimmat, qishloq uy esa arzon."],
+          ["**While** some children study online, others share one textbook.", "Ba'zi bolalar onlayn o'qisa, boshqalar bitta darslikka o'qishadi."],
+          ["Salaries rose in the capital, **whereas** they froze in the regions.", "Poytaxtda maosh o'sdi, hududlarda esa muzladi."]
+        ],
+        "mistake": ["Wrong: *Whereas, city schools have labs.*", "Right: *City schools have labs, whereas village schools don't.*", "'Whereas' gapning o'rtasida keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Join with whereas/while", "items": [
+          "The north has hospitals nearby; the south has none. → The north has hospitals nearby, ___ the south has none.",
+          "___ some families own three cars, others wait two hours for a bus.",
+          "Internet is fast in the centre, ___ it crawls in the hills.",
+          "Some students have tutors, ___ others teach themselves."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Poverty", "Qashshoqlik"],
+          ["Access", "Kirish imkoni"],
+          ["Wage", "Ish haqi"],
+          ["Gap", "Farq"],
+          ["Thrive", "Ravnaq topmoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The chance to do or get something: → a) access b) opportunity c) wage"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "whereas / The city / has libraries / , / the village / has one shelf / .",
+          "while / Some / learn coding / , / others / lack electricity / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Two Schools, Forty Kilometres",
+        "passage": "Forty kilometres separate two schools, and forty years of difference separate their resources. The city school, whose robotics club sent a team to the national final, enjoys fast internet, three labs and a full library, whereas the village school shares twenty old textbooks and a single unreliable connection. While city students attend evening coding courses, village students help their families after lessons — opportunity, not talent, is the difference. Last spring, however, the two schools launched a shared online club: one teacher, one video link, and thirty curious students from both sides. The first joint project, a weather station built from donated parts, now sends data to both classrooms. 'Inequality is a distance problem,' the village principal says. 'And distances can be crossed.'",
+        "qs": [
+          "What do the two schools have and lack?",
+          "What is the real difference, according to the text?",
+          "What did the schools launch last spring?",
+          "What does the principal say about inequality?"
+        ]
+      },
+      "listening": {
+        "title": "Development Report",
+        "qs": [
+          "1. What has improved, and where?",
+          "2. What has stayed the same, whereas what has grown?",
+          "3. What does the report say about access?",
+          "4. What is being trialled in three regions?",
+          "5. What will be measured next year?"
+        ],
+        "script": "Analyst: Good news first: rural electricity has improved. However, while city internet speeds doubled, village speeds crawled. Access to tutors remains a city privilege, whereas rural families rely on school alone. In three regions, mobile libraries are being trialled; if reading scores rise, the programme will be expanded next year — and the gap will be measured again."
+      },
+      "writing": {
+        "title": "Two Lives, One Sentence",
+        "task": "Write 100–120 words: compare two communities you know. Use whereas/while at least three times and end with one realistic proposal.",
+        "uz": "100-120 so'z: ikki jamoani taqqoslang. Kamida uch marta whereas/while ishlab, real taklif bilan tugating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Gap Analysis", "table": [
+          ["A: describe life in place X", "B: contrast with place Y (whereas...)"],
+          ["B: name the biggest gap", "A: propose one realistic fix"],
+          ["A: 'Who must act — schools, state or people?'", "B: take a position and defend it"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one number about your region (internet speed, school count). Contrast it with the capital in one 'whereas' sentence. / Hududingiz haqida bitta raqam topib, poytaxt bilan 'whereas' gapda solishtiring."}
+      ],
+      "quiz": [
+        "City rents are high, ___ village rents are low. (whereas/while — both OK)",
+        "The chance to learn: a) wage b) opportunity c) gap",
+        "___ one region invests, another waits. (While/Despite)",
+        "Order: whereas / We / have two labs / , / they / have none / .",
+        "Correct: 'Whereas, the village has no library.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 whereas/while sentences about two places you know. / 10 ta so'zni o'rganing. Uchta whereas/while gapini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 whereas, 2 While, 3 whereas, 4 while | circle: b | order: The city has libraries, whereas the village has one shelf. / While some learn coding, others lack electricity.",
+        "Quiz answers: 1 whereas/while (accept both), 2 b, 3 While, 4 We have two labs, whereas they have none., 5 The village has no library, whereas we have two.",
+        "Sensitivity: inequality is lived reality for some students — use regional/institutional contrasts, not personal wealth.",
+        "whereas/while vs L137 although: same contrast, different position — one comparison table settles it."
+      ]
+    }
+  ]
+}

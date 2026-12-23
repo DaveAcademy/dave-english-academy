@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 177,
+      "title": "Turning Points and Regrets",
+      "sub": "177-dars: Burilish nuqtalari va nadomat",
+      "icon": "🛤️",
+      "accent": "ad1457",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["🛤️ Talk about decisions that changed everything", "Hayotni o'zgartirgan qarorlar haqida gapirish"],
+        ["🕐 Mix conditionals and use wish / if only", "Shartli gaplarni aralashtirish, 'wish/if only'"],
+        ["🌱 Turn regret into reflection", "Nadomatni tahlilga aylantirish"]
+      ],
+      "warmup": [
+        ["🛤️ One decision", "One decision you'd repeat and one you wouldn't. No explanations yet! / Bitta qaror qaytar va bitta qaytarmas. Sababsiz!"],
+        ["🕐 What if ladder", "I didn't study English. → If I hadn't..., I wouldn't be... Continue the ladder! / Zanjirni davom ettiring."]
+      ],
+      "vocab": [
+        {"w": "turning point", "p": "/TER-ning poynt/", "u": "burilish nuqtasi", "i": "🛤️", "x": ["That letter was a turning point.", "O'sha xat — burilish nuqtasi edi."]},
+        {"w": "regret", "p": "/ri-GRET/", "u": "nadomat", "i": "😔", "x": ["I regret not asking more questions.", "Ko'proq savol bermaganimdan nadamat."]},
+        {"w": "chance", "p": "/chans/", "u": "imkon, shans", "i": "🍀", "x": ["If only I had taken that chance!", "Agar shu imkondan foydalanganimda!"]},
+        {"w": "outcome", "p": "/OWT-kum/", "u": "natija", "i": "🏁", "x": ["The outcome depends on today's choice.", "Natija bugungi tanlovga bog'liq."]},
+        {"w": "path", "p": "/path/", "u": "yo'l (hayotda)", "i": "🛤️", "x": ["One email changed my path.", "Bitta email yo'limni o'zgartirdi."]},
+        {"w": "reflection", "p": "/ri-FLEK-shen/", "u": "fikrlash (o'tgan ustida)", "i": "🪞", "x": ["Regret plus reflection equals growth.", "Nadomat va tahlil — o'sish."]},
+        {"w": "leap", "p": "/leep/", "u": "katta qadam", "i": "🦘", "x": ["Moving alone was a leap of faith.", "Yolg'iz ko'chish — ishonchli qadam edi."]},
+        {"w": "miss out", "p": "/mis owt/", "u": "imkonni qo'ldan boy bermоq", "i": "🚪", "x": ["I missed out on the trip to Samarkand.", "Samarqand safari qo'ldan ketdi."]},
+        {"w": "turn back", "p": "/tern bak/", "u": "orqaga qaytmoq", "i": "↩️", "x": ["You can't turn back the clock.", "Soatni orqaga qaytarib bo'lmaydi."]},
+        {"w": "make peace", "p": "/mayk pees/", "u": "tinchishmoq (o'tgan bilan)", "i": "🕊️", "x": ["Now I've made peace with that year.", "O'sha yil bilan tinchdim."]}
+      ],
+      "grammar": {
+        "rule": "**Mixed conditionals** cross time: past cause → present result (*If I **had taken** that job, I **would be** in Korea now*); present cause → past result is rare. **wish / if only + past** = present regret (*I wish I **knew***); **+ past perfect** = past regret (*If only I **had studied***); **wish + would** = wanting change in others (*I wish you **would listen***).",
+        "uz": "Aralash shartli gaplar: o'tmish sabab → hozirgi natija. 'wish + past' — hozirgi nadomat; 'wish + past perfect' — o'tmish nadomati; 'wish + would' — boshqa odamni o'zgartirishni xohlash.",
+        "ex": [
+          ["If I **had learned** English earlier, I **would be** translating now.", "Ingliz tilini oldin o'rganganimda, hozir tarjimon bo'lurdim."],
+          ["I wish I **had applied** for that scholarship.", "Stipendiyaga ariza topshirganimga nadaman."],
+          ["**If only** she **hadn't turned down** the offer!", "Agar taklifni rad etmaganida!"]
+        ],
+        "mistake": ["Wrong: *I wish I studied harder last year.* (for a past regret)", "Right: *I wish I had studied harder last year.*", "O'tmish nadomati uchun 'had + V3' kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Mixed and Wished", "items": [
+          "If I ___ (save) money last year, I ___ (be) on that trip now.",
+          "I wish I ___ (ask) her name at the conference. (past)",
+          "If only we ___ (book) the earlier train!",
+          "I wish my brother ___ (would / answer) his phone sometimes."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Turning point", "Burilish nuqtasi"],
+          ["Regret", "Nadomat"],
+          ["Outcome", "Natija"],
+          ["Miss out", "Imkondan qolmoq"],
+          ["Make peace", "Tinchishmoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A PAST regret: → a) I wish I knew. b) I wish I had known. c) I wish I would know."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "had / If / I / studied / , / I / would be / confident now / .",
+          "wish / I / had / taken / that chance / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Letter He Almost Didn't Send",
+        "passage": "Every family keeps one letter that changed its story. Ours is the application Uncle Timur nearly threw away. If he had thrown it away, he would never have studied in Moscow; if he had never studied there, he wouldn't have met my aunt; and without my aunt, there would be no cousins, no Tashkent Sundays, no this. He missed out on a different life, he says, but only in the way you miss a train you were never meant to catch. Still, one regret survives: he wishes he had visited his own father more in those years. 'If only I had known how few Sundays remain,' he told me, 'I would have called every week.' He can't turn back the clock, and he doesn't try. He made peace with the past by mailing a different kind of letter — Sunday calls, now, every week, to all of us.",
+        "qs": [
+          "What did Uncle Timur nearly throw away?",
+          "What chain of results does the text build?",
+          "What is his surviving regret?",
+          "How did he make peace?"
+        ]
+      },
+      "listening": {
+        "title": "Career Diaries",
+        "qs": [
+          "1. What does the guest wish she had studied?",
+          "2. What would she be doing now if she had?",
+          "3. What does she wish her younger self had known?",
+          "4. What is she glad she didn't miss out on?",
+          "5. What advice will she give next?"
+        ],
+        "script": "Host: Any regrets? Guest: I wish I had studied design instead of accounting — if I had, I'd be sketching all day now. But I wish I'd known that careers are long: at twenty, I thought one choice was forever. What I'm glad I didn't miss out on? Teaching — it found me. My advice: make small bets, keep options open, and call your parents."
+      },
+      "writing": {
+        "title": "The Letter to the Fork",
+        "task": "Write 110–130 words: about a real turning point. Use one mixed conditional and one wish/if only (past).",
+        "uz": "110-130 so'z: haqiqiy burilish nuqtasi haqida. Bitta aralash shartli gap va bitta 'wish/if only' bilan."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Fork in the Road", "table": [
+          ["A: describe your turning point", "B: build the conditional ladder ('If you hadn't..., would you...?')"],
+          ["B: name one regret gently", "A: respond with reflection, not defence"],
+          ["Both: end with one 'make peace' sentence", "Swap roles"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask an adult: 'What do you wish you had known at my age?' Report their answer in reported speech. / Kattadan savol bering va javobini ko'chirma gapda aytib bering."}
+      ],
+      "quiz": [
+        "If I ___ (study) harder, I would be in a better place now.",
+        "I wish I ___ (go) to the concert last week. (past regret)",
+        "If only she ___ (would / stop) worrying!",
+        "Order: wish / I / had / left / earlier / .",
+        "Correct: 'I wish I knew it yesterday.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences: two wishes (past + present) and one mixed conditional. / 10 ta so'zni o'rganing. 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 had saved / would be, 2 had asked, 3 had booked, 4 would answer | circle: b | order: If I had studied, I would be confident now. / I wish I had taken that chance.",
+        "Quiz answers: 1 had studied, 2 had gone, 3 would stop, 4 I wish I had left earlier., 5 I wish I had known it yesterday.",
+        "Mixed conditionals are the summit of this grammar — ladder-building aloud works better than rules.",
+        "Regrets need emotional safety: model one of your own first, keep the tone reflective."
+      ]
+    }
+  ]
+}

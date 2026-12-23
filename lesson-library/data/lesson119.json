@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 119,
+      "title": "TV and the News",
+      "sub": "119-dars: Televideniye va yangiliklar",
+      "icon": "📺",
+      "accent": "455a64",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["📺 Talk about news programmes you follow", "Kuzatadigan yangiliklar dasturlaringiz haqida gapirish"],
+        ["⏱️ Use just / already / yet with the Present Perfect", "Present Perfect bilan just/already/yet ishlatish"],
+        ["🗞️ Summarize a short news story", "Qisqa yangilikni qisqa aytib berish"]
+      ],
+      "warmup": [
+        ["🗞️ Last news", "What big news have you heard this week? One sentence. / Bu hafta qanday katta yangilik eshitdingiz?"],
+        ["📺 Screen time", "News, films, sport or cartoons — what do you watch most? / Eng ko'p nimа ko'rasiz?"]
+      ],
+      "vocab": [
+        {"w": "headline", "p": "/HED-layn/", "u": "sarlavha", "i": "🗞️", "x": ["The headline says prices will fall.", "Sarlavhada narxlar tushishi deyilgan."]},
+        {"w": "reporter", "p": "/ri-POR-ter/", "u": "muxbir", "i": "🎙️", "x": ["A reporter interviewed our teacher.", "Muxbir o'qituvchimizdan intervyu oldi."]},
+        {"w": "channel", "p": "/CHAN-el/", "u": "kanal", "i": "📺", "x": ["The match is on channel four.", "O'yin to'rtinchi kanalda."]},
+        {"w": "programme", "p": "/PROH-gram/", "u": "dastur", "i": "🗓️", "x": ["My favourite programme starts at eight.", "Sevimli dasturim soat sakkizda boshlanadi."]},
+        {"w": "live", "p": "/lyv/", "u": "to'g'ridan-to'g'ri efirda", "i": "🔴", "x": ["The final is live tonight.", "Final bugun jonli efirda."]},
+        {"w": "viewer", "p": "/VYOO-er/", "u": "tomosha qiluvchi", "i": "👀", "x": ["The show has a million viewers.", "Shouda bir million tomoshabn bor."]},
+        {"w": "announce", "p": "/e-NOWN-s/", "u": "e'lon qilmoq", "i": "📣", "x": ["They announced the winner at nine.", "G'olibni soat to'qqizda e'lon qilishdi."]},
+        {"w": "Breaking news", "p": "/BRAY-king nyooz/", "u": "shoshilinch yangilik", "i": "🚨", "x": ["We stopped the film for breaking news.", "Shoshilinch yangilik uchun filmmi to'xtatdik."]},
+        {"w": "interview", "p": "/IN-ter-vyoo/", "u": "intervyu", "i": "🎤", "x": ["She gave an interview about her project.", "U loyihasi haqida intervyu berdi."]},
+        {"w": "presenter", "p": "/pri-ZEN-ter/", "u": "dastur olib boruvchi", "i": "🧑‍💼", "x": ["The presenter thanked the guests.", "Olib boruvchi mehmonlarga rahmat aytdi."]}
+      ],
+      "grammar": {
+        "rule": "**just** = a very short time ago; **already** = sooner than expected; **yet** = in negatives and questions (up to now). *The news **has just** started. / The report **has already** finished. / The interview **hasn't started yet**. / **Have** you **seen** the headlines **yet**?*",
+        "uz": "'just' — endigina; 'already' — kutilganidan tez; 'yet' — inkor va savolda (hali/allaqachonmi).",
+        "ex": [
+          ["The programme **has just** started — hurry!", "Dastur endigina boshlandi — shoshiling!"],
+          ["They **have already** announced the results.", "Ular natijalarni allaqachon e'lon qilishdi."],
+          ["The sports report **hasn't** finished **yet**.", "Sport xabari hali tugamadi."]
+        ],
+        "mistake": ["Wrong: *I have just saw the news.*", "Right: *I have just seen the news.*", "Present Perfect'da V3 shakli kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "just, already or yet?", "items": [
+          "The reporter has ___ arrived — she's opening the door now.",
+          "I haven't watched the news ___.",
+          "They have ___ shown this report twice!",
+          "Has the interview started ___?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Headline", "Sarlavha"],
+          ["Reporter", "Muxbir"],
+          ["Viewer", "Tomosha qiluvchi"],
+          ["Live", "To'g'ridan-to'g'ri efirda"],
+          ["Presenter", "Olib boruvchi"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The programme started two seconds ago. It has ___ started. → a) just b) already c) yet"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "just / has / The / match / finished / .",
+          "the / yet / Have / headlines / seen / you / ?"
+        ]}
+      ],
+      "reading": {
+        "title": "One Hour of News",
+        "passage": "Rustam's media teacher gave the class a challenge: watch one full news programme and count the different story types. Rustam chose the eight o'clock news on channel four. The presenter had just welcomed viewers when breaking news arrived: a new metro line had opened. Then came a report about flooded roads, an interview with a young chess champion, and finally the weather. Rustam counted five story types in forty minutes. He has already written his homework summary, but he hasn't decided yet which story to present in class. His sister says the chess champion is the obvious choice — Rustam is not so sure.",
+        "qs": [
+          "What was the challenge?",
+          "Which channel did Rustam watch?",
+          "What was the breaking news?",
+          "What hasn't Rustam decided yet?"
+        ]
+      },
+      "listening": {
+        "title": "The Evening News",
+        "qs": [
+          "1. What has just happened in Tashkent?",
+          "2. How many viewers does the channel say it has?",
+          "3. What has the sports team already won?",
+          "4. What has NOT started yet?",
+          "5. What will be live tomorrow?"
+        ],
+        "script": "Presenter: Good evening. Our top story: the new airport terminal has just opened in Tashkent. The channel now has two million viewers, thank you! In sport, our national team has already won two matches this month. The weather report hasn't started yet — Gulnora is preparing the map. And remember: tomorrow we go LIVE to the final in Bukhara at six."
+      },
+      "writing": {
+        "title": "News Summary",
+        "task": "Write 60–80 words: summarize one real news story from this week. Use 'just', 'already' and 'yet' once each.",
+        "uz": "60-80 so'z: shu haftadagi bitta haqiqiy yangilikni yozing. 'just', 'already', 'yet' har birini bir marta ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "News Desk", "table": [
+          ["Presenter: welcome viewers and give one headline", "Co-presenter: add one detail"],
+          ["Presenter: 'Have you heard... yet?'", "Co-presenter: 'Yes, I've already...' / 'No, not yet.'"],
+          ["Both: finish with 'And that's all for tonight.'", "Applause!"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Watch or read one news item in any language today. Tell your partner just the headline in English. / Bugun bitta yangilikni ko'ring va inglizcha faqat sarlavhasini ayting."}
+      ],
+      "quiz": [
+        "The film has ___ finished — it ended a minute ago. (just/already/yet)",
+        "Have you done your homework ___? (just/already/yet)",
+        "The person who reads the news is the: a) viewer b) presenter c) headline",
+        "Order: has / She / already / the story / read / .",
+        "Correct: 'I have just saw the report.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about tonight's news with just/already/yet. / 10 ta so'zni o'rganing. Kechki yangiliklar haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 just, 2 yet, 3 already, 4 yet | circle: a | order: The match has just finished. / Have you seen the headlines yet?",
+        "Quiz answers: 1 just, 2 yet, 3 b, 4 She has already read the story., 5 I have just seen the report.",
+        "Position matters: 'already/just' go between have and V3; 'yet' goes at the end of negatives/questions.",
+        "The writing task doubles as exam practice for summarizing — insist on the three target words."
+      ]
+    }
+  ]
+}

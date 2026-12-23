@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 192,
+      "title": "Cross-Cultural Communication",
+      "sub": "192-dars: Madaniyatlararo muloqot",
+      "icon": "🌏",
+      "accent": "00897b",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["🌏 Explain politeness across cultures", "Madaniyatlarda muloyimlikni tushuntirish"],
+        ["🪞 Use It is considered + adjective", "'It is considered + sifat' tuzilmasi"],
+        ["🤝 Avoid one honest misunderstanding", "Bitta halol tushunmovchilikni oldini olish"]
+      ],
+      "warmup": [
+        ["🌏 Gestures abroad", "Which gesture is friendly here and rude elsewhere? / Qaysi ishora bu yerda do'stona, boshqa joyda haqoratli?"],
+        ["🪞 Politeness debate", "Direct or indirect — which is 'more polite'? Defend! / To'g'ri yoki bilvosita — qaysi biri muloyim?"]
+      ],
+      "vocab": [
+        {"w": "etiquette", "p": "/ET-e-ket/", "u": "odob-axloq qoidalari", "i": "📋", "x": ["Table etiquette differs at every border.", "Dasturxon odobi har chegarada o'zgaradi."]},
+        {"w": "custom", "p": "/KUS-tem/", "u": "custom, urf-odat", "i": "🏛️", "x": ["In some cultures, arriving early is considered rude.", "Ba'zi madaniyatlarda erta kelish haqorat hisoblanadi."]},
+        {"w": "taboo", "p": "/te-BOO/", "u": "taqiqlangan mavzu", "i": "🚫", "x": ["Salary is a taboo topic in some offices.", "Ba'zi ofislarda maosh — taqiqlangan mavzu."]},
+        {"w": "hospitality", "p": "/hos-pi-TAL-e-tee/", "u": "mehmondo'stlik", "i": "🍵", "x": ["Uzbek hospitality is famous for refills.", "O'zbek mehmondo'stligi to'ldirib borish bilan mashhur."]},
+        {"w": "formality", "p": "/for-MAL-e-tee/", "u": "rasmiylik darajasi", "i": "🎩", "x": ["The level of formality signals respect.", "Rasmiylik darajasi hurmatni ko'rsatadi."]},
+        {"w": "directness", "p": "/di-REKT-nes/", "u": "to'g'ridan-to'g'rilik", "i": "➡️", "x": ["Directness reads as honesty in some cultures, rudeness in others.", "To'g'rilik ba'zi joyda halollik, boshqada haqorat."]},
+        {"w": "misunderstanding", "p": "/mis-un-der-STAN-ding/", "u": "tushunmovchilik", "i": "🤯", "x": ["Most misunderstandings are cultural, not personal.", "Ko'p tushunmovchiliklar shaxsiy emas, madaniy."]},
+        {"w": "small talk", "p": "/smawl tok/", "u": "yengil suhbat", "i": "☕", "x": ["Small talk opens doors that questions can't.", "Yengil suhbat eshiklarni ochadi."]},
+        {"w": "gift-giving", "p": "/GIFT GIV-ing/", "u": "sovga berish odati", "i": "🎁", "x": ["Gift-giving has rules: what, when, with which hand.", "Sovga berishning qoidalari bor."]},
+        {"w": "adapt", "p": "/e-DAPT/", "u": "moslashmoq", "i": "🔄", "x": ["Adapt the style, keep the respect.", "Uslubni moslashtiring, hurmatni saqlang."]}
+      ],
+      "grammar": {
+        "rule": "**It is considered + adjective (+ to verb)** = what a culture judges: *Punctuality **is considered** polite in Berlin. / Refusing tea three times **is considered** almost impossible in Samarkand.* Passive of 'people consider'.",
+        "uz": "'It is considered + sifat' — madaniyat nimani qanday baholashini bildiradi.",
+        "ex": [
+          ["It **is considered** polite **to bring** a small gift.", "Kichik sovg'a bilan kelish muloyimlik hisoblanadi."],
+          ["Silence **is considered** thoughtful in some meetings.", "Ba'zi uchrashuvlarda sukut chuqur o'ylash sanaladi."],
+          ["Asking a woman's age **is considered** taboo in several cultures.", "Ayolning yoshini so'rash bir necha madaniyatda taqiqlangan."]
+        ],
+        "mistake": ["Wrong: *It is consider polite to...*", "Right: *It is considered polite to...*", "Passivda V3 shakli."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Considered + Adjective", "items": [
+          "It ___ ___ ___ (consider / polite) to wait for the eldest to sit.",
+          "It ___ ___ ___ (consider / rude) to point with one finger in some countries.",
+          "Bringing flowers ___ ___ ___ (consider / thoughtful) almost everywhere.",
+          "Long silences ___ ___ ___ (consider / uncomfortable) in some cultures."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Etiquette", "Odob qoidalari"],
+          ["Taboo", "Taqiqlangan mavzu"],
+          ["Hospitality", "Mehmondo'stlik"],
+          ["Directness", "To'g'rilik"],
+          ["Small talk", "Yengil suhbat"]
+        ]},
+        {"t": "circle", "title": "Circle the Explanation", "items": [
+          "Your host insists you eat more. Likely meaning: → a) you look hungry b) hospitality means offering again c) they dislike your appetite"
+        ]},
+        {"t": "order", "title": "Build the Line", "items": [
+          "considered / It / is / polite / to bring a gift / .",
+          "is / Silence / considered / thoughtful / here / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Tea That Said No",
+        "passage": "When Marco visited his pen-friend's family in Samarkand, his own good manners nearly caused a scandal. At the first tea, his cup was refilled the moment he finished, and he kept drinking — politely, he believed, to the bottom. On the third refill, the grandmother frowned. It is considered almost impossible to refuse hospitality here; a full cup, however, means 'I'm leaving'. Marco, whose guidebook had never mentioned tea grammar, had been saying 'goodbye' for an hour. The misunderstanding was resolved with laughter and a fifth cup, half-full, accepted with both hands. What he learned that evening goes beyond etiquette: customs are sentences in a language, and you cannot speak politely by translating word for word. It is considered wise, in every culture, to watch first and sip second.",
+        "qs": [
+          "What did Marco believe was polite?",
+          "What does a full cup signal at this tea table?",
+          "How was the misunderstanding resolved?",
+          "What lesson goes beyond etiquette?"
+        ]
+      },
+      "listening": {
+        "title": "Business Abroad Briefing",
+        "qs": [
+          "1. What is considered rude in the host country?",
+          "2. What should you do instead of refusing directly?",
+          "3. How is formality signalled?",
+          "4. What is the taboo question?",
+          "5. What is the golden rule of the briefing?"
+        ],
+        "script": "Briefing: Three points before you fly. One: refusing food directly is considered rude — take a little of everything instead. Two: formality is signalled by titles; surnames first, always. Three: don't ask 'How much do you earn?' — it's taboo. Golden rule: it is considered wise to mirror your host's pace for the first meeting."
+      },
+      "writing": {
+        "title": "Visitor's Field Guide",
+        "task": "Write 120–140 words: a mini-guide for a foreign guest in Uzbekistan. Use It is considered... three times.",
+        "uz": "120-140 so'z: xorijlik mehmon uchun qo'llanma. Uch marta 'It is considered...' bilan."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Culture Desk", "table": [
+          ["Traveller: describe a confusing custom you met", "Local: explain what it is considered to mean"],
+          ["Local: teach one rule of Uzbek hospitality", "Traveller: compare with their own culture"],
+          ["Both: agree one 'watch first' tip", "Report it to the class"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask a family member or friend from another region: 'What custom surprises visitors?' Report it with one considered-sentence. / Boshqa hududdagi tanishdan so'rang va xabar bering."}
+      ],
+      "quiz": [
+        "It ___ ___ ___ (consider / polite) to greet the eldest first.",
+        "Asking about divorce ___ ___ ___ (consider / taboo) here.",
+        "Offering again and again is a sign of: a) rudeness b) hospitality c) formality",
+        "Order: considered / It / is / rude / to point / .",
+        "Correct: 'It is consider polite to wait.'"
+      ],
+      "homework": "Learn the 10 new words. Collect one custom from your family and write its 'considered' sentence. / 10 ta so'zni o'rganing. Oiladagi bir odatni yozing.",
+      "teacher": [
+        "Answer key — fill: 1 is considered polite, 2 is considered rude, 3 is considered thoughtful, 4 are considered uncomfortable | circle: b | order: It is considered polite to bring a gift. / Silence is considered thoughtful here.",
+        "Quiz answers: 1 is considered polite, 2 is considered taboo, 3 b, 4 It is considered rude to point., 5 It is considered polite to wait.",
+        "The tea story gives real stakes to etiquette — discuss the full-cup code explicitly.",
+        "Frame all customs respectfully: differences, not rankings."
+      ]
+    }
+  ]
+}

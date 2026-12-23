@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 196,
+      "title": "The Final Portfolio",
+      "sub": "196-dars: Yakuniy portfolio",
+      "icon": "📂",
+      "accent": "6a1b9a",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["📂 Select work across genres", "Janrlar bo'yicha ish tanlash"],
+        ["🎯 State each piece's purpose and audience", "Har ishning maqsadi va auditoriyasi"],
+        ["✂️ Edit ruthlessly", "Qattiql bilan tahrirlash"]
+      ],
+      "warmup": [
+        ["📂 Cabinet raid", "List everything you've written since Lesson 101. Five categories minimum! / 101-darsdan beri yozganlaringizni sanang."],
+        ["✂️ Cut drill", "This sentence is 23 words. Make it 9 without losing meaning. / Gapni 9 so'zgacha qisqartiring."]
+      ],
+      "vocab": [
+        {"w": "portfolio", "p": "/port-FOH-lee-oh/", "u": "portfolio (ishlar to'plami)", "i": "📂", "x": ["A portfolio is curated, not collected.", "Portfolio tanlab yig'iladi, to'planib emas."]},
+        {"w": "sample", "p": "/SAM-pel/", "u": "namuna", "i": "📄", "x": ["Choose samples that show range.", "Har xillikni ko'rsatadigan namunalar tanlang."]},
+        {"w": "audience", "p": "/OR-dee-ens/", "u": "o'quvchi (auditoriya)", "i": "👤", "x": ["For each sample, name the audience.", "Har namuna uchun auditoriyani nomlang."]},
+        {"w": "polish", "p": "/POL-ish/", "u": "sayqal bermoq", "i": "✨", "x": ["Polish one page instead of ten.", "O'n bet o'rniga bitta betni sayqallang."]},
+        {"w": "concise", "p": "/ken-SYS/", "u": "qisqa va aniq", "i": "✂️", "x": ["Concise writing respects the reader.", "Qisqa yozuv o'quvchini hurmat qiladi."]},
+        {"w": "curation", "p": "/koo-RAY-shen/", "u": "tanlash (maqsadli)", "i": "🧺", "x": ["Curation is a skill of saying no.", "Tanlash — 'yo'q' deyish mahorati."]},
+        {"w": "cover note", "p": "/KAV-er noht/", "u": "kiritish xati", "i": "✉️", "x": ["Write a two-line cover note per piece.", "Har ishga ikki qatorli kiritish yozing."]},
+        {"w": "showcase", "p": "/SHOH-kays/", "u": "namoyish qilmoq", "i": "🖼️", "x": ["The portfolio showcases your range.", "Portfolio ko'nikmalaringizni namoyish qiladi."]},
+        {"w": "redraft", "p": "/ree-DRAFT/", "u": "qaytadan yozmoq", "i": "🔁", "x": ["Redraft the opening — always.", "Boshlanishni qaytadan yozing — doim."]},
+        {"w": "archive", "p": "/AR-kayv/", "u": "arxiv", "i": "🗂️", "x": ["The archive stays; the portfolio performs.", "Arxiv qoladi, portfolio esa ishlaydi."]}
+      ],
+      "grammar": {
+        "rule": "**Register review across genres**: informal (idioms, contractions), neutral (everyday clarity), formal (nominalisation, impersonal passives, hedging). Match register to audience: *to a friend: 'No big deal!' — to a council: 'It is recommended that...' — to readers: a hook and a promise.*",
+        "uz": "Janrlar bo'yicha uslub: erkin, neytral, rasmiy. Har uslub o'z auditoriyasiga mos bo'ladi.",
+        "ex": [
+          ["Friend: 'The film was unputdownable!' (informal)", "Do'stga: erkin uslub."],
+          ["Report: 'The findings suggest that access matters.' (formal)", "Hisobotda: rasmiy uslub."],
+          ["Blog: 'Here's what I learned — and what I'd do differently.' (neutral, personal)", "Blogda: shaxsiy, aniq uslub."]
+        ],
+        "mistake": ["Wrong: *Dear Sir, the film was a piece of cake and everyone loved it lol.*", "Right: *Dear Sir, the workshop was highly effective and received positive feedback.*", "Rasmiy xatga idiomalar kirmaydi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Match the Register", "items": [
+          "To your headmaster: 'The trip ___ ___ (recommend / passive) for next year.'",
+          "To your blog readers: 'Here's what I ___ (learn) — and what I'd do differently.'",
+          "To a university: '___ ___ ___ (believe / passive) that early planning improves results.'",
+          "To your friend: 'No big ___ — we'll fix it!'"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Portfolio", "Portfolio"],
+          ["Sample", "Namuna"],
+          ["Curation", "Maqsadli tanlash"],
+          ["Cover note", "Kiritish xati"],
+          ["Concise", "Qisqa va aniq"]
+        ]},
+        {"t": "circle", "title": "Circle the Right Register", "items": [
+          "A cover note for your FORMAL report to the council: → a) 'Check this out, guys!' b) 'This report summarises our survey findings and offers three recommendations.' c) 'It was unputdownable!'"
+        ]},
+        {"t": "order", "title": "Build the Cover Note", "items": [
+          "summarises / This report / our findings / .",
+          "that / It / is recommended / fountain repairs / be prioritised / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Choosing Six from Sixty",
+        "passage": "Sixty pieces of writing existed by March; the portfolio had room for six. The rule our class adopted is cruel and clarifying: curation means saying no. One formal report (to show register control), one blog post (to show voice), one story (to show range), one email (to show professional polish), one letter (to show persuasion), and one wild card — any piece the writer is proud of, whatever the genre. For each, a two-line cover note names the audience and the purpose: 'For the student council, to argue for fountain repairs.' Editing came next, and it was brutal: the blog post lost its third paragraph and gained a hook; the report's 'I think' became 'the findings suggest'. The final portfolio fits on six pages. 'It used to be sixty pages of everything,' one student said. 'Now it's six pages of me.'",
+        "qs": [
+          "What is the 'cruel and clarifying' rule?",
+          "Which six genres were chosen?",
+          "What changes did editing make?",
+          "What is the student's closing line?"
+        ]
+      },
+      "listening": {
+        "title": "Portfolio Coach",
+        "qs": [
+          "1. How many samples are recommended?",
+          "2. What must each cover note name?",
+          "3. What does polish mean here?",
+          "4. What happens to the archive?",
+          "5. What is the coach's one-line test?"
+        ],
+        "script": "Coach: Portfolio rules. Six samples, not sixty — range beats volume. Every cover note names audience AND purpose. Polish one page properly: cut a third, kill every 'very'. The archive stays at home; the portfolio performs in public. My test: could a stranger see your range in three minutes? If not, curate harder."
+      },
+      "writing": {
+        "title": "Portfolio Blueprint",
+        "task": "Write 120–140 words: your six-piece portfolio plan — for each piece, one line naming genre, audience and purpose.",
+        "uz": "120-140 so'z: olti ishlik reja — janr, auditoriya va maqsad bilan."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Curation Desk", "table": [
+          ["Writer: pitch your six pieces (30 seconds)", "Curator: 'Which one is weakest — why?'"],
+          ["Curator: check two cover notes", "Writer: fix audience or purpose"],
+          ["Curator: approve the set", "Writer: mark the first piece to polish"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask a working adult what they keep in their professional portfolio. Report two items and why. / Kattaning portfolio haqida so'rang va ikkita narsasini ayting."}
+      ],
+      "quiz": [
+        "Curation means saying ___ to good ideas that don't fit.",
+        "Each sample needs a two-line ___ ___.",
+        "Formal register uses: a) idioms b) nominalisation c) contractions",
+        "Order: is / This report / summarising / our survey / .",
+        "Correct: 'Dear Sir, the workshop was a piece of cake for everyone lol.'"
+      ],
+      "homework": "Learn the 10 new words. Start the portfolio: six files, six cover notes, due at Lesson 197. / 10 ta so'zni o'rganing. Portfolioni boshlang.",
+      "teacher": [
+        "Answer key — fill: 1 is recommended, 2 learned, 3 It is believed, 4 deal | circle: b | order: This report summarises our findings. / It is recommended that fountain repairs be prioritised.",
+        "Quiz answers: 1 no, 2 cover note, 3 b, 4 This report is summarising our survey. (accept 'summarises'), 5 formal version required.",
+        "Curation discipline transfers to university and jobs — make the 'saying no' rule explicit.",
+        "The blueprint feeds directly into L197's mock-exam stations."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 157,
+      "title": "Sustainable Living",
+      "sub": "157-dars: Barqaror hayot",
+      "icon": "🌱",
+      "accent": "558b2f",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["🌱 Explain sustainable habits and their purposes", "Barqaror odatlar va maqsadlarini tushuntirish"],
+        ["🎯 Use in order to / so that", "'in order to / so that' ishlatish"],
+        ["🏠 Design one change for your home", "Uyingiz uchun bitta o'zgarish loyihalash"]
+      ],
+      "warmup": [
+        ["🌱 Green score", "Rate your home: plastic, water, energy, waste. Which is weakest? / Uyingizni baholang: plastik, suv, energiya, chiqindi."],
+        ["🎯 Purpose drill", "Why do we separate rubbish? Answer with 'in order to...'. / Nimа uchun chiqindini ajratamiz?"]
+      ],
+      "vocab": [
+        {"w": "sustainable", "p": "/ser-STAY-ne-bel/", "u": "barqaror", "i": "♻️", "x": ["Sustainable habits protect the future.", "Barqaror odatlar kelajakni asraydi."]},
+        {"w": "waste", "p": "/wayst/", "u": "chiqindi; isrof", "i": "🗑️", "x": ["Food waste is a huge problem.", "Ovqat chiqindisi katta muammo."]},
+        {"w": "energy-saving", "p": "/EN-er-jee SAYV-ing/", "u": "energiya tejovchi", "i": "💡", "x": ["We installed energy-saving bulbs so that bills would fall.", "Hisoblar kamayishi uchun tejovchi lampalar o'rnatdik."]},
+        {"w": "reusable", "p": "/ree-YOO-ze-bel/", "u": "qayta ishlatiladigan", "i": "🛍️", "x": ["Reusable bags replace plastic.", "Qayta ishlatiladigan sumkalar plastikni almashtiradi."]},
+        {"w": "footprint", "p": "/FOOT-print/", "u": "ekologik iz", "i": "👣", "x": ["Cycling shrinks your carbon footprint.", "Velosiped karbon izni kichraytiradi."]},
+        {"w": "compost", "p": "/KOM-post/", "u": "kompost", "i": "🍂", "x": ["Vegetable waste can become compost.", "Sabzavot chiqindisi kompostga aylanadi."]},
+        {"w": "donate", "p": "/doh-NAYT/", "u": "ehson qilmoq, topshirmoq", "i": "🎁", "x": ["Old clothes should be donated, not dumped.", "Eski kiyimlar tashlanmay, ehson qilinishi kerak."]},
+        {"w": "thrift", "p": "/thrift/", "u": "tejamkorlik; second-hand", "i": "👕", "x": ["Thrift shopping saves money and resources.", "Second-hand xarid pul va resurs tejaydi."]},
+        {"w": "sort", "p": "/sort/", "u": "ajratmoq (chiqindini)", "i": "🗂️", "x": ["We sort glass, paper and plastic.", "Shisha, qog'oz va plastikni ajratamiz."]},
+        {"w": "consume", "p": "/kon-SYOOM/", "u": "iste'mol qilmoq", "i": "🛒", "x": ["Buy less, choose well — consume wisely.", "Kam ol, yaxshi tanla — oqilona iste'mol qil."]}
+      ],
+      "grammar": {
+        "rule": "Purpose clauses: **in order to / to + verb** (same subject) and **so that + subject + can/would** (different subjects or formal). *We cycle **to reduce** pollution. / We sort rubbish **so that** it **can be recycled**.*",
+        "uz": "Maqsad qurilmalari: 'in order to/to + fe'l' (bir egа) va 'so that + ega + can/would' (har xil egа yoki rasmiy).",
+        "ex": [
+          ["We walk **to save** money and health.", "Pul va sog'liqni tejash uchun piyoda yuramiz."],
+          ["Turn it off **in order to save** energy.", "Energiya tejash uchun o'chirib qo'ying."],
+          ["We collect rainwater **so that** the garden **can survive** summer.", "Bog' yozda tirik qolishi uchun yomg'ir suvini yig'amiz."]
+        ],
+        "mistake": ["Wrong: *We recycle so that to save resources.*", "Right: *We recycle so that we save resources.*", "'so that'dan keyin to'liq gap keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Purpose", "items": [
+          "We take a reusable bottle ___ ___ ___ plastic. (avoid)",
+          "She cycles ___ ___ fit. (stay)",
+          "We compost leaves ___ ___ the garden can use them. (so that)",
+          "Lights are turned off ___ ___ ___ energy. (in order to / save)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Sustainable", "Barqaror"],
+          ["Reusable", "Qayta ishlatiladigan"],
+          ["Footprint", "Ekologik iz"],
+          ["Compost", "Kompost"],
+          ["Donate", "Ehson qilmoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Correct Sentence", "items": [
+          "→ a) We sort waste so that to recycle it. b) We sort waste so that it can be recycled. c) We sort waste in order that recycle."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "to / We / walk / school / save energy / .",
+          "so that / We / reuse jars / we buy less / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Mahalla That Swapped Plastic",
+        "passage": "Two years ago, our mahalla committee set one goal: in order to cut plastic waste, every shop would offer reusable bags at cost price. The project started small — fifteen families, one collection point, sorting glass and paper so that it could be sold for recycling. At first, progress was slow; habits, not technology, were the problem. So the committee taught composting on Fridays: vegetable waste, they explained, should become compost so that gardens would need less water and no chemicals. Today, three quarters of households sort their waste, and the playground's flower beds are fed by last winter's compost. 'We didn't wait for the city,' says the chairman. 'In order to change a street, you start with a jar and a promise.'",
+        "qs": [
+          "What was the committee's goal?",
+          "Why was progress slow at first?",
+          "Why should vegetable waste become compost?",
+          "What is the chairman's advice?"
+        ]
+      },
+      "listening": {
+        "title": "Green Home Tour",
+        "qs": [
+          "1. Why were energy-saving bulbs installed?",
+          "2. What is done so that water is saved?",
+          "3. Where does vegetable waste go?",
+          "4. What is donated twice a year?",
+          "5. What is the family's next goal?"
+        ],
+        "script": "Host: Welcome! The bulbs were installed in order to cut our bill by a third. Rainwater is collected so that the garden can be watered for free. Vegetable waste goes to the compost box — it becomes soil by spring. Old clothes are donated twice a year. Next goal: reusable everything — no plastic bags from January!"
+      },
+      "writing": {
+        "title": "Home Action Plan",
+        "task": "Write 80–100 words: three sustainable changes for your home, each with its purpose (in order to / so that).",
+        "uz": "80-100 so'z: uy uchun uchta o'zgarish, har biri maqsadi bilan."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Green Pitch", "table": [
+          ["Presenter: propose one change ('We should... in order to...')", "Sceptic: raise one problem"],
+          ["Sceptic: 'Why exactly?'", "Presenter: explain with so that + can"],
+          ["Sceptic: accept or negotiate", "Both: write the one-line plan"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Do one green action this week and report it with its purpose. / Bu hafta bitta yashil ish qilib, maqsadi bilan aytib bering."}
+      ],
+      "quiz": [
+        "We walk ___ ___ healthy. (in order to)",
+        "Bags are reused ___ ___ they aren't wasted. (so that)",
+        "Vegetable waste becomes: a) plastic b) compost c) waste",
+        "Order: so that / We / sort glass / it can be recycled / .",
+        "Correct: 'We reuse bags so that to save money.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 purpose sentences about your family's habits. / 10 ta so'zni o'rganing. Oila odatlari haqida 3 ta maqsad gapini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 in order to avoid, 2 in order to stay (to stay), 3 so that, 4 in order to save | circle: b | order: We walk to school to save energy. / We reuse jars so that we buy less.",
+        "Quiz answers: 1 in order to be/come (accept 'in order to stay healthy'), 2 so that, 3 b, 4 We sort glass so that it can be recycled., 5 We reuse bags so that we save money.",
+        "'so that + can/would' vs 'in order to + verb' — same subject = to-form; different subject = so that. One board table, then drill.",
+        "Recycles L85/86/98 environment themes with adult, practical angles — avoid re-teaching old vocab."
+      ]
+    }
+  ]
+}

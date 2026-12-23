@@ -1,0 +1,6 @@
+# Supabase CLI project configuration (repo-local; not a deployment config).
+# Required by `supabase functions deploy` to resolve the functions directory.
+project_id = "dave-english-academy"
+
+[functions.admin-create-user]
+verify_jwt = true
