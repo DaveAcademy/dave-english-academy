@@ -26,6 +26,16 @@ function ResultBanner({ savedAnswer, explanation }) {
     );
   }
   if (savedAnswer.is_correct === false) {
+    // Teacher/admin-graded answers are final (RLS blocks re-answering) —
+    // never invite a retry the database will refuse.
+    if (savedAnswer.graded_by && !savedAnswer.auto_graded) {
+      return (
+        <div className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700 ring-1 ring-amber-200">
+          <span className="inline-flex items-center gap-1"><Clock size={13} /> Graded by your teacher.</span>
+          {explanation && <p className="mt-1 text-xs font-normal text-amber-700/80">{explanation}</p>}
+        </div>
+      );
+    }
     return (
       <div className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-600 ring-1 ring-red-100">
         <span className="inline-flex items-center gap-1"><XCircle size={14} /> Not quite — try again.</span>
@@ -267,6 +277,8 @@ export default function QuestionRenderer({ question, savedAnswer, onSubmit, subm
   const setDraft = (patch) => setDraftState((prev) => ({ ...prev, ...patch }));
   const type = question.question_type;
   const empty = isDraftEmpty(type, draft);
+  // Teacher/admin-graded answers are final — RLS refuses further writes.
+  const staffGraded = !!(savedAnswer?.graded_by && !savedAnswer?.auto_graded);
 
   return (
     <div className="space-y-3">
@@ -302,7 +314,7 @@ export default function QuestionRenderer({ question, savedAnswer, onSubmit, subm
       )}
       {type in DRAFT_FIELD && (
         <SubmitButton
-          disabled={empty || submitting || locked}
+          disabled={empty || submitting || locked || staffGraded}
           submitting={submitting}
           onClick={() =>
             onSubmit(
@@ -317,6 +329,9 @@ export default function QuestionRenderer({ question, savedAnswer, onSubmit, subm
       )}
       {locked && (
         <p className="text-xs font-semibold text-ink/45">Submitted — answers are locked.</p>
+      )}
+      {staffGraded && !locked && (
+        <p className="text-xs font-semibold text-ink/45">Your teacher has graded this answer.</p>
       )}
       <ResultBanner savedAnswer={savedAnswer} explanation={question.explanation} />
     </div>
