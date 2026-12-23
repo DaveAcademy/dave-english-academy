@@ -8,6 +8,8 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
+      // Reliability-first: no app-shell precache. selfDestroying SW migrates legacy clients.
+      selfDestroying: true,
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'favicon.ico'],
       manifest: {
@@ -28,23 +30,7 @@ export default defineConfig({
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: {
-        // Cache the app shell so it still opens (with last-saved data) if
-        // there's no signal - handy on a phone between classes.
-        globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
-        // Never precache build identity; version checks must reach the server.
-        globIgnores: ['**/build-info.json'],
-        navigateFallbackDenylist: [/^\/build-info\.json$/],
-        clientsClaim: true,
-        skipWaiting: true,
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname === '/build-info.json',
-            handler: 'NetworkOnly',
-            method: 'GET',
-          },
-        ],
-      },
+
     }),
   ],
   server: {

@@ -13,7 +13,6 @@ import AuthGate from './features/auth/components/AuthGate';
 import RouteErrorBoundary from './shared/components/RouteErrorBoundary';
 import { syncLanguageForRole } from './i18n';
 import './features/admin/ui/adminPremium.css';
-import { BUILD_INFO } from './generated/buildInfo.js';
 import './features/student/ui/studentPremium.css';
 
 // Route-level code splitting - each page is its own chunk, loaded on
@@ -112,90 +111,11 @@ export default function App() {
               <AuthGate>
                 <AppShell />
               </AuthGate>
-              <UpdateAvailableBanner />
             </AuthProvider>
           }
         />
       </Routes>
     </BrowserRouter>
-  );
-}
-
-const _CHECK_MS = 5 * 60 * 1000;
-const _RELOAD_GUARD = 'dea_update_reload_ts';
-function _isBusyWorkflow() {
-  const pth = window.location.pathname || '';
-  if (/\/online-tests\/.+|\/placement-test|\/games\/.+\/play|\/lesson\/[^/]+/.test(pth)) return true;
-  try { if (document.querySelector('[data-unsaved="true"], form[data-dirty="true"]')) return true; } catch {}
-  return false;
-}
-async function _fetchServerBuild() {
-  let res;
-  try { res = await fetch(`/build-info.json?ts=${Date.now()}`, { cache: 'no-store', credentials: 'same-origin', headers: { accept: 'application/json' } }); }
-  catch { return { status: 'network-error' }; }
-  const ct = (res.headers.get('content-type') || '').toLowerCase();
-  if (res.status === 404) return { status: 'legacy-missing' };
-  if (!res.ok) return { status: 'network-error' };
-  const text = await res.text();
-  if (!ct.includes('json')) { if (text.trim().startsWith('<') || text.includes('<!DOCTYPE')) return { status: 'legacy-missing' }; return { status: 'invalid' }; }
-  try { const json = JSON.parse(text); if (!json || typeof json !== 'object' || !json.buildId) return { status: 'legacy-missing' }; return { status: 'ok', info: json }; }
-  catch { return { status: 'invalid' }; }
-}
-async function _applyUpdate() {
-  try {
-    const last = Number(sessionStorage.getItem(_RELOAD_GUARD) || '0');
-    if (Date.now() - last < 10000) return;
-    sessionStorage.setItem(_RELOAD_GUARD, String(Date.now()));
-  } catch {}
-  try {
-    if ('serviceWorker' in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      const scope = window.location.origin + '/';
-      await Promise.all(regs.filter((r) => (r.scope || '').startsWith(scope)).map((r) => r.unregister()));
-    }
-    if ('caches' in window) {
-      const names = await caches.keys();
-      await Promise.all(names.filter((n) => /^(workbox|vite-pwa|workbox-precache)/i.test(n)).map((n) => caches.delete(n)));
-    }
-  } catch {}
-  window.location.reload();
-}
-function UpdateAvailableBanner() {
-  const [serverBuild, setServerBuild] = useState(null);
-  const [dismissed, setDismissed] = useState(false);
-  useEffect(() => {
-    let cancelled = false;
-    const check = async () => {
-      try {
-        const r = await _fetchServerBuild();
-        if (cancelled) return;
-        if (r.status === 'network-error') return;
-        const localId = BUILD_INFO?.buildId || '';
-        const remoteId = r.status === 'ok' ? (r.info?.buildId || '') : '';
-        const isLegacy = r.status === 'legacy-missing' || r.status === 'invalid';
-        if (isLegacy && localId) { setServerBuild({ buildId: 'legacy', legacy: true }); return; }
-        if (remoteId && localId && remoteId !== localId) { setServerBuild(r.info); return; }
-      } catch {}
-    };
-    check();
-    const tmr = window.setInterval(check, _CHECK_MS);
-    const onFocus = () => check();
-    const onVisible = () => { if (document.visibilityState === 'visible') check(); };
-    window.addEventListener('focus', onFocus);
-    document.addEventListener('visibilitychange', onVisible);
-    return () => { cancelled = true; window.clearInterval(tmr); window.removeEventListener('focus', onFocus); document.removeEventListener('visibilitychange', onVisible); };
-  }, []);
-  if (!serverBuild || dismissed) return null;
-  const busy = _isBusyWorkflow();
-  return (
-    <div role="status" aria-live="polite" style={{position:'fixed',right:16,bottom:16,zIndex:10000,maxWidth:360,background:'#1e2f5f',color:'#fff',padding:'12px 14px',borderRadius:14,boxShadow:'0 10px 30px rgba(0,0,0,.25)',fontSize:13,lineHeight:1.4}}>
-      <div style={{fontWeight:700,marginBottom:4}}>Website update available</div>
-      <div style={{opacity:.9,marginBottom:10}}>{busy ? 'A new version is ready. Update after you finish your current activity.' : 'A new version is ready.'}</div>
-      <div style={{display:'flex',gap:8}}>
-        <button onClick={_applyUpdate} style={{background:'#fff',color:'#1e2f5f',border:0,borderRadius:10,padding:'8px 12px',fontWeight:700,cursor:'pointer'}}>Update now</button>
-        <button onClick={()=>setDismissed(true)} style={{background:'transparent',color:'#fff',border:'1px solid rgba(255,255,255,.35)',borderRadius:10,padding:'8px 12px',cursor:'pointer'}}>Later</button>
-      </div>
-    </div>
   );
 }
 
@@ -239,7 +159,6 @@ function AppShell() {
         ) : (
           <AdminMobileDrawer open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
         )}
-        <UpdateAvailableBanner />
       </div>
     </AcademyDataProvider>
   );

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-build-info.mjs && vite build && node scripts/patch-sw.mjs",
+    "build": "node scripts/generate-build-info.mjs && vite build",
     "preview": "vite preview",
     "deploy:production": "node scripts/deploy-production.cjs"
   },
