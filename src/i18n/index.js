@@ -49,15 +49,14 @@ import uzPlacement from '../locales/uz/placement.json';
 const LANGUAGE_KEY = 'dave-academy-language';
 const storedLanguage = localStorage.getItem(LANGUAGE_KEY);
 
-// Only student accounts may use Uzbek - teachers/admins are English-only.
-// Defaults to "not a student" until App.jsx reports the resolved role
-// (see syncLanguageForRole below), so nothing can activate Uzbek before a
-// role is actually confirmed.
+// Uzbek is the default interface language for first-time visitors (all roles).
+// An explicit saved choice is always respected across sessions/reloads.
 let currentRole = null;
 
 function applyLanguage(lang) {
   localStorage.setItem(LANGUAGE_KEY, lang);
   i18n.changeLanguage(lang);
+  document.documentElement.lang = lang === 'uz' ? 'uz' : 'en';
 }
 
 i18n.use(initReactI18next).init({
@@ -105,19 +104,16 @@ i18n.use(initReactI18next).init({
       placement: uzPlacement,
     },
   },
-  lng: storedLanguage || 'en',
+  lng: storedLanguage || 'uz',
   fallbackLng: 'en',
   defaultNS: 'common',
   interpolation: { escapeValue: false },
 });
 
-// The one place that changes the active language. Guarded here (not just
-// by hiding the Settings selector) so Uzbek can never be activated for a
-// resolved non-student role, regardless of what calls this. A null role
-// (logged out / pre-auth login screen) may use Uzbek: syncLanguageForRole
-// re-pins correctly the moment the real role is known.
+// The one place that changes the active language. Uzbek is the default for all
+// roles; English remains available via the language switcher. Explicit choices
+// are persisted and respected.
 export function setLanguage(lang) {
-  if (lang === 'uz' && currentRole !== 'student' && currentRole !== null) return;
   applyLanguage(lang);
 }
 
@@ -129,22 +125,10 @@ export function applyLoginDefaultLanguage() {
 }
 
 // Call whenever the authenticated role becomes known or changes (App.jsx,
-// on every role value including null/logout). A non-student role is
-// immediately pinned to English and that's persisted, so this browser
-// can't hand a teacher/admin a Uzbek preference left behind by a student
-// session (or vice versa hand a student an unwanted forced-English one).
-//
-// Students default to Uzbek on their first-ever session on a browser, but
-// only when nothing has ever been saved - checked via the raw localStorage
-// value (not `i18n.language`, which is already 'en' post-init either way)
-// so an explicit past choice of English is never mistaken for "never
-// chose" and overridden back to Uzbek.
+// on every role value including null/logout). Respects any explicit saved
+// preference; defaults first-time visitors (no saved value) to Uzbek.
 export function syncLanguageForRole(role) {
   currentRole = role;
-  if (role !== 'student') {
-    if (i18n.language !== 'en') applyLanguage('en');
-    return;
-  }
   if (localStorage.getItem(LANGUAGE_KEY) == null) {
     applyLanguage('uz');
   }

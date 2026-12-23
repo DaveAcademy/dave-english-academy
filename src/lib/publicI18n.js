@@ -125,10 +125,11 @@ const dict = {
 };
 
 export function usePublicLang() {
-  // keep in sync with i18n's stored language
+  // keep in sync with i18n's stored language (Uzbek default for first-time visitors)
   const getLang = () => {
     const v = localStorage.getItem(KEY);
-    return v === 'uz' ? 'uz' : 'en';
+    if (v === 'en' || v === 'uz') return v;
+    return 'uz';
   };
   const [lang, setLang] = useState(getLang);
 
