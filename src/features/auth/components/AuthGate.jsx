@@ -84,6 +84,11 @@ export default function AuthGate({ children }) {
     );
   }
 
+  // Authenticated users hitting /login should land in the app.
+  if (location.pathname === '/login') {
+    return <Navigate to="/" replace />;
+  }
+
   if (profileError) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-paper px-4">

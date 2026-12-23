@@ -268,44 +268,6 @@ export default function MyHomework() {
   // failed load is an error screen with retry, never a false not-linked
   // state and never an empty list. A global error with homework already on
   // screen degrades to the banner instead of wiping the list.
-  if (loading) {
-    return (
-      <div className="mx-auto w-full max-w-6xl min-w-0">
-        <LessonSectionTabs />
-        <SkeletonList count={3} />
-      </div>
-    );
-  }
-
-  if (loadError && myHomework.length === 0 && lessonItems.length === 0) {
-    return (
-      <div className="mx-auto w-full max-w-6xl min-w-0">
-        <LessonSectionTabs />
-        <div className="rounded-2xl border border-ink/[0.06] bg-white px-6 py-10 text-center shadow-card">
-          <AlertCircle className="mx-auto text-inactive/60" size={24} aria-hidden="true" />
-          <p className="mt-2 text-sm font-semibold text-ink">{t('loadFailed')}</p>
-          <p className="mx-auto mt-1 max-w-sm text-xs text-ink/50">{t('loadFailedHint')}</p>
-          <button
-            type="button"
-            onClick={handleRetry}
-            disabled={retrying}
-            className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-bold text-white hover:bg-ink/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-          >
-            <RefreshCw size={12} aria-hidden="true" /> {t('common:tryAgain')}
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (!me) {
-    return (
-      <div className="rounded-xl border border-ink/[0.06] bg-white p-10 text-center shadow-card">
-        <p className="font-display text-lg font-semibold text-ink">{t('notLinkedYet')}</p>
-      </div>
-    );
-  }
-
   // Unified items: combine lesson homework hubs and teacher assignments
   const unifiedItems = useMemo(() => {
     const lessonHubs = lessonItems.map((l) => {
@@ -445,6 +407,44 @@ export default function MyHomework() {
     setTypeFilter('all');
     setSortBy('dueDate');
   };
+  if (loading) {
+    return (
+      <div className="mx-auto w-full max-w-6xl min-w-0">
+        <LessonSectionTabs />
+        <SkeletonList count={3} />
+      </div>
+    );
+  }
+
+  if (loadError && myHomework.length === 0 && lessonItems.length === 0) {
+    return (
+      <div className="mx-auto w-full max-w-6xl min-w-0">
+        <LessonSectionTabs />
+        <div className="rounded-2xl border border-ink/[0.06] bg-white px-6 py-10 text-center shadow-card">
+          <AlertCircle className="mx-auto text-inactive/60" size={24} aria-hidden="true" />
+          <p className="mt-2 text-sm font-semibold text-ink">{t('loadFailed')}</p>
+          <p className="mx-auto mt-1 max-w-sm text-xs text-ink/50">{t('loadFailedHint')}</p>
+          <button
+            type="button"
+            onClick={handleRetry}
+            disabled={retrying}
+            className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-bold text-white hover:bg-ink/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          >
+            <RefreshCw size={12} aria-hidden="true" /> {t('common:tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!me) {
+    return (
+      <div className="rounded-xl border border-ink/[0.06] bg-white p-10 text-center shadow-card">
+        <p className="font-display text-lg font-semibold text-ink">{t('notLinkedYet')}</p>
+      </div>
+    );
+  }
+
 
   return (
     <div className="mx-auto w-full max-w-6xl min-w-0">
