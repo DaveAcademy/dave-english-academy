@@ -248,58 +248,95 @@
 .student-premium .ap-settings button { min-height:44px; }
 .student-premium .ap-settings .rounded-lg.border { min-height:44px; }
 
-/* === Menu refinement (owner feedback) === */
+/* === Menu refinement: Premium Ice Blue (student nav only) === */
 .student-premium-shell .sp-sidebar {
-  background: linear-gradient(180deg, #1e2f5f 0%, #243a7a 38%, #2a4490 100%) !important;
-  color: #eef2ff;
-  box-shadow: 4px 0 28px rgba(15,23,48,.22);
-  border-right: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(180deg, #EAF2FF 0%, #E2ECFF 45%, #DCE8FF 100%) !important;
+  color: #243B63;
+  box-shadow: 4px 0 28px rgba(79,110,247,.10);
+  border-right: 1px solid rgba(79,110,247,.14);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
 }
 .student-premium-shell .sp-sidebar::after {
   content:''; position:absolute; inset:0; pointer-events:none;
-  background: radial-gradient(ellipse 90% 40% at 20% 0%, rgba(120,140,255,.18), transparent 60%),
-              radial-gradient(ellipse 60% 30% at 80% 100%, rgba(99,102,241,.12), transparent 60%);
+  background: radial-gradient(ellipse 90% 40% at 20% 0%, rgba(255,255,255,.72), transparent 60%),
+              radial-gradient(ellipse 60% 30% at 80% 100%, rgba(79,110,247,.10), transparent 60%);
 }
 .student-premium-shell .sp-brand-mark {
-  background: rgba(255,255,255,.12) !important;
-  border:1px solid rgba(255,255,255,.18) !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(220,232,255,.95)) !important;
+  border:1px solid rgba(79,110,247,.18) !important;
   backdrop-filter: blur(10px);
-  box-shadow: 0 8px 20px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.22);
+  box-shadow: 0 8px 20px rgba(79,110,247,.12), inset 0 1px 0 rgba(255,255,255,.9);
 }
+.student-premium-shell .sp-sidebar .font-display { color:#243B63 !important; }
+.student-premium-shell .sp-sidebar .text-white\/60 { color:#5274AD !important; }
+.student-premium-shell .sp-sidebar .text-white\/45 { color:#6B86B8 !important; }
 .student-premium-shell .sp-nav-item {
-  color:rgba(226,232,255,.78) !important;
+  color:#35507A !important;
   border-radius:12px !important;
-  transition:all .18s ease !important;
+  transition:background .18s ease, color .18s ease, box-shadow .18s ease !important;
   position:relative;
 }
-.student-premium-shell .sp-nav-item:hover { background:rgba(255,255,255,.10) !important; color:#fff !important; transform:translateX(2px); }
-.student-premium-shell .sp-nav-item.active {
-  background: linear-gradient(135deg, rgba(255,255,255,.20), rgba(139,156,255,.16)) !important;
-  color:#fff !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 8px 18px rgba(10,15,35,.16) !important;
+.student-premium-shell .sp-nav-item svg,
+.student-premium-shell .sp-bottom-nav-item svg,
+.student-premium-shell .sp-more-item svg {
+  width:20px; height:20px; flex-shrink:0;
+  stroke-width:1.8;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  filter: none !important;
 }
+.student-premium-shell .sp-nav-item:hover { background:#D5E4FF !important; color:#243B63 !important; }
+.student-premium-shell .sp-nav-item.active {
+  background: linear-gradient(135deg, rgba(79,110,247,.16), rgba(79,110,247,.10)) !important;
+  color:#2F4FA8 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 8px 18px rgba(79,110,247,.10) !important;
+}
+.student-premium-shell .sp-nav-item.active svg { color:#4F6EF7 !important; stroke-width:2; }
 .student-premium-shell .sp-nav-item.active::before {
   content:''; position:absolute; left:0; top:18%; bottom:18%; width:3px; border-radius:999px;
-  background: linear-gradient(180deg, #a5b4fc, #818cf8);
-  box-shadow: 0 0 10px rgba(129,140,248,.55);
+  background: linear-gradient(180deg, #6C8CFF, #4F6EF7);
+  box-shadow: 0 0 10px rgba(79,110,247,.35);
 }
-.student-premium-shell .sp-nav-group { color:rgba(196,205,240,.58) !important; letter-spacing:.1em; }
+.student-premium-shell .sp-nav-group { color:#6F8CBC !important; letter-spacing:.1em; }
 .student-premium-shell .sp-bottom-nav {
-  background: rgba(246,248,255,.92) !important;
+  background: rgba(234,242,255,.94) !important;
   backdrop-filter: blur(18px) saturate(145%) !important;
-  border-top: 1px solid rgba(67,86,160,.10) !important;
-  box-shadow: 0 -10px 28px rgba(27,36,48,.07) !important;
+  border-top: 1px solid rgba(79,110,247,.14) !important;
+  box-shadow: 0 -10px 28px rgba(79,110,247,.08) !important;
 }
-.student-premium-shell .sp-bottom-nav-item { border-radius:14px !important; color:#64708a; }
+.student-premium-shell .sp-bottom-nav-item { border-radius:14px !important; color:#4B6FA8; }
 .student-premium-shell .sp-bottom-nav-item.active {
-  color: #3f51b8 !important;
-  background: linear-gradient(180deg, rgba(99,102,241,.12), rgba(79,110,247,.08)) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+  color: #3f5fd6 !important;
+  background: linear-gradient(180deg, rgba(79,110,247,.14), rgba(79,110,247,.08)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
 }
-[data-theme="dark"] .student-premium-shell .sp-bottom-nav {
-  background: rgba(20,28,48,.94) !important;
-  border-top: 1px solid rgba(129,140,248,.16) !important;
-  box-shadow: 0 -10px 28px rgba(0,0,0,.25) !important;
+.student-premium-shell .sp-more-sheet {
+  background: linear-gradient(180deg, #F3F8FF 0%, #EAF2FF 100%) !important;
+  border-color: rgba(79,110,247,.16) !important;
 }
-[data-theme="dark"] .student-premium-shell .sp-bottom-nav-item { color:#a8b3c8; }
-[data-theme="dark"] .student-premium-shell .sp-bottom-nav-item.active { color:#c7d2fe !important; background: rgba(99,102,241,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.student-premium-shell .sp-more-item { background: rgba(255,255,255,.72) !important; border-color: rgba(79,110,247,.12) !important; color:#243B63 !important; }
+.student-premium-shell .sp-more-item:hover { background:#D5E4FF !important; border-color: rgba(79,110,247,.24) !important; color:#243B63 !important; }
+.student-premium-shell .sp-more-item.active { background: rgba(79,110,247,.10) !important; border-color: rgba(79,110,247,.26) !important; color:#2F4FA8 !important; }
+/* Coordinated dark mode (student nav only) */
+[data-theme="dark"] .student-premium-shell .sp-sidebar {
+  background: linear-gradient(180deg, #162744 0%, #1B3156 45%, #203A66 100%) !important;
+  color:#E6EEFF; border-right:1px solid rgba(140,170,255,.14); box-shadow:4px 0 28px rgba(0,0,0,.28);
+}
+[data-theme="dark"] .student-premium-shell .sp-sidebar .font-display { color:#EEF4FF !important; }
+[data-theme="dark"] .student-premium-shell .sp-sidebar .text-white\/60,
+[data-theme="dark"] .student-premium-shell .sp-sidebar .text-white\/45 { color:#AFC3E8 !important; }
+[data-theme="dark"] .student-premium-shell .sp-brand-mark { background:rgba(255,255,255,.10) !important; border-color:rgba(160,185,255,.20) !important; }
+[data-theme="dark"] .student-premium-shell .sp-nav-item { color:#C9D8F2 !important; }
+[data-theme="dark"] .student-premium-shell .sp-nav-item:hover { background:rgba(160,190,255,.12) !important; color:#F3F7FF !important; }
+[data-theme="dark"] .student-premium-shell .sp-nav-item.active { background:linear-gradient(135deg, rgba(120,150,255,.22), rgba(120,150,255,.12)) !important; color:#F3F7FF !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 8px 18px rgba(0,0,0,.18) !important; }
+[data-theme="dark"] .student-premium-shell .sp-nav-item.active svg { color:#AFC4FF !important; }
+[data-theme="dark"] .student-premium-shell .sp-nav-group { color:#8FA8CF !important; }
+[data-theme="dark"] .student-premium-shell .sp-bottom-nav { background: rgba(20,34,58,.94) !important; border-top: 1px solid rgba(140,170,255,.16) !important; box-shadow: 0 -10px 28px rgba(0,0,0,.25) !important; }
+[data-theme="dark"] .student-premium-shell .sp-bottom-nav-item { color:#AFC3E8; }
+[data-theme="dark"] .student-premium-shell .sp-bottom-nav-item.active { color:#DCE8FF !important; background: rgba(120,150,255,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+[data-theme="dark"] .student-premium-shell .sp-more-sheet { background: linear-gradient(180deg, #1A2C4A 0%, #162744 100%) !important; border-color: rgba(140,170,255,.16) !important; }
+[data-theme="dark"] .student-premium-shell .sp-more-item { background: rgba(255,255,255,.05) !important; border-color: rgba(140,170,255,.14) !important; color:#E6EEFF !important; }
+[data-theme="dark"] .student-premium-shell .sp-more-item:hover { background: rgba(160,190,255,.10) !important; }

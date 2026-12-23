@@ -113,7 +113,7 @@ export function PortalSidebar() {
                 `sp-nav-item ${lessonsGroup ? 'grouped' : ''} ${isActive ? 'active' : ''}`
               }
             >
-              <Icon className="h-[18px] w-[18px] flex-shrink-0" />
+              <Icon size={20} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
               <span className="min-w-0 truncate">{t(label)}</span>
               {to === '/chat' && <UnreadBadge count={unread} />}
             </NavLink>
@@ -172,7 +172,7 @@ export function PortalBottomNav() {
               }`
             }
           >
-            <Icon size={20} className="sp-nav-icon shrink-0" />
+            <Icon size={20} strokeWidth={1.8} className="sp-nav-icon shrink-0" aria-hidden="true" />
             <span className="leading-none">{t(shortLabel)}</span>
           </NavLink>
         ))}
@@ -214,7 +214,7 @@ export function PortalBottomNav() {
                     `sp-more-item flex flex-col items-center justify-center gap-2 px-2 py-3.5 text-center transition-colors ${isActive ? 'active' : ''}`
                   }
                 >
-                  <Icon size={22} className="shrink-0" />
+                  <Icon size={20} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
                   <span className="text-[11px] font-semibold leading-tight">{t(label)}</span>
                   {to === '/chat' && unread > 0 && <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white">{unread > 9 ? '9+' : unread}</span>}
                 </NavLink>
