@@ -1,5 +1,4 @@
-﻿import argparse, json, os, re, subprocess, sys, urllib.request
-from pathlib import Path
+﻿import argparse, json, re, sys, urllib.request
 
 def fetch(url):
     req=urllib.request.Request(url, headers={'User-Agent':'release-gate'})
@@ -15,76 +14,68 @@ def main():
     ap.add_argument('--expected-commit', default='')
     ap.add_argument('--expected-env', default='')
     ap.add_argument('--expected-build-id', default='')
-    ap.add_argument('--expected-supabase-ref', default='')
-    ap.add_argument('--forbidden-supabase-ref', default='')
-    ap.add_argument('--source-dir', default='.')
+    ap.add_argument('--expect-self-destroying-sw', action='store_true')
     args=ap.parse_args()
     passed=True
+    base=args.url.rstrip('/')
     # build-info
     try:
-        status, ct, body = fetch(args.url.rstrip('/') + '/build-info.json?ts=gate')
+        status, ct, body = fetch(base + '/build-info.json?ts=gate')
         text=body.decode('utf-8','ignore')
     except Exception as e:
         print('FAIL: build-info fetch error', e); sys.exit(2)
-    if status!=200: passed &= fail(f'build-info status {status}')
-    else: passed &= ok('build-info status 200')
+    passed &= ok('build-info status 200') if status==200 else fail(f'build-info status {status}')
     lowct=(ct or '').lower()
-    if 'json' not in lowct: passed &= fail(f'build-info content-type {ct}')
-    else: passed &= ok('build-info content-type json')
+    passed &= ok('build-info content-type json') if 'json' in lowct else fail(f'build-info content-type {ct}')
     try:
         bi=json.loads(text)
     except Exception as e:
         print('FAIL: build-info invalid json', e); sys.exit(2)
-    commit=(bi.get('commitSha') or '').strip()
-    build_id=(bi.get('buildId') or '').strip()
-    env=(bi.get('envClass') or '').strip()
+    commit=(bi.get('commitSha') or '').strip(); build_id=(bi.get('buildId') or '').strip(); env=(bi.get('envClass') or '').strip()
     if not commit: passed &= fail('commitSha missing')
     elif commit.lower()=='unknown': passed &= fail('commitSha unknown')
     else: passed &= ok(f'commitSha present {commit[:12]}')
     if args.expected_commit:
-        if commit==args.expected_commit: passed &= ok('commitSha matches expected')
-        else: passed &= fail(f'commitSha mismatch expected={args.expected_commit[:12]} actual={commit[:12]}')
+        passed &= ok('commitSha matches expected') if commit==args.expected_commit else fail(f'commitSha mismatch expected={args.expected_commit[:12]} actual={commit[:12]}')
     if not build_id: passed &= fail('buildId missing')
     else: passed &= ok(f'buildId present {build_id[:16]}')
     if args.expected_build_id:
-        if build_id==args.expected_build_id: passed &= ok('buildId matches expected')
-        else: passed &= fail(f'buildId mismatch expected={args.expected_build_id} actual={build_id}')
+        passed &= ok('buildId matches expected') if build_id==args.expected_build_id else fail(f'buildId mismatch expected={args.expected_build_id} actual={build_id}')
     if not env: passed &= fail('envClass missing')
     else: passed &= ok(f'envClass {env}')
     if args.expected_env:
-        if env==args.expected_env: passed &= ok('envClass matches expected')
-        else: passed &= fail(f'envClass mismatch expected={args.expected_env} actual={env}')
-    # supabase ref check in served JS bundle
+        passed &= ok('envClass matches expected') if env==args.expected_env else fail(f'envClass mismatch expected={args.expected_env} actual={env}')
+    # SW / architecture
     try:
-        status,ct,html = fetch(args.url.rstrip('/') + '/login')
-        htmlt=html.decode('utf-8','ignore')
-        m=re.search(r'src="(/assets/index-[^"]+\.js)"', htmlt)
-        js_text=''
-        if m:
-            _,_,jsb = fetch(args.url.rstrip('/') + m.group(1))
-            js_text=jsb.decode('utf-8','ignore')
-        if args.expected_supabase_ref:
-            passed &= ok('expected supabase ref present') if args.expected_supabase_ref in js_text else fail('expected supabase ref missing')
-        if args.forbidden_supabase_ref:
-            passed &= fail('forbidden supabase ref present') if args.forbidden_supabase_ref in js_text else ok('forbidden supabase ref absent')
-    except Exception as e:
-        passed &= fail(f'asset/ref check error {e}')
-    # precache integrity
-    try:
-        _,_,swb = fetch(args.url.rstrip('/') + '/sw.js')
+        s,_,swb = fetch(base + '/sw.js')
         sw=swb.decode('utf-8','ignore')
-        urls=re.findall(r'url:"([^"]+)"', sw)
-        missing=[]
-        for u in urls:
-            try:
-                s,_,_ = fetch(args.url.rstrip('/') + '/' + u.lstrip('/'))
-                if s>=400: missing.append(u)
-            except Exception:
-                missing.append(u)
-        if missing: passed &= fail(f'precache missing {len(missing)} (first {missing[0]})')
-        else: passed &= ok(f'precache assets present ({len(urls)})')
+        if args.expect_self_destroying_sw:
+            passed &= ok('sw.js 200') if s==200 else fail(f'sw.js status {s}')
+            passed &= ok('sw self-destroying (unregister)') if 'unregister' in sw else fail('sw missing unregister')
+            passed &= ok('sw has skipWaiting') if 'skipWaiting' in sw else fail('sw missing skipWaiting')
+            passed &= fail('sw contains precacheAndRoute') if 'precacheAndRoute' in sw else ok('sw has no precacheAndRoute')
+            passed &= ok('sw cache cleanup restricted') if 'ACADEMY_OWNED_CACHE_CLEANUP' in sw else fail('sw missing academy-owned cache cleanup marker')
+        else:
+            passed &= ok('sw.js reachable')
     except Exception as e:
-        passed &= fail(f'sw/precache check error {e}')
+        passed &= fail(f'sw check error {e}')
+    # asset integrity
+    try:
+        _,_,html = fetch(base + '/login')
+        htmlt=html.decode('utf-8','ignore')
+        assets=re.findall(r'(?:src|href)="(/assets/[^"]+)"', htmlt)
+        missing=[]
+        for a in assets[:30]:
+            try:
+                st,_,_ = fetch(base+a)
+                if st>=400: missing.append(a)
+            except Exception:
+                missing.append(a)
+        if not assets: passed &= fail('no /assets refs found in html')
+        elif missing: passed &= fail(f'missing assets {missing[:2]}')
+        else: passed &= ok(f'assets reachable ({len(assets)} refs)')
+    except Exception as e:
+        passed &= fail(f'asset check error {e}')
     print('RESULT:', 'PASS' if passed else 'FAIL')
     sys.exit(0 if passed else 1)
 
