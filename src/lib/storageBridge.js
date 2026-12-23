@@ -966,9 +966,19 @@ export async function setExamScore(examId, studentId, score, feedback = null) {
 // ---------- Homework ----------
 
 export async function listHomework() {
-  const { data, error } = await supabase.from('homework').select('*').order('due_date', { ascending: false });
-  if (error) throw error;
-  return data;
+  // Paged by id so the list never silently truncates at the 1000-row cap
+  // (audit finding B16 — same failure class as listAttendance). The
+  // historical due_date ordering is preserved client-side.
+  const rows = await fetchAllPages(async (from) => {
+    const { data, error } = await supabase
+      .from('homework')
+      .select('*')
+      .order('id')
+      .range(from, from + 999);
+    if (error) throw error;
+    return data;
+  });
+  return rows.sort((a, b) => new Date(b.due_date) - new Date(a.due_date));
 }
 
 export async function createHomework(data) {
@@ -991,9 +1001,17 @@ export async function deleteHomework(id) {
 }
 
 export async function listHomeworkStatus() {
-  const { data, error } = await supabase.from('homework_status').select('*');
-  if (error) throw error;
-  return data;
+  // Paged (audit finding B16): unpaginated selects silently truncate at the
+  // 1000-row cap — the exact "invisible submission" failure mode.
+  return fetchAllPages(async (from) => {
+    const { data, error } = await supabase
+      .from('homework_status')
+      .select('*')
+      .order('id')
+      .range(from, from + 999);
+    if (error) throw error;
+    return data;
+  });
 }
 
 export async function setHomeworkStatus(homeworkId, studentId, status, score = null, feedback = null, submissionQuality = null) {
@@ -1010,9 +1028,17 @@ export async function setHomeworkStatus(homeworkId, studentId, status, score = n
 // ---------- Homework submission files (H4, multi-image) ----------
 
 export async function listHomeworkSubmissionFiles() {
-  const { data, error } = await supabase.from('homework_submission_files').select('*').order('position', { ascending: true });
-  if (error) throw error;
-  return data;
+  // Paged (audit finding B16); historical position ordering preserved.
+  const rows = await fetchAllPages(async (from) => {
+    const { data, error } = await supabase
+      .from('homework_submission_files')
+      .select('*')
+      .order('id')
+      .range(from, from + 999);
+    if (error) throw error;
+    return data;
+  });
+  return rows.sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
 }
 
 // Inserted one row at a time by the caller (see useAcademyData.js) rather
