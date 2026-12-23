@@ -8,7 +8,8 @@ function readStored() {
     if (stored === 'dark' || stored === 'light') return stored;
     if (stored === 'system') return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   } catch { /* ignore */ }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  // First-time visitors default to Light Mode (regardless of OS/browser preference).
+  return 'light';
 }
 
 export function useTheme() {
