@@ -9,7 +9,7 @@ export default function QuickActions({ actions }) {
   if (!actions || actions.length === 0) return null;
 
   return (
-    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+    <div className="-mx-4 flex min-w-0 max-w-full gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
       {actions.map(({ to, label, Icon }) => (
         <Link
           key={to + label}

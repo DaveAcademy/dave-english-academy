@@ -59,7 +59,7 @@
   content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:var(--sp-orb-opacity);
   background: radial-gradient(circle 340px at 8% 18%, var(--sp-orb1) 0%, transparent 70%), radial-gradient(circle 280px at 94% 22%, var(--sp-orb2) 0%, transparent 72%);
 }
-.student-premium-shell > * { position: relative; z-index: 1; }
+.student-premium-shell > *:not(.sp-bottom-nav):not(.sp-more-backdrop) { position: relative; z-index: 1; }
 
 /* Main premium surface */
 .student-premium.student-premium {
@@ -225,6 +225,11 @@
 .student-premium .sp-pagehead a, .student-premium .sp-pagehead button { min-height:44px; }
 /* prevent mobile overflow from dense flex rows */
 .student-premium .min-w-0 { min-width: 0; }
+
+/* Mobile overflow safety: prevent flex/grid children from forcing horizontal overflow */
+.student-premium-shell .student-premium .grid > *,
+.student-premium-shell .student-premium .flex > * { min-width: 0; }
+.student-premium-shell .student-premium [class*="overflow-x-auto"] { max-width: 100%; min-width: 0; }
 .student-premium img, .student-premium video, .student-premium canvas { max-width:100%; height:auto; }
 
 /* LessonHub / dense student pages: improve tap targets and spacing */
