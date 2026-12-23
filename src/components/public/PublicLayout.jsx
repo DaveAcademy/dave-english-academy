@@ -57,7 +57,7 @@ export default function PublicLayout({ children }) {
             <button onClick={toggle} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--pub-border)] text-[color:var(--pub-muted)] hover:text-[color:var(--pub-text)]" aria-label="Toggle theme">
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <Link to="/login" className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600 transition-colors">
+            <Link to="/login" className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-[#202D50] transition-colors">
               {t('nav_login')} <ArrowRight className="h-4 w-4" />
             </Link>
             <button onClick={() => setOpen((v) => !v)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--pub-border)] text-[color:var(--pub-muted)] md:hidden" aria-label="Menu" aria-expanded={open}>
@@ -70,7 +70,7 @@ export default function PublicLayout({ children }) {
             <nav className="flex flex-col gap-1" aria-label="Mobile">
               {navItems.map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.end} onClick={() => setOpen(false)}
-                  className={({ isActive }) => `rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-brand-500/10 text-brand-600' : 'text-[color:var(--pub-muted)]'}`}>
+                  className={({ isActive }) => `rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-brand-500/10 text-[#3D5CE6]' : 'text-[color:var(--pub-muted)]'}`}>
                   {t(n.key)}
                 </NavLink>
               ))}

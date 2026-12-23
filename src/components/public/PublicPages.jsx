@@ -37,7 +37,7 @@ export function FeaturesPage() {
         <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
             <div key={f.title} className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600"><f.icon className="h-5 w-5" /></div>
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-[#3D5CE6]"><f.icon className="h-5 w-5" /></div>
               <h2 className="font-display text-lg font-semibold text-[color:var(--pub-text)]">{f.title}</h2>
               <p className="mt-2 text-sm leading-6 text-[color:var(--pub-muted)]">{f.desc}</p>
             </div>
@@ -49,7 +49,7 @@ export function FeaturesPage() {
               <p className="font-display text-lg font-semibold text-[color:var(--pub-text)]">{t('explore_title')}</p>
               <p className="mt-1 text-sm text-[color:var(--pub-muted)]">{t('explore_sub')}</p>
             </div>
-            <Link to="/explore" className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-600">
+            <Link to="/explore" className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white hover:bg-[#202D50]">
               {t('hero_cta')} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -73,13 +73,13 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl grid gap-6 lg:grid-cols-3">
           {values.map((v) => (
             <div key={v.title} className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600"><v.icon className="h-5 w-5" /></div>
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-[#3D5CE6]"><v.icon className="h-5 w-5" /></div>
               <p className="text-sm font-medium leading-6 text-[color:var(--pub-text)]">{v.title}</p>
             </div>
           ))}
         </div>
         <div className="mx-auto mt-10 max-w-3xl pub-glass rounded-2xl p-8 text-center">
-          <p className="text-base font-medium text-brand-600">{t('about_note')}</p>
+          <p className="text-base font-medium text-[#3D5CE6]">{t('about_note')}</p>
         </div>
       </section>
     </PublicLayout>
@@ -117,13 +117,13 @@ export function ContactPage() {
           <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
             <h2 className="font-display text-xl font-semibold text-[color:var(--pub-text)]">Already a student?</h2>
             <p className="mt-3 text-sm leading-6 text-[color:var(--pub-muted)]">Enrolled students, teachers, and administrators can sign in to access the full platform.</p>
-            <Link to="/login" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-600">
+            <Link to="/login" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white hover:bg-[#202D50]">
               {t('nav_login')} <ArrowRight className="h-4 w-4" />
             </Link>
             <div className="mt-8 border-t border-[color:var(--pub-border)] pt-6">
               <p className="text-sm font-medium text-[color:var(--pub-text)]">Want to see the platform first?</p>
               <p className="mt-2 text-sm text-[color:var(--pub-muted)]">Explore an interactive demo with fictional data.</p>
-              <Link to="/explore" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700">
+              <Link to="/explore" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#3D5CE6] hover:text-[#2948D2]">
                 {t('nav_explore')} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

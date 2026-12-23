@@ -43,7 +43,7 @@ function StatusPill({ tone = 'neutral', children }) {
     good: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
     watch: 'bg-amber-500/10 text-amber-700 border-amber-500/20',
     attention: 'bg-rose-500/10 text-rose-700 border-rose-500/20',
-    neutral: 'bg-brand-500/10 text-brand-600 border-brand-500/20',
+    neutral: 'bg-brand-500/10 text-[#3D5CE6] border-brand-500/20',
   };
   return <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold ${tones[tone] || tones.neutral}`}>{children}</span>;
 }
@@ -75,7 +75,7 @@ function DashboardView({ t, go }) {
           <p className="font-display text-lg font-semibold text-ink">Keep your momentum going</p>
           <p className="mt-1 text-sm text-ink/60">Youâ€™re doing well. Complete todayâ€™s vocabulary practice and review one grammar lesson.</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button onClick={() => go('vocab')} className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-600">Practice vocabulary <ChevronRight className="h-4 w-4" /></button>
+            <button onClick={() => go('vocab')} className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#202D50]">Practice vocabulary <ChevronRight className="h-4 w-4" /></button>
             <button onClick={() => go('lessons')} className="inline-flex items-center gap-2 rounded-lg border border-ink/10 px-4 py-2.5 text-sm font-medium text-ink/70 hover:bg-ink/[0.03]">View lessons</button>
           </div>
         </Panel>
@@ -84,7 +84,7 @@ function DashboardView({ t, go }) {
           <div className="rounded-xl border border-ink/[0.06] bg-paper/60 p-4">
             <p className="text-sm font-semibold text-ink">{demoLessons[0].title}</p>
             <p className="mt-1 text-xs text-ink/50">{demoLessons[0].date} Â· {demoLessons[0].time} Â· {demoLessons[0].topic}</p>
-            <button onClick={() => go('lessons')} className="mt-3 text-sm font-medium text-brand-600 hover:text-brand-700">Open lessons â†’</button>
+            <button onClick={() => go('lessons')} className="mt-3 text-sm font-medium text-[#3D5CE6] hover:text-[#2948D2]">Open lessons â†’</button>
           </div>
         </Panel>
       </div>
@@ -133,18 +133,18 @@ function LessonsView() {
         <div className="mt-4 space-y-3">
           {demoLessons.map((l) => (
             <button key={l.id} onClick={() => setSel(l)} className={`w-full rounded-xl border p-4 text-left ${sel.id===l.id ? 'border-brand-500/40 bg-brand-500/10' : 'border-ink/[0.08] bg-paper/50'}`}>
-              <div className="flex items-start justify-between gap-2"><div><p className="text-sm font-medium text-ink">{l.title}</p><p className="text-xs text-ink/55">{l.topic} Â· {l.date} Â· {l.time}</p></div><span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${l.status === 'completed' ? 'bg-emerald-500/10 text-emerald-700' : 'bg-brand-500/10 text-brand-600'}`}>{l.status}</span></div>
+              <div className="flex items-start justify-between gap-2"><div><p className="text-sm font-medium text-ink">{l.title}</p><p className="text-xs text-ink/55">{l.topic} Â· {l.date} Â· {l.time}</p></div><span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${l.status === 'completed' ? 'bg-emerald-500/10 text-emerald-700' : 'bg-brand-500/10 text-[#3D5CE6]'}`}>{l.status}</span></div>
             </button>
           ))}
         </div>
       </Card>
       <Card>
-        <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">Lesson preview</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#3D5CE6]">Lesson preview</p>
         <h3 className="mt-2 font-display text-lg font-semibold text-ink">{sel.title}</h3>
         <p className="mt-1 text-sm text-ink/55">{sel.topic} Â· {sel.date} Â· {sel.time}</p>
         <div className="mt-4 space-y-2">
           {['Warm-up discussion', 'Key vocabulary & examples', 'Guided practice', 'Mini speaking task'].map((item, i) => (
-            <div key={item} className="flex items-center gap-3 rounded-lg border border-ink/[0.08] bg-paper/50 px-3 py-2 text-sm text-ink/55"><span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-500/10 text-[10px] font-semibold text-brand-600">{i+1}</span>{item}</div>
+            <div key={item} className="flex items-center gap-3 rounded-lg border border-ink/[0.08] bg-paper/50 px-3 py-2 text-sm text-ink/55"><span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-500/10 text-[10px] font-semibold text-[#3D5CE6]">{i+1}</span>{item}</div>
           ))}
         </div>
         <Notice>This is a sample lesson preview. Real lesson materials are available to enrolled students.</Notice>
@@ -178,7 +178,7 @@ function HomeworkView() {
         </div>
       </Card>
       <Card>
-        <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">Homework preview</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#3D5CE6]">Homework preview</p>
         <h3 className="mt-2 font-display text-lg font-semibold text-ink">{selected.title}</h3>
         <p className="mt-1 text-sm text-ink/55">{selected.subject} Â· Due {selected.due}</p>
         <div className="mt-4 rounded-xl border border-ink/[0.08] bg-paper/50 p-4 text-sm text-ink/55">
@@ -190,7 +190,7 @@ function HomeworkView() {
           <div className="mt-4">
             <label className="text-xs font-medium text-ink/55">Demo answer (local only)</label>
             <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={4} className="mt-1 w-full rounded-xl border border-ink/[0.08] bg-paper/60 p-3 text-sm text-ink outline-none focus:border-brand-500" placeholder="Type a sample answer..." />
-            <button onClick={submitDemo} className="mt-3 inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600"><Send className="h-4 w-4" />Simulate submit</button>
+            <button onClick={submitDemo} className="mt-3 inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-[#202D50]"><Send className="h-4 w-4" />Simulate submit</button>
           </div>
         ) : (
           <Notice>{selected.status === 'checked' ? `Checked by teacher (sample). Score: ${selected.score}.` : 'Demo submission saved locally. Real submissions are available to enrolled students.'}</Notice>
@@ -256,7 +256,7 @@ function DictView() {
       <div className="mt-4 space-y-3">
         {list.map((d) => (
           <div key={d.word} className="rounded-xl border border-ink/[0.08] bg-paper/50 p-4">
-            <div className="flex items-baseline gap-2"><p className="font-display text-sm font-semibold text-ink">{d.word}</p><span className="text-xs text-brand-600">{d.pos}</span></div>
+            <div className="flex items-baseline gap-2"><p className="font-display text-sm font-semibold text-ink">{d.word}</p><span className="text-xs text-[#3D5CE6]">{d.pos}</span></div>
             <p className="mt-1 text-sm text-ink/55">{d.meaning}</p>
             <p className="mt-1 text-xs italic text-ink/55">â€œ{d.example}â€</p>
           </div>
@@ -292,10 +292,10 @@ function GamesView() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Card>
-        <div className="flex items-center justify-between gap-3"><div><h3 className="font-display text-base font-semibold text-ink">Word Match (playable demo)</h3><p className="text-xs text-ink/55">Match the word to its meaning.</p></div><div className="rounded-lg bg-brand-500/10 px-3 py-1 text-sm font-semibold text-brand-600">{score} pts</div></div>
+        <div className="flex items-center justify-between gap-3"><div><h3 className="font-display text-base font-semibold text-ink">Word Match (playable demo)</h3><p className="text-xs text-ink/55">Match the word to its meaning.</p></div><div className="rounded-lg bg-brand-500/10 px-3 py-1 text-sm font-semibold text-[#3D5CE6]">{score} pts</div></div>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <div className="space-y-2">{pairs.map((p) => (
-            <button key={p.word} disabled={matched.includes(p.word)} onClick={() => chooseWord(p.word)} className={`w-full rounded-xl border px-3 py-3 text-sm font-medium ${matched.includes(p.word) ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700' : pick===p.word ? 'border-brand-500/40 bg-brand-500/10 text-brand-600' : 'border-ink/[0.08] text-ink'}`}>{p.word}</button>
+            <button key={p.word} disabled={matched.includes(p.word)} onClick={() => chooseWord(p.word)} className={`w-full rounded-xl border px-3 py-3 text-sm font-medium ${matched.includes(p.word) ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700' : pick===p.word ? 'border-brand-500/40 bg-brand-500/10 text-[#3D5CE6]' : 'border-ink/[0.08] text-ink'}`}>{p.word}</button>
           ))}</div>
           <div className="space-y-2">{meanings.map((m) => (
             <button key={m} onClick={() => chooseMeaning(m)} className="w-full rounded-xl border border-ink/[0.08] bg-paper/50 px-3 py-3 text-sm text-ink/55 hover:border-brand-500/30">{m}</button>
@@ -306,7 +306,7 @@ function GamesView() {
       <Card>
         <h3 className="font-display text-base font-semibold text-ink">Other learning games</h3>
         <div className="mt-4 space-y-3">{demoGames.slice(1).map((g) => (
-          <div key={g.name} className="rounded-xl border border-ink/[0.08] bg-paper/50 p-4"><span className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold ${g.color}`}>{g.tag}</span><p className="mt-2 text-sm font-semibold text-ink">{g.name}</p><p className="text-xs text-ink/55">{g.desc}</p><p className="mt-2 text-[11px] text-brand-600">Available in the full platform for enrolled students.</p></div>
+          <div key={g.name} className="rounded-xl border border-ink/[0.08] bg-paper/50 p-4"><span className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold ${g.color}`}>{g.tag}</span><p className="mt-2 text-sm font-semibold text-ink">{g.name}</p><p className="text-xs text-ink/55">{g.desc}</p><p className="mt-2 text-[11px] text-[#3D5CE6]">Available in the full platform for enrolled students.</p></div>
         ))}</div>
       </Card>
     </div>
@@ -341,7 +341,7 @@ function TestsView() {
           ))}
         </div>
         <div className="mt-4 flex items-center gap-3">
-          <button onClick={submit} className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600">Check result (demo)</button>
+          <button onClick={submit} className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-[#202D50]">Check result (demo)</button>
           <button onClick={() => { setAnswers({}); setResult(null); }} className="text-sm text-ink/55 hover:text-ink">Reset</button>
         </div>
         {result && <Notice>Demo result: {result.correct}/{result.total} correct. Real tests are taken inside the student platform.</Notice>}
@@ -351,7 +351,7 @@ function TestsView() {
         <div className="mt-4 space-y-3">{demoTests.map((test) => (
           <div key={test.title} className="flex flex-col gap-2 rounded-xl border border-ink/[0.08] bg-paper/50 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div><p className="text-sm font-medium text-ink">{test.title}</p><p className="text-xs text-ink/55">{test.questions} questions Â· {test.duration}</p></div>
-            {test.score ? <span className="text-sm font-semibold text-emerald-600">{test.score}</span> : <span className="rounded-full bg-brand-500/10 px-2.5 py-1 text-[10px] font-semibold text-brand-600">Available in platform</span>}
+            {test.score ? <span className="text-sm font-semibold text-emerald-600">{test.score}</span> : <span className="rounded-full bg-brand-500/10 px-2.5 py-1 text-[10px] font-semibold text-[#3D5CE6]">Available in platform</span>}
           </div>
         ))}</div>
       </Card>
@@ -363,7 +363,7 @@ function ProgressView() {
   const [view, setView] = useState('skills');
   return (
     <div className="space-y-4">
-      <div className="flex gap-2"><button onClick={() => setView('skills')} className={`rounded-lg px-3 py-2 text-sm font-medium ${view==='skills' ? 'bg-brand-500/12 text-brand-600' : 'border border-ink/[0.08] text-ink/55'}`}>Skills</button><button onClick={() => setView('months')} className={`rounded-lg px-3 py-2 text-sm font-medium ${view==='months' ? 'bg-brand-500/12 text-brand-600' : 'border border-ink/[0.08] text-ink/55'}`}>Monthly points</button></div>
+      <div className="flex gap-2"><button onClick={() => setView('skills')} className={`rounded-lg px-3 py-2 text-sm font-medium ${view==='skills' ? 'bg-brand-500/12 text-[#3D5CE6]' : 'border border-ink/[0.08] text-ink/55'}`}>Skills</button><button onClick={() => setView('months')} className={`rounded-lg px-3 py-2 text-sm font-medium ${view==='months' ? 'bg-brand-500/12 text-[#3D5CE6]' : 'border border-ink/[0.08] text-ink/55'}`}>Monthly points</button></div>
       {view === 'skills' ? (
         <Card><h3 className="font-display text-base font-semibold text-ink">Skill progress</h3><div className="mt-4 space-y-4">{demoProgress.skills.map((s) => (<div key={s.label}><div className="mb-1.5 flex justify-between text-sm"><span className="text-ink">{s.label}</span><span className="text-ink/55">{s.value}%</span></div><div className="h-2 rounded-full bg-[color:var(--pub-border)]"><div className="h-2 rounded-full bg-brand-500" style={{ width: `${s.value}%` }} /></div></div>))}</div><Notice>Sample progress visualization. Real progress is calculated from actual student activity.</Notice></Card>
       ) : (
@@ -387,7 +387,7 @@ function AchievementsView() {
         ))}</div>
       </Card>
       <Card>
-        <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">Achievement detail</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#3D5CE6]">Achievement detail</p>
         <div className="mt-4 text-4xl">{selected.icon}</div>
         <h3 className="mt-3 font-display text-xl font-semibold text-ink">{selected.title}</h3>
         <p className="mt-2 text-sm text-ink/55">{selected.desc}</p>
@@ -404,7 +404,7 @@ function RankingView() {
   return (
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-display text-base font-semibold text-ink">My Ranking</h3><p className="mt-1 text-xs text-ink/55">Sample leaderboard â€” fictional data.</p></div>
-        <div className="flex gap-2"><button onClick={() => setView('all')} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${view==='all'?'bg-brand-500/12 text-brand-600':'border border-ink/[0.08] text-ink/55'}`}>All</button><button onClick={() => setView('top')} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${view==='top'?'bg-brand-500/12 text-brand-600':'border border-ink/[0.08] text-ink/55'}`}>Top 3</button></div>
+        <div className="flex gap-2"><button onClick={() => setView('all')} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${view==='all'?'bg-brand-500/12 text-[#3D5CE6]':'border border-ink/[0.08] text-ink/55'}`}>All</button><button onClick={() => setView('top')} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${view==='top'?'bg-brand-500/12 text-[#3D5CE6]':'border border-ink/[0.08] text-ink/55'}`}>Top 3</button></div>
       </div>
       <div className="mt-4 space-y-2">{rows.map((r) => (
         <div key={r.rank} className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${r.me ? 'border-brand-500/40 bg-brand-500/10' : 'border-ink/[0.08] bg-paper/50'}`}>
@@ -438,7 +438,7 @@ function PetsView() {
           <p className="text-xs text-ink/55">{p.type}</p>
           <div className="mt-3 flex items-center justify-between text-xs"><span className="text-ink/55">{p.unlocked ? `Level ${p.level}` : 'Locked'}</span><span className={p.unlocked ? 'text-emerald-600 font-medium' : 'text-ink/55'}>{p.mood}</span></div>
           {p.unlocked ? (
-            <div className="mt-4 flex gap-2"><button onClick={() => act(p.name,'feed')} className="rounded-lg bg-brand-500/10 px-3 py-1.5 text-xs font-medium text-brand-600">Feed</button><button onClick={() => act(p.name,'play')} className="rounded-lg border border-ink/[0.08] px-3 py-1.5 text-xs font-medium text-ink/55">Play</button></div>
+            <div className="mt-4 flex gap-2"><button onClick={() => act(p.name,'feed')} className="rounded-lg bg-brand-500/10 px-3 py-1.5 text-xs font-medium text-[#3D5CE6]">Feed</button><button onClick={() => act(p.name,'play')} className="rounded-lg border border-ink/[0.08] px-3 py-1.5 text-xs font-medium text-ink/55">Play</button></div>
           ) : <p className="mt-4 text-[11px] text-ink/55">Locked in demo. Real pets are earned by students.</p>}
         </Card>
       ))}</div>
@@ -476,7 +476,7 @@ export default function ExploreApp() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <div className="flex min-h-screen">
-        <aside className="hidden w-64 flex-none flex-col bg-brand-600 text-white lg:flex">
+        <aside className="hidden w-64 flex-none flex-col bg-[#202D50] text-white lg:flex">
           <div className="flex items-center gap-2 px-6 py-6">
             <img src="/brand/concept-a-symbol.svg" alt="Dave English Academy" className="h-9 w-9 flex-shrink-0 rounded-lg" />
             <div>
@@ -510,7 +510,7 @@ export default function ExploreApp() {
               <div className="min-w-0"><p className="truncate font-display text-sm font-semibold text-ink">{t(activeItem.key)}</p><p className="truncate text-[10px] text-ink/55">{t('demo_fictional')}</p></div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="hidden items-center gap-2 rounded-xl border border-ink/[0.08] bg-white px-3 py-1.5 sm:flex"><div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500/12 text-xs font-bold text-brand-600">S</div><div className="leading-tight"><p className="text-xs font-medium text-ink">{demoStudent.name}</p><p className="text-[10px] text-ink/55">{demoStudent.group}</p></div></div>
+              <div className="hidden items-center gap-2 rounded-xl border border-ink/[0.08] bg-white px-3 py-1.5 sm:flex"><div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500/12 text-xs font-bold text-[#3D5CE6]">S</div><div className="leading-tight"><p className="text-xs font-medium text-ink">{demoStudent.name}</p><p className="text-[10px] text-ink/55">{demoStudent.group}</p></div></div>
               <button onClick={toggleLang} className="inline-flex items-center gap-1.5 rounded-xl border border-ink/[0.08] bg-white px-2.5 py-2 text-xs font-semibold text-ink/55" aria-label="Toggle language"><Globe className="h-4 w-4" /><span className="hidden sm:inline">{lang === 'en' ? 'UZ' : 'EN'}</span></button>
               <button onClick={toggle} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink/[0.08] bg-white text-ink/55" aria-label="Toggle theme">{isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}</button>
             </div>
@@ -519,7 +519,7 @@ export default function ExploreApp() {
           {mobileNav && (
             <div className="border-b border-ink/[0.08] bg-white px-4 py-3 lg:hidden">
               <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">{sections.map((s) => { const Icon = s.icon; const on = s.id === active; return (
-                <button key={s.id} onClick={() => go(s.id)} className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-xs ${on ? 'bg-brand-500/10 text-brand-600 font-semibold ring-1 ring-brand-500/20' : 'text-ink/55 bg-paper/50'}`}><Icon className="h-3.5 w-3.5 flex-none" /> <span className="truncate">{t(s.key)}</span></button>
+                <button key={s.id} onClick={() => go(s.id)} className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-xs ${on ? 'bg-brand-500/10 text-[#3D5CE6] font-semibold ring-1 ring-brand-500/20' : 'text-ink/55 bg-paper/50'}`}><Icon className="h-3.5 w-3.5 flex-none" /> <span className="truncate">{t(s.key)}</span></button>
               ); })}</div>
             </div>
           )}
@@ -531,18 +531,18 @@ export default function ExploreApp() {
                 <div>
                   <p className="text-sm font-medium text-ink/55">{demoStudent.group} Â· Demo student</p>
                   <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t(activeItem.key)}</h1>
-                  <p className="mt-1.5 text-sm text-ink/55">{demoStudent.name} Â· <span className="text-brand-600">{t('demo_fictional')}</span></p>
+                  <p className="mt-1.5 text-sm text-ink/55">{demoStudent.name} Â· <span className="text-[#3D5CE6]">{t('demo_fictional')}</span></p>
                 </div>
                 <div className="flex items-center gap-2 rounded-2xl border border-ink/[0.08] bg-white px-4 py-3 shadow-sm">
                   <div><p className="text-[10px] uppercase tracking-wide text-ink/55">Demo points</p><p className="font-display text-lg font-bold text-ink">{demoStudent.points.toLocaleString()}</p></div>
                   <div className="mx-2 h-8 w-px bg-[color:var(--pub-border)]" />
-                  <div><p className="text-[10px] uppercase tracking-wide text-ink/55">Rank</p><p className="font-display text-lg font-bold text-brand-600">#{demoStudent.rank}</p></div>
+                  <div><p className="text-[10px] uppercase tracking-wide text-ink/55">Rank</p><p className="font-display text-lg font-bold text-[#3D5CE6]">#{demoStudent.rank}</p></div>
                 </div>
               </div>
               {render()}
               <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-ink/[0.08] bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <div><p className="text-sm font-semibold text-ink">Ready for the real experience?</p><p className="text-xs text-ink/55">Enrolled students can log in to access their real lessons, progress, and rewards.</p></div>
-                <Link to="/login" className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-600">{t('nav_login')} <ChevronRight className="h-4 w-4" /></Link>
+                <Link to="/login" className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#202D50]">{t('nav_login')} <ChevronRight className="h-4 w-4" /></Link>
               </div>
             </div>
           </main>
