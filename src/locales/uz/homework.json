@@ -130,10 +130,6 @@
   "portal:mpJourneyReceived": "Qabul qilindi",
   "portal:mpLessonShort": "{{number}} · {{topic}}",
   "lhOpenLesson": "Darsni ochish",
-  "lhCompleted": "Yakunlangan",
-  "lhLocked": "Yopiq",
-  "lhInProgress": "Jarayonda",
-  "lhNotStarted": "Boshlanmagan",
   "noLessonsMatch": "Filtrlaringizga mos darslar yo'q",
   "noLessonsMatchHint": "Qidiruv yoki filtr sozlamalarini o'zgartiring.",
   "noHomeworkAssignedHint": "Dars uy vazifalari o'quv dasturida o'tganingizda avtomatik paydo bo'ladi.",
@@ -141,5 +137,7 @@
   "allCaughtUp": "Hammasi bajarildi!",
   "allCaughtUpSub": "Hozircha kutilayotgan uy vazifasi yo'q. Keyinroq qayting.",
   "needsTeacherReview": "Bu uy vazifasi o'qituvchi tekshiruvi kerak va avtomatik baholanmaydi.",
-  "stageStepperLabel": "Uy vazifasi bosqichlari"
+  "stageStepperLabel": "Uy vazifasi bosqichlari",
+  "descriptionLabel": "Tavsif",
+  "uploadImagesCount": "{{count}} ta rasmni yuklash"
 }

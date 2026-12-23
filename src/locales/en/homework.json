@@ -130,10 +130,6 @@
   "portal:mpJourneyReceived": "Received",
   "portal:mpLessonShort": "{{number}} · {{topic}}",
   "lhOpenLesson": "Open lesson",
-  "lhCompleted": "Completed",
-  "lhLocked": "Locked",
-  "lhInProgress": "In progress",
-  "lhNotStarted": "Not started",
   "noLessonsMatch": "No lessons match your filters",
   "noLessonsMatchHint": "Try adjusting your search or filter settings.",
   "noHomeworkAssignedHint": "Lesson homework appears automatically as you progress through the curriculum.",
@@ -141,5 +137,7 @@
   "allCaughtUp": "All caught up!",
   "allCaughtUpSub": "No pending homework right now. Check back later.",
   "needsTeacherReview": "This homework needs teacher review and cannot be auto-graded.",
-  "stageStepperLabel": "Homework stages"
+  "stageStepperLabel": "Homework stages",
+  "descriptionLabel": "Description",
+  "uploadImagesCount": "Upload {{count}} photo(s)"
 }

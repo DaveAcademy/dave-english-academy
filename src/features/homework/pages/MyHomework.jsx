@@ -9,7 +9,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  BookOpen, Download, MessageSquare, X, Image as ImageIcon,
+  BookOpen, Download, MessageSquare, X, Image as ImageIcon, Upload,
   Clock, CheckCircle2, AlertCircle, Award, FileText, Sparkles,
   PenTool, Target, ChevronRight, Lock, Languages, Gamepad2, Swords, RefreshCw,
 } from 'lucide-react';
@@ -23,7 +23,7 @@ import {
   listHomeworkStages,
   getHomeworkStageProgress,
 } from '../../../lib/db';
-import { getAttachmentUrl } from '../../../lib/db';
+import { getAttachmentUrl, uploadAttachment } from '../../../lib/db';
 import LessonSectionTabs from '../../../components/lesson/LessonSectionTabs';
 import HomeworkStages from '../components/HomeworkStages';
 import { HOMEWORK_PAGE_SIZE, paginate, pageRangeLabel } from '../homeworkListPaging';
@@ -38,6 +38,9 @@ import HomeworkSubmissionBadge from '../components/HomeworkSubmissionBadge';
 import StageProgressDots from '../components/StageProgressDots';
 
 const PILL_TONE = { graded: 'brand', awaitingGrading: 'success', notSubmitted: 'neutral' };
+// Restored photo submission flow (matches can_add_homework_submission_file's
+// 5-file cap enforced by RLS).
+const MAX_IMAGES = 5;
 
 // 6-stage journey labels — derived from authoritative fields (score/feedback/status/files)
 // without inventing new writes. Ranges kept read-only.
@@ -62,7 +65,7 @@ export default function MyHomework() {
   const {
     students, homework, homeworkStatus, homeworkSubmissionFiles, lessons,
     curriculumProgress, lessonProgress,
-    removeMyHomeworkSubmissionFile, loading, error: loadError, setError, reloadAll,
+    submitMyHomeworkFiles, removeMyHomeworkSubmissionFile, loading, error: loadError, setError, reloadAll,
     refreshHomeworkStatus,
   } = useAcademy();
   const { me } = useAcademy(); // single source, no fallback
@@ -179,6 +182,65 @@ export default function MyHomework() {
     setActionError(null);
     try { await removeMyHomeworkSubmissionFile(id); } catch { setActionError(t('removeImageFailed')); }
   };
+
+  // ----- Restored photo submission flow (teacher-assigned homework) -----
+  // Uses the pre-existing backend only: uploadAttachment ->
+  // submitMyHomeworkFiles -> markHomeworkSubmitted. No new writes.
+  const [pendingByHomework, setPendingByHomework] = useState({});
+  const [submittingId, setSubmittingId] = useState(null);
+
+  const clearPending = (homeworkId) => {
+    setPendingByHomework((prev) => {
+      (prev[homeworkId] || []).forEach((i) => URL.revokeObjectURL(i.previewUrl));
+      const next = { ...prev };
+      delete next[homeworkId];
+      return next;
+    });
+  };
+
+  const handlePickFiles = (homeworkId, fileList) => {
+    const picked = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+    if (picked.length === 0) return;
+    const already = submittedFilesFor(homeworkId).length + (pendingByHomework[homeworkId] || []).length;
+    const room = Math.max(0, MAX_IMAGES - already);
+    const accepted = picked.slice(0, room);
+    if (accepted.length < picked.length) setActionError(t('maxImagesReached', { max: MAX_IMAGES }));
+    const withPreviews = accepted.map((file) => ({ file, previewUrl: URL.createObjectURL(file) }));
+    setPendingByHomework((prev) => ({ ...prev, [homeworkId]: [...(prev[homeworkId] || []), ...withPreviews] }));
+  };
+
+  const handleRemovePending = (homeworkId, index) => {
+    setPendingByHomework((prev) => {
+      const items = prev[homeworkId] || [];
+      const removed = items[index];
+      if (removed) URL.revokeObjectURL(removed.previewUrl);
+      return { ...prev, [homeworkId]: items.filter((_, i) => i !== index) };
+    });
+  };
+
+  const handleUploadPending = async (homeworkId) => {
+    const pending = pendingByHomework[homeworkId] || [];
+    if (pending.length === 0 || !me) return;
+    setSubmittingId(homeworkId);
+    setActionError(null);
+    const uploaded = [];
+    let uploadFailed = false;
+    for (const item of pending) {
+      try {
+        const result = await uploadAttachment(item.file, `homework-answers/${me.id}`);
+        uploaded.push({ fileUrl: result.path, fileName: result.name, fileType: result.type });
+      } catch { uploadFailed = true; break; }
+    }
+    if (uploaded.length > 0) {
+      try {
+        await submitMyHomeworkFiles(homeworkId, me.id, uploaded);
+        clearPending(homeworkId);
+        if (uploadFailed) setActionError(t('partialUploadFailed'));
+      } catch { setActionError(t('submitAnswerFailed')); }
+    } else setActionError(t('uploadFileFailed'));
+    setSubmittingId(null);
+  };
+  // ----- end restored photo submission flow -----
 
   // overview stats
   const stats = useMemo(() => {
@@ -738,35 +800,140 @@ export default function MyHomework() {
             </p>
           </div>
           <div className="space-y-3">
-            {filteredItems.filter(item => item.type === 'teacher').map((h, idx) => (
-              <HomeworkCard
-                key={h.id}
-                type="teacher"
-                title={h.title}
-                deadline={h.deadline}
-                homeworkId={h.id}
-                lessonId={h.lesson?.id}
-                lesson={h.lesson}
-                level={h.level}
-                teacherJourney={h.journey}
-                teacherSubmissionFiles={h.submittedFiles}
-                teacherGraded={h.graded}
-                teacherScore={h.status?.score}
-                teacherFeedback={h.status?.feedback}
-                assignmentFileUrl={h.file_url}
-                assignmentFileName={h.file_name}
-                onOpenFlow={(id) => {
-                  const open = teacherFlowHwId !== id;
-                  setTeacherFlowHwId(open ? id : null);
-                  if (open) ensureTeacherSummary(id);
-                }}
-                onOpenDetails={(id) => {
-                  const open = teacherDetailsHwId !== id;
-                  setTeacherDetailsHwId(open ? id : null);
-                  if (open) ensureTeacherSummary(id);
-                }}
-              />
-            ))}
+            {filteredItems.filter(item => item.type === 'teacher').map((h, idx) => {
+              const pending = pendingByHomework[h.id] || [];
+              const submittedFiles = h.submittedFiles || [];
+              const flowOpen = teacherFlowHwId === h.id;
+              const detailsOpen = teacherDetailsHwId === h.id;
+              return (
+                <div key={h.id} className="space-y-3">
+                  <HomeworkCard
+                    type="teacher"
+                    title={h.title}
+                    deadline={h.deadline}
+                    homeworkId={h.id}
+                    lessonId={h.lesson?.id}
+                    lesson={h.lesson}
+                    level={h.level}
+                    teacherJourney={h.journey}
+                    teacherSubmissionFiles={submittedFiles}
+                    teacherGraded={h.graded}
+                    teacherScore={h.status?.score}
+                    teacherFeedback={h.status?.feedback}
+                    assignmentFileUrl={h.file_url}
+                    assignmentFileName={h.file_name}
+                    overdue={h.overdue}
+                    onOpenFlow={(id) => {
+                      const open = teacherFlowHwId !== id;
+                      setTeacherFlowHwId(open ? id : null);
+                      if (open) ensureTeacherSummary(id);
+                    }}
+                    onOpenDetails={(id) => {
+                      const open = teacherDetailsHwId !== id;
+                      setTeacherDetailsHwId(open ? id : null);
+                      if (open) ensureTeacherSummary(id);
+                    }}
+                  />
+                  {detailsOpen && (
+                    <div className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card">
+                      {h.description && (
+                        <div>
+                          <p className="text-[11px] font-bold uppercase tracking-wide text-ink/45">{t('descriptionLabel')}</p>
+                          <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-ink/80">{h.description}</p>
+                        </div>
+                      )}
+                      {h.file_url && (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenFile(h.file_url)}
+                          className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-brand-700 shadow-sm transition-colors hover:bg-brand-50"
+                        >
+                          <Download size={14} className="shrink-0" />
+                          <span className="min-w-0 max-w-[52vw] truncate sm:max-w-[240px]">{h.file_name || t('homeworkFileDefault')}</span>
+                        </button>
+                      )}
+                      {h.graded && (
+                        <div className="mt-3 rounded-xl border border-brand-100 bg-brand-50 px-3 py-3">
+                          <p className="text-[11px] font-bold uppercase tracking-wide text-brand-700/70">{t('portal:teacherFeedbackLabel')}</p>
+                          <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-brand-800">{h.status?.feedback}</p>
+                          <p className="mt-2 text-[11px] font-medium text-brand-600/70">{t('portal:mpTeacherFeedbackHint')}</p>
+                        </div>
+                      )}
+                      {!h.graded && (
+                        <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink/50">
+                          {submittedFiles.length > 0
+                            ? <><CheckCircle2 size={13} className="text-emerald-500" /> {t('portal:mpImagesSubmitted', { count: submittedFiles.length })}</>
+                            : <><Clock size={13} /> {t('portal:mpNoSubmissionYet')}</>}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                  {flowOpen && !h.graded && (
+                    <div className="rounded-2xl border border-ink/[0.06] bg-white p-4 shadow-card">
+                      {submittedFiles.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {submittedFiles.map((f, i) => (
+                            <span key={f.id} className="inline-flex items-center gap-1 rounded-xl border border-ink/10 bg-white px-2.5 py-1.5 text-xs font-medium text-ink/70 shadow-sm">
+                              <button onClick={() => handleOpenFile(f.file_url)} className="inline-flex items-center gap-1 hover:text-brand-600 hover:underline">
+                                <ImageIcon size={12} /> {t('imageN', { n: i + 1 })}
+                              </button>
+                              <button onClick={() => handleRemoveSubmitted(f.id)} aria-label={t('removeImage')} className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-ink/40 hover:bg-ink/5 hover:text-inactive">
+                                <X size={12} />
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {pending.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {pending.map((item, i) => (
+                            <div key={item.previewUrl} className="relative h-20 w-20 overflow-hidden rounded-xl border border-ink/10 bg-white shadow-sm">
+                              <img src={item.previewUrl} alt="" className="h-full w-full object-cover" />
+                              <button
+                                onClick={() => handleRemovePending(h.id, i)}
+                                aria-label={t('removeImage')}
+                                className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur hover:bg-black/80"
+                              >
+                                <X size={11} />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        {submittedFiles.length + pending.length < MAX_IMAGES && (
+                          <label className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-xl border-2 border-dashed border-brand-300 bg-brand-50 px-4 py-3 text-sm font-bold text-brand-700 shadow-sm transition-colors hover:border-brand-400 hover:bg-brand-100 focus-within:ring-2 focus-within:ring-brand-500">
+                            <Upload size={16} className="shrink-0" />
+                            Take photo / Choose images
+                            <span className="hidden text-xs font-medium text-brand-600 sm:inline">— up to {MAX_IMAGES - submittedFiles.length - pending.length} more</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              capture="environment"
+                              multiple
+                              className="hidden"
+                              disabled={submittingId === h.id}
+                              onChange={(e) => { handlePickFiles(h.id, e.target.files); e.target.value = ''; }}
+                            />
+                          </label>
+                        )}
+                        {pending.length > 0 && (
+                          <button
+                            onClick={() => handleUploadPending(h.id)}
+                            disabled={submittingId === h.id}
+                            className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-ink/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                          >
+                            <Upload size={14} />
+                            {submittingId === h.id ? t('uploading') : t('uploadImagesCount', { count: pending.length })}
+                            <span className="hidden text-xs font-normal text-white/70 sm:inline">— will be visible to teacher</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </>
       )}
