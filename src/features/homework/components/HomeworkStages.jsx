@@ -438,12 +438,21 @@ export function HomeworkStages({ homeworkId, studentId, focusStageKey, onFinaliz
                   stageQuestions.map((q) => (
                     <div key={q.id} className="rounded-lg border border-ink/[0.06] bg-paper/40 p-3">
                       <p className="mb-2 whitespace-pre-wrap text-sm font-semibold leading-relaxed text-ink">{q.question_text}</p>
+                      {/* After finalization only REQUIRED stages stay locked.
+                          Optional (is_required = false) stages — the Review
+                          stage — remain submittable: the server contract keeps
+                          them outside the finalized grade
+                          (submit_homework_attempt scopes grading, completeness
+                          and points to coalesce(is_required, true)), so
+                          answering Review afterwards records progress without
+                          touching the stored 1-100 result or awarding duplicate
+                          points. */}
                       <QuestionRenderer
                         question={q}
                         savedAnswer={answers[q.id] || null}
                         onSubmit={handleAnswer}
                         submitting={submitting}
-                        locked={Boolean(finalResult)}
+                        locked={Boolean(finalResult) && stage.is_required !== false}
                       />
                     </div>
                   ))

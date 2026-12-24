@@ -450,9 +450,11 @@ export default function MyHomework() {
 
   // Compute status counts for filter chips
   const statusCounts = useMemo(() => {
+    // `all` is the unified list size, seeded once here — the loop below must
+    // not increment it again or the All chip double-counts (chip showed 2x
+    // the true result count).
     const counts = { all: unifiedItems.length, overdue: 0, notSubmitted: 0, submitted: 0, inProgress: 0, graded: 0 };
     for (const item of unifiedItems) {
-      counts.all++;
       if (item.overdue) counts.overdue++;
       if (item.type === 'teacher' && item.journey?.key === 'notSubmitted') counts.notSubmitted++;
       else if (item.type === 'teacher' && ['submitted', 'underReview'].includes(item.journey?.key)) counts.submitted++;
