@@ -177,7 +177,7 @@ exit 0
         res = run_script(work, ['--candidate', cand, '--dry-run'], {'PATH': str(bin_staging) + os.pathsep + os.environ.get('PATH','')})
         assert_fail(res, 'Staging Supabase ref', 'reject staging supabase ref in production env')
 
-        # missing supabase env vars in pulled env -> must fail
+        # missing/redacted supabase env vars in pulled env -> warn and proceed to cloud build (gate/bundle verify actual env)
         bin_noprod = tmp / 'bin_noprod'; bin_noprod.mkdir()
         make_fake_vercel(bin_noprod, project_id='prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY', project_name='dave-english-academy', prod_commit=base)
         v = bin_noprod / 'vercel'
@@ -186,9 +186,13 @@ exit 0
         txt = txt.replace("VITE_SUPABASE_ANON_KEY=test-anon-key-long-enough-1234567890\n", "")
         v.write_text(txt, encoding='utf-8')
         res = run_script(work, ['--candidate', cand, '--dry-run'], {'PATH': str(bin_noprod) + os.pathsep + os.environ.get('PATH','')})
-        assert_fail(res, 'VITE_SUPABASE_URL is missing/empty', 'reject missing supabase env vars')
+        assert_ok(res, 'missing/redacted env vars warn but dry-run proceeds to cloud build')
+        hay = res.stdout + res.stderr
+        if 'cloud build' not in hay.lower():
+            raise AssertionError('expected cloud-build warning in output')
+        print('PASS: missing/redacted pulled env warns and proceeds to cloud build')
 
-        # invalid (non-URL) supabase URL in pulled env -> must fail (white-page incident class)
+        # invalid/redacted supabase URL in pulled env -> must warn and proceed to cloud build (not local prebuild)
         bin_badurl = tmp / 'bin_badurl'; bin_badurl.mkdir()
         make_fake_vercel(bin_badurl, project_id='prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY', project_name='dave-english-academy', prod_commit=base)
         v = bin_badurl / 'vercel'
@@ -197,7 +201,11 @@ exit 0
             "VITE_SUPABASE_URL=not-a-url")
         v.write_text(txt, encoding='utf-8')
         res = run_script(work, ['--candidate', cand, '--dry-run'], {'PATH': str(bin_badurl) + os.pathsep + os.environ.get('PATH','')})
-        assert_fail(res, 'not a valid https Supabase URL', 'reject invalid supabase URL (white-page class)')
+        assert_ok(res, 'redacted/invalid pulled env warns but dry-run proceeds to cloud build')
+        hay = res.stdout + res.stderr
+        if 'cloud build' not in hay.lower():
+            raise AssertionError('expected cloud-build warning/path in output')
+        print('PASS: redacted/invalid pulled env warns and proceeds to cloud build (no local prebuild)')
 
         res = run_script(work, ['--candidate', cand, '--dry-run'], env)
         assert_ok(res, 'dry-run success with valid candidate')

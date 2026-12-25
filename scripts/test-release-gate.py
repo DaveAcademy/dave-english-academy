@@ -67,6 +67,8 @@ def main():
               ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 1, 'envClass mismatch', 'reject wrong env')
             t(port, {**base, '/build-info.json': (200,'application/json', json.dumps({'commitSha':'abc123','buildId':'','envClass':'production'}))},
               ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 1, 'buildId missing', 'reject missing build id')
+            t(port, {**base, '/build-info.json': (200,'application/json', json.dumps({'commitSha':'unknown','buildId':'b1','envClass':'production'}))},
+              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 1, 'commitSha unknown', 'reject commitSha unknown')
             t(port, {**base, '/sw.js': (200,'application/javascript', 'nope')},
               ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 1, 'sw missing unregister', 'reject bad SW')
             t(port, {**base, '/assets/app.js': (404,'text/plain','missing')},

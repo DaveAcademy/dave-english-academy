@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Hardened production deploy for dave-english-academy.
 # Run via: npm run deploy:production -- --candidate <sha>  (or directly via Git Bash)
 #
@@ -206,63 +206,69 @@ if [[ "$DRY_RUN" == "true" ]]; then
 fi
 (cd "$DEPLOY_WORKTREE" && vercel pull --yes --environment=production >/dev/null)
 
-log "== 7. Validate environment (no secrets printed) =="
+log "== 7. Validate pulled production env shape (no secrets printed) =="
 ENV_FILE="$DEPLOY_WORKTREE/.vercel/.env.production.local"
 [[ -f "$ENV_FILE" ]] || fail "Expected production env file missing: $ENV_FILE"
 if grep -q "$STAGING_SUPABASE_REF" "$ENV_FILE"; then
   fail "Staging Supabase ref ($STAGING_SUPABASE_REF) found in production env pull. Refusing to deploy."
 fi
-# VITE_SUPABASE_URL must be a valid https Supabase URL containing the expected prod project ref.
+# Encrypted Vercel vars may be redacted in local pull; do not print values.
 SUPABASE_URL_LINE="$(grep -E '^VITE_SUPABASE_URL=' "$ENV_FILE" | tail -1 || true)"
 SUPABASE_URL_VALUE="${SUPABASE_URL_LINE#VITE_SUPABASE_URL=}"
-SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE%\"}"
-SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE#\"}"
-SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE%\'}"
-SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE#\'}"
+SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE%\"}"; SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE#\"}"
+SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE%\'}"; SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE#\'}"
 SUPABASE_URL_VALUE="$(printf '%s' "$SUPABASE_URL_VALUE" | tr -d '\r')"
-if [[ -z "$SUPABASE_URL_VALUE" ]]; then
-  fail "VITE_SUPABASE_URL is missing/empty in production env pull. Refusing to deploy."
-fi
-if [[ ! "$SUPABASE_URL_VALUE" =~ ^https://[A-Za-z0-9.-]+\.supabase\.co/?$ ]]; then
-  fail "VITE_SUPABASE_URL is not a valid https Supabase URL in production env pull. Refusing to deploy."
-fi
-if [[ "$SUPABASE_URL_VALUE" != *"$EXPECTED_PROD_SUPABASE_REF"* ]]; then
-  fail "VITE_SUPABASE_URL does not reference expected production project ($EXPECTED_PROD_SUPABASE_REF). Refusing to deploy."
-fi
-# VITE_SUPABASE_ANON_KEY must be present and non-empty.
 ANON_LINE="$(grep -E '^VITE_SUPABASE_ANON_KEY=' "$ENV_FILE" | tail -1 || true)"
 ANON_VALUE="${ANON_LINE#VITE_SUPABASE_ANON_KEY=}"
-ANON_VALUE="${ANON_VALUE%\"}"
-ANON_VALUE="${ANON_VALUE#\"}"
-ANON_VALUE="${ANON_VALUE%\'}"
-ANON_VALUE="${ANON_VALUE#\'}"
+ANON_VALUE="${ANON_VALUE%\"}"; ANON_VALUE="${ANON_VALUE#\"}"
+ANON_VALUE="${ANON_VALUE%\'}"; ANON_VALUE="${ANON_VALUE#\'}"
 ANON_VALUE="$(printf '%s' "$ANON_VALUE" | tr -d '\r')"
-if [[ -z "$ANON_VALUE" || ${#ANON_VALUE} -lt 20 ]]; then
-  fail "VITE_SUPABASE_ANON_KEY is missing/empty in production env pull. Refusing to deploy."
-fi
-log "OK: production env references correct Supabase project (URL validated, no staging ref present)."
-
-log "== 8. Build candidate with production env =="
-if [[ "$DRY_RUN" == "true" ]]; then
-  log "DRY RUN: would run 'npm install --no-audit --no-fund' and 'vercel build --prod' in worktree"
+if [[ -n "$SUPABASE_URL_VALUE" && "$SUPABASE_URL_VALUE" =~ ^https://[A-Za-z0-9.-]+\.supabase\.co/?$ && "$SUPABASE_URL_VALUE" == *"$EXPECTED_PROD_SUPABASE_REF"* && -n "$ANON_VALUE" && ${#ANON_VALUE} -ge 20 ]]; then
+  log "OK: pulled production env values look valid (shape only; values not printed)."
 else
-  (cd "$DEPLOY_WORKTREE" && npm install --no-audit --no-fund)
-  (cd "$DEPLOY_WORKTREE" && vercel build --prod)
-  [[ -d "$DEPLOY_WORKTREE/.vercel/output" ]] || fail "Vercel build output missing (.vercel/output)."
-  # Defense-in-depth: ensure staging ref absent and prod ref present in build output.
-  if grep -R -q "$STAGING_SUPABASE_REF" "$DEPLOY_WORKTREE/.vercel/output" 2>/dev/null; then
-    fail "Staging Supabase ref found in build output. Refusing to deploy."
-  fi
-  if ! grep -R -q "$EXPECTED_PROD_SUPABASE_REF" "$DEPLOY_WORKTREE/.vercel/output" 2>/dev/null; then
-    fail "Expected production Supabase ref NOT found in build output. Refusing to deploy."
-  fi
-  log "OK: build completed and output references expected production Supabase project." 
+  warn "Pulled production env URL/key are redacted or invalid for local prebuild (expected for encrypted Vercel vars)."
+  warn "Will use Vercel cloud build with verified BUILD_COMMIT_SHA; deployed bundle/gate will verify actual env identity."
 fi
 
-log "== 9. Deploy immutable production-env candidate (NO production alias) =="
-DEPLOY_URL=""
+log "== 8. Create immutable production-target candidate via Vercel CLOUD build (NO production alias) =="
+# Cloud build uses Vercel production env (safe for encrypted vars). Local prebuilt is unsafe when pull is redacted.
 if [[ "$DRY_RUN" == "true" ]]; then
-  log "DRY RUN: would run 'vercel deploy --prebuilt --prod --skip-domain --yes' (production target, no alias assignment)"
+  log "DRY RUN: would run 'vercel deploy --prod --skip-domain --yes --build-env BUILD_COMMIT_SHA=$CANDIDATE_SHA' (cloud build)"
+  DEPLOY_URL="https://example-candidate.vercel.app"
+else
+  DEPLOY_LOG="$DEPLOY_WORKTREE/.vercel-deploy-output.txt"
+  (cd "$DEPLOY_WORKTREE" && vercel deploy --prod --skip-domain --yes --build-env BUILD_COMMIT_SHA="$CANDIDATE_SHA" 2>&1 | tee "$DEPLOY_LOG")
+  DEPLOY_URL="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.vercel\.app' "$DEPLOY_LOG" | tail -1 || true)"
+  [[ -n "$DEPLOY_URL" ]] || fail "Could not parse deployment URL from vercel deploy output."
+fi
+log "immutable candidate deployment: $DEPLOY_URL"
+
+log "== 9. Verify deployed candidate bundle identity (no secrets printed) =="
+if [[ "$DRY_RUN" == "true" ]]; then
+  log "DRY RUN: would verify deployed JS bundles contain exact prod supabase host and no staging ref"
+else
+  HTML="$(curl -fsS "$DEPLOY_URL/login" || true)"
+  [[ -n "$HTML" ]] || fail "Could not fetch candidate /login HTML for bundle verification."
+  ASSETS="$(printf '%s' "$HTML" | grep -Eo '/assets/[^"'\'' ]+\.js' | head -5 || true)"
+  [[ -n "$ASSETS" ]] || fail "No JS assets found in candidate HTML."
+  BUNDLE_OK=false
+  while IFS= read -r asset; do
+    [[ -n "$asset" ]] || continue
+    JS="$(curl -fsS "$DEPLOY_URL$asset" || true)"
+    [[ -n "$JS" ]] || continue
+    if printf '%s' "$JS" | grep -q "$STAGING_SUPABASE_REF"; then
+      fail "Staging Supabase ref found in deployed candidate bundle ($asset)."
+    fi
+    if printf '%s' "$JS" | grep -Fq "https://${EXPECTED_PROD_SUPABASE_REF}.supabase.co"; then
+      BUNDLE_OK=true
+    fi
+  done <<< "$ASSETS"
+  [[ "$BUNDLE_OK" == "true" ]] || fail "Expected production Supabase URL not found in deployed candidate bundles. Refusing to promote."
+  log "OK: deployed candidate bundles reference expected production Supabase host and contain no staging ref."
+fi
+
+if [[ "$DRY_RUN" == "true" ]]; then
+  log "DRY RUN: would verify deployed JS bundles contain exact prod supabase host and no staging ref"
   log "DRY RUN: would run release gate against immutable candidate URL"
   log "DRY RUN: would verify rollback target $ROLLBACK_ID remains valid and prod alias unchanged"
   log "DRY RUN: would prompt for promotion confirmation, then run 'vercel promote <url> --yes'"
@@ -270,13 +276,6 @@ if [[ "$DRY_RUN" == "true" ]]; then
   log "DRY RUN COMPLETE: all preflight validations passed."
   exit 0
 fi
-
-DEPLOY_LOG="$(mktemp)"
-(cd "$DEPLOY_WORKTREE" && vercel deploy --prebuilt --prod --skip-domain --yes 2>&1 | tee "$DEPLOY_LOG")
-DEPLOY_URL="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.vercel\.app' "$DEPLOY_LOG" | tail -1 || true)"
-rm -f "$DEPLOY_LOG"
-[[ -n "$DEPLOY_URL" ]] || fail "Could not capture immutable candidate deployment URL."
-log "immutable candidate deployment: $DEPLOY_URL"
 
 log "== 10. Verify immutable candidate metadata =="
 CANDIDATE_DEPLOY_ID="$(vercel inspect "$DEPLOY_URL" 2>&1 | grep -m1 -oE 'dpl_[A-Za-z0-9]+' | head -1 || true)"
