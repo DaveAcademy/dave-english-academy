@@ -29,9 +29,9 @@ const uzbek = (iso) => new Date(iso);
 check(cfg.enabled === true, 'snowfall is enabled by default');
 check(cfg.startDate === '2026-12-25T00:00:00+05:00', 'season starts Dec 25 2026 00:00 Uzbekistan time');
 check(cfg.endDateExclusive === '2027-02-16T00:00:00+05:00', 'season ends after Feb 15 2027 Uzbekistan time');
-check(cfg.density.mobile >= 10 && cfg.density.mobile <= 15, 'mobile density 10-15');
-check(cfg.density.tablet >= 15 && cfg.density.tablet <= 25, 'tablet density 15-25');
-check(cfg.density.desktop >= 25 && cfg.density.desktop <= 40, 'desktop density 25-40');
+check(cfg.density.mobile >= 20 && cfg.density.mobile <= 25, 'mobile density 20-25');
+check(cfg.density.tablet >= 35 && cfg.density.tablet <= 45, 'tablet density 35-45');
+check(cfg.density.desktop >= 60 && cfg.density.desktop <= 70, 'desktop density 60-70');
 
 // ---- Season boundaries (Tashkent = UTC+05:00) ----
 check(!isSnowfallSeasonActive(uzbek('2026-12-24T18:59:59.999Z')), '1ms before Dec 25 local is inactive');
@@ -181,18 +181,29 @@ check(desktopFlakes.length === cfg.density.desktop, 'desktop flake count matches
 check(mobileFlakes.length === cfg.density.mobile, 'mobile flake count matches density');
 check(JSON.stringify(generateSnowflakes(cfg.density.desktop)) === JSON.stringify(desktopFlakes), 'generation is deterministic');
 check(
-  desktopFlakes.every((f) => f.kind === 'crystal' || f.kind === 'particle') &&
-    desktopFlakes.some((f) => f.kind === 'crystal') &&
-    desktopFlakes.some((f) => f.kind === 'particle'),
-  'mix includes both snowflake shapes and tiny particles',
+  desktopFlakes.every((f) => f.kind === 'crystal') && desktopFlakes.every((f) => Number.isInteger(f.design) && f.design >= 0 && f.design <= 7),
+  'all flakes are crystal designs (0-7)',
+);
+check(new Set(desktopFlakes.map((f) => f.design)).size >= 6, 'at least 6 distinct crystal designs used');
+check(
+  desktopFlakes.every((f) => f.tier === 'small' || f.tier === 'medium' || f.tier === 'large'),
+  'all flakes have a size tier',
+);
+check(
+  desktopFlakes.some((f) => f.tier === 'small' && f.size >= 8 && f.size <= 12) &&
+    desktopFlakes.some((f) => f.tier === 'medium' && f.size >= 14 && f.size <= 22) &&
+    desktopFlakes.some((f) => f.tier === 'large' && f.size >= 24 && f.size <= 32),
+  'mixed sizes: small 8-12, medium 14-22, large 24-32 present',
 );
 check(
   desktopFlakes.every((f) => f.x >= 2 && f.x <= 98),
   'horizontal start positions stay inside viewport bounds',
 );
+const minDur = cfg.fallDurationSeconds.min * 0.86; // small tier uses 0.86 multiplier
+const maxDur = cfg.fallDurationSeconds.max * 1.18; // large tier uses 1.18 multiplier
 check(
-  desktopFlakes.every((f) => f.duration >= cfg.fallDurationSeconds.min && f.duration <= cfg.fallDurationSeconds.max),
-  'fall durations stay within configured range',
+  desktopFlakes.every((f) => f.duration >= Math.floor(minDur) && f.duration <= Math.ceil(maxDur) + 1),
+  'fall durations stay within configured range (tier-adjusted)',
 );
 check(
   desktopFlakes.every((f) => f.delay >= 0 && f.delay <= f.duration),
@@ -207,12 +218,17 @@ check(
   'drift stays within gentle configured range',
 );
 check(
-  desktopFlakes.filter((f) => f.kind === 'crystal').every((f) => f.spinAngle === 60 || f.spinAngle === -60),
+  desktopFlakes.every((f) => f.spinAngle === 60 || f.spinAngle === -60),
   'crystal spin loops seamlessly on six-fold symmetry',
 );
 check(
-  mobileFlakes.every((f) => f.kind !== 'crystal' || Math.abs(f.drift) <= cfg.driftPx.max),
+  mobileFlakes.every((f) => Math.abs(f.drift) <= cfg.driftPx.max),
   'mobile drift remains gentle',
+);
+check(
+  desktopFlakes.filter((f) => f.tier === 'large').every((f) => f.opacity >= 0.5) &&
+    desktopFlakes.filter((f) => f.tier === 'small').every((f) => f.opacity <= 0.62),
+  'layering: large flakes clearer, small flakes softer',
 );
 const fast = generateSnowflakes(10, { ...cfg, speedMultiplier: 2 });
 const normal = generateSnowflakes(10);

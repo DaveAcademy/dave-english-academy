@@ -91,19 +91,161 @@ function useDocumentHidden() {
   return hidden;
 }
 
-function SnowflakeGlyph() {
+const CRYSTAL_DESIGNS = [
+  // 0: classic six-pointed
+  (k) => (
+    <g key={k} fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+      {[0, 60, 120].map((a) => (
+        <g key={a} transform={`rotate(${a} 12 12)`}>
+          <line x1="12" y1="2.6" x2="12" y2="21.4" />
+          <line x1="12" y1="6.2" x2="9.7" y2="4.2" />
+          <line x1="12" y1="6.2" x2="14.3" y2="4.2" />
+          <line x1="12" y1="17.8" x2="9.7" y2="19.8" />
+          <line x1="12" y1="17.8" x2="14.3" y2="19.8" />
+          <line x1="12" y1="9.1" x2="10.6" y2="7.9" />
+          <line x1="12" y1="9.1" x2="13.4" y2="7.9" />
+          <line x1="12" y1="14.9" x2="10.6" y2="16.1" />
+          <line x1="12" y1="14.9" x2="13.4" y2="16.1" />
+        </g>
+      ))}
+      <circle cx="12" cy="12" r="1.05" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  // 1: intricate branched dendrite
+  (k) => (
+    <g key={k} fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+      {[0, 60, 120].map((a) => (
+        <g key={a} transform={`rotate(${a} 12 12)`}>
+          <line x1="12" y1="2.2" x2="12" y2="21.8" />
+          <line x1="12" y1="5.2" x2="9.4" y2="3.1" />
+          <line x1="12" y1="5.2" x2="14.6" y2="3.1" />
+          <line x1="12" y1="8.2" x2="9.8" y2="6.4" />
+          <line x1="12" y1="8.2" x2="14.2" y2="6.4" />
+          <line x1="12" y1="10.2" x2="10.6" y2="9.0" />
+          <line x1="12" y1="10.2" x2="13.4" y2="9.0" />
+          <line x1="12" y1="18.8" x2="9.4" y2="20.9" />
+          <line x1="12" y1="18.8" x2="14.6" y2="20.9" />
+          <line x1="12" y1="15.8" x2="9.8" y2="17.6" />
+          <line x1="12" y1="15.8" x2="14.2" y2="17.6" />
+          <line x1="12" y1="13.8" x2="10.6" y2="15.0" />
+          <line x1="12" y1="13.8" x2="13.4" y2="15.0" />
+        </g>
+      ))}
+      <circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  // 2: geometric hex plate
+  (k) => (
+    <g key={k} fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+      <polygon points="12,6.2 15.4,8.1 15.4,11.9 12,13.8 8.6,11.9 8.6,8.1" />
+      {[0, 60, 120, 180, 240, 300].map((a) => (
+        <g key={a} transform={`rotate(${a} 12 12)`}>
+          <line x1="12" y1="2.8" x2="12" y2="5.2" />
+          <line x1="12" y1="2.8" x2="10.8" y2="4.0" />
+          <line x1="12" y1="2.8" x2="13.2" y2="4.0" />
+        </g>
+      ))}
+      {[0, 60, 120].map((a) => (
+        <line key={a} x1="12" y1="3.2" x2="12" y2="20.8" transform={`rotate(${a} 12 12)`} />
+      ))}
+      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  // 3: delicate star-shaped crystal
+  (k) => (
+    <g key={k} fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+      {[0, 60, 120].map((a) => (
+        <g key={a} transform={`rotate(${a} 12 12)`}>
+          <line x1="12" y1="2.8" x2="12" y2="21.2" />
+          <line x1="12" y1="5.8" x2="10.2" y2="4.4" />
+          <line x1="12" y1="5.8" x2="13.8" y2="4.4" />
+          <line x1="12" y1="18.2" x2="10.2" y2="19.6" />
+          <line x1="12" y1="18.2" x2="13.8" y2="19.6" />
+        </g>
+      ))}
+      {[30, 90, 150, 210, 270, 330].map((a) => (
+        <line key={a} x1="12" y1="7.2" x2="12" y2="9.6" transform={`rotate(${a} 12 12)`} />
+      ))}
+      <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  // 4: needle starburst
+  (k) => (
+    <g key={k} fill="none" stroke="currentColor" strokeWidth="1.0" strokeLinecap="round" strokeLinejoin="round">
+      {[0, 30, 60, 90, 120, 150].map((a) => (
+        <line key={a} x1="12" y1="3.2" x2="12" y2="20.8" transform={`rotate(${a} 12 12)`} opacity={a % 60 === 0 ? 1 : 0.72} />
+      ))}
+      {[0, 60, 120, 180, 240, 300].map((a) => (
+        <g key={a} transform={`rotate(${a} 12 12)`}>
+          <line x1="12" y1="6.8" x2="10.9" y2="5.8" />
+          <line x1="12" y1="6.8" x2="13.1" y2="5.8" />
+        </g>
+      ))}
+      <circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  // 5: stellar dendrite with diamond tips
+  (k) => (
+    <g key={k} fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+      {[0, 60, 120].map((a) => (
+        <g key={a} transform={`rotate(${a} 12 12)`}>
+          <line x1="12" y1="2.4" x2="12" y2="21.6" />
+          <path d="M12 4.8 L10.6 6.6 L12 8.0 L13.4 6.6 Z" fill="none" />
+          <path d="M12 16.0 L10.6 17.4 L12 19.2 L13.4 17.4 Z" fill="none" />
+          <line x1="12" y1="9.4" x2="10.2" y2="8.0" />
+          <line x1="12" y1="9.4" x2="13.8" y2="8.0" />
+          <line x1="12" y1="14.6" x2="10.2" y2="16.0" />
+          <line x1="12" y1="14.6" x2="13.8" y2="16.0" />
+        </g>
+      ))}
+      <circle cx="12" cy="12" r="1.0" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  // 6: rosette plate
+  (k) => (
+    <g key={k} fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+      <polygon points="12,7.2 16.2,9.6 16.2,14.4 12,16.8 7.8,14.4 7.8,9.6" />
+      {[0, 60, 120, 180, 240, 300].map((a) => (
+        <g key={a} transform={`rotate(${a} 12 12)`}>
+          <line x1="12" y1="2.8" x2="12" y2="7.2" />
+          <line x1="12" y1="3.8" x2="10.6" y2="5.2" />
+          <line x1="12" y1="3.8" x2="13.4" y2="5.2" />
+        </g>
+      ))}
+      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  // 7: fern-like detailed crystal
+  (k) => (
+    <g key={k} fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinecap="round" strokeLinejoin="round">
+      {[0, 60, 120].map((a) => (
+        <g key={a} transform={`rotate(${a} 12 12)`}>
+          <line x1="12" y1="2.4" x2="12" y2="21.6" />
+          <line x1="12" y1="4.8" x2="10.2" y2="3.4" />
+          <line x1="12" y1="4.8" x2="13.8" y2="3.4" />
+          <line x1="12" y1="7.0" x2="9.8" y2="5.4" />
+          <line x1="12" y1="7.0" x2="14.2" y2="5.4" />
+          <line x1="12" y1="9.0" x2="10.4" y2="7.8" />
+          <line x1="12" y1="9.0" x2="13.6" y2="7.8" />
+          <line x1="12" y1="19.2" x2="10.2" y2="20.6" />
+          <line x1="12" y1="19.2" x2="13.8" y2="20.6" />
+          <line x1="12" y1="17.0" x2="9.8" y2="18.6" />
+          <line x1="12" y1="17.0" x2="14.2" y2="18.6" />
+          <line x1="12" y1="15.0" x2="10.4" y2="16.2" />
+          <line x1="12" y1="15.0" x2="13.6" y2="16.2" />
+        </g>
+      ))}
+      <circle cx="12" cy="12" r="1.0" fill="currentColor" stroke="none" />
+    </g>
+  ),
+];
+
+function SnowflakeGlyph({ design = 0 }) {
+  const idx = Math.abs(Number(design) || 0) % CRYSTAL_DESIGNS.length;
+  const render = CRYSTAL_DESIGNS[idx];
   return (
     <svg className="seasonal-snow__glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
-        {[0, 60, 120].map((angle) => (
-          <g key={angle} transform={`rotate(${angle} 12 12)`}>
-            <line x1="12" y1="2.6" x2="12" y2="21.4" />
-            <path d="M12 5.4 9.9 3.3M12 5.4l2.1-2.1" />
-            <path d="M12 8.3 10.3 6.6M12 8.3l1.7-1.7" />
-            <path d="M12 18.6l-2.1 2.1M12 18.6l2.1 2.1" />
-          </g>
-        ))}
-      </g>
+      {render(idx)}
     </svg>
   );
 }
@@ -196,7 +338,7 @@ export default function SeasonalSnowfall({ config = SEASONAL_SNOWFALL_CONFIG }) 
           {flakes.map((flake) => (
             <span
               key={flake.id}
-              className={`seasonal-snow__flake seasonal-snow__flake--${flake.kind}`}
+              className={`seasonal-snow__flake seasonal-snow__flake--${flake.kind} seasonal-snow__flake--${flake.tier || 'small'}`}
               style={{
                 '--snow-x': `${flake.x}vw`,
                 '--snow-size': `${flake.size}px`,
@@ -211,11 +353,9 @@ export default function SeasonalSnowfall({ config = SEASONAL_SNOWFALL_CONFIG }) 
                 '--snow-spin-angle': `${flake.spinAngle}deg`,
               }}
             >
-              {flake.kind === 'crystal' ? (
-                <span className="seasonal-snow__spin">
-                  <SnowflakeGlyph />
-                </span>
-              ) : null}
+              <span className="seasonal-snow__spin">
+                <SnowflakeGlyph design={flake.design} />
+              </span>
             </span>
           ))}
         </div>

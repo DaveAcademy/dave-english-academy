@@ -17,17 +17,21 @@ export const SEASONAL_SNOWFALL_CONFIG = Object.freeze({
   endDateExclusive: '2027-02-16T00:00:00+05:00',
 
   // Snowflake counts per viewport class.
-  density: Object.freeze({ desktop: 34, tablet: 20, mobile: 12 }),
+  density: Object.freeze({ desktop: 64, tablet: 40, mobile: 22 }),
   breakpoints: Object.freeze({ tabletMin: 640, desktopMin: 1024 }),
 
   // Visual tuning knobs.
   speedMultiplier: 1, // >1 = faster fall, <1 = slower fall
   opacity: 1, // 0..1 global multiplier on each flake's transparency
-  fallDurationSeconds: Object.freeze({ min: 15, max: 29 }),
-  crystalRatio: 0.4, // share of recognizable snowflake shapes (rest are tiny particles)
-  crystalSizePx: Object.freeze({ min: 7, max: 13.5 }),
-  particleSizePx: Object.freeze({ min: 1.6, max: 3.8 }),
-  driftPx: Object.freeze({ min: 14, max: 46 }),
+  fallDurationSeconds: Object.freeze({ min: 14, max: 32 }),
+  // Crystal designs are used for all flakes (recognizable snow crystals).
+  // Sizes are distributed into three depth tiers for a layered look.
+  sizeTiers: Object.freeze({
+    small: Object.freeze({ min: 8, max: 12, weight: 0.42 }),
+    medium: Object.freeze({ min: 14, max: 22, weight: 0.36 }),
+    large: Object.freeze({ min: 24, max: 32, weight: 0.22 }),
+  }),
+  driftPx: Object.freeze({ min: 12, max: 54 }),
 
   // Local-only user preference key (never sent to the server).
   storageKey: 'dave-academy-seasonal-snowfall',
@@ -177,32 +181,50 @@ const round = (value, places = 2) => {
   return Math.round(value * factor) / factor;
 };
 
+function pickTier(rnd, tiers) {
+  const entries = Object.entries(tiers || {});
+  const total = entries.reduce((sum, [, t]) => sum + (Number(t?.weight) || 0), 0) || 1;
+  let r = rnd() * total;
+  for (const [name, t] of entries) {
+    r -= Number(t?.weight) || 0;
+    if (r <= 0) return { name, ...t };
+  }
+  const last = entries[entries.length - 1];
+  return { name: last[0], ...last[1] };
+}
+
 // Generates all per-flake parameters once. No randomness per frame.
 export function generateSnowflakes(count, config = SEASONAL_SNOWFALL_CONFIG) {
   const cfg = { ...SEASONAL_SNOWFALL_CONFIG, ...config };
-  const safeCount = Math.max(0, Math.min(80, Math.floor(Number(count) || 0)));
+  const safeCount = Math.max(0, Math.min(120, Math.floor(Number(count) || 0)));
   const rnd = mulberry32(0x5eed5f0a ^ safeCount);
   const speed = Number.isFinite(cfg.speedMultiplier) && cfg.speedMultiplier > 0 ? cfg.speedMultiplier : 1;
   const opacityScale = Number.isFinite(cfg.opacity) ? Math.max(0, Math.min(1, cfg.opacity)) : 1;
+  const tiers = cfg.sizeTiers || SEASONAL_SNOWFALL_CONFIG.sizeTiers;
   const flakes = [];
 
   for (let i = 0; i < safeCount; i += 1) {
-    const crystal = rnd() < cfg.crystalRatio;
-    const sizeRange = crystal ? cfg.crystalSizePx : cfg.particleSizePx;
+    const tier = pickTier(rnd, tiers);
     const x = 2 + rnd() * 96; // vw, kept clear of hard edges so drift never clips abruptly
-    const size = sizeRange.min + rnd() * (sizeRange.max - sizeRange.min);
-    const baseDuration = cfg.fallDurationSeconds.min + rnd() * (cfg.fallDurationSeconds.max - cfg.fallDurationSeconds.min);
+    const size = tier.min + rnd() * (tier.max - tier.min);
+    // Layering: large/near flakes fall a bit slower and read clearer; small/distant faster and softer.
+    const tierSlow = tier.name === 'large' ? 1.18 : tier.name === 'medium' ? 1 : 0.86;
+    const baseDuration = (cfg.fallDurationSeconds.min + rnd() * (cfg.fallDurationSeconds.max - cfg.fallDurationSeconds.min)) * tierSlow;
     const duration = baseDuration / speed;
     const delay = rnd() * duration; // negative delay in CSS -> field starts fully populated
     const driftMagnitude = cfg.driftPx.min + rnd() * (cfg.driftPx.max - cfg.driftPx.min);
     const drift = (rnd() < 0.5 ? -1 : 1) * driftMagnitude;
-    const opacity = (0.36 + rnd() * 0.44) * opacityScale;
+    const baseOpacity = tier.name === 'large' ? 0.52 + rnd() * 0.28 : tier.name === 'medium' ? 0.42 + rnd() * 0.32 : 0.28 + rnd() * 0.28;
+    const opacity = baseOpacity * opacityScale;
     const spinDirection = rnd() < 0.5 ? -1 : 1;
-    const spinDuration = 18 + rnd() * 20;
+    const spinDuration = (tier.name === 'large' ? 22 : 16) + rnd() * 18;
+    const design = Math.floor(rnd() * 8); // 8 distinct crystal designs
 
     flakes.push({
       id: i,
-      kind: crystal ? 'crystal' : 'particle',
+      kind: 'crystal',
+      tier: tier.name,
+      design,
       x: round(x, 2),
       size: round(size, 2),
       duration: round(duration, 2),

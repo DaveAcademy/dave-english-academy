@@ -5,8 +5,8 @@
    component and this file restores the site byte-for-byte. */
 
 .seasonal-snow {
-  /* Subtle ice-blue in Light Mode; overridden to soft white in Dark Mode below. */
-  --snow-color: #86b9e8;
+  /* Visible ice-blue in Light Mode; overridden to snow-white/silver in Dark Mode below. */
+  --snow-color: #6aa9df;
   position: fixed;
   inset: 0;
   z-index: 5;
@@ -23,7 +23,7 @@
 }
 
 [data-theme="dark"] .seasonal-snow {
-  --snow-color: #f3f8ff;
+  --snow-color: #edf3fb;
 }
 
 .seasonal-snow * {
