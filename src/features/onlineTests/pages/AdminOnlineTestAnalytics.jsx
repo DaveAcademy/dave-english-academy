@@ -512,7 +512,7 @@ function TestDetailModal({ detail, onClose, t, dateLocale }) {
       <div className="w-full max-w-3xl max-h-[90vh] overflow-auto rounded-2xl bg-white shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-white px-4 py-3">
           <h2 className="font-display text-lg font-bold text-ink">{t('testDetailTitle', { number: detail.test_number, title: detail.title })}</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-2 text-ink/50 hover:bg-ink/5"><X size={20} /></button>
+          <button type="button" onClick={onClose} aria-label={t('common:close')} className="rounded-lg p-2 text-ink/50 hover:bg-ink/5"><X size={20} /></button>
         </div>
         <div className="p-4">
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4 mb-6">
@@ -567,7 +567,7 @@ function StudentDetailModal({ student, detail, onClose, t, dateLocale }) {
       <div className="w-full max-w-2xl max-h-[90vh] overflow-auto rounded-2xl bg-white shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-white px-4 py-3">
           <h2 className="font-display text-lg font-bold text-ink">{t('studentDetailTitle', { name: student.real_name })}</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-2 text-ink/50 hover:bg-ink/5"><X size={20} /></button>
+          <button type="button" onClick={onClose} aria-label={t('common:close')} className="rounded-lg p-2 text-ink/50 hover:bg-ink/5"><X size={20} /></button>
         </div>
         <div className="p-4">
           <div className="mb-4 flex items-center gap-2">

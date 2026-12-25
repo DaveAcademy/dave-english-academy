@@ -139,14 +139,14 @@ export default function GroupsManagement() {
   const handleLevelRename = async (e) => {
     e.preventDefault();
     const clean = levelDraft.trim();
-    if (!clean) return setLevelError('Name cannot be empty.');
+    if (!clean) return setLevelError(t('renameEmpty'));
     setLevelError('');
     setLevelSaving(true);
     try {
       await renameLevelLabel(renamingLevel, clean);
       setRenamingLevel(null);
     } catch (err) {
-      setLevelError(err.message || 'Could not rename this level. Please try again.');
+      setLevelError(err.message || t('renameFailed'));
     } finally {
       setLevelSaving(false);
     }
@@ -175,15 +175,16 @@ export default function GroupsManagement() {
   const startTransfer = (student, targetGroupId) => {
     const plan = planTransfer(students, student.id, targetGroupId);
     if (!plan.ok) return;
-    const fromName = plan.currentGroupId ? groupNameById[plan.currentGroupId] || plan.currentGroupId : 'No group';
-    const toName = plan.targetGroupId ? groupNameById[plan.targetGroupId] || plan.targetGroupId : 'No group';
+    const noGroup = t('noGroup');
+    const fromName = plan.currentGroupId ? groupNameById[plan.currentGroupId] || plan.currentGroupId : noGroup;
+    const toName = plan.targetGroupId ? groupNameById[plan.targetGroupId] || plan.targetGroupId : noGroup;
     setConfirmAction({
-      title: 'Move student',
-      message: `Move ${studentDisplayName(student)} from "${fromName}" to "${toName}"? Only the group changes - level, payments, attendance, and results are untouched.`,
-      confirmLabel: 'Move',
+      title: t('moveStudentTitle'),
+      message: t('moveStudentMessage', { student: studentDisplayName(student), from: fromName, to: toName }),
+      confirmLabel: t('move'),
       run: async () => {
         await assignStudentsToGroup([student.id], plan.targetGroupId);
-        setDetailMessage({ ok: true, text: `${studentDisplayName(student)} moved to ${toName}.` });
+        setDetailMessage({ ok: true, text: t('movedTo', { student: studentDisplayName(student), group: toName }) });
       },
     });
   };
@@ -195,19 +196,19 @@ export default function GroupsManagement() {
   const startBulkAssignment = () => {
     const plan = planBulkAssignment(students, pickerSelected, detailId);
     if (plan.assignable.length === 0) {
-      setDetailMessage({ ok: false, text: 'No students selected, or all selected students are already in this group.' });
+      setDetailMessage({ ok: false, text: t('noneSelected') });
       return;
     }
     setConfirmAction({
-      title: 'Add students',
-      message: `Assign ${plan.assignable.length} student(s) to "${detailGroup?.name}"? Only the group changes - levels and all other records are untouched.`,
-      confirmLabel: `Assign ${plan.assignable.length}`,
+      title: t('addStudentsTitle'),
+      message: t('addStudentsMessage', { count: plan.assignable.length, group: detailGroup?.name || '' }),
+      confirmLabel: t('assignCount', { count: plan.assignable.length }),
       run: async () => {
         await assignStudentsToGroup(plan.assignable.map((s) => s.id), plan.targetGroupId);
         const skipped = plan.alreadyInGroup.length;
         setDetailMessage({
           ok: true,
-          text: `Assigned ${plan.assignable.length} student(s).${skipped ? ` ${skipped} already in this group were skipped.` : ''}`,
+          text: t('assignedResult', { count: plan.assignable.length }) + (skipped ? ` ${t('assignedSkipped', { count: skipped })}` : ''),
         });
         setPickerOpen(false);
         setPickerSelected([]);
@@ -222,7 +223,7 @@ export default function GroupsManagement() {
       await confirmAction.run();
       setConfirmAction(null);
     } catch (err) {
-      setDetailMessage({ ok: false, text: err.message || 'The change could not be saved. Please try again.' });
+      setDetailMessage({ ok: false, text: err.message || t('saveFailed') });
       setConfirmAction(null);
     } finally {
       setDetailBusy(false);
@@ -256,9 +257,9 @@ export default function GroupsManagement() {
       {/* A failed groups fetch must never look like an empty group list. */}
       {groupsError && (
         <div className="ap-alert ap-alert-danger mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          <span className="flex items-center gap-2"><AlertCircle size={16} /> Could not load groups. Please try again.</span>
+          <span className="flex items-center gap-2"><AlertCircle size={16} /> {t('loadFailed')}</span>
           <button onClick={retryGroups} className="ap-btn ap-btn-secondary ap-btn-sm rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-600">
-            Retry
+            {t('retry')}
           </button>
         </div>
       )}
@@ -267,10 +268,9 @@ export default function GroupsManagement() {
           system. Display-label renames only; keys and all memberships stay
           put - levels can never be deleted or deactivated. */}
       <section className="ap-panel ap-levels-panel mb-4 rounded-xl bg-white p-4 shadow-card">
-        <h2 className="ap-section-title font-display text-sm font-bold text-ink">Academy Levels</h2>
+        <h2 className="ap-section-title font-display text-sm font-bold text-ink">{t('academyLevels')}</h2>
         <p className="ap-section-sub mt-1 text-xs text-ink/50">
-          Academy Levels are structural levels used throughout the academy system. They can be renamed,
-          but they cannot be deleted or deactivated.
+          {t('academyLevelsDesc')}
         </p>
         {levelError && <div className="ap-alert ap-alert-danger mt-2 rounded-lg border border-inactive/30 bg-inactive/5 px-3 py-2 text-sm text-inactive">{levelError}</div>}
         <div className="ap-levels-list mt-2 space-y-2">
@@ -278,7 +278,7 @@ export default function GroupsManagement() {
             <div key={lvl} className="ap-levelrow flex flex-wrap items-center gap-3 rounded-lg border border-ink/10 p-3">
               <div className="ap-levelrow-main min-w-0 flex-1">
                 <p className="ap-levelrow-name text-sm font-semibold text-ink">{levelDisplayName(lvl, levelLabels, t)}</p>
-                <p className="ap-levelrow-key text-xs text-ink/50">Internal key: {lvl}</p>
+                <p className="ap-levelrow-key text-xs text-ink/50">{t('internalKey', { key: lvl })}</p>
               </div>
               {renamingLevel === lvl ? (
                 <form onSubmit={handleLevelRename} className="ap-level-form flex flex-shrink-0 items-center gap-2">
@@ -287,8 +287,8 @@ export default function GroupsManagement() {
                     value={levelDraft}
                     onChange={(e) => setLevelDraft(e.target.value)}
                     className="ap-input input w-44"
-                    placeholder="Display name"
-                    aria-label="Display name"
+                    placeholder={t('displayName')}
+                    aria-label={t('displayName')}
                     maxLength={40}
                   />
                   <button
@@ -322,10 +322,9 @@ export default function GroupsManagement() {
             {/* Custom Groups - independent groups with full CRUD (subject to the
           existing no-students/no-lessons delete rule). */}
       <div className="ap-groups-heading mb-3 mt-6">
-        <h2 className="font-display text-sm font-bold text-ink">Custom Groups</h2>
+        <h2 className="font-display text-sm font-bold text-ink">{t('customGroups')}</h2>
         <p className="mt-1 text-xs text-ink/50">
-          Custom Groups are independent groups that can be created, edited, activated/deactivated, and
-          deleted when they contain no students or lessons. Click a group name to view its roster.
+          {t('customGroupsDesc')}
         </p>
       </div>
 
@@ -335,7 +334,7 @@ export default function GroupsManagement() {
           <p className="font-display text-lg font-semibold text-ink">{t('emptyState.title')}</p>
           <p className="mt-1 text-sm text-ink/50">
             {groupsError
-              ? 'Groups could not be loaded. Use the Retry button above, or create a group below.'
+              ? t('groupsLoadFailedEmpty')
               : t('emptyState.description')}
           </p>
           <button onClick={handleOpenCreate} className="ap-btn ap-btn-primary mt-4 mx-auto flex items-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600">
@@ -476,7 +475,7 @@ export default function GroupsManagement() {
               <div className="min-w-0">
                 <h2 className="font-display text-lg font-bold text-ink">{detailGroup.name}</h2>
                 <p className="ap-modal-sub mt-0.5 text-xs text-ink/50">
-                  Group ID: {detailGroup.id} • {roster.length} student(s) • {detailGroup.active ? t('status.active') : t('status.inactive')}
+                  {t('groupIdMeta', { id: detailGroup.id, count: roster.length, status: detailGroup.active ? t('status.active') : t('status.inactive') })}
                 </p>
               </div>
               <button onClick={closeDetail} aria-label={t('common:close', { defaultValue: 'Close' })} className="ap-modal-close rounded-md p-1 text-ink/40 hover:bg-ink/5 hover:text-ink">
@@ -499,8 +498,8 @@ export default function GroupsManagement() {
                       <input
                         value={rosterQuery}
                         onChange={(e) => setRosterQuery(e.target.value)}
-                        placeholder="Search students…"
-                        aria-label="Search students"
+                        placeholder={t('searchStudents')}
+                        aria-label={t('searchStudentsAria')}
                         className="ap-search-input input"
                       />
                     </div>
@@ -508,7 +507,7 @@ export default function GroupsManagement() {
                       onClick={() => { setPickerOpen(true); setPickerQuery(''); setPickerSelected([]); }}
                       className="ap-btn ap-btn-primary ap-btn-sm flex flex-shrink-0 items-center gap-1.5 rounded-lg bg-brand-500 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-600"
                     >
-                      <Plus size={14} /> Add students
+                      <Plus size={14} /> {t('addStudentsTitle')}
                     </button>
                   </div>
 
@@ -516,10 +515,10 @@ export default function GroupsManagement() {
                     <div className="ap-list-empty rounded-xl border border-ink/10 p-8 text-center">
                       <Users className="mx-auto mb-2 h-8 w-8 text-ink/20" />
                       <p className="text-sm font-semibold text-ink">
-                        {roster.length === 0 ? 'This group has no students yet.' : 'No students match your search.'}
+                        {roster.length === 0 ? t('noStudentsYet') : t('noStudentsMatch')}
                       </p>
                       <p className="mt-1 text-xs text-ink/50">
-                        {roster.length === 0 ? 'Use "Add students" to assign students to this group.' : 'Try a different name.'}
+                        {roster.length === 0 ? t('addStudentsHint') : t('tryDifferentName')}
                       </p>
                     </div>
                   ) : (
@@ -532,7 +531,7 @@ export default function GroupsManagement() {
                           </div>
                           <select
                             value=""
-                            aria-label={`Move ${studentDisplayName(s)}`}
+                            aria-label={t('moveStudentAria', { student: studentDisplayName(s) })}
                             onChange={(e) => {
                               const target = e.target.value === 'none' ? null : e.target.value;
                               if (target || e.target.value === 'none') startTransfer(s, target);
@@ -541,8 +540,8 @@ export default function GroupsManagement() {
                             disabled={detailBusy}
                             className="ap-select input w-40 flex-shrink-0 text-xs"
                           >
-                            <option value="">Move to…</option>
-                            <option value="none">No group</option>
+                            <option value="">{t('moveTo')}</option>
+                            <option value="none">{t('noGroup')}</option>
                             {groups.filter((g) => g.id !== detailId && g.active).map((g) => (
                               <option key={g.id} value={g.id}>{g.name}</option>
                             ))}
@@ -558,21 +557,21 @@ export default function GroupsManagement() {
                     onClick={() => { setPickerOpen(false); setPickerSelected([]); }}
                     className="ap-btn ap-btn-ghost ap-btn-sm mb-3 flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold text-ink/60 hover:bg-ink/5"
                   >
-                    <ArrowLeft size={14} /> Back to roster
+                    <ArrowLeft size={14} /> {t('backToRoster')}
                   </button>
                   <div className="ap-search relative mb-3">
                     <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/30" />
                     <input
                       value={pickerQuery}
                       onChange={(e) => setPickerQuery(e.target.value)}
-                      placeholder="Search students…"
-                      aria-label="Search students"
+                      placeholder={t('searchStudents')}
+                      aria-label={t('searchStudentsAria')}
                       className="ap-search-input input"
                     />
                   </div>
                   {candidates.length === 0 ? (
                     <div className="ap-list-empty rounded-xl border border-ink/10 p-8 text-center">
-                      <p className="text-sm font-semibold text-ink">Every student is already in this group.</p>
+                      <p className="text-sm font-semibold text-ink">{t('allAlreadyInGroup')}</p>
                     </div>
                   ) : (
                     <div className="space-y-2">
@@ -587,7 +586,7 @@ export default function GroupsManagement() {
                           <div className="min-w-0 flex-1">
                             <p className="ap-listrow-name text-sm font-semibold text-ink">{studentDisplayName(s)}</p>
                             <p className="ap-listrow-meta text-xs text-ink/50">
-                              {s.group_id ? `Currently in: ${groupNameById[String(s.group_id)] || s.group_id}` : 'No group'}
+                              {s.group_id ? t('currentlyIn', { group: groupNameById[String(s.group_id)] || s.group_id }) : t('noGroup')}
                               {' • '}
                               {levelDisplayName(s.level, levelLabels, t)}
                             </p>
@@ -602,17 +601,17 @@ export default function GroupsManagement() {
 
             {pickerOpen && (
               <div className="ap-modal-foot flex flex-shrink-0 items-center justify-between gap-2 border-t border-ink/10 px-5 py-4">
-                <p className="ap-picked text-xs text-ink/60">{pickerSelected.length} selected</p>
+                <p className="ap-picked text-xs text-ink/60">{t('selectedCount', { count: pickerSelected.length })}</p>
                 <div className="flex gap-2">
                   <button onClick={() => setPickerSelected([])} className="ap-btn ap-btn-ghost ap-btn-sm rounded-lg px-3 py-2 text-xs font-semibold text-ink/60 hover:bg-ink/5">
-                    Clear
+                    {t('clear')}
                   </button>
                   <button
                     onClick={startBulkAssignment}
                     disabled={detailBusy || pickerSelected.length === 0}
                     className="ap-btn ap-btn-primary ap-btn-sm rounded-lg bg-brand-500 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-600 disabled:opacity-60"
                   >
-                    {detailBusy ? t('common:saving') : `Assign to ${detailGroup.name}`}
+                    {detailBusy ? t('common:saving') : t('assignTo', { group: detailGroup.name })}
                   </button>
                 </div>
               </div>

@@ -10,6 +10,7 @@
 // else falls back to a plain retry prompt instead of a dead white screen.
 
 import { Component } from 'react';
+import i18n from '../../i18n';
 
 const RELOAD_GUARD_KEY = 'da_chunk_reload_guard';
 
@@ -44,12 +45,12 @@ export default class RouteErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 p-6 text-center">
-          <p className="font-display text-lg font-semibold text-ink">Something went wrong loading this page.</p>
+          <p className="font-display text-lg font-semibold text-ink">{i18n.t('common:routeError')}</p>
           <button
             onClick={this.handleRetry}
             className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
           >
-            Try again
+            {i18n.t('common:tryAgain')}
           </button>
         </div>
       );

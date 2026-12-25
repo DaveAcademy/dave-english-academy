@@ -13,6 +13,7 @@
 // filters remain local, applied client-side over `rows`.
 
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Search, Download, FileDown, AlertTriangle } from 'lucide-react';
 import { LEVELS, levelToken } from '../lib/levels';
 import { TONE } from '../utils/tone';
@@ -22,9 +23,9 @@ import { downloadReportPdf } from '../utils/pdf';
 import { downloadCsv } from '../utils/csv';
 
 const STATUS_META = {
-  on_track: { label: 'On Track', tone: 'success', emoji: '🟢' },
-  behind: { label: 'Behind', tone: 'warning', emoji: '🟡' },
-  at_risk: { label: 'At Risk', tone: 'danger', emoji: '🔴' },
+  on_track: { labelKey: 'paOnTrack', tone: 'success', emoji: '🟢' },
+  behind: { labelKey: 'paBehind', tone: 'warning', emoji: '🟡' },
+  at_risk: { labelKey: 'paAtRisk', tone: 'danger', emoji: '🔴' },
 };
 
 function pct(v) {
@@ -32,6 +33,7 @@ function pct(v) {
 }
 
 export default function ProgressAnalytics({ rows: allRows, levelFilter, loading: dataLoading }) {
+  const { t } = useTranslation(['dashboard', 'common']);
   const [status, setStatus] = useState('');
   const [search, setSearch] = useState('');
   const [sortKey, setSortKey] = useState('name');
@@ -74,8 +76,8 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
   };
 
   const exportColumns = [
-    'Student', 'Level', 'Current lesson', 'Lesson cap', 'Progress %', 'Lessons completed', 'Lessons in progress',
-    'Homework %', 'Attendance %', 'Exam average', 'Last activity', 'Status',
+    t('paStudent'), t('paLevel'), t('paCurrentLesson'), t('paLessonCapLabel'), t('paProgressPct'), t('paLessonsCompleted'), t('paLessonsInProgress'),
+    t('paHomeworkPct'), t('paAttendancePct'), t('paExamAverage'), t('paLastActivity'), t('paStatus'),
   ];
   const exportRows = sortedRows.map((r) => [
     r.name,
@@ -88,14 +90,14 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
     pct(r.homeworkPct),
     pct(r.attendancePct),
     pct(r.examAvgPct),
-    r.lastActivity ? r.lastActivity.slice(0, 10) : 'Never',
-    STATUS_META[r.status].label,
+    r.lastActivity ? r.lastActivity.slice(0, 10) : t('paNever'),
+    t(STATUS_META[r.status].labelKey),
   ]);
 
   const handleExportPdf = () => {
     downloadReportPdf({
-      title: 'Progress Analytics Report',
-      subtitle: `Dave Academy · generated ${new Date().toLocaleDateString()}`,
+      title: t('paExportTitle'),
+      subtitle: t('paExportSubtitle', { date: new Date().toLocaleDateString() }),
       columns: exportColumns,
       rows: exportRows,
     });
@@ -119,19 +121,19 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
           now live in the Academic Progress section above; this row is the
           per-student-average detail that belongs with the roster). */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Panel title="Avg Lesson Completion"><p className="font-display text-2xl font-bold text-ink">{dataLoading ? '—' : pct(summary.avgProgress)}</p></Panel>
-        <Panel title="Avg Homework"><p className="font-display text-2xl font-bold text-ink">{dataLoading ? '—' : pct(summary.avgHomework)}</p></Panel>
-        <Panel title="Avg Attendance"><p className="font-display text-2xl font-bold text-ink">{dataLoading ? '—' : pct(summary.avgAttendance)}</p></Panel>
-        <Panel title="Avg Exam Score"><p className="font-display text-2xl font-bold text-ink">{dataLoading ? '—' : pct(summary.avgExam)}</p></Panel>
+        <Panel title={t('paAvgLessonCompletion')}><p className="font-display text-2xl font-bold text-ink">{dataLoading ? '—' : pct(summary.avgProgress)}</p></Panel>
+        <Panel title={t('paAvgHomework')}><p className="font-display text-2xl font-bold text-ink">{dataLoading ? '—' : pct(summary.avgHomework)}</p></Panel>
+        <Panel title={t('paAvgAttendance')}><p className="font-display text-2xl font-bold text-ink">{dataLoading ? '—' : pct(summary.avgAttendance)}</p></Panel>
+        <Panel title={t('paAvgExamScore')}><p className="font-display text-2xl font-bold text-ink">{dataLoading ? '—' : pct(summary.avgExam)}</p></Panel>
       </div>
 
       {/* Filters (level filter removed - Dashboard's single global level
           filter drives `levelFilter` prop instead) + export */}
       <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-white p-3 shadow-card">
         <select value={status} onChange={(e) => setStatus(e.target.value)} className="input w-auto">
-          <option value="">All statuses</option>
+          <option value="">{t('common:allStatuses')}</option>
           {Object.entries(STATUS_META).map(([key, meta]) => (
-            <option key={key} value={key}>{meta.emoji} {meta.label}</option>
+            <option key={key} value={key}>{meta.emoji} {t(meta.labelKey)}</option>
           ))}
         </select>
         <div className="relative">
@@ -140,7 +142,7 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search student…"
+            placeholder={t('paSearchPlaceholder')}
             className="input w-auto pl-8"
           />
         </div>
@@ -168,18 +170,18 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
         <table className="w-full min-w-[1000px] text-left text-sm">
           <thead>
             <tr className="text-xs uppercase tracking-wide text-ink/40">
-              <SortTh label="Student" colKey="name" />
-              <SortTh label="Level" colKey="level" />
-              <SortTh label="Current lesson" colKey="currentLessonNumber" />
-              <SortTh label="Cap" colKey="lessonCap" />
-              <SortTh label="Progress" colKey="progressPct" />
-              <SortTh label="Completed" colKey="lessonsCompleted" />
-              <SortTh label="In progress" colKey="lessonsInProgress" />
-              <SortTh label="Homework" colKey="homeworkPct" />
-              <SortTh label="Attendance" colKey="attendancePct" />
-              <SortTh label="Exam avg" colKey="examAvgPct" />
-              <SortTh label="Last activity" colKey="lastActivityDays" />
-              <SortTh label="Status" colKey="status" />
+              <SortTh label={t('paStudent')} colKey="name" />
+              <SortTh label={t('paLevel')} colKey="level" />
+              <SortTh label={t('paCurrentLesson')} colKey="currentLessonNumber" />
+              <SortTh label={t('paCap')} colKey="lessonCap" />
+              <SortTh label={t('paProgress')} colKey="progressPct" />
+              <SortTh label={t('paCompleted')} colKey="lessonsCompleted" />
+              <SortTh label={t('paInProgress')} colKey="lessonsInProgress" />
+              <SortTh label={t('paHomework')} colKey="homeworkPct" />
+              <SortTh label={t('paAttendance')} colKey="attendancePct" />
+              <SortTh label={t('paExamAvg')} colKey="examAvgPct" />
+              <SortTh label={t('paLastActivity')} colKey="lastActivityDays" />
+              <SortTh label={t('paStatus')} colKey="status" />
             </tr>
           </thead>
           <tbody className="divide-y divide-ink/[0.06]">
@@ -189,7 +191,7 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
               </tr>
             ) : sortedRows.length === 0 ? (
               <tr>
-                <td colSpan={12} className="py-6 text-center text-ink/40">No students match these filters.</td>
+                <td colSpan={12} className="py-6 text-center text-ink/40">{t('paNoStudentsMatch')}</td>
               </tr>
             ) : (
               sortedRows.map((r) => (
@@ -204,10 +206,10 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
                   <td className="py-2 text-ink/70">{pct(r.homeworkPct)}</td>
                   <td className="py-2 text-ink/70">{pct(r.attendancePct)}</td>
                   <td className="py-2 text-ink/70">{pct(r.examAvgPct)}</td>
-                  <td className="py-2 text-ink/70">{r.lastActivityDays == null ? 'Never' : `${r.lastActivityDays}d ago`}</td>
+                  <td className="py-2 text-ink/70">{r.lastActivityDays == null ? t('paNever') : t('paDaysAgo', { count: r.lastActivityDays })}</td>
                   <td className="py-2">
                     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${TONE[STATUS_META[r.status].tone].soft} ${TONE[STATUS_META[r.status].tone].text}`}>
-                      {STATUS_META[r.status].emoji} {STATUS_META[r.status].label}
+                      {STATUS_META[r.status].emoji} {t(STATUS_META[r.status].labelKey)}
                     </span>
                   </td>
                 </tr>
@@ -220,22 +222,22 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
       {/* Level breakdown + Lesson distribution */}
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <div className="overflow-x-auto rounded-xl border border-ink/[0.06] bg-white p-4 shadow-card sm:p-5">
-          <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">Level Breakdown</h2>
+          <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">{t('paLevelBreakdown')}</h2>
           <table className="w-full min-w-[420px] text-left text-sm">
             <thead>
               <tr className="text-xs uppercase tracking-wide text-ink/40">
-                <th className="py-2 font-semibold">Level</th>
-                <th className="py-2 font-semibold">Students</th>
-                <th className="py-2 font-semibold">Avg lesson</th>
-                <th className="py-2 font-semibold">Avg homework</th>
-                <th className="py-2 font-semibold">Avg attendance</th>
-                <th className="py-2 font-semibold">Avg exam</th>
+                <th className="py-2 font-semibold">{t('paLevel')}</th>
+                <th className="py-2 font-semibold">{t('paStudents')}</th>
+                <th className="py-2 font-semibold">{t('paAvgLesson')}</th>
+                <th className="py-2 font-semibold">{t('paAvgHomeworkShort')}</th>
+                <th className="py-2 font-semibold">{t('paAvgAttendanceShort')}</th>
+                <th className="py-2 font-semibold">{t('paAvgExam')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/[0.06]">
               {breakdown.map((g) => (
                 <tr key={g.level}>
-                  <td className="py-2 font-medium text-ink">Level {levelToken(g.level)}</td>
+                  <td className="py-2 font-medium text-ink">{t('common:levelLabel', { level: levelToken(g.level) })}</td>
                   <td className="py-2 text-ink/70">{g.count}</td>
                   <td className="py-2 text-ink/70">{pct(g.avgProgress)}</td>
                   <td className="py-2 text-ink/70">{pct(g.avgHomework)}</td>
@@ -247,14 +249,14 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
           </table>
         </div>
 
-        <Panel title="Lesson Distribution">
+        <Panel title={t('paLessonDistribution')}>
           {distribution.length === 0 ? (
-            <p className="text-sm text-ink/50">No students currently placed on a lesson.</p>
+            <p className="text-sm text-ink/50">{t('paNoPlacement')}</p>
           ) : (
             <div className="max-h-64 space-y-1.5 overflow-y-auto pr-1">
               {distribution.map((d) => (
                 <div key={d.lessonNumber} className="flex items-center gap-2 text-xs">
-                  <span className="w-16 flex-shrink-0 text-ink/60">Lesson {d.lessonNumber}</span>
+                  <span className="w-16 flex-shrink-0 text-ink/60">{t('paLessonN', { n: d.lessonNumber })}</span>
                   <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ink/5">
                     <div className="h-full rounded-full bg-brand-500" style={{ width: `${(d.count / maxDistCount) * 100}%` }} />
                   </div>
@@ -268,14 +270,14 @@ export default function ProgressAnalytics({ rows: allRows, levelFilter, loading:
 
       {/* At-Risk students */}
       <div className="mt-4">
-        <Panel title={`At-Risk Students (${atRiskRows.length})`} icon={AlertTriangle}>
+        <Panel title={t('paAtRiskTitle', { count: atRiskRows.length })} icon={AlertTriangle}>
           {atRiskRows.length === 0 ? (
-            <p className="text-sm text-ink/50">No students currently meet the at-risk criteria.</p>
+            <p className="text-sm text-ink/50">{t('paNoAtRisk')}</p>
           ) : (
             <div className="space-y-2">
               {atRiskRows.map((r) => (
                 <div key={r.id} className="flex flex-col gap-0.5 rounded-lg bg-inactive/5 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
-                  <span className="text-sm font-semibold text-ink">{r.name} <span className="font-normal text-ink/50">· Level {levelToken(r.level)}</span></span>
+                  <span className="text-sm font-semibold text-ink">{r.name} <span className="font-normal text-ink/50">· {t('common:levelLabel', { level: levelToken(r.level) })}</span></span>
                   <span className="text-xs text-inactive">{r.atRiskReasons.join(', ')}</span>
                 </div>
               ))}

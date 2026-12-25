@@ -33,5 +33,13 @@
   "updateAvailableBody": "A new version is ready.",
   "updateAvailableBusy": "A new version is ready. Update after you finish your current activity.",
   "updateNow": "Update now",
-  "later": "Later"
+  "later": "Later",
+  "never": "Never",
+  "done": "Done",
+  "close": "Close",
+  "levelLabel": "Level {{level}}",
+  "update": "Update",
+  "openNavMenu": "Open navigation menu",
+  "studentPortal": "Student portal",
+  "routeError": "Something went wrong loading this page."
 }

@@ -8,6 +8,7 @@ import { isChatNotificationsEnabled, setChatNotificationsEnabled } from '../../.
 import ChangePasswordForm from '../components/ChangePasswordForm';
 import TypographySettings from '../components/TypographySettings';
 import ThemeSettings from '../components/ThemeSettings';
+import LanguageSettings from '../components/LanguageSettings';
 import SettingsSection from '../components/SettingsSection';
 import CreateUserForm from '../../students/components/CreateUserForm';
 import BulkCreateStudentAccounts from '../../students/components/BulkCreateStudentAccounts';
@@ -127,7 +128,7 @@ export default function Settings() {
           )}
         </SettingsSection>
 
-        {isStudent && (
+        {(isStudent || isAdmin) && (
           <SettingsSection
             id="language"
             icon={Globe}
@@ -136,14 +137,18 @@ export default function Settings() {
             open={openSection === 'language'}
             onToggle={toggleSection}
           >
-            <select
-              value={i18n.language}
-              onChange={(e) => setLanguage(e.target.value)}
-              className="input sm:w-56"
-            >
-              <option value="en">{t('english')}</option>
-              <option value="uz">{t('uzbek')}</option>
-            </select>
+            {isAdmin ? (
+              <LanguageSettings />
+            ) : (
+              <select
+                value={i18n.language}
+                onChange={(e) => setLanguage(e.target.value)}
+                className="input sm:w-56"
+              >
+                <option value="en">{t('english')}</option>
+                <option value="uz">{t('uzbek')}</option>
+              </select>
+            )}
           </SettingsSection>
         )}
 

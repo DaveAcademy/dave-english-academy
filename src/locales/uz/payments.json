@@ -125,5 +125,10 @@
   "overviewRemainingFilterHint": "To'lamaganlarni ko'rsatish",
   "overviewScopeAll": "Barcha o'quvchilar",
   "overviewScopeLevel": "{{level}}-daraja",
-  "overviewScopeLevelHint": "{{label}} · {{total}} talaba"
+  "overviewScopeLevelHint": "{{label}} · {{total}} talaba",
+  "first_partial": "Birinchi to'lov",
+  "monthly": "Oylik to'lov",
+  "advance": "Oldindan to'lov",
+  "extra": "Qo'shimcha to'lov",
+  "correction": "Tuzatish"
 }

@@ -40,13 +40,21 @@ export function StatusBadge({ status }) {
 
 // Website Engagement status - a separate dimension from account status
 // above, see lib/websiteEngagement.js.
+const WS_LABEL_KEY = {
+  never_logged_in: 'wsNeverLoggedIn',
+  logged_in_no_lessons: 'wsLoggedInNoLessons',
+  learning: 'wsLearning',
+  up_to_date: 'wsUpToDate',
+};
+
 export function WebsiteStatusBadge({ status }) {
+  const { t } = useTranslation('students');
   const meta = WEBSITE_STATUS_META[status];
   if (!meta) return <span className="text-xs text-ink/40">—</span>;
   const tone = TONE[meta.tone];
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone.soft} ${tone.text}`}>
-      {meta.emoji} {meta.label}
+      {meta.emoji} {WS_LABEL_KEY[status] ? t(WS_LABEL_KEY[status], { defaultValue: meta.label }) : meta.label}
     </span>
   );
 }

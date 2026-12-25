@@ -33,5 +33,13 @@
   "updateAvailableBody": "Yangi versiya tayyor.",
   "updateAvailableBusy": "Yangi versiya tayyor. Joriy faoliyatingizdan so'ng yangilang.",
   "updateNow": "Hozir yangilash",
-  "later": "Keyinroq"
+  "later": "Keyinroq",
+  "never": "Hech qachon",
+  "done": "Tayyor",
+  "close": "Yopish",
+  "levelLabel": "{{level}} darajasi",
+  "update": "Yangilash",
+  "openNavMenu": "Navigatsiya menyusini ochish",
+  "studentPortal": "O'quvchi portali",
+  "routeError": "Bu sahifani yuklashda xatolik yuz berdi."
 }

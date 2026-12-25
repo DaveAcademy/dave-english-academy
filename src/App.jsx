@@ -11,7 +11,7 @@ import { AuthProvider, useAuth } from './lib/AuthContext';
 import { applyForUser } from './lib/siteTheme';
 import AuthGate from './features/auth/components/AuthGate';
 import RouteErrorBoundary from './shared/components/RouteErrorBoundary';
-import { syncLanguageForRole } from './i18n';
+import { syncLanguageForRole, syncLanguageForUser, clearLanguageUser } from './i18n';
 import './features/admin/ui/adminPremium.css';
 import './features/student/ui/studentPremium.css';
 
@@ -150,7 +150,9 @@ function AppShell() {
   // enforce the role's language rule as soon as that happens.
   useEffect(() => {
     syncLanguageForRole(role);
-  }, [role]);
+    syncLanguageForUser(profile);
+    return () => clearLanguageUser(profile?.id);
+  }, [role, profile]);
 
   return (
     <AcademyDataProvider key={session.user.id}>
@@ -301,6 +303,7 @@ function PageLoading() {
 }
 
 function MobileHeader({ isStudent, isAdmin, onMenu }) {
+  const { t } = useTranslation('common');
   return (
     <header className={`sticky top-0 z-30 flex items-center gap-3 px-4 py-2.5 md:hidden ${isStudent ? 'sp-mobile-header' : 'bg-brand-700 text-white shadow-md'}`}>
       {!isStudent && (
@@ -308,7 +311,7 @@ function MobileHeader({ isStudent, isAdmin, onMenu }) {
           type="button"
           onClick={onMenu}
           className={`-ml-1 inline-flex items-center justify-center rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${isAdmin ? 'min-h-[44px] min-w-[44px] p-2.5' : 'p-1.5'}`}
-          aria-label="Open navigation menu"
+          aria-label={t('openNavMenu')}
         >
           <Menu size={20} />
         </button>
@@ -318,7 +321,7 @@ function MobileHeader({ isStudent, isAdmin, onMenu }) {
       </div>
       <div className="min-w-0">
         <p className={`text-sm font-semibold leading-tight ${isStudent ? 'text-ink' : ''}`}>Dave Academy</p>
-        {isStudent && <p className="text-[11px] text-ink/50 leading-tight">Student portal</p>}
+        {isStudent && <p className="text-[11px] text-ink/50 leading-tight">{t('studentPortal')}</p>}
       </div>
     </header>
   );

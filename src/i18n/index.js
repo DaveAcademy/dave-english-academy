@@ -45,9 +45,15 @@ import enReading from '../locales/en/reading.json';
 import uzReading from '../locales/uz/reading.json';
 import enPlacement from '../locales/en/placement.json';
 import uzPlacement from '../locales/uz/placement.json';
+import enRankings from '../locales/en/rankings.json';
+import uzRankings from '../locales/uz/rankings.json';
+import { supabase } from '../lib/supabaseClient';
 
 const LANGUAGE_KEY = 'dave-academy-language';
+const SUPPORTED_LANGUAGES = ['uz', 'en'];
+let activeUserId = null;
 const storedLanguage = localStorage.getItem(LANGUAGE_KEY);
+const initialLanguage = SUPPORTED_LANGUAGES.includes(storedLanguage) ? storedLanguage : 'uz';
 
 // Uzbek is the default interface language for first-time visitors (all roles).
 // An explicit saved choice is always respected across sessions/reloads.
@@ -81,6 +87,7 @@ i18n.use(initReactI18next).init({
       onlineTest: enOnlineTest,
       reading: enReading,
       placement: enPlacement,
+      rankings: enRankings,
     },
     uz: {
       common: uzCommon,
@@ -102,9 +109,10 @@ i18n.use(initReactI18next).init({
       onlineTest: uzOnlineTest,
       reading: uzReading,
       placement: uzPlacement,
+      rankings: uzRankings,
     },
   },
-  lng: storedLanguage || 'uz',
+  lng: initialLanguage,
   fallbackLng: 'en',
   defaultNS: 'common',
   interpolation: { escapeValue: false },
@@ -112,9 +120,54 @@ i18n.use(initReactI18next).init({
 
 // The one place that changes the active language. Uzbek is the default for all
 // roles; English remains available via the language switcher. Explicit choices
-// are persisted and respected.
+// are persisted locally and, when signed in, to the user's profile so the
+// preference follows the account across devices.
+// Keep <html lang> in sync even when i18next was initialised from localStorage
+// (a full reload resets the document element to the static markup default).
+function syncDocumentLanguage(lang) {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'uz';
+}
+
+if (typeof document !== 'undefined') syncDocumentLanguage(i18n.language);
+
 export function setLanguage(lang) {
-  applyLanguage(lang);
+  const safe = SUPPORTED_LANGUAGES.includes(lang) ? lang : 'uz';
+  applyLanguage(safe);
+  if (!activeUserId) return Promise.resolve({ persisted: false });
+  return Promise.resolve(
+    supabase
+      .from('profiles')
+      .update({ language: safe })
+      .eq('id', activeUserId)
+      .then(({ error }) => {
+        if (error) {
+          console.warn('setLanguage: account save failed, kept local language only.', error.message);
+          return { persisted: false, error };
+        }
+        return { persisted: true };
+      })
+      .catch((error) => {
+        console.warn('setLanguage: account save failed, kept local language only.', error?.message || error);
+        return { persisted: false, error };
+      }),
+  );
+}
+
+// Apply the signed-in account's saved language (profiles.language). A NULL
+// value means the account has no preference yet - keep the existing local /
+// default behaviour untouched. Called from AppShell whenever the profile is
+// available so a choice made on one device applies on every device.
+export function syncLanguageForUser(profile) {
+  activeUserId = profile?.id ?? null;
+  const saved = profile?.language;
+  if (SUPPORTED_LANGUAGES.includes(saved)) {
+    if (i18n.language !== saved) applyLanguage(saved);
+    else syncDocumentLanguage(saved);
+  }
+}
+
+export function clearLanguageUser(userId) {
+  if (!userId || activeUserId === userId) activeUserId = null;
 }
 
 // Pre-auth login screen default: first-time visitors (nothing ever saved)

@@ -6,11 +6,13 @@ import { Plus, Pencil, Trash2, MessageSquare, MessageSquareOff, Download, Clock,
 import { useAcademy } from '../../../lib/AcademyDataContext';
 import { LevelBadge } from '../../../components/Badge';
 import { getAttachmentUrl } from '../../../lib/db';
+import { useTranslation } from 'react-i18next';
 import { LEVELS, levelToken } from '../../../lib/levels';
 
 const EMPTY_FORM = { topic: '', group_name: '', level: 'A', discussion_enabled: false };
 
 export default function Lessons() {
+  const { t } = useTranslation(['lessons', 'common']);
   const { lessons, curriculumLessons, curriculumProgress, addLesson, editLesson, removeLesson, advanceCurriculumProgress, error } = useAcademy();
   const [progressDrafts, setProgressDrafts] = useState({});
   const [progressSaving, setProgressSaving] = useState(null);
@@ -158,14 +160,14 @@ export default function Lessons() {
     <div>
       <header className="ap-pagehead mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="font-display text-2xl font-bold text-ink">Lessons</h1>
-          <p className="mt-1 text-sm text-ink/50">Create and manage lessons.</p>
+          <h1 className="font-display text-2xl font-bold text-ink">{t('lessons:title')}</h1>
+          <p className="mt-1 text-sm text-ink/50">{t('lessons:adminSubtitle')}</p>
         </div>
         <button
           onClick={() => (formOpen ? resetForm() : setFormOpen(true))}
           className="ap-btn ap-btn-primary flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
         >
-          <Plus size={16} /> Add lesson
+          <Plus size={16} /> {t('lessons:adminAddLesson')}
         </button>
       </header>
 
@@ -178,8 +180,8 @@ export default function Lessons() {
           aria-controls="lesson-progress-editor"
         >
           <div>
-            <p className="text-sm font-semibold text-ink">Level progress</p>
-            <p className="text-xs text-ink/45">Set current lesson per level</p>
+            <p className="text-sm font-semibold text-ink">{t('lessons:adminLevelProgress')}</p>
+            <p className="text-xs text-ink/45">{t('lessons:adminLevelProgressHint')}</p>
           </div>
           <ChevronDown size={18} className={`text-ink/45 transition-transform ${progressOpen ? 'rotate-180' : ''}`} />
         </button>
@@ -187,7 +189,7 @@ export default function Lessons() {
           {LEVELS.map((level) => (
             <div key={level} className="flex flex-wrap items-center gap-2">
               <LevelBadge level={level} />
-              <span className="text-xs text-ink/50">is on lesson</span>
+              <span className="text-xs text-ink/50">{t('lessons:adminIsOnLesson')}</span>
               <input
                 type="number"
                 min="0"
@@ -200,7 +202,7 @@ export default function Lessons() {
                 disabled={progressSaving === level}
                 className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60 min-h-[44px]"
               >
-                {progressSaving === level ? 'Saving...' : 'Update'}
+                {progressSaving === level ? t('common:saving') : t('lessons:adminUpdate')}
               </button>
             </div>
           ))}
@@ -211,14 +213,14 @@ export default function Lessons() {
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by lesson number or title..."
+          placeholder={t('lessons:adminSearchPlaceholder')}
           className="ap-input input w-full sm:max-w-xs min-h-[44px]"
         />
         <div className="ap-seg flex overflow-hidden rounded-lg border border-ink/15 text-xs font-semibold w-full sm:w-auto">
           {[
-            ['all', 'All'],
-            ['curriculum', 'Shared Curriculum'],
-            ['legacy', 'Legacy'],
+            ['all', t('lessons:adminAll')],
+            ['curriculum', t('lessons:adminSharedCurriculum')],
+            ['legacy', t('lessons:adminLegacy')],
           ].map(([value, label]) => (
             <button
               key={value}
@@ -237,20 +239,20 @@ export default function Lessons() {
         <form onSubmit={handleSubmit} className="mb-4 grid gap-3 rounded-xl bg-white p-4 shadow-card sm:grid-cols-2">
           <input
             required
-            placeholder="Topic"
+            placeholder={t('lessons:adminTopicPlaceholder')}
             value={form.topic}
             onChange={(e) => setForm({ ...form, topic: e.target.value })}
             className="input sm:col-span-2"
           />
           <input
-            placeholder="Group (optional)"
+            placeholder={t('lessons:adminGroupOptional')}
             value={form.group_name}
             onChange={(e) => setForm({ ...form, group_name: e.target.value })}
             className="input"
           />
           <select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })} className="input">
             {LEVELS.map((lvl) => (
-              <option key={lvl} value={lvl}>Level {levelToken(lvl)}</option>
+              <option key={lvl} value={lvl}>{t('common:levelLabel', { level: levelToken(lvl) })}</option>
             ))}
           </select>
           <label className="flex items-center gap-2 text-sm text-ink/70 sm:col-span-2">
@@ -260,7 +262,7 @@ export default function Lessons() {
               onChange={(e) => setForm({ ...form, discussion_enabled: e.target.checked })}
               className="h-4 w-4 rounded border-ink/20"
             />
-            Allow students to discuss this lesson in Messages
+            {t('lessons:adminAllowDiscussion')}
           </label>
 
           <div className="flex gap-2 sm:col-span-2">
@@ -269,11 +271,11 @@ export default function Lessons() {
               disabled={saving}
               className="flex-1 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
             >
-              {saving ? 'Saving...' : editingId ? 'Save changes' : 'Add lesson'}
+              {saving ? t('common:saving') : editingId ? t('common:saveChanges') : t('lessons:adminAddLesson')}
             </button>
             {editingId && (
               <button type="button" onClick={resetForm} className="rounded-lg border border-ink/15 px-4 py-2.5 text-sm font-semibold text-ink/60">
-                Cancel
+                {t('common:cancel')}
               </button>
             )}
           </div>
@@ -282,7 +284,7 @@ export default function Lessons() {
 
       {filteredRows.length === 0 ? (
         <div className="rounded-xl bg-white p-10 text-center shadow-card">
-          <p className="font-display text-lg font-semibold text-ink">No lessons yet</p>
+          <p className="font-display text-lg font-semibold text-ink">{t('lessons:noLessonsYet')}</p>
         </div>
       ) : (
         <div className="mb-4 space-y-1.5">
@@ -295,7 +297,7 @@ export default function Lessons() {
                       <p className="truncate text-sm font-medium text-ink/45">
                         <span className="opacity-70">#{cl.lesson_number} </span>{cl.title}
                       </p>
-                      <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-ink/35"><Clock size={10} /> Coming Soon</span>
+                      <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-ink/35"><Clock size={10} /> {t('lessons:adminComingSoon')}</span>
                     </div>
                     <button
                       onClick={() => {
@@ -303,8 +305,8 @@ export default function Lessons() {
                         setFormOpen(true);
                       }}
                       className="ap-iconbtn inline-flex min-h-[44px] min-w-[44px] flex-shrink-0 items-center justify-center rounded-md text-ink/40 hover:bg-ink/5"
-                      aria-label="Create this lesson"
-                      title="Create this lesson"
+                      aria-label={t('lessons:adminCreateLesson')}
+                      title={t('lessons:adminCreateLesson')}
                     >
                       <Plus size={16} />
                     </button>
@@ -318,7 +320,7 @@ export default function Lessons() {
                 className={`rounded-xl px-3 py-2 shadow-card sm:px-4 sm:py-3 ${selectedLesson?.id === l.id ? 'bg-brand-600 text-white' : 'bg-white text-ink'}`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <Link to={`/lessons/${l.id}`} className="min-w-0 flex-1" title="Open Lesson Hub">
+                  <Link to={`/lessons/${l.id}`} className="min-w-0 flex-1" title={t('lessons:adminOpenLessonHub')}>
                     <p className="text-[15px] font-semibold leading-snug hover:underline sm:text-base">
                       {l.curriculum_lessons && <span className="opacity-70">#{l.curriculum_lessons.lesson_number} </span>}
                       {l.topic}
@@ -327,28 +329,28 @@ export default function Lessons() {
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs opacity-80">
                   {l.curriculum_lessons ? (
-                    <span className="inline-flex items-center rounded-full bg-brand-500/15 px-1.5 py-0.5 font-semibold">Shared</span>
+                    <span className="inline-flex items-center rounded-full bg-brand-500/15 px-1.5 py-0.5 font-semibold">{t('lessons:adminShared')}</span>
                   ) : (
-                    <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">Legacy</span>
+                    <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">{t('lessons:adminLegacy')}</span>
                   )}
                   {l.group_name && <span className="max-w-[160px] truncate sm:max-w-none">{l.group_name}</span>}
                   {l.level && <LevelBadge level={l.level} />}
-                  {l.discussion_enabled && <span className="inline-flex items-center rounded-full bg-active/15 px-1.5 py-0.5 font-semibold">Discussion</span>}
+                  {l.discussion_enabled && <span className="inline-flex items-center rounded-full bg-active/15 px-1.5 py-0.5 font-semibold">{t('lessons:adminDiscussion')}</span>}
                   {l.pdf_path ? (
                     <span className="inline-flex items-center rounded-full bg-active/15 px-1.5 py-0.5 font-semibold">PDF</span>
                   ) : (
-                    <span className="inline-flex items-center rounded-full bg-inactive/15 px-1.5 py-0.5 font-semibold">No PDF</span>
+                    <span className="inline-flex items-center rounded-full bg-inactive/15 px-1.5 py-0.5 font-semibold">{t('lessons:adminNoPdf')}</span>
                   )}
-                  <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">{l.vocabulary_count} words</span>
+                  <span className="inline-flex items-center rounded-full bg-ink/10 px-1.5 py-0.5 font-semibold">{t('lessons:adminWordCount', { count: l.vocabulary_count })}</span>
                 </div>
                 <div className="mt-1 flex items-center justify-end gap-0.5">
                   {l.pdf_path && (
-                    <button onClick={(e) => { e.stopPropagation(); handleOpenPdf(l.pdf_path); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label="Open PDF" title="Open PDF"><Download size={16} /></button>
+                    <button onClick={(e) => { e.stopPropagation(); handleOpenPdf(l.pdf_path); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label={t('lessons:adminOpenPdf')} title={t('lessons:adminOpenPdf')}><Download size={16} /></button>
                   )}
-                  <button onClick={(e) => { e.stopPropagation(); startEdit(l); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label="Edit lesson" title="Edit lesson"><Pencil size={16} /></button>
-                  <button onClick={(e) => { e.stopPropagation(); editLesson(l.id, { discussion_enabled: !l.discussion_enabled }); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label={l.discussion_enabled ? 'Disable discussion' : 'Enable discussion'} title={l.discussion_enabled ? 'Disable student discussion' : 'Enable student discussion'}>{l.discussion_enabled ? <MessageSquareOff size={16} /> : <MessageSquare size={16} />}</button>
-                  <Link to={`/chat?type=lesson&id=${l.id}`} onClick={(e) => e.stopPropagation()} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label="Open discussion"><MessageSquare size={16} /></Link>
-                  <button onClick={(e) => { e.stopPropagation(); handleDelete(l.id); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-inactive hover:bg-inactive/10'}`} aria-label="Delete lesson" title="Delete lesson"><Trash2 size={16} /></button>
+                  <button onClick={(e) => { e.stopPropagation(); startEdit(l); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label={t('lessons:adminEditLesson')} title={t('lessons:adminEditLesson')}><Pencil size={16} /></button>
+                  <button onClick={(e) => { e.stopPropagation(); editLesson(l.id, { discussion_enabled: !l.discussion_enabled }); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label={l.discussion_enabled ? t('lessons:adminDisableDiscussion') : t('lessons:adminEnableDiscussion')} title={l.discussion_enabled ? t('lessons:adminDisableStudentDiscussion') : t('lessons:adminEnableStudentDiscussion')}>{l.discussion_enabled ? <MessageSquareOff size={16} /> : <MessageSquare size={16} />}</button>
+                  <Link to={`/chat?type=lesson&id=${l.id}`} onClick={(e) => e.stopPropagation()} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-ink/40 hover:bg-ink/5'}`} aria-label={t('lessons:adminOpenDiscussion')}><MessageSquare size={16} /></Link>
+                  <button onClick={(e) => { e.stopPropagation(); handleDelete(l.id); }} className={`ap-iconbtn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md ${selectedLesson?.id === l.id ? 'text-white/80 hover:bg-white/10' : 'text-inactive hover:bg-inactive/10'}`} aria-label={t('lessons:adminDeleteLesson')} title={t('lessons:adminDeleteLesson')}><Trash2 size={16} /></button>
                 </div>
               </div>
             );

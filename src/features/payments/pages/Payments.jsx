@@ -1019,7 +1019,7 @@ export default function Payments() {
           <div className="ap-modal max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-start justify-between">
               <h2 className="font-display text-lg font-bold text-ink">{modalStudent.real_name}</h2>
-              <button onClick={closeModal} aria-label="Close" className="rounded-md p-2 text-ink/40 hover:bg-ink/5 hover:text-ink min-h-[36px] min-w-[36px] flex items-center justify-center">
+              <button onClick={closeModal} aria-label={t('common:close')} className="rounded-md p-2 text-ink/40 hover:bg-ink/5 hover:text-ink min-h-[36px] min-w-[36px] flex items-center justify-center">
                 <X size={18} />
               </button>
             </div>
@@ -1201,7 +1201,7 @@ export default function Payments() {
           <div className="ap-modal ap-modal-sm w-full max-w-sm rounded-xl bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex items-center justify-between">
               <p className="font-display text-base font-semibold text-ink">{t('payments:correctionTitle')}</p>
-              <button onClick={closeCorrection} aria-label="Close" className="rounded-md p-2 text-ink/40 hover:bg-ink/5 min-h-[36px] min-w-[36px] flex items-center justify-center">
+              <button onClick={closeCorrection} aria-label={t('common:close')} className="rounded-md p-2 text-ink/40 hover:bg-ink/5 min-h-[36px] min-w-[36px] flex items-center justify-center">
                 <X size={18} className="text-ink/40" />
               </button>
             </div>
@@ -1275,7 +1275,7 @@ export default function Payments() {
                 <h2 className="font-display text-lg font-bold text-ink">{t('payments:bulkTitle')}</h2>
                 <p className="text-sm text-ink/50">{t('payments:bulkSubtitle')}</p>
               </div>
-              <button onClick={closeBulkModal} aria-label="Close" className="rounded-md p-2 text-ink/40 hover:bg-ink/5 min-h-[36px] min-w-[36px] flex items-center justify-center">
+              <button onClick={closeBulkModal} aria-label={t('common:close')} className="rounded-md p-2 text-ink/40 hover:bg-ink/5 min-h-[36px] min-w-[36px] flex items-center justify-center">
                 <X size={18} />
               </button>
             </div>

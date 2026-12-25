@@ -21,6 +21,13 @@ function formatDateTime(iso) {
   return new Date(iso).toLocaleDateString();
 }
 
+const WS_LABEL_KEY = {
+  never_logged_in: 'wsNeverLoggedIn',
+  logged_in_no_lessons: 'wsLoggedInNoLessons',
+  learning: 'wsLearning',
+  up_to_date: 'wsUpToDate',
+};
+
 export default function Students() {
   const { t } = useTranslation(['students', 'common']);
   const { students, groups, attendance, exams, examScores, homeworkStatus, lessons, curriculumProgress, loading, error, addStudent, editStudent, removeStudent, importStudents } = useAcademy();
@@ -211,7 +218,7 @@ export default function Students() {
         <select value={filters.websiteStatus} onChange={(e) => setFilters({ ...filters, websiteStatus: e.target.value })} aria-label={t('allWebsiteStatuses', { defaultValue: 'All website statuses' })} className="ap-select input sm:w-auto">
           <option value="">{t('allWebsiteStatuses', { defaultValue: 'All website statuses' })}</option>
           {Object.entries(WEBSITE_STATUS_META).map(([key, meta]) => (
-            <option key={key} value={key}>{meta.emoji} {meta.label}</option>
+            <option key={key} value={key}>{meta.emoji} {t(WS_LABEL_KEY[key] || key, { defaultValue: meta.label })}</option>
           ))}
         </select>
       </div>

@@ -27,6 +27,7 @@
 
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Tag, ChevronDown, ChevronUp, ArrowUp, ArrowDown } from 'lucide-react';
 import { useAcademy } from '../../../lib/AcademyDataContext';
 import { useAuth } from '../../../lib/AuthContext';
@@ -43,12 +44,14 @@ import {
   listClassScores,
 } from '../../../lib/db';
 import { LEVELS, levelToken } from '../../../lib/levels';
-import { addDaysISO, addMonthsISO, todayISO, todayTashkentISO, formatMonthDay } from '../../../utils/date';
+import { addDaysISO, addMonthsISO, todayISO, todayTashkentISO, formatMonthDay, formatMonthYear } from '../../../utils/date';
 
 const PERIODS = ['class', 'week', 'month', 'all_time'];
-const PERIOD_LABEL = { class: 'Class', week: 'This Week', month: 'This Month', all_time: 'All Time' };
+const PERIOD_LABEL_KEY = { class: 'periodClass', week: 'periodWeek', month: 'periodMonth', all_time: 'periodAll' };
 
 export default function Rankings() {
+  const { t, i18n } = useTranslation(['rankings', 'common']);
+  const dateLocale = i18n.language === 'uz' ? 'uz' : 'en-US';
   const { students, awardStudentPoints, bulkAwardStudentPoints, error } = useAcademy();
   const { role, session } = useAuth();
   const isAdmin = role === 'administrator';
@@ -219,7 +222,7 @@ export default function Rankings() {
     const { student, points, reason, categoryKey } = awardConfirming;
     const sig = `${student.id}|${categoryKey}|${points}|${reason}`;
     if (lastAwardSignature?.sig === sig && Date.now() - lastAwardSignature.at < DUP_WINDOW_MS) {
-      setAwardMessage('That exact award was just submitted. Check the leaderboard before resubmitting.');
+      setAwardMessage(t('duplicateAward'));
       setAwardConfirming(null);
       return;
     }
@@ -237,14 +240,14 @@ export default function Rankings() {
         awardedBy: session.user.id,
         classSessionId: openSession && sessionLevel === student.level ? openSession.id : null,
       });
-      setAwardMessage(`${points > 0 ? 'Added' : 'Deducted'} ${points > 0 ? '+' : ''}${points} ${points > 0 ? 'to' : 'from'} ${student.real_name}.`);
+      setAwardMessage(points > 0 ? t('addedMsg', { points, name: student.real_name }) : t('deductedMsg', { points: Math.abs(points), name: student.real_name }));
       setAwardStudentId('');
       setAwardPointsValue('');
       setAwardReason('');
       setAwardConfirming(null);
       bumpRefresh();
     } catch {
-      setAwardMessage('Could not award points. Please try again.');
+      setAwardMessage(t('awardFailed'));
       setAwardConfirming(null);
     } finally {
       setAwardPending(false);
@@ -345,7 +348,7 @@ export default function Rankings() {
     if (entries.length === 0) return;
     const batchKey = `${sessionGroupId}|${sessionDate}|${entries.map(({ student, points }) => `${student.id}:${points}`).sort().join('|')}`;
     if (lastClassScoreSignature?.sig === batchKey && Date.now() - lastClassScoreSignature.at < DUP_WINDOW_MS) {
-      setClassScoreMessage('That exact set of scores was just submitted. Check the Class tab before resubmitting.');
+      setClassScoreMessage(t('duplicateClassScore'));
       return;
     }
     setLastClassScoreSignature({ sig: batchKey, at: Date.now() });
@@ -365,7 +368,7 @@ export default function Rankings() {
           classSessionId: activeSession.id,
         }))
       );
-      setClassScoreMessage(`Recorded the Class Score for ${entries.length} student${entries.length === 1 ? '' : 's'}.`);
+      setClassScoreMessage(t('recordedScores', { count: entries.length }));
       setRecordedClassScores((prev) => {
         const next = { ...prev };
         for (const { student, points } of entries) next[student.id] = points;
@@ -376,8 +379,8 @@ export default function Rankings() {
     } catch (err) {
       setClassScoreMessage(
         err?.code === '23505'
-          ? 'One or more of these students already has a Class Score recorded for this session.'
-          : 'Could not record Class Scores. Please try again.'
+          ? t('duplicateClassScoreEntry')
+          : t('classScoreFailed')
       );
     } finally {
       setClassScorePending(false);
@@ -588,17 +591,15 @@ export default function Rankings() {
   return (
     <div className="ap-rankings">
       <header className="ap-pagehead mb-4">
-        <h1 className="font-display text-2xl font-bold text-ink">Rankings</h1>
+        <h1 className="font-display text-2xl font-bold text-ink">{t('title')}</h1>
         <p className="mt-1 text-sm text-ink/50">
-          {isAdmin
-            ? 'Ranked by points.'
-            : isTeacher
-              ? teacherLevels === null
-                ? 'Loading your assigned levels...'
-                : teacherLevels.length > 0
-                  ? `Showing your assigned level(s): ${teacherLevels.join(', ')}.`
-                  : "You haven't been assigned to any levels yet - ask your administrator."
-              : 'Ranked by points.'}
+          {isAdmin || !isTeacher
+            ? t('subtitle')
+            : teacherLevels === null
+              ? t('teacherLoading')
+              : teacherLevels.length > 0
+                ? t('teacherLevels', { levels: teacherLevels.join(', ') })
+                : t('teacherNone')}
         </p>
       </header>
 
@@ -606,13 +607,13 @@ export default function Rankings() {
 
       {ranked.length === 0 && (
         <div className="mb-4 rounded-xl bg-white p-10 text-center shadow-card">
-          <p className="font-display text-lg font-semibold text-ink">No active students</p>
+          <p className="font-display text-lg font-semibold text-ink">{t('noActiveStudents')}</p>
         </div>
       )}
 
       <section className="mb-4 rounded-xl bg-white p-4 shadow-card">
         <div className="ap-pagehead mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-sm font-bold text-ink">Level Leaderboard</h2>
+          <h2 className="font-display text-sm font-bold text-ink">{t('levelLeaderboard')}</h2>
           <div className="flex flex-wrap gap-1.5">
             <div className="flex gap-1">
               {LEVELS.map((lvl) => (
@@ -638,7 +639,7 @@ export default function Rankings() {
                     boardPeriod === p ? 'bg-brand-600 text-white' : 'bg-ink/5 text-ink/60 hover:text-ink'
                   }`}
                 >
-                  {PERIOD_LABEL[p]}
+                  {t(PERIOD_LABEL_KEY[p])}
                 </button>
               ))}
             </div>
@@ -649,7 +650,7 @@ export default function Rankings() {
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {boardPeriod !== 'all_time' && boardGroups && boardGroups.length > 1 && (
               <select value={boardGroupId} onChange={(e) => setBoardGroupId(e.target.value)} className="input w-auto min-h-[44px] text-sm">
-                <option value="">Select group...</option>
+                <option value="">{t('selectGroup')}</option>
                 {boardGroups.map((g) => (
                   <option key={g.id} value={g.id}>
                     {g.name}
@@ -671,19 +672,19 @@ export default function Rankings() {
                   onClick={() => navReferenceDate(boardPeriod === 'week' ? -1 : 0, boardPeriod === 'month' ? -1 : 0)}
                   className="inline-flex min-h-[44px] items-center rounded-lg bg-ink/5 px-3 py-2 font-semibold hover:bg-ink/10"
                 >
-                  ← Prev
+                  {t('prev')}
                 </button>
                 <span className="font-medium text-ink/70">
                   {boardPeriod === 'week'
-                    ? `Week of ${formatMonthDay(new Date(`${boardReferenceDate}T00:00:00Z`))}`
-                    : new Date(`${boardReferenceDate}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}
+                    ? t('weekOf', { date: formatMonthDay(new Date(`${boardReferenceDate}T00:00:00Z`)) })
+                    : formatMonthYear(new Date(`${boardReferenceDate}T00:00:00Z`), dateLocale)}
                 </span>
                 <button
                   type="button"
                   onClick={() => navReferenceDate(boardPeriod === 'week' ? 1 : 0, boardPeriod === 'month' ? 1 : 0)}
                   className="inline-flex min-h-[44px] items-center rounded-lg bg-ink/5 px-3 py-2 font-semibold hover:bg-ink/10"
                 >
-                  Next →
+                  {t('next')}
                 </button>
               </div>
             )}
@@ -692,9 +693,9 @@ export default function Rankings() {
 
         {boardPeriod === 'all_time' ? (
           board === null ? (
-            <p className="py-6 text-center text-sm text-ink/50">Loading...</p>
+            <p className="py-6 text-center text-sm text-ink/50">{t('loading')}</p>
           ) : board.length === 0 ? (
-            <p className="py-6 text-center text-sm text-ink/50">No active students in Level {levelToken(boardLevel)}.</p>
+            <p className="py-6 text-center text-sm text-ink/50">{t('noStudentsInLevel', { level: levelToken(boardLevel) })}</p>
           ) : (
             <>
               <div className="space-y-2 md:hidden">
@@ -703,11 +704,11 @@ export default function Rankings() {
                     <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold ${medal(row.rank - 1)} ${medalText(row.rank - 1)}`}>{row.rank}</span>
                     <div className="min-w-0 flex-1">
                       <p className="font-medium text-ink break-words">{row.real_name}</p>
-                      <p className="text-xs text-ink/50">Attendance: {row.attendance_rate != null ? `${row.attendance_rate}%` : '—'}</p>
+                      <p className="text-xs text-ink/50">{t('attendanceColon', { value: row.attendance_rate != null ? `${row.attendance_rate}%` : '—' })}</p>
                     </div>
                     <div className="text-right flex-shrink-0">
                       <p className="text-lg font-bold text-brand-600">{row.points}</p>
-                      <p className="text-[11px] text-ink/40">pts</p>
+                      <p className="text-[11px] text-ink/40">{t('pts')}</p>
                     </div>
                   </div>
                 ))}
@@ -716,11 +717,11 @@ export default function Rankings() {
                 <table className="w-full min-w-[520px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-ink/10">
-                    <th className="px-3 py-2 font-semibold text-ink/70">Rank</th>
-                    <th className="px-3 py-2 font-semibold text-ink/70">Name</th>
-                    <th className="px-3 py-2 font-semibold text-ink/70">Points</th>
-                    {boardPeriod !== 'all_time' && <th className="px-3 py-2 font-semibold text-ink/70">Change</th>}
-                    <th className="px-3 py-2 font-semibold text-ink/70">Attendance</th>
+                    <th className="px-3 py-2 font-semibold text-ink/70">{t('rank')}</th>
+                    <th className="px-3 py-2 font-semibold text-ink/70">{t('name')}</th>
+                    <th className="px-3 py-2 font-semibold text-ink/70">{t('points')}</th>
+                    {boardPeriod !== 'all_time' && <th className="px-3 py-2 font-semibold text-ink/70">{t('change')}</th>}
+                    <th className="px-3 py-2 font-semibold text-ink/70">{t('attendance')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -757,34 +758,34 @@ export default function Rankings() {
           )
         ) : !boardGroupId ? (
           <p className="py-6 text-center text-sm text-ink/50">
-            {boardGroups === null ? 'Loading...' : 'Select a group to see its leaderboard.'}
+            {boardGroups === null ? t('loading') : t('selectGroupPrompt')}
           </p>
         ) : matrixView === null ? (
-          <p className="py-6 text-center text-sm text-ink/50">Loading...</p>
+          <p className="py-6 text-center text-sm text-ink/50">{t('loading')}</p>
         ) : boardPeriod === 'class' && matrixView.rows.length === 0 ? (
-          <p className="py-6 text-center text-sm text-ink/50">No session opened for this date.</p>
+          <p className="py-6 text-center text-sm text-ink/50">{t('noSession')}</p>
         ) : boardPeriod !== 'class' && matrixView.sessions.length === 0 ? (
           <p className="py-6 text-center text-sm text-ink/50">
-            No classes were held {boardPeriod === 'week' ? 'this week' : 'this month'} yet.
+            {boardPeriod === 'week' ? t('noClassesWeek') : t('noClassesMonth')}
           </p>
         ) : boardPeriod !== 'class' && !matrixAnyRecorded && !hasLegacyPoints ? (
-          <p className="py-6 text-center text-sm text-ink/50">No Class Scores have been recorded yet.</p>
+          <p className="py-6 text-center text-sm text-ink/50">{t('noClassScores')}</p>
         ) : (
           <div className="ap-tablewrap overflow-x-auto">
             {hasLegacyPoints && (
-              <p className="mb-2 text-xs text-ink/50">Includes historical August class points.</p>
+              <p className="mb-2 text-xs text-ink/50">{t('legacyNote')}</p>
             )}
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-ink/10">
-                  <th className="sticky left-0 z-10 whitespace-nowrap bg-white px-3 py-2 font-semibold text-ink/70">Student</th>
+                  <th className="sticky left-0 z-10 whitespace-nowrap bg-white px-3 py-2 font-semibold text-ink/70">{t('student')}</th>
                   {matrixView.sessions.map((s) => (
                     <th key={s.id} className="whitespace-nowrap px-3 py-2 text-center font-semibold text-ink/70">
-                      {formatMonthDay(new Date(`${s.date}T00:00:00Z`))}
+                      {formatMonthDay(new Date(`${s.date}T00:00:00Z`), dateLocale)}
                     </th>
                   ))}
                   <th className="whitespace-nowrap px-3 py-2 text-center font-bold text-ink">
-                    {boardPeriod === 'week' ? 'Weekly Total' : boardPeriod === 'month' ? 'Monthly Total' : 'Points'}
+                    {boardPeriod === 'week' ? t('weeklyTotal') : boardPeriod === 'month' ? t('monthlyTotal') : t('points')}
                   </th>
                 </tr>
               </thead>
@@ -811,7 +812,7 @@ export default function Rankings() {
                       {row.legacyPoints !== 0 && (
                         <span
                           className="ml-1 align-top text-xs font-normal text-amber-700"
-                          title="Includes historical August class points"
+                          title={t('legacyNote')}
                         >
                           *
                         </span>
@@ -828,20 +829,17 @@ export default function Rankings() {
       {canAwardAtAll && awardableLevels.length > 0 && (
         <section className="mb-4 rounded-xl bg-white p-4 shadow-card">
           <div className="mb-1 flex items-center justify-between gap-2">
-            <h2 className="font-display text-sm font-bold text-ink">Class Score</h2>
+            <h2 className="font-display text-sm font-bold text-ink">{t('classScore')}</h2>
             <Link to="/rankings/manual-entry" className="inline-flex min-h-[44px] items-center text-xs font-medium text-brand-600 hover:text-brand-700">
-              Enter a past date &rarr;
+              {t('enterPastDate')} &rarr;
             </Link>
           </div>
           <p className="mb-3 text-xs text-ink/50">
-            One final score per student for this class - your complete evaluation of the lesson (homework, prep,
-            vocabulary, participation, games, everything). No separate categories. Select the level (and group, if
-            it has more than one), enter each student's score, and submit - today's class session is found or
-            created automatically. Need to backfill a missed or past class? Use{' '}
+            {t('classScoreDescBefore')}{' '}
             <Link to="/rankings/manual-entry" className="inline-flex min-h-[44px] items-center font-medium text-brand-600 hover:underline">
-              Manual Class Score Entry
+              {t('manualEntry')}
             </Link>{' '}
-            instead.
+            {t('classScoreDescAfter')}
           </p>
           <div className="mb-3 flex flex-wrap items-end gap-2">
             <div className="flex gap-1">
@@ -860,7 +858,7 @@ export default function Rankings() {
             </div>
             {sessionClassGroups && sessionClassGroups.length > 1 && (
               <select value={sessionGroupId} onChange={(e) => setSessionGroupId(e.target.value)} className="input w-auto min-h-[44px] text-sm">
-                <option value="">Select group...</option>
+                <option value="">{t('selectGroup')}</option>
                 {sessionClassGroups.map((g) => (
                   <option key={g.id} value={g.id}>
                     {g.name}
@@ -870,15 +868,14 @@ export default function Rankings() {
             )}
           </div>
           {classScoreStudents.length === 0 && (
-            <p className="rounded-lg bg-ink/5 p-3 text-xs text-ink/60">No students found for this level/group.</p>
+            <p className="rounded-lg bg-ink/5 p-3 text-xs text-ink/60">{t('noStudentsForLevelGroup')}</p>
           )}
           {classScoreStudents.length > 0 && (
             <>
               <p className="mb-2 text-xs font-medium text-active">
-                Level {levelToken(sessionLevel)}
-                {openSessionGroupName ? ` (${openSessionGroupName})` : ''} - {sessionDate}.
+                {t('sessionLine', { level: levelToken(sessionLevel), group: openSessionGroupName ? ` (${openSessionGroupName})` : '', date: sessionDate })}
                 {classScoreDoneStudents.length > 0 &&
-                  ` ${classScoreDoneStudents.length} of ${classScoreStudents.length} already recorded.`}
+                  ` ${t('recordedOf', { recorded: classScoreDoneStudents.length, total: classScoreStudents.length })}`}
               </p>
               {classScorePendingStudents.length > 0 && (
                 <div className="grid gap-2 sm:grid-cols-2">
@@ -892,7 +889,7 @@ export default function Rankings() {
                         step="1"
                         value={classScoreValues[s.id] ?? ''}
                         onChange={(e) => setClassScoreValue(s.id, e.target.value)}
-                        placeholder="Score"
+                        placeholder={t('scorePlaceholder')}
                         className="input w-24 min-h-[44px] text-right text-sm"
                       />
                     </div>
@@ -904,7 +901,7 @@ export default function Rankings() {
                   {classScoreDoneStudents.map((s) => (
                     <div key={s.id} className="flex items-center justify-between gap-2 rounded-lg bg-active/10 px-3 py-2">
                       <span className="text-sm text-ink">{s.real_name}</span>
-                      <span className="text-sm font-semibold text-active">{recordedClassScores[s.id]} pts</span>
+                      <span className="text-sm font-semibold text-active">{t('pointsWithValue', { points: recordedClassScores[s.id] })}</span>
                     </div>
                   ))}
                 </div>
@@ -917,12 +914,12 @@ export default function Rankings() {
                   className="mt-3 min-h-[44px] w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                 >
                   {classScorePending
-                    ? 'Saving...'
-                    : `Record Class Score${classScorePendingCount === 1 ? '' : 's'}${classScorePendingCount > 0 ? ` (${classScorePendingCount})` : ''}`}
+                    ? t('common:saving')
+                    : `${classScorePendingCount === 1 ? t('recordClassScore') : t('recordClassScores')}${classScorePendingCount > 0 ? ` (${classScorePendingCount})` : ''}`}
                 </button>
               )}
               {classScorePendingStudents.length === 0 && (
-                <p className="mt-3 text-xs font-medium text-active">All students in this session have a Class Score recorded.</p>
+                <p className="mt-3 text-xs font-medium text-active">{t('allRecorded')}</p>
               )}
             </>
           )}
@@ -943,14 +940,14 @@ export default function Rankings() {
           >
             <span className="flex items-center gap-2">
               <Tag size={16} className="text-brand-500" />
-              <h2 className="font-display text-sm font-bold text-ink">Add Points</h2>
+              <h2 className="font-display text-sm font-bold text-ink">{t('addPoints')}</h2>
             </span>
             {detailedOpen ? <ChevronUp size={16} className="text-ink/40" /> : <ChevronDown size={16} className="text-ink/40" />}
           </button>
           {detailedOpen && (
             <div className="border-t border-ink/5 p-4 pt-3">
               <p className="mb-3 text-xs text-ink/50">
-                Pick a student, type the points (use a minus sign to deduct - the badge confirms ADD or DEDUCT), and write why. Reason is required.
+                {t('addPointsDesc')}
               </p>
               <form onSubmit={requestAward} className="grid gap-2 sm:grid-cols-3">
                 <select
@@ -959,7 +956,7 @@ export default function Rankings() {
                   className="input sm:col-span-1"
                   required
                 >
-                  <option value="">Select student...</option>
+                  <option value="">{t('selectStudent')}</option>
                   {awardableStudents.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.real_name}
@@ -972,7 +969,7 @@ export default function Rankings() {
                     step="1"
                     value={awardPointsValue}
                     onChange={(e) => setAwardPointsValue(e.target.value)}
-                    placeholder="Points (e.g. 5 or -2)"
+                    placeholder={t('pointsPlaceholder')}
                     className="input w-full pr-20"
                     required
                   />
@@ -982,7 +979,7 @@ export default function Rankings() {
                         Number(awardPointsValue) > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                       }`}
                     >
-                      {Number(awardPointsValue) > 0 ? 'ADD' : 'DEDUCT'}
+                      {Number(awardPointsValue) > 0 ? t('add') : t('deduct')}
                     </span>
                   )}
                 </div>
@@ -990,7 +987,7 @@ export default function Rankings() {
                   type="text"
                   value={awardReason}
                   onChange={(e) => setAwardReason(e.target.value)}
-                  placeholder="Reason (required)"
+                  placeholder={t('reasonPlaceholder')}
                   className="input sm:col-span-1"
                   required
                 />
@@ -999,31 +996,31 @@ export default function Rankings() {
                   disabled={awardPending}
                   className="rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50 sm:col-span-3"
                 >
-                  {awardPending ? 'Saving...' : 'Save'}
+                  {awardPending ? t('common:saving') : t('common:save')}
                 </button>
               </form>
               {awardConfirming && (
                 <div className="mt-3 rounded-lg border border-ink/10 bg-ink/[0.02] p-3">
-                  <p className="mb-2 text-sm font-semibold text-ink">Confirm this adjustment</p>
+                  <p className="mb-2 text-sm font-semibold text-ink">{t('confirmAdjustment')}</p>
                   <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-sm">
-                    <dt className="text-ink/50">Student</dt>
+                    <dt className="text-ink/50">{t('student')}</dt>
                     <dd className="font-medium text-ink">{awardConfirming.student.real_name}</dd>
-                    <dt className="text-ink/50">Direction</dt>
+                    <dt className="text-ink/50">{t('direction')}</dt>
                     <dd>
                       <span
                         className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                           awardConfirming.points > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                         }`}
                       >
-                        {awardConfirming.points > 0 ? 'ADD' : 'DEDUCT'}
+                        {awardConfirming.points > 0 ? t('add') : t('deduct')}
                       </span>
                     </dd>
-                    <dt className="text-ink/50">Points</dt>
+                    <dt className="text-ink/50">{t('points')}</dt>
                     <dd className="font-medium text-ink">
                       {awardConfirming.points > 0 ? '+' : ''}
                       {awardConfirming.points}
                     </dd>
-                    <dt className="text-ink/50">Reason</dt>
+                    <dt className="text-ink/50">{t('reason')}</dt>
                     <dd className="text-ink">{awardConfirming.reason}</dd>
                   </dl>
                   <div className="mt-3 flex gap-2">
@@ -1035,7 +1032,7 @@ export default function Rankings() {
                         awardConfirming.points > 0 ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'
                       }`}
                     >
-                      {awardPending ? 'Saving...' : `Confirm ${awardConfirming.points > 0 ? 'ADD' : 'DEDUCT'}`}
+                      {awardPending ? t('common:saving') : (awardConfirming.points > 0 ? t('confirmAdd') : t('confirmDeduct'))}
                     </button>
                     <button
                       type="button"
@@ -1043,7 +1040,7 @@ export default function Rankings() {
                       disabled={awardPending}
                       className="rounded-lg border border-ink/15 px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-ink/5 disabled:opacity-50"
                     >
-                      Cancel
+                      {t('common:cancel')}
                     </button>
                   </div>
                 </div>

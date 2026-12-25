@@ -7,10 +7,12 @@
 // existing award flow).
 
 import { useState, useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CheckCircle2, XCircle, Clock, ChevronDown, ChevronRight, Inbox } from 'lucide-react';
 import { listHomeworkAnswersForReview, gradeHomeworkAnswer } from '../../../lib/db';
 
 const STAGE_LABEL = { vocabulary: 'Vocabulary', grammar: 'Grammar', practice: 'Practice', review: 'Review' };
+const STAGE_LABEL_KEY = { vocabulary: 'arStageVocabulary', grammar: 'arStageGrammar', practice: 'arStagePractice', review: 'arStageReview' };
 
 function flatten(row) {
   const q = row.homework_questions || {};
@@ -26,6 +28,7 @@ function flatten(row) {
     lessonTitle: lesson.topic || lesson.curriculum_lessons?.title || hw.title || '',
     homeworkId: hw.id,
     stageId: stage.id,
+    stageKey: stage.stage_key,
     stageLabel: STAGE_LABEL[stage.stage_key] || stage.title || 'Stage',
     questionId: q.id,
     questionType: q.question_type,
@@ -87,27 +90,28 @@ function expectedSummary(item) {
   }
 }
 
-function StatusPill({ isCorrect }) {
+function StatusPill({ isCorrect, t }) {
   if (isCorrect === true)
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-100">
-        <CheckCircle2 size={11} /> Correct
+        <CheckCircle2 size={11} /> {t('arCorrect')}
       </span>
     );
   if (isCorrect === false)
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-bold text-red-600 ring-1 ring-red-100">
-        <XCircle size={11} /> Incorrect
+        <XCircle size={11} /> {t('arIncorrect')}
       </span>
     );
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700 ring-1 ring-amber-200">
-      <Clock size={11} /> Pending review
+      <Clock size={11} /> {t('arPendingReview')}
     </span>
   );
 }
 
 export default function HomeworkAnswerReview({ callerIsStaff }) {
+  const { t } = useTranslation(['homework', 'common']);
   const [pending, setPending] = useState([]);
   const [graded, setGraded] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -132,7 +136,7 @@ export default function HomeworkAnswerReview({ callerIsStaff }) {
       );
     } catch (e) {
       console.error('HomeworkAnswerReview load failed:', e);
-      setError('Could not load answers for review.');
+      setError(t('arLoadFailed'));
     } finally {
       setLoading(false);
     }
@@ -163,7 +167,7 @@ export default function HomeworkAnswerReview({ callerIsStaff }) {
       });
       await reload();
     } catch (e) {
-      setError(e.message || 'Could not save the decision.');
+      setError(e.message || t('arSaveFailed'));
     } finally {
       setGradingId(null);
     }
@@ -182,25 +186,25 @@ export default function HomeworkAnswerReview({ callerIsStaff }) {
               {item.studentName} <span className="font-medium text-ink/40">· {item.lessonRef} {item.lessonTitle}</span>
             </span>
             <span className="mt-0.5 block truncate text-xs text-ink/50">
-              {item.stageLabel} · {item.questionText}
+              {STAGE_LABEL_KEY[item.stageKey] ? t(STAGE_LABEL_KEY[item.stageKey]) : item.stageLabel} · {item.questionText}
             </span>
           </span>
-          <StatusPill isCorrect={item.isCorrect} />
+          <StatusPill isCorrect={item.isCorrect} t={t} />
           {open ? <ChevronDown size={15} className="shrink-0 text-ink/40" /> : <ChevronRight size={15} className="shrink-0 text-ink/40" />}
         </button>
         {open && (
           <div className="space-y-2 border-t border-ink/5 px-3 py-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wide text-ink/40">Question</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-ink/40">{t('arQuestion')}</p>
               <p className="mt-0.5 whitespace-pre-wrap text-sm leading-relaxed text-ink">{item.questionText}</p>
             </div>
             <div className="rounded-lg bg-paper/60 px-3 py-2 ring-1 ring-ink/[0.04]">
-              <p className="text-[11px] font-bold uppercase tracking-wide text-ink/40">Student answer</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-ink/40">{t('arStudentAnswer')}</p>
               <p className="mt-0.5 whitespace-pre-wrap text-sm font-medium leading-relaxed text-ink">{answerSummary(item)}</p>
             </div>
             {expectedSummary(item) && (
               <div className="rounded-lg bg-brand-50/60 px-3 py-2 ring-1 ring-brand-100">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-brand-700/70">Expected</p>
+                <p className="text-[11px] font-bold uppercase tracking-wide text-brand-700/70">{t('arExpected')}</p>
                 <p className="mt-0.5 whitespace-pre-wrap text-sm leading-relaxed text-brand-800">{expectedSummary(item)}</p>
               </div>
             )}
@@ -212,14 +216,14 @@ export default function HomeworkAnswerReview({ callerIsStaff }) {
                   disabled={gradingId === item.id}
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-active px-4 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
-                  <CheckCircle2 size={14} /> {isPendingList ? 'Mark correct' : 'Change to correct'}
+                  <CheckCircle2 size={14} /> {isPendingList ? t('arMarkCorrect') : t('arChangeToCorrect')}
                 </button>
                 <button
                   onClick={() => handleGrade(item, false)}
                   disabled={gradingId === item.id}
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-inactive px-4 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
-                  <XCircle size={14} /> {isPendingList ? 'Mark incorrect' : 'Change to incorrect'}
+                  <XCircle size={14} /> {isPendingList ? t('arMarkIncorrect') : t('arChangeToIncorrect')}
                 </button>
               </div>
             )}
@@ -231,16 +235,15 @@ export default function HomeworkAnswerReview({ callerIsStaff }) {
 
   return (
     <div className="mt-8">
-      <h2 className="mb-1 text-sm font-bold uppercase tracking-wide text-ink/50">Written answers — manual review</h2>
+      <h2 className="mb-1 text-sm font-bold uppercase tracking-wide text-ink/50">{t('arTitle')}</h2>
       <p className="mb-2 text-xs text-ink/50">
-        Answers the auto-grader could not decide. Mark each correct or incorrect — the student sees the result
-        immediately and stage progress updates. No points are awarded here; use the existing award flow for points.
+        {t('arDesc')}
       </p>
-      {loading && <p className="text-xs text-ink/40">Loading answers…</p>}
+      {loading && <p className="text-xs text-ink/40">{t('arLoading')}</p>}
       {error && <p className="mb-2 text-xs font-semibold text-inactive">{error}</p>}
       {!loading && pending.length === 0 ? (
         <div className="flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm text-ink/50 shadow-card">
-          <Inbox size={15} className="text-ink/30" /> Nothing awaiting review.
+          <Inbox size={15} className="text-ink/30" /> {t('arNothingPending')}
         </div>
       ) : (
         <div className="space-y-2">{pending.map((item) => renderRow(item, true))}</div>
@@ -252,7 +255,7 @@ export default function HomeworkAnswerReview({ callerIsStaff }) {
             className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline"
           >
             {showGraded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-            Recently reviewed ({graded.length})
+            {t('arRecentlyReviewed', { count: graded.length })}
           </button>
           {showGraded && <div className="mt-2 space-y-2">{graded.map((item) => renderRow(item, false))}</div>}
         </div>

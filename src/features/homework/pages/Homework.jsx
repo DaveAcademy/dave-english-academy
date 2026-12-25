@@ -403,8 +403,7 @@ const {
       {selected && (
         <>
           <p className="mt-6 text-xs text-ink/50">
-            This only shows submissions for admin-assigned Homework. Students can also upload work directly from a
-            lesson ("Submit Work") - see <strong>All Submissions</strong> below for those too.
+            {t('swNotePrefix')} <strong>{t('swAllSubmissions')}</strong> {t('swNoteSuffix')}
           </p>
           <div id="homework-grading-section" className="mb-2 mt-2 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -476,22 +475,20 @@ const {
           previous flat Submit Work list - this is now the one place to
           find who has pending work across either domain. */}
       <div className="mt-8">
-        <h2 className="mb-1 text-sm font-bold uppercase tracking-wide text-ink/50">All Submissions (Homework + Submit Work)</h2>
+        <h2 className="mb-1 text-sm font-bold uppercase tracking-wide text-ink/50">{t('swAllSubmissionsTitle')}</h2>
         <p className="mb-2 text-xs text-ink/50">
-          Every student with homework or Submit Work history, grouped by level - both graded/reviewed and still
-          needing attention. This is the complete picture across both upload paths; the roster above only covers
-          Homework-domain assignments. Click a student to see their submissions.
+          {t('swAllSubmissionsDesc')}
         </p>
-        {workLoading && <p className="mb-2 text-xs text-ink/40">Loading Submit Work submissions…</p>}
+        {workLoading && <p className="mb-2 text-xs text-ink/40">{t('swLoadingSubmissions')}</p>}
         {LEVELS.every((lvl) => levelGroups[lvl].length === 0) ? (
-          <div className="rounded-xl bg-white p-6 text-center text-sm text-ink/50 shadow-card">No submissions yet.</div>
+          <div className="rounded-xl bg-white p-6 text-center text-sm text-ink/50 shadow-card">{t('swNoSubmissionsYet')}</div>
         ) : (
           <div className="space-y-4">
             {LEVELS.filter((lvl) => levelGroups[lvl].length > 0).map((lvl) => (
               <div key={lvl}>
                 <div className="mb-1.5 flex items-center gap-2">
                   <LevelBadge level={lvl} />
-                  <span className="text-xs font-semibold text-ink/40">{levelGroups[lvl].length} student{levelGroups[lvl].length === 1 ? '' : 's'}</span>
+                  <span className="text-xs font-semibold text-ink/40">{t('swStudentCount', { count: levelGroups[lvl].length })}</span>
                 </div>
                 <div className="space-y-1.5">
                   {levelGroups[lvl].map(({ student, submissionCount, items }) => {
@@ -511,7 +508,7 @@ const {
                               submissionCount > 0 ? 'bg-active/10 text-active' : 'bg-ink/5 text-ink/40'
                             }`}
                           >
-                            {submissionCount > 0 ? `${submissionCount} submission${submissionCount === 1 ? '' : 's'}` : 'No submissions'}
+                            {submissionCount > 0 ? t('swSubmissionCount', { count: submissionCount }) : t('swNoSubmissions')}
                           </span>
                         </button>
                         {expanded && (
@@ -522,7 +519,7 @@ const {
                                   <div>
                                     <div className="flex flex-wrap items-center gap-1.5">
                                       <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/50">
-                                        {item.source === 'homework' ? 'Homework' : 'Submit Work'}
+                                        {item.source === 'homework' ? t('swHomework') : t('swSubmitWork')}
                                       </span>
                                       <span
                                         className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
@@ -531,17 +528,17 @@ const {
                                       >
                                         {item.source === 'homework'
                                           ? item.pending
-                                            ? 'Needs grading'
-                                            : `Graded · ${item.score}`
+                                            ? t('needsGrading')
+                                            : t('swGradedScore', { score: item.score })
                                           : item.pending
-                                            ? 'Needs review'
+                                            ? t('swNeedsReview')
                                             : item.pointsAwarded != null
-                                              ? `Reviewed · +${item.pointsAwarded}`
-                                              : 'Reviewed'}
+                                              ? t('swReviewedPoints', { points: item.pointsAwarded })
+                                              : t('swReviewed')}
                                       </span>
                                     </div>
                                     <p className="mt-0.5 text-xs text-ink/50">
-                                      {item.source === 'homework' ? item.title : item.lessonTopic || 'Unknown lesson'}
+                                      {item.source === 'homework' ? item.title : item.lessonTopic || t('swUnknownLesson')}
                                       {item.date && ` · ${new Date(item.date).toLocaleString()}`}
                                     </p>
                                      {(item.answerFileUrl || item.files.length > 0) && (
@@ -551,7 +548,7 @@ const {
                                              onClick={() => handleOpenFile(item.answerFileUrl)}
                                              className="flex items-center gap-1 rounded-md border border-ink/10 bg-white px-2 py-1 text-xs font-medium text-brand-600 hover:bg-brand-50"
                                            >
-                                             <Paperclip size={11} /> {item.answerFileName || 'Submission'}
+                                             <Paperclip size={11} /> {item.answerFileName || t('swSubmissionFallback')}
                                            </button>
                                          )}
                                          {item.files.length > 0 && (
@@ -559,7 +556,7 @@ const {
                                              onClick={() => handleOpenGallery(item.files.map((f) => f.file_url), 0)}
                                              className="inline-flex items-center gap-1 rounded-md border border-ink/10 bg-white px-2 py-1 text-xs font-medium text-ink/70 hover:border-brand-200 hover:text-brand-600"
                                            >
-                                             <ImageIcon size={11} /> {item.files.length} photo{item.files.length === 1 ? '' : 's'} — view
+                                             <ImageIcon size={11} /> {t('swPhotoView', { count: item.files.length })}
                                            </button>
                                          )}
                                        </div>
@@ -570,7 +567,7 @@ const {
                                       onClick={() => goToHomeworkGrading(item.homeworkId)}
                                       className="flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5"
                                     >
-                                      <Pencil size={13} /> Go to grading
+                                      <Pencil size={13} /> {t('swGoToGrading')}
                                     </button>
                                   ) : (
                                     item.lessonId && (
@@ -578,7 +575,7 @@ const {
                                         to={`/lessons/${item.lessonId}`}
                                         className="flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5"
                                       >
-                                        <ExternalLink size={13} /> Review on lesson
+                                        <ExternalLink size={13} /> {t('swReviewOnLesson')}
                                       </Link>
                                     )
                                   )}
@@ -608,21 +605,21 @@ const {
       )}
 
       {lightbox && (
-        <div role="dialog" aria-modal="true" aria-label="Photo review" className="fixed inset-0 z-40 flex flex-col bg-black/80 backdrop-blur-sm">
+        <div role="dialog" aria-modal="true" aria-label={t('swPhotoReview')} className="fixed inset-0 z-40 flex flex-col bg-black/80 backdrop-blur-sm">
           <div className="flex items-center justify-between px-4 py-3 text-white">
             <p className="text-sm font-semibold">{lightbox.label} {lightbox.urls.length > 1 && `— ${lightbox.index + 1} / ${lightbox.urls.length}`}</p>
-            <button onClick={() => setLightbox(null)} className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label="Close"><X size={16} /></button>
+            <button onClick={() => setLightbox(null)} className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label={t('common:close')}><X size={16} /></button>
           </div>
           <div className="flex flex-1 items-center justify-center gap-2 p-4">
             {lightbox.urls.length > 1 && (
-              <button onClick={() => setLightbox((lb) => ({ ...lb, index: (lb.index - 1 + lb.urls.length) % lb.urls.length }))} className="shrink-0 rounded-full bg-white/15 p-2 text-white hover:bg-white/25" aria-label="Previous"><ChevronDown className="rotate-90" size={18} /></button>
+              <button onClick={() => setLightbox((lb) => ({ ...lb, index: (lb.index - 1 + lb.urls.length) % lb.urls.length }))} className="shrink-0 rounded-full bg-white/15 p-2 text-white hover:bg-white/25" aria-label={t('swPrevious')}><ChevronDown className="rotate-90" size={18} /></button>
             )}
-            <img src={lightbox.urls[lightbox.index]} alt="Student evidence" className="max-h-[70vh] max-w-[90vw] rounded-lg bg-white object-contain shadow-xl" />
+            <img src={lightbox.urls[lightbox.index]} alt={t('swStudentEvidence')} className="max-h-[70vh] max-w-[90vw] rounded-lg bg-white object-contain shadow-xl" />
             {lightbox.urls.length > 1 && (
-              <button onClick={() => setLightbox((lb) => ({ ...lb, index: (lb.index + 1) % lb.urls.length }))} className="shrink-0 rounded-full bg-white/15 p-2 text-white hover:bg-white/25" aria-label="Next"><ChevronRight size={18} /></button>
+              <button onClick={() => setLightbox((lb) => ({ ...lb, index: (lb.index + 1) % lb.urls.length }))} className="shrink-0 rounded-full bg-white/15 p-2 text-white hover:bg-white/25" aria-label={t('swNext')}><ChevronRight size={18} /></button>
             )}
           </div>
-          <p className="px-4 pb-4 text-center text-xs text-white/60">Teacher review — verify whole page visible, answers readable, not a screenshot of the PDF. Use feedback + score to approve or request improvement.</p>
+          <p className="px-4 pb-4 text-center text-xs text-white/60">{t('swTeacherReviewHint')}</p>
         </div>
       )}
     </div>

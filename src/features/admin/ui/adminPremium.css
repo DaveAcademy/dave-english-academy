@@ -1006,3 +1006,89 @@
 .admin-premium.admin-premium .ap-rankings .ap-btn { min-height: 44px; }
 .admin-premium.admin-premium .ap-rankings input,
 .admin-premium.admin-premium .ap-rankings select { min-height: 44px; }
+
+/* ===== Admin Settings: account language selector ===== */
+.admin-premium.admin-premium .ap-lang-desc {
+  margin: 0 0 14px;
+  max-width: 60ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--adm-muted);
+}
+.admin-premium.admin-premium .ap-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.admin-premium.admin-premium .ap-lang-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--adm-line);
+  background: var(--adm-glass);
+  color: var(--adm-text);
+  font: 600 14px/1.2 var(--adm-font);
+  text-align: left;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(var(--adm-blur-sm)) saturate(var(--adm-sat));
+  backdrop-filter: blur(var(--adm-blur-sm)) saturate(var(--adm-sat));
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease;
+}
+.admin-premium.admin-premium .ap-lang-option:hover {
+  border-color: var(--adm-accent2);
+}
+.admin-premium.admin-premium .ap-lang-option:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--adm-accent2);
+}
+.admin-premium.admin-premium .ap-lang-option.is-active {
+  border-color: var(--adm-accent);
+  background: var(--adm-glass-solid);
+  color: var(--adm-accent-ink);
+  box-shadow: 0 0 0 3px rgba(79, 110, 247, .16), var(--adm-shadow-sm);
+}
+.admin-premium.admin-premium .ap-lang-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.admin-premium.admin-premium .ap-lang-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.admin-premium.admin-premium .ap-lang-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--adm-line);
+  color: transparent;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.admin-premium.admin-premium .ap-lang-option.is-active .ap-lang-check {
+  border-color: var(--adm-accent);
+  background: var(--adm-accent);
+  color: var(--adm-on-accent);
+}
+.admin-premium.admin-premium .ap-lang-status {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.admin-premium.admin-premium .ap-lang-status.is-ok { color: var(--adm-good); }
+.admin-premium.admin-premium .ap-lang-status.is-error { color: var(--adm-bad); }
+@media (max-width: 359px) {
+  .admin-premium.admin-premium .ap-lang-grid { grid-template-columns: 1fr; }
+}

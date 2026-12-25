@@ -133,10 +133,25 @@ export function formatWeekdayDate(date, locale = 'en-US', { short = false } = {}
 
 /** Full date + time, for the upcoming-lessons list timestamp. Uses 'en-GB'
  * only for the time digits (24-hour format) - a reliably-supported locale
- * for that purpose, not a dependency on 'uz' Intl support. */
+ * for that purpose, not a dependency on 'uz' Intl support.
+ * Accepts a Date or a timestamp string (e.g. Supabase timestamptz), so
+ * callers don't have to pre-convert. Uses Asia/Tashkent calendar components
+ * for Uzbek so the displayed day matches academy time. */
 export function formatDateTime(date, locale = 'en-US') {
-  if (locale === 'uz') return `${uzDayMonth(date)}, ${date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
-  return date.toLocaleString('en-US');
+  const d = date instanceof Date ? date : new Date(date);
+  if (Number.isNaN(d.getTime())) return '';
+  if (locale === 'uz') {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tashkent', year: 'numeric', month: 'numeric', day: 'numeric',
+    }).formatToParts(d);
+    const get = (type) => parts.find((p) => p.type === type)?.value;
+    const day = Number(get('day'));
+    const month = Number(get('month'));
+    const y = Number(get('year'));
+    const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' });
+    return `${day}-${UZ_MONTHS[month - 1]} ${y}, ${time}`;
+  }
+  return d.toLocaleString('en-US', { timeZone: 'Asia/Tashkent' });
 }
 
 /** Compact day-month only, no weekday - for list rows (point history,
@@ -174,7 +189,20 @@ export function formatFullDateNumeric(date = new Date(), locale = 'en-US') {
  * formatFullDateNumeric, for anything payment/billing-date related. */
 export function formatDateOnly(iso, locale = 'en-US') {
   if (!iso) return '';
-  const [y, m, d] = iso.split('-').map(Number);
+  let datePart = String(iso);
+  // Timestamps (e.g. Supabase timestamptz) arrive as full ISO strings with a
+  // "T" separator. Resolve their calendar date in the academy's timezone
+  // rather than feeding the whole string into the date-only split below
+  // (which produced "NaN <month>").
+  if (datePart.includes('T')) {
+    const d = new Date(datePart);
+    if (Number.isNaN(d.getTime())) return '';
+    datePart = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tashkent' }).format(d);
+  } else {
+    datePart = datePart.slice(0, 10);
+  }
+  const [y, m, d] = datePart.split('-').map(Number);
+  if (!y || !m || !d) return '';
   if (locale === 'uz') return `${d}-${UZ_MONTHS[m - 1]} ${y}`;
   return `${d} ${MONTH_NAMES[m - 1]} ${y}`;
 }

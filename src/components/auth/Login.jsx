@@ -71,7 +71,7 @@ export default function Login() {
           </button>
         </form>
         <p className="mt-5 text-center text-xs text-[color:var(--pub-muted)]">
-          <Link to="/" className="hover:text-brand-600 underline-offset-2 hover:underline">← Back to website</Link>
+          <Link to="/" className="hover:text-brand-600 underline-offset-2 hover:underline">← {t('backToWebsite')}</Link>
         </p>
       </div>
     </div>

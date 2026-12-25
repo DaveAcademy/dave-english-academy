@@ -125,5 +125,10 @@
   "overviewRemainingFilterHint": "Show unpaid students",
   "overviewScopeAll": "All students",
   "overviewScopeLevel": "Level {{level}}",
-  "overviewScopeLevelHint": "{{label}} · {{total}} students"
+  "overviewScopeLevelHint": "{{label}} · {{total}} students",
+  "first_partial": "First payment",
+  "monthly": "Monthly payment",
+  "advance": "Advance payment",
+  "extra": "Extra payment",
+  "correction": "Correction"
 }

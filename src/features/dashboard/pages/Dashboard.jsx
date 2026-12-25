@@ -33,7 +33,7 @@ import WebsiteEngagementSummary from '../../../components/WebsiteEngagementSumma
 import { TONE } from '../../../utils/tone';
 import { formatUZS } from '../../../utils/format';
 import { attendanceRate, filterByYearMonth } from '../../../utils/attendance';
-import { currentAndPreviousMonth, trendFrom } from '../../../utils/date';
+import { currentAndPreviousMonth, trendFrom, formatWeekdayName, formatFullDateNumeric, timeOfDayGreeting } from '../../../utils/date';
 import { LEVELS, levelToken } from '../../../lib/levels';
 import { buildStudentProgressRows, summarizeProgress } from '../../../lib/progressAnalytics';
 import { buildWebsiteEngagementRows, summarizeWebsiteEngagement } from '../../../lib/websiteEngagement';
@@ -385,8 +385,8 @@ function AdminDashboard() {
       <header className="ar-mast">
         <div className="ar-hero">
           <div>
-            <p className="ar-eyebrow">{new Date().toLocaleDateString(i18n.language === 'uz' ? 'uz' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>
-            <h1 className="ar-h1">{t('greeting', { name: profile?.full_name?.split(' ')[0] || '' , defaultValue: 'Good morning, {{name}}' })}</h1>
+            <p className="ar-eyebrow">{formatWeekdayName(new Date(), dateLocale)}, {formatFullDateNumeric(new Date(), dateLocale)}</p>
+            <h1 className="ar-h1">{t(timeOfDayGreeting(), { name: profile?.full_name?.split(' ')[0] || '' })}</h1>
             <p className="ar-summary">{loading ? '' : t('adminHeroSummary', { active: stats.active, collectionRate: stats.collectionRate, attendanceFragment: stats.attendanceRateNow == null ? t('adminHeroNoAttendance') : t('adminHeroAttendancePercent', { rate: stats.attendanceRateNow }) })}</p>
           </div>
           <div className="hero-right" style={{display:'flex',gap:10,alignItems:'center',flexWrap:'wrap'}}>
