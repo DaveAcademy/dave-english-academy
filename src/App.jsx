@@ -251,7 +251,7 @@ function RoutedContent({ isStudent }) {
             <Route path="/" element={<Dashboard />} />
             <Route path="/students" element={<Students />} />
             <Route path="/groups" element={<GroupsManagement />} />
-            <Route path="/payments" element={<Payments />} />
+            <Route path="/payments" element={role === 'administrator' ? <Payments /> : <Navigate to="/" replace />} />
             {/* <Route path="/reminders" element={<Reminders />} /> */}
             <Route path="/attendance" element={<Attendance />} />
             <Route path="/lessons" element={<Lessons />} />
@@ -265,8 +265,8 @@ function RoutedContent({ isStudent }) {
             <Route path="/game-results" element={<GameResults />} />
             <Route path="/dictionary-admin" element={role === 'teacher' ? <DictionaryAdmin /> : <Navigate to="/" replace />} />
             <Route path="/recognition" element={<Recognition />} />
-            <Route path="/reports" element={<Reports />} />
-            <Route path="/online-test-analytics" element={<AdminOnlineTestAnalytics />} />
+            <Route path="/reports" element={role === 'administrator' ? <Reports /> : <Navigate to="/" replace />} />
+            <Route path="/online-test-analytics" element={role === 'administrator' ? <AdminOnlineTestAnalytics /> : <Navigate to="/" replace />} />
             <Route path="/placement-review" element={<PlacementReview />} />
             {READING_PREVIEW && <Route path="/reading-analytics" element={<ReadingAnalytics />} />}
             {/* AI Assistant hidden from normal navigation - page, client, and
