@@ -289,13 +289,24 @@ log "OK: production alias now points to promoted candidate $PROMOTED_ID"
 
 log "== 15. Post-promotion release gate on production alias =="
 if ! $PYTHON_BIN "$MAIN_REPO/scripts/release-gate.py" --url "https://$PROD_ALIAS" --expected-commit "$CANDIDATE_SHA" --expected-env "production" --expect-self-destroying-sw; then
-  warn "POST-PROMOTION GATE FAILED. Attempting automatic rollback to $ROLLBACK_ID..."
-  if vercel promote "$ROLLBACK_ID" --yes; then
-    warn "Rollback promote command issued for $ROLLBACK_ID. Verify production alias and run release gate manually."
-  else
-    warn "Automatic rollback command failed. Manual rollback required: vercel promote $ROLLBACK_ID --yes"
+  warn "POST-PROMOTION GATE FAILED. Evaluating safe rollback..."
+  CURRENT_AFTER_FAIL="$(vercel inspect "$PROD_ALIAS" 2>/dev/null | grep -m1 -oE 'dpl_[A-Za-z0-9]+' | head -1 || true)"
+  if [[ "$CURRENT_AFTER_FAIL" != "$CANDIDATE_ID" ]]; then
+    fail "POST-PROMOTION GATE FAILED and production alias moved to ${CURRENT_AFTER_FAIL:-unknown} (not our candidate $CANDIDATE_ID). NOT rolling back automatically. Manual investigation required."
   fi
-  fail "POST-PROMOTION GATE FAILED. Automatic rollback attempted. Verify production immediately."
+  warn "Production still points to failed candidate $CANDIDATE_ID. Attempting automatic rollback to recorded rollback target $ROLLBACK_ID..."
+  if vercel promote "$ROLLBACK_ID" --yes; then
+    ROLLED_BACK_ID="$(vercel inspect "$PROD_ALIAS" 2>/dev/null | grep -m1 -oE 'dpl_[A-Za-z0-9]+' | head -1 || true)"
+    if [[ "$ROLLED_BACK_ID" != "$ROLLBACK_ID" ]]; then
+      fail "POST-PROMOTION GATE FAILED. Rollback promote issued but alias is ${ROLLED_BACK_ID:-unknown} (expected $ROLLBACK_ID). Manual intervention required."
+    fi
+    if ! $PYTHON_BIN "$MAIN_REPO/scripts/release-gate.py" --url "https://$PROD_ALIAS" --expected-commit "$ROLLBACK_COMMIT" --expected-env "production" --expect-self-destroying-sw; then
+      fail "POST-PROMOTION GATE FAILED. Rollback promoted $ROLLBACK_ID but rollback verification gate failed. Manual intervention required."
+    fi
+    fail "POST-PROMOTION GATE FAILED. Automatic rollback to $ROLLBACK_ID succeeded and rollback gate passed."
+  else
+    fail "POST-PROMOTION GATE FAILED. Automatic rollback command failed. Manual rollback required: vercel promote $ROLLBACK_ID --yes"
+  fi
 fi
 
 log "== 15. Post-promotion smoke checklist (manual) =="
