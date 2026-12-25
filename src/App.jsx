@@ -12,6 +12,7 @@ import { applyForUser } from './lib/siteTheme';
 import AuthGate from './features/auth/components/AuthGate';
 import RouteErrorBoundary from './shared/components/RouteErrorBoundary';
 import { syncLanguageForRole, syncLanguageForUser, clearLanguageUser } from './i18n';
+import SeasonalSnowfall from './components/seasonal/SeasonalSnowfall';
 import './features/admin/ui/adminPremium.css';
 import './features/student/ui/studentPremium.css';
 
@@ -97,6 +98,7 @@ const Install = lazy(() => import('./pages/Install'));
 export default function App() {
   return (
     <BrowserRouter>
+      <SeasonalSnowfall />
       <Routes>
         {/* Public: reachable before login, so students can install the PWA
             straight from a shared link without an account in hand yet. */}
