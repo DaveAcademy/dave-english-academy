@@ -8,7 +8,7 @@ This document is the single authoritative deployment procedure. Do not use any o
 - Production alias: `https://dave-english-academy.vercel.app`
 - Vercel project: `dave-english-academy` (`prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY`, team `student-management-system2`)
 - Production Supabase: `usqzcsoolkbuxyiiawmx`
-- Staging Supabase (must never be deployed to prod): `houmgtsywbuxyiiawmx`
+- Staging Supabase (must never be deployed to prod): `houmgtsywbxtgsccrkpi`
 
 Verify live production before any release:
 ```bash
