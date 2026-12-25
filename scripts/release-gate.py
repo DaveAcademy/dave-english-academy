@@ -67,7 +67,7 @@ console.log(JSON.stringify(results));
         env = os.environ.copy()
         env.setdefault('SHOT_DIR', td)
         try:
-            r = subprocess.run([node, script, base], cwd=pw_dir, env=env, text=True, capture_output=True, timeout=180)
+            r = subprocess.run([node, script, base], cwd=pw_dir, env=env, text=True, encoding='utf-8', errors='replace', capture_output=True, timeout=180)
         except Exception as e:
             return False, [f'browser check could not run: {e}']
         out = (r.stdout or '').strip()
