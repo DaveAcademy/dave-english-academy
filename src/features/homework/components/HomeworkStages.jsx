@@ -318,6 +318,8 @@ export function HomeworkStages({ homeworkId, studentId, focusStageKey, onFinaliz
   const answeredTotal = requiredStages.reduce((n, s) => n + (questions[s.id] || []).length, 0);
   const answeredCount = requiredStages.reduce(
     (n, s) => n + (questions[s.id] || []).filter((q) => answers[q.id]).length, 0);
+  const awaitingCount = requiredStages.reduce(
+    (n, s) => n + (questions[s.id] || []).filter((q) => answers[q.id] && answers[q.id].is_correct == null).length, 0);
   const correctCount = requiredStages.reduce(
     (n, s) => n + (questions[s.id] || []).filter((q) => answers[q.id]?.is_correct === true).length, 0);
 
@@ -484,6 +486,7 @@ export function HomeworkStages({ homeworkId, studentId, focusStageKey, onFinaliz
           <p className="mt-0.5 text-xs font-semibold tabular-nums text-ink/60">
             {t('completedDetail', { correct: correctCount, answered: answeredCount })}
             {answeredTotal > 0 ? ` · ${answeredCount}/${answeredTotal}` : ''}
+            {awaitingCount > 0 ? ' · ' + t('awaitingReviewCount', { count: awaitingCount, defaultValue: awaitingCount + ' awaiting teacher review' }) : ''}
           </p>
           {finalResult && (
             <div className="mt-3 rounded-xl border border-brand-200 bg-brand-50 p-3">

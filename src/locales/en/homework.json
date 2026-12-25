@@ -207,5 +207,6 @@
   "resultUnchanged": "Already submitted - result unchanged.",
   "autoGraded": "Homework submitted & graded automatically.",
   "gradeFinalPoints": "{{correct}}/{{max}} points - grade is final",
-  "gradeFinal": "grade is final"
+  "gradeFinal": "grade is final",
+  "awaitingReviewCount": "{{count}} awaiting teacher review"
 }

@@ -207,5 +207,6 @@
   "resultUnchanged": "Allaqachon yuborilgan - natija o‘zgarmadi.",
   "autoGraded": "Uy vazifasi yuborildi va avtomatik baholandi.",
   "gradeFinalPoints": "{{correct}}/{{max}} ball - baho yakunlandi",
-  "gradeFinal": "baho yakunlandi"
+  "gradeFinal": "baho yakunlandi",
+  "awaitingReviewCount": "{{count}} ta javob o‘qituvchi tekshiruvini kutmoqda"
 }
