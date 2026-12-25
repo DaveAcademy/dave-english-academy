@@ -12,15 +12,17 @@
 // auto_graded columns) — never answer_data.is_correct, which does not exist.
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CheckCircle2, XCircle, Clock, Send } from 'lucide-react';
 import { normalizeTranslationAnswer } from '../../../lib/normalizeTranslation';
 
 function ResultBanner({ savedAnswer, explanation }) {
+  const { t } = useTranslation('homework');
   if (!savedAnswer) return null;
   if (savedAnswer.is_correct === true) {
     return (
       <div className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
-        <span className="inline-flex items-center gap-1"><CheckCircle2 size={14} /> Correct!</span>
+        <span className="inline-flex items-center gap-1"><CheckCircle2 size={14} /> {t('resultCorrect')}</span>
         {explanation && <p className="mt-1 text-xs font-normal text-emerald-700/80">{explanation}</p>}
       </div>
     );
@@ -31,33 +33,34 @@ function ResultBanner({ savedAnswer, explanation }) {
     if (savedAnswer.graded_by && !savedAnswer.auto_graded) {
       return (
         <div className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700 ring-1 ring-amber-200">
-          <span className="inline-flex items-center gap-1"><Clock size={13} /> Graded by your teacher.</span>
+          <span className="inline-flex items-center gap-1"><Clock size={13} /> {t('resultTeacherGraded')}</span>
           {explanation && <p className="mt-1 text-xs font-normal text-amber-700/80">{explanation}</p>}
         </div>
       );
     }
     return (
       <div className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-600 ring-1 ring-red-100">
-        <span className="inline-flex items-center gap-1"><XCircle size={14} /> Not quite — try again.</span>
+        <span className="inline-flex items-center gap-1"><XCircle size={14} /> {t('resultIncorrect')}</span>
         {explanation && <p className="mt-1 text-xs font-normal text-red-500">{explanation}</p>}
       </div>
     );
   }
   return (
     <div className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700 ring-1 ring-amber-200">
-      <span className="inline-flex items-center gap-1"><Clock size={13} /> Submitted — awaiting teacher review.</span>
+      <span className="inline-flex items-center gap-1"><Clock size={13} /> {t('resultAwaitingReview')}</span>
     </div>
   );
 }
 
 function SubmitButton({ disabled, submitting, onClick }) {
+  const { t } = useTranslation('homework');
   return (
     <button
       onClick={onClick}
       disabled={disabled}
       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-700 disabled:opacity-50"
     >
-      <Send size={13} /> {submitting ? 'Submitting…' : 'Submit answer'}
+      <Send size={13} /> {submitting ? t('submitting') : t('submitAnswer')}
     </button>
   );
 }

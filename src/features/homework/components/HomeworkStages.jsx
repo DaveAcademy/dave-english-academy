@@ -312,9 +312,14 @@ export function HomeworkStages({ homeworkId, studentId, focusStageKey, onFinaliz
   const visibleStages = stages.filter((s) => (questions[s.id] || []).length > 0 || s.is_required !== false);
   const allCompleted =
     visibleStages.length > 0 && visibleStages.every((s) => stageProgress[s.id]?.status === 'completed');
-  const answeredTotal = visibleStages.reduce((n, s) => n + (questions[s.id] || []).length, 0);
-  const answeredCount = Object.keys(answers).length;
-  const correctCount = Object.values(answers).filter((a) => a && a.is_correct === true).length;
+  // Completion summary counts REQUIRED questions only - the optional Review
+  // stage is participation, not part of the graded summary.
+  const requiredStages = visibleStages.filter((s) => s.is_required !== false);
+  const answeredTotal = requiredStages.reduce((n, s) => n + (questions[s.id] || []).length, 0);
+  const answeredCount = requiredStages.reduce(
+    (n, s) => n + (questions[s.id] || []).filter((q) => answers[q.id]).length, 0);
+  const correctCount = requiredStages.reduce(
+    (n, s) => n + (questions[s.id] || []).filter((q) => answers[q.id]?.is_correct === true).length, 0);
 
   return (
     <div className="space-y-3">
@@ -384,6 +389,9 @@ export function HomeworkStages({ homeworkId, studentId, focusStageKey, onFinaliz
         const isCompleted = status === 'completed';
         const isReview = stage.stage_key === 'review';
         const answeredCount = stageQuestions.filter((q) => answers[q.id]).length;
+        // An optional Review answer graded incorrect must read as retryable,
+        // never as a correctly completed step.
+        const incorrectCount = stageQuestions.filter((q) => answers[q.id]?.is_correct === false).length;
         return (
           <div
             key={stage.id}
@@ -412,7 +420,7 @@ export function HomeworkStages({ homeworkId, studentId, focusStageKey, onFinaliz
                 <span className="min-w-0">
                   <span className="block truncate font-display text-[15px] font-bold text-ink">{stageLabel}</span>
                   <span className="block text-xs text-ink/45">
-                    {isLocked ? 'Locked — finish the previous stage' : isCompleted ? 'Completed' : `${answeredCount}/${stageQuestions.length} answered`}
+                    {isLocked ? t('lhLocked', { defaultValue: 'Locked' }) : isCompleted ? (incorrectCount > 0 ? t('stageCompletedIncorrect', { incorrect: incorrectCount }) : t('lhCompleted', { defaultValue: 'Completed' })) : t('stageAnswered', { answered: answeredCount, total: stageQuestions.length })}
                   </span>
                 </span>
               </span>
@@ -421,8 +429,12 @@ export function HomeworkStages({ homeworkId, studentId, focusStageKey, onFinaliz
                 : isLocked ? 'bg-ink/5 text-ink/40 ring-ink/10'
                 : 'bg-brand-50 text-brand-700 ring-brand-100'
               }`}>
-                {isCompleted && <CheckCircle2 size={11} />}
-                {isLocked ? 'Locked' : isCompleted ? 'Done' : status === 'in_progress' ? 'In progress' : 'Start'}
+                {isCompleted && incorrectCount === 0 && <CheckCircle2 size={11} />}
+                {isLocked
+                  ? t('lhLocked', { defaultValue: 'Locked' })
+                  : isCompleted
+                    ? (incorrectCount > 0 ? t('stageNeedsRetry') : t('stageDone'))
+                    : status === 'in_progress' ? t('stageInProgress') : t('stageStart')}
               </span>
             </button>
             {isReview && !isCompleted && (
@@ -468,7 +480,7 @@ export function HomeworkStages({ homeworkId, studentId, focusStageKey, onFinaliz
       {allCompleted && (
         <div className="rounded-xl border border-active/20 bg-active/5 p-4 text-center">
           <CheckCircle2 size={22} className="mx-auto text-active" />
-          <p className="mt-1 font-display text-base font-bold text-ink">Lesson practice complete!</p>
+          <p className="mt-1 font-display text-base font-bold text-ink">{t('practiceComplete', { defaultValue: 'Lesson practice complete!' })}</p>
           <p className="mt-0.5 text-xs font-semibold tabular-nums text-ink/60">
             {t('completedDetail', { correct: correctCount, answered: answeredCount })}
             {answeredTotal > 0 ? ` · ${answeredCount}/${answeredTotal}` : ''}
@@ -476,15 +488,17 @@ export function HomeworkStages({ homeworkId, studentId, focusStageKey, onFinaliz
           {finalResult && (
             <div className="mt-3 rounded-xl border border-brand-200 bg-brand-50 p-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-3 py-1 text-sm font-bold text-white">
-                <Award size={14} aria-hidden /> {finalResult.percentage}/100
+                <Award size={14} aria-hidden /> {finalResult.max_points === 0 ? t('scoreNeutralShort', { defaultValue: 'Submitted' }) : finalResult.percentage + '/100'}
               </span>
               <p className="mt-1.5 text-xs font-semibold text-brand-800">
-                {finalResult.resubmitted ? 'Already submitted — result unchanged.' : 'Homework submitted & graded automatically.'}
+                {finalResult.resubmitted ? t('resultUnchanged', { defaultValue: 'Already submitted - result unchanged.' }) : t('autoGraded', { defaultValue: 'Homework submitted & graded automatically.' })}
               </p>
               <p className="mt-0.5 text-[11px] text-brand-700/70">
-                {finalResult.correct_points != null && finalResult.max_points != null
-                  ? `${finalResult.correct_points}/${finalResult.max_points} points · grade is final`
-                  : 'grade is final'}
+                {finalResult.max_points === 0
+                ? t('scoreNeutralFinalNote', { defaultValue: 'Written answers (sentences, short answers, reading) await teacher review.' })
+                : finalResult.correct_points != null && finalResult.max_points != null
+                  ? t('gradeFinalPoints', { correct: finalResult.correct_points, max: finalResult.max_points, defaultValue: finalResult.correct_points + '/' + finalResult.max_points + ' points - grade is final' })
+                  : t('gradeFinal', { defaultValue: 'grade is final' })}
               </p>
             </div>
           )}
