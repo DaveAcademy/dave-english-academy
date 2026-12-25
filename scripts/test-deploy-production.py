@@ -44,7 +44,7 @@ if [[ "$cmd" == "pull" ]]; then
   mkdir -p .vercel
   cat > .vercel/.env.production.local <<'ENV'
 VITE_SUPABASE_URL=https://usqzcsoolkbuxyiiawmx.supabase.co
-VITE_SUPABASE_ANON_KEY=test-anon
+VITE_SUPABASE_ANON_KEY=test-anon-key-long-enough-1234567890
 ENV
   echo "pulled"
   exit 0
@@ -181,12 +181,23 @@ exit 0
         bin_noprod = tmp / 'bin_noprod'; bin_noprod.mkdir()
         make_fake_vercel(bin_noprod, project_id='prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY', project_name='dave-english-academy', prod_commit=base)
         v = bin_noprod / 'vercel'
-        txt = v.read_text(encoding='utf-8').replace(
-            "VITE_SUPABASE_URL=https://usqzcsoolkbuxyiiawmx.supabase.co\nVITE_SUPABASE_ANON_KEY=test-anon\n",
-            "SOME_OTHER_VAR=1\n")
+        txt = v.read_text(encoding='utf-8')
+        txt = txt.replace("VITE_SUPABASE_URL=https://usqzcsoolkbuxyiiawmx.supabase.co\n", "")
+        txt = txt.replace("VITE_SUPABASE_ANON_KEY=test-anon-key-long-enough-1234567890\n", "")
         v.write_text(txt, encoding='utf-8')
         res = run_script(work, ['--candidate', cand, '--dry-run'], {'PATH': str(bin_noprod) + os.pathsep + os.environ.get('PATH','')})
-        assert_fail(res, 'Expected production Supabase env vars not found', 'reject missing supabase env vars')
+        assert_fail(res, 'VITE_SUPABASE_URL is missing/empty', 'reject missing supabase env vars')
+
+        # invalid (non-URL) supabase URL in pulled env -> must fail (white-page incident class)
+        bin_badurl = tmp / 'bin_badurl'; bin_badurl.mkdir()
+        make_fake_vercel(bin_badurl, project_id='prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY', project_name='dave-english-academy', prod_commit=base)
+        v = bin_badurl / 'vercel'
+        txt = v.read_text(encoding='utf-8').replace(
+            "VITE_SUPABASE_URL=https://usqzcsoolkbuxyiiawmx.supabase.co",
+            "VITE_SUPABASE_URL=not-a-url")
+        v.write_text(txt, encoding='utf-8')
+        res = run_script(work, ['--candidate', cand, '--dry-run'], {'PATH': str(bin_badurl) + os.pathsep + os.environ.get('PATH','')})
+        assert_fail(res, 'not a valid https Supabase URL', 'reject invalid supabase URL (white-page class)')
 
         res = run_script(work, ['--candidate', cand, '--dry-run'], env)
         assert_ok(res, 'dry-run success with valid candidate')

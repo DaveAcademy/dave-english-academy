@@ -212,14 +212,35 @@ ENV_FILE="$DEPLOY_WORKTREE/.vercel/.env.production.local"
 if grep -q "$STAGING_SUPABASE_REF" "$ENV_FILE"; then
   fail "Staging Supabase ref ($STAGING_SUPABASE_REF) found in production env pull. Refusing to deploy."
 fi
-if grep -q "$EXPECTED_PROD_SUPABASE_REF" "$ENV_FILE"; then
-  log "OK: production env references expected Supabase project ref."
-elif grep -qE '^VITE_SUPABASE_(URL|ANON_KEY)=' "$ENV_FILE"; then
-  # New-format keys/URLs may not embed the project ref as plain text; production env was pulled explicitly.
-  log "OK: production env pulled (no staging ref present; prod ref not embedded in plain text — new key format)." 
-else
-  fail "Expected production Supabase env vars not found in production env pull. Refusing to deploy."
+# VITE_SUPABASE_URL must be a valid https Supabase URL containing the expected prod project ref.
+SUPABASE_URL_LINE="$(grep -E '^VITE_SUPABASE_URL=' "$ENV_FILE" | tail -1 || true)"
+SUPABASE_URL_VALUE="${SUPABASE_URL_LINE#VITE_SUPABASE_URL=}"
+SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE%\"}"
+SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE#\"}"
+SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE%\'}"
+SUPABASE_URL_VALUE="${SUPABASE_URL_VALUE#\'}"
+SUPABASE_URL_VALUE="$(printf '%s' "$SUPABASE_URL_VALUE" | tr -d '\r')"
+if [[ -z "$SUPABASE_URL_VALUE" ]]; then
+  fail "VITE_SUPABASE_URL is missing/empty in production env pull. Refusing to deploy."
 fi
+if [[ ! "$SUPABASE_URL_VALUE" =~ ^https://[A-Za-z0-9.-]+\.supabase\.co/?$ ]]; then
+  fail "VITE_SUPABASE_URL is not a valid https Supabase URL in production env pull. Refusing to deploy."
+fi
+if [[ "$SUPABASE_URL_VALUE" != *"$EXPECTED_PROD_SUPABASE_REF"* ]]; then
+  fail "VITE_SUPABASE_URL does not reference expected production project ($EXPECTED_PROD_SUPABASE_REF). Refusing to deploy."
+fi
+# VITE_SUPABASE_ANON_KEY must be present and non-empty.
+ANON_LINE="$(grep -E '^VITE_SUPABASE_ANON_KEY=' "$ENV_FILE" | tail -1 || true)"
+ANON_VALUE="${ANON_LINE#VITE_SUPABASE_ANON_KEY=}"
+ANON_VALUE="${ANON_VALUE%\"}"
+ANON_VALUE="${ANON_VALUE#\"}"
+ANON_VALUE="${ANON_VALUE%\'}"
+ANON_VALUE="${ANON_VALUE#\'}"
+ANON_VALUE="$(printf '%s' "$ANON_VALUE" | tr -d '\r')"
+if [[ -z "$ANON_VALUE" || ${#ANON_VALUE} -lt 20 ]]; then
+  fail "VITE_SUPABASE_ANON_KEY is missing/empty in production env pull. Refusing to deploy."
+fi
+log "OK: production env references correct Supabase project (URL validated, no staging ref present)."
 
 log "== 8. Build candidate with production env =="
 if [[ "$DRY_RUN" == "true" ]]; then
@@ -228,15 +249,14 @@ else
   (cd "$DEPLOY_WORKTREE" && npm install --no-audit --no-fund)
   (cd "$DEPLOY_WORKTREE" && vercel build --prod)
   [[ -d "$DEPLOY_WORKTREE/.vercel/output" ]] || fail "Vercel build output missing (.vercel/output)."
-  # Defense-in-depth: ensure staging Supabase ref is not baked into build output.
+  # Defense-in-depth: ensure staging ref absent and prod ref present in build output.
   if grep -R -q "$STAGING_SUPABASE_REF" "$DEPLOY_WORKTREE/.vercel/output" 2>/dev/null; then
     fail "Staging Supabase ref found in build output. Refusing to deploy."
   fi
-  if grep -R -q "$EXPECTED_PROD_SUPABASE_REF" "$DEPLOY_WORKTREE/.vercel/output" 2>/dev/null; then
-    log "OK: build completed and output references expected production Supabase project."
-  else
-    log "OK: build completed (no staging ref in output; prod ref not embedded as plain text — new key format)." 
+  if ! grep -R -q "$EXPECTED_PROD_SUPABASE_REF" "$DEPLOY_WORKTREE/.vercel/output" 2>/dev/null; then
+    fail "Expected production Supabase ref NOT found in build output. Refusing to deploy."
   fi
+  log "OK: build completed and output references expected production Supabase project." 
 fi
 
 log "== 9. Deploy immutable production-env candidate (NO production alias) =="

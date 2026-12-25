@@ -59,19 +59,73 @@ def main():
         port = httpd.server_address[1]
         t2 = threading.Thread(target=httpd.serve_forever); t2.daemon=True; t2.start()
         try:
-            t(port, base, ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 0, 'RESULT: PASS', 'gate passes when all correct')
+            skip = ['--skip-browser']
+            t(port, base, ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 0, 'RESULT: PASS', 'gate passes when all correct')
             t(port, {**base, '/build-info.json': (200,'application/json', json.dumps({'commitSha':'wrong','buildId':'b1','envClass':'production'}))},
-              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'commitSha mismatch', 'reject wrong commit')
+              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 1, 'commitSha mismatch', 'reject wrong commit')
             t(port, {**base, '/build-info.json': (200,'application/json', json.dumps({'commitSha':'abc123','buildId':'b1','envClass':'preview'}))},
-              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'envClass mismatch', 'reject wrong env')
+              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 1, 'envClass mismatch', 'reject wrong env')
             t(port, {**base, '/build-info.json': (200,'application/json', json.dumps({'commitSha':'abc123','buildId':'','envClass':'production'}))},
-              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'buildId missing', 'reject missing build id')
+              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 1, 'buildId missing', 'reject missing build id')
             t(port, {**base, '/sw.js': (200,'application/javascript', 'nope')},
-              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'sw missing unregister', 'reject bad SW')
+              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 1, 'sw missing unregister', 'reject bad SW')
             t(port, {**base, '/assets/app.js': (404,'text/plain','missing')},
-              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'missing assets', 'reject missing asset')
+              ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'] + skip, 1, 'missing assets', 'reject missing asset')
         finally:
             httpd.shutdown()
+
+    # Browser rendering regression scenarios (white-page / crash / missing bundle / stuck loading).
+    # These require Playwright+node; skip gracefully if unavailable.
+    try:
+        pw_dir = os.environ.get('PLAYWRIGHT_DIR', r'C:\Users\miste\dave-english-academy-github')
+        probe = subprocess.run(['node', '-e', "import('playwright').then(()=>process.exit(0)).catch(()=>process.exit(1))"], cwd=pw_dir, capture_output=True, text=True)
+        has_pw = probe.returncode == 0
+    except Exception:
+        has_pw = False
+    if not has_pw:
+        print('SKIP: browser regression scenarios (Playwright not available)')
+    else:
+        # A minimal SPA-like page that renders content and a login form.
+        good_index = '''<!doctype html><html><head><meta charset="utf-8"><script type="module" src="/assets/app.js"></script></head><body><div id="root"></div></body></html>'''
+        good_app = r"""
+          const p = location.pathname;
+          const root = document.getElementById('root');
+          if (p.startsWith('/login')) {
+            root.innerHTML = '<h1>Sign in</h1><form><input type="email" /><input type="password" /><button type="submit">Login</button></form>';
+          } else {
+            root.innerHTML = '<nav><a href="/">Home</a><a href="/login">Login</a></nav><main><h1>Dave English Academy</h1><p>Welcome</p></main>';
+          }
+        """
+        def browser_routes(index_body, app_body):
+            return {
+                '/': (200,'text/html', index_body),
+                '/login': (200,'text/html', index_body),
+                '/build-info.json': (200,'application/json', good_bi),
+                '/sw.js': (200,'application/javascript', good_sw),
+                '/assets/app.js': (200,'application/javascript', app_body),
+            }
+        H.routes = {}
+        with socketserver.TCPServer(('127.0.0.1',0), H) as httpd:
+            port = httpd.server_address[1]
+            t2 = threading.Thread(target=httpd.serve_forever); t2.daemon=True; t2.start()
+            try:
+                # control: good render passes
+                t(port, browser_routes(good_index, good_app), ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 0, 'browser rendering checks passed', 'browser gate passes on rendered app')
+                # white page: empty root
+                t(port, browser_routes(good_index, "/* no render */"), ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'root is empty', 'reject white page (empty root)')
+                # JS crash
+                t(port, browser_routes(good_index, "throw new Error('boom');"), ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'JS/page errors', 'reject JS init crash')
+                # missing bundle
+                bad_bundle = {**browser_routes(good_index, good_app), '/assets/app.js': (404,'text/plain','missing')}
+                t(port, bad_bundle, ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'missing assets', 'reject missing JS bundle')
+                # stuck loading
+                stuck = "const r=document.getElementById('root'); r.innerHTML='<div>Loading...</div>';"
+                t(port, browser_routes(good_index, stuck), ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'stuck in loading', 'reject stuck loading screen')
+                # invalid env-like runtime crash (simulated by app throwing config error)
+                cfg = "throw new Error('Invalid supabaseUrl: Must be a valid HTTP or HTTPS URL.');"
+                t(port, browser_routes(good_index, cfg), ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'JS/page errors', 'reject invalid env config crash')
+            finally:
+                httpd.shutdown()
     print('ALL GATE TESTS PASSED')
 
 if __name__=='__main__': main()
