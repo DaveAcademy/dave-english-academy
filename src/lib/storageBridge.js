@@ -2397,7 +2397,11 @@ export async function gradeHomeworkAnswer({ answerId, isCorrect, homeworkId, stu
     .select()
     .single();
   if (error) throw error;
-  // Re-evaluate stage completion so a corrected answer can unlock the next stage.
+  // Re-evaluate stage completion so a corrected answer can unlock the next
+  // stage. Staff sessions cannot re-evaluate (the RPC is identity-guarded to
+  // the owning student, 42501); the student's own client re-evaluates on the
+  // next visit or answer, so skip it here to avoid a console error.
+  if (callerIsStaff) return data;
   if (homeworkId && studentId && stageId) {
     try {
       await checkHomeworkStageCompletion(homeworkId, studentId, stageId);
