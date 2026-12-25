@@ -1,5 +1,7 @@
 # Production Rollout Runbook — Unified Release (3 features)
 
+> **HISTORICAL (2026-08 unified release).** For deployment mechanics use docs/DEPLOYMENT.md (authoritative). This runbook contains release-specific data steps; do not use its old git/checkout/deploy commands.
+
 **Execute only with owner authorization.** Total downtime: zero (all steps are online;
 frontend deploy is atomic via Vercel). Elapsed time: ~30–45 minutes.
 

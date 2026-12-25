@@ -1,112 +1,86 @@
-# Production Deployment (Dave English Academy)
+﻿# Production Deployment (Dave English Academy)
 
-## Root cause of past incidents (2026-08)
+## Authoritative procedure (2026-12-25)
 
-Production has repeatedly lost live features (Homework Admin Aggregation,
-Final Exams student UI, ranking/exam UI, etc.) because:
+This document is the single authoritative deployment procedure. Do not use any other ad-hoc deploy flow.
 
-1. The Vercel project (`dave-english-academy`, `prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY`,
-   team `student-management-system2`) is **not building from Git**. Recent
-   production deployments carry `gitCommitRef: "HEAD"` and `gitDirty: "1"` in
-   their metadata — they were `vercel --prod` CLI uploads of whatever was on
-   disk in whichever local clone ran the command, not Git-triggered builds.
-2. Multiple Claude sessions worked from **different local clones/branches**
-   of the same repo. One clone had 9 commits (Achievements, Dictionary,
-   Games, Lesson Practice, Attendance fix, i18n) that the other didn't have
-   pushed/pulled; the other had 6 different commits (Exams status fixes,
-   Rankings panel removal, points-confirmation UI) the first didn't have.
-   Both ran `vercel --prod` within minutes of each other on 2026-08-12,
-   alternately overwriting production with whichever tree happened to be on
-   disk — each upload silently deleted whatever the *other* tree didn't
-   contain.
-3. `vercel --prod` uploads the **working tree**, including uncommitted and
-   untracked files (`gitDirty: "1")`, so even a single well-intentioned
-   session could ship half-finished local edits.
+### Production baseline (verify before every release)
+- Production alias: `https://dave-english-academy.vercel.app`
+- Vercel project: `dave-english-academy` (`prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY`, team `student-management-system2`)
+- Production Supabase: `usqzcsoolkbuxyiiawmx`
+- Staging Supabase (must never be deployed to prod): `houmgtsywbuxyiiawmx`
 
-There was no check anywhere that the tree being uploaded was clean, in sync
-with the shared branch, or consistent with what was already live.
+Verify live production before any release:
+```bash
+vercel inspect dave-english-academy.vercel.app
+```
+Record the live deployment id (`dpl_...`) and git commit SHA. The live deployment id is the immutable rollback target.
 
-## Model going forward: release branch + gated script + disposable deploy worktree
+### Entry point (only supported path)
+```bash
+npm run deploy:production -- --candidate <full-commit-sha>
+```
+Launcher: `scripts/deploy-production.cjs` (Windows-safe) -> `scripts/deploy-production.sh`.
+Never run `vercel --prod` directly. Never deploy from a working directory.
 
-- **`release/dashboard-redesign`** is the one production branch, pushed to
-  `origin`. It is the only branch that is ever deployed.
-- All deploys go through `npm run deploy:production`
-  ([scripts/deploy-production.sh](../scripts/deploy-production.sh)), never a
-  bare `vercel --prod`.
-- **The script never deploys the working directory you ran it from.** It
-  resets a disposable worktree at `C:/Dave-Academy-Deploy` to
-  `origin/release/dashboard-redesign` immediately before every deploy, and
-  builds/deploys from there. This closes the gap the clean/synced checks
-  alone don't cover: two sessions can both start from commit A, one pushes,
-  and the other — even with a perfectly clean tree — could still deploy a
-  stale local HEAD if it forgot to `git pull` before checking. Because the
-  deploy worktree is always force-reset to whatever is actually on `origin`
-  right before deploying, a session's own possibly-stale checkout is
-  irrelevant; only what's actually pushed can go live. Any local commits
-  not yet pushed are simply not deployed (the script warns about this).
-- The script still refuses/warns when: `.vercel/project.json` is missing in
-  the main repo (can't confirm target project), or the live deployment's
-  git commit can't be read (informational only, doesn't block).
-- It prints the commit and the diff about to go live and asks for explicit
-  `y` confirmation before building.
+### Mandatory release sequence
+1. **Verify baseline** - confirm live alias, deployment id, commit, env.
+2. **Verify candidate** - explicit commit SHA required; candidate must be pushed to `origin/*`; candidate must descend from live production commit (ancestry preserved). Non-ancestry is allowed only for reviewed recovery with `--allow-recovery` and typed `RECOVER` confirmation.
+3. **Clean context** - script fails if source repo is dirty.
+4. **Disposable worktree** - script resets `C:/Dave-Academy-Deploy` to the candidate commit (clean detached checkout). No local working-tree state is deployed.
+5. **Project/env verification** - verifies `.vercel/project.json` matches expected project; pulls production env; fails if staging Supabase ref is present or production ref is missing; fails if build output contains staging ref or lacks production ref.
+6. **Build immutable candidate** - `vercel build --prod` in deploy worktree (production env, no alias change).
+7. **Deploy immutable preview** - `vercel deploy --prebuilt --yes` (no `--prod`, no alias change). Capture preview URL/deployment id.
+8. **Pre-promotion release gate (mandatory)** - run `scripts/release-gate.py` against the immutable preview URL:
+   - `/build-info.json` reachable, JSON
+   - `commitSha` matches candidate
+   - `envClass` is `production`
+   - `buildId` present
+   - self-destroying SW markers present (`unregister`, `skipWaiting`, no `precacheAndRoute`, academy-owned cache cleanup marker)
+   - key assets reachable
+9. **Rollback target confirmation** - confirm current live production deployment id is unchanged before promotion.
+10. **Promote only after all checks pass** - explicit typed `PROMOTE` confirmation, then `vercel promote <preview-url> --yes`.
+11. **Post-promotion gate (mandatory)** - run `scripts/release-gate.py` against `https://dave-english-academy.vercel.app` with same expected commit/env.
+12. **Targeted smoke tests** - public home/login, admin, teacher, teacher students, student portal, homework flows, language switch, mobile, light/dark, seasonal snowfall behavior, auth.
 
-Why this combination: Vercel Git-integration (auto-deploy on push) was
-rejected — it would deploy on every push with no review step, and this is a
-single-operator project where an explicit "yes, ship this" moment is worth
-more than automation. A worktree-per-feature model for all *development*
-work (not just deploys) was considered but is more process than a
-single-operator project needs day-to-day; the disposable deploy-only
-worktree gets the same collision protection with far less overhead — it
-only exists to guarantee "production always equals what's on origin",
-which no amount of local dirty/branch/sync checking on the main repo can
-fully guarantee by itself.
+### Dry run (no deploy/promotion)
+```bash
+npm run deploy:production -- --candidate <sha> --dry-run
+```
+Runs validations up to env pull validation and prints planned actions. Does not build/deploy/promote.
 
-## Permanent rules for every future session
+### Rollback
+1. Identify previous known-good immutable deployment id (recorded before promotion).
+2. Confirm it is Ready:
+   ```bash
+   vercel inspect <deployment-id-or-url>
+   ```
+3. Promote it:
+   ```bash
+   vercel promote <deployment-id-or-url> --yes
+   ```
+4. Run release gate against production alias:
+   ```bash
+   python scripts/release-gate.py --url https://dave-english-academy.vercel.app --expected-commit <rollback-commit> --expected-env production --expect-self-destroying-sw
+   ```
+5. Smoke test critical paths. Do not run DB rollback without explicit owner authorization and a reviewed DB rollback plan.
 
-> 1. **One deploying session at a time.** If another session might be
->    deploying, don't run `deploy:production` concurrently — the disposable
->    worktree is shared and a race would just waste a build, but avoid it.
-> 2. **Never run `vercel --prod` directly, ever, from any directory.**
->    Always run `npm run deploy:production`. If it refuses or warns, fix the
->    reason — do not bypass it.
-> 3. **Push before you deploy.** The deploy worktree only ever deploys
->    `origin/release/dashboard-redesign` — local commits that aren't pushed
->    will not go live, silently. Push first, then deploy.
-> 4. Before starting feature work in a new session, `git fetch && git
->    checkout release/dashboard-redesign && git pull` so you're building on
->    top of whatever the last session shipped, not a stale clone.
-> 5. Don't build or leave state inside `C:/Dave-Academy-Deploy` yourself —
->    it's managed entirely by the deploy script and is reset/wiped on every
->    run.
+### Safety rules
+- One deploying session at a time.
+- Never run `vercel --prod` directly.
+- Never deploy unpushed commits.
+- Never bypass failed checks.
+- Never promote a preview whose gate failed.
+- Never use staging Supabase ref in production.
+- Never expose secrets/tokens in logs.
+- DB migrations are separate from frontend deploy; production DB changes require explicit owner authorization.
 
-## Live feature checklist (spot-check after every deploy)
+### Obsolete/conflicting entry points
+- `vercel --prod` (direct) - forbidden.
+- Any deploy flow that does not require explicit candidate commit, ancestry check, env validation, release gate, and rollback-target confirmation - forbidden.
+- `scripts/deploy-production.sh` is the implementation behind the npm script; do not invoke ad-hoc variants.
 
-- Homework Admin Aggregation page loads and shows submissions
-- Final Exams student UI renders and accepts submissions
-- Rankings / leaderboard page loads
-- Student Dashboard loads
-
----
-
-## Addendum (2026-08-17 documentation consolidation pass)
-
-The sections above remain the authoritative deploy process description; this addendum adds confirmed details found during a full docs consolidation and does not change any rule stated above.
-
-### Confirmed current state
-
-- Production branch: `release/dashboard-redesign`, HEAD `15e17ae` at doc time.
-- Deploy command: `npm run deploy:production` → `scripts/deploy-production.sh` (confirmed present in `package.json` scripts). The script previously showed as locally modified in `git status`; investigated 2026-08-17 and confirmed it was a `core.autocrlf`-driven line-ending artifact only (`git diff` empty, content byte-identical to HEAD once staged) — no actual behavior change, nothing to commit.
-- Hosting: Vercel project `dave-english-academy` (`prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY`), team `student-management-system2`, confirmed via `vercel.json` (SPA rewrite) plus the root-cause section above.
-- Migration deploys go through the Supabase CLI/MCP separately from the Vercel frontend deploy — **not** part of `deploy-production.sh`. Always confirm migration-ledger/production parity (`supabase migration list --linked`) before any `supabase db push`; see `DATABASE.md` §1 and §5 for why this has bitten the project more than once historically.
-
-### PWA stale-cache consideration
-
-`vite-plugin-pwa` is present (confirmed in `package.json`/`ARCHITECTURE.md`). No dedicated stale-cache incident writeup was found among the existing `docs/*.md` files searched this pass — treat "students may see a stale cached build after a deploy until the service worker updates" as a **standing PWA risk to consider when verifying a deploy**, not a documented past incident with a specific fix. If a future session finds a specific stale-cache bug report, record it here.
-
-### Windows considerations
-
-This repo is developed on Windows (confirmed: environment is `win32`, PowerShell/Bash both available per session tooling). `scripts/deploy-production.sh` is a Bash script — run it via Git Bash or WSL-equivalent, not native PowerShell, consistent with how the working sessions that produced this doc set operated (Bash tool used throughout for git/repo commands in this project).
-
-### Runtime verification, restated
-
-Per the standing rule already established in `PROJECT-HANDOFF.md`/`DATABASE.md`/`GAMING-SYSTEM.md`: a deploy is not "verified" from a clean build + static code review alone. At least two production bugs in the gaming system (an adaptive-difficulty tier-scale issue and an unlocked-lesson join issue) were caught only by an actual logged-in runtime session, not by reading migrations or diffs. Apply the same standard to any future deploy-verification claim across every system in this doc set, not just gaming.
+### Related docs
+- `docs/production-release/production-rollout-runbook.md` (historical release-specific runbook; follow this DEPLOYMENT.md for deployment mechanics)
+- `docs/production-release/rollback-runbook.md`
+- `docs/production-release/FINAL-EXECUTION-CHECKLIST.md`

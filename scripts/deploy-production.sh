@@ -1,100 +1,318 @@
 #!/usr/bin/env bash
-# Safe production deploy for dave-english-academy.
-# Run via: npm run deploy:production  (from anywhere inside any clone/worktree)
+# Hardened production deploy for dave-english-academy.
+# Run via: npm run deploy:production -- --candidate <sha>  (or directly via Git Bash)
 #
-# Prevents two failure modes that have repeatedly wiped out live features:
-#
-# 1. A session runs `vercel --prod` from a dirty/divergent local clone, and
-#    Vercel uploads that clone's whole working tree, silently deleting any
-#    feature that isn't present there but IS live in production.
-# 2. Two sessions each start from the same base commit, one pushes, the
-#    other later deploys its own (now stale) working directory without ever
-#    having synced with what the first session shipped.
-#
-# The fix for (1) is the checks below (clean tree, branch, sync-with-origin).
-# The fix for (2) is that this script NEVER deploys the working directory you
-# ran it from. It always deploys a disposable worktree
-# (C:/Dave-Academy-Deploy) that it resets to origin/release/dashboard-redesign
-# immediately before every deploy. Your own working directory — with whatever
-# in-progress edits it has — is never touched or uploaded.
+# Safety model:
+# - NEVER deploys working directory state.
+# - Requires an explicit candidate commit.
+# - Verifies candidate preserves live production ancestry (unless --allow-recovery).
+# - Builds with production env in a disposable worktree, deploys as immutable preview (no alias change).
+# - Runs release gate on the immutable preview before promotion.
+# - Verifies immutable rollback target (current live production deployment) before promotion.
+# - Promotes only after explicit confirmation and all checks pass.
+# - Runs release gate again on the production alias after promotion.
+# - Fails closed on any mandatory verification failure.
 set -euo pipefail
 
-PROD_BRANCH="release/dashboard-redesign"
 PROD_ALIAS="dave-english-academy.vercel.app"
-DEPLOY_WORKTREE="C:/Dave-Academy-Deploy"
+EXPECTED_PROJECT_ID="prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY"
+EXPECTED_PROJECT_NAME="dave-english-academy"
+EXPECTED_PROD_SUPABASE_REF="usqzcsoolkbuxyiiawmx"
+STAGING_SUPABASE_REF="houmgtsywbxtgsccrkpi"
+DEPLOY_WORKTREE="${DEPLOY_WORKTREE:-C:/Dave-Academy-Deploy}"
+# Normalize to forward slashes for git worktree matching
+DEPLOY_WORKTREE="$(printf '%s' "$DEPLOY_WORKTREE" | sed 's|\\|/|g')"
+
+CANDIDATE=""
+ALLOW_RECOVERY="false"
+DRY_RUN="false"
+SKIP_CONFIRM="false" # only for --dry-run internal use; never skips real promotion confirm
+
+usage() {
+  cat <<'USAGE'
+Usage:
+  npm run deploy:production -- --candidate <commit-sha> [--dry-run] [--allow-recovery]
+
+Required:
+  --candidate <sha>    Explicit commit SHA to deploy (full or unique prefix). Must be reachable from origin.
+
+Options:
+  --dry-run            Run all local/preflight validations and show the planned actions. No build, no deploy, no promotion.
+  --allow-recovery     Allow a candidate that does NOT descend from the current live production commit.
+                       Requires interactive typed confirmation. Use only for reviewed rollback/recovery.
+  -h, --help           Show this help.
+
+This script NEVER runs `vercel --prod` from a working directory. It builds in a disposable worktree and
+promotes an immutable preview deployment only after release-gate passes.
+USAGE
+}
+
+log() { printf '%s\n' "$*"; }
+fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+warn() { printf 'WARN: %s\n' "$*" >&2; }
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --candidate) CANDIDATE="${2:-}"; shift 2 ;;
+    --allow-recovery) ALLOW_RECOVERY="true"; shift ;;
+    --dry-run) DRY_RUN="true"; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) fail "Unknown argument: $1 (use --help)" ;;
+  esac
+done
+
+[[ -n "$CANDIDATE" ]] || fail "--candidate <commit-sha> is required. Refusing to guess."
+
+command -v git >/dev/null 2>&1 || fail "git not found"
+command -v vercel >/dev/null 2>&1 || fail "vercel CLI not found"
+command -v python >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1 || fail "python is required for JSON parsing/release gate"
+
+PYTHON_BIN="python"
+command -v python >/dev/null 2>&1 || PYTHON_BIN="python3"
 
 common_dir="$(git rev-parse --path-format=absolute --git-common-dir)"
 MAIN_REPO="$(dirname "$common_dir")"
 cd "$MAIN_REPO"
 
-echo "== 1. Fetch origin =="
-git fetch origin "$PROD_BRANCH" --quiet
-origin_head="$(git rev-parse "origin/$PROD_BRANCH")"
-echo "origin/$PROD_BRANCH is at $origin_head"
+log "== 0. Preconditions =="
+log "main repo: $MAIN_REPO"
+log "candidate (requested): $CANDIDATE"
+log "dry-run: $DRY_RUN"
 
-echo "== 2. Reset disposable deploy worktree to origin =="
-if [[ -d "$DEPLOY_WORKTREE" ]] && git -C "$MAIN_REPO" worktree list --porcelain | grep -qF "worktree $DEPLOY_WORKTREE"; then
-  echo "Reusing existing worktree at $DEPLOY_WORKTREE"
-  git -C "$DEPLOY_WORKTREE" checkout --detach --force "$origin_head" --quiet
-  git -C "$DEPLOY_WORKTREE" clean -fdx --quiet -e node_modules -e .vercel
-else
-  echo "Creating fresh worktree at $DEPLOY_WORKTREE"
-  rm -rf "$DEPLOY_WORKTREE"
-  git worktree add --detach "$DEPLOY_WORKTREE" "$origin_head"
-fi
-worktree_head="$(git -C "$DEPLOY_WORKTREE" rev-parse HEAD)"
-echo "OK: deploy worktree is a clean checkout of $worktree_head — nothing from your working"
-echo "directory ($MAIN_REPO) is part of this deploy."
-
-echo "== 3. Link Vercel project =="
-mkdir -p "$DEPLOY_WORKTREE/.vercel"
-if [[ -f "$MAIN_REPO/.vercel/project.json" ]]; then
-  cp "$MAIN_REPO/.vercel/project.json" "$DEPLOY_WORKTREE/.vercel/project.json"
-else
-  echo "REFUSING: $MAIN_REPO/.vercel/project.json not found — cannot confirm which Vercel"
-  echo "project this would deploy to. Run 'vercel link' in $MAIN_REPO first."
-  exit 1
+# Fail closed on dirty source repo (prevents ambiguous operator context).
+if [[ -n "$(git status --porcelain --untracked-files=normal)" ]]; then
+  git status --short
+  fail "Source repo is dirty. Commit/stash/clean it first. This script refuses ambiguous deployment context."
 fi
 
-echo "== 4. Compare against what is actually live =="
-live_commit="$(vercel inspect "$PROD_ALIAS" 2>/dev/null | grep -m1 -oE '[0-9a-f]{40}' || true)"
-if [[ -n "$live_commit" ]]; then
-  echo "Live production commit (from Vercel metadata): $live_commit"
-  if [[ "$live_commit" == "$worktree_head" ]]; then
-    echo "NOTE: production is already at this commit. Nothing to deploy."
+log "== 1. Fetch origin and resolve candidate =="
+git fetch origin --prune --quiet
+if ! git rev-parse --verify --quiet "${CANDIDATE}^{commit}" >/dev/null; then
+  fail "Candidate commit not found locally: $CANDIDATE"
+fi
+CANDIDATE_SHA="$(git rev-parse --verify "${CANDIDATE}^{commit}")"
+log "candidate SHA: $CANDIDATE_SHA"
+
+# Ensure candidate is reachable from origin (pushed). Fail closed.
+if ! git branch -r --contains "$CANDIDATE_SHA" | grep -qE 'origin/'; then
+  fail "Candidate $CANDIDATE_SHA is not reachable from any origin/* branch. Push it first; never deploy unpushed commits."
+fi
+log "OK: candidate is reachable from origin"
+
+log "== 2. Verify Vercel project link =="
+if [[ ! -f "$MAIN_REPO/.vercel/project.json" ]]; then
+  fail "$MAIN_REPO/.vercel/project.json not found. Run 'vercel link' in $MAIN_REPO and verify the project."
+fi
+PROJECT_JSON="$MAIN_REPO/.vercel/project.json"
+PROJ_ID="$($PYTHON_BIN -c "import json; print(json.load(open(r'$PROJECT_JSON'))['projectId'])")"
+PROJ_NAME="$($PYTHON_BIN -c "import json; print(json.load(open(r'$PROJECT_JSON'))['projectName'])")"
+[[ "$PROJ_ID" == "$EXPECTED_PROJECT_ID" ]] || fail "Vercel projectId mismatch (expected $EXPECTED_PROJECT_ID, got $PROJ_ID)"
+[[ "$PROJ_NAME" == "$EXPECTED_PROJECT_NAME" ]] || fail "Vercel projectName mismatch (expected $EXPECTED_PROJECT_NAME, got $PROJ_NAME)"
+log "OK: linked Vercel project $PROJ_NAME ($PROJ_ID)"
+
+log "== 3. Inspect live production (rollback target) =="
+# Capture current production deployment metadata. This is the immutable rollback target.
+PROD_DEPLOY_ID="$(vercel inspect "$PROD_ALIAS" 2>/dev/null | grep -m1 -oE 'dpl_[A-Za-z0-9]+' | head -1 || true)"
+[[ -n "$PROD_DEPLOY_ID" ]] || fail "Could not determine current production deployment id. Refusing to proceed without rollback target."
+PROD_INSPECT_JSON="$(vercel api "/v13/deployments/$PROD_DEPLOY_ID" 2>/dev/null || true)"
+[[ -n "$PROD_INSPECT_JSON" ]] || fail "Could not fetch live production deployment JSON. Refusing to proceed."
+
+ROLLBACK_ID="$($PYTHON_BIN -c "import json,sys; j=json.load(sys.stdin); print(j.get('id',''))" <<<"$PROD_INSPECT_JSON")"
+ROLLBACK_URL="$($PYTHON_BIN -c "import json,sys; j=json.load(sys.stdin); print(j.get('url',''))" <<<"$PROD_INSPECT_JSON")"
+ROLLBACK_COMMIT="$($PYTHON_BIN -c "import json,sys; j=json.load(sys.stdin); m=j.get('meta') or {}; print(m.get('githubCommitSha') or m.get('gitCommitSha') or '')" <<<"$PROD_INSPECT_JSON")"
+ROLLBACK_TARGET="$($PYTHON_BIN -c "import json,sys; j=json.load(sys.stdin); print(j.get('target',''))" <<<"$PROD_INSPECT_JSON")"
+[[ -n "$ROLLBACK_ID" ]] || fail "Live production deployment id missing; cannot establish rollback target."
+[[ "$ROLLBACK_TARGET" == "production" || -n "$ROLLBACK_URL" ]] || fail "Live deployment is not a valid production target."
+log "rollback target deployment: $ROLLBACK_ID"
+log "rollback target url: ${ROLLBACK_URL:-<none>}"
+log "live production commit (from metadata): ${ROLLBACK_COMMIT:-<unknown>}"
+
+if [[ -n "$ROLLBACK_COMMIT" ]]; then
+  if [[ "$ROLLBACK_COMMIT" == "$CANDIDATE_SHA" ]]; then
+    log "NOTE: production is already at candidate $CANDIDATE_SHA."
+    log "No deploy needed. Exiting."
+    exit 0
+  fi
+  if git merge-base --is-ancestor "$ROLLBACK_COMMIT" "$CANDIDATE_SHA" 2>/dev/null; then
+    log "OK: candidate descends from live production commit (ancestry preserved)."
   else
-    echo "Commits that will go live ($live_commit..$worktree_head):"
-    git -C "$MAIN_REPO" log --oneline "$live_commit..$worktree_head" 2>/dev/null || echo "  (live commit not in local history — cannot diff, inspect manually before proceeding)"
+    if [[ "$ALLOW_RECOVERY" == "true" ]]; then
+      warn "Candidate does NOT descend from live production commit."
+      warn "This is a recovery/rollback operation. It requires explicit reviewed authorization."
+      echo "Type RECOVER to continue with non-ancestry candidate $CANDIDATE_SHA (or anything else to abort):"
+      read -r confirm_recover
+      [[ "$confirm_recover" == "RECOVER" ]] || fail "Recovery not confirmed. Aborted."
+    else
+      fail "Candidate $CANDIDATE_SHA does NOT descend from live production commit $ROLLBACK_COMMIT. Refusing to deploy (ancestry not preserved). Use --allow-recovery only for reviewed recovery."
+    fi
   fi
 else
-  echo "WARNING: could not read a git commit sha from the current live deployment"
-  echo "(some past deploys were CLI uploads with no git metadata). Proceeding blind on this"
-  echo "check — this deploy is still guaranteed to be exactly origin/$PROD_BRANCH, no more,"
-  echo "no less."
+  warn "Could not determine live production git commit from Vercel metadata."
+  warn "Ancestry check cannot be proven automatically. Failing closed."
+  fail "Live production commit unknown; cannot verify ancestry. Record/verify manually and use a reviewed recovery procedure."
 fi
 
-echo
-echo "This will deploy the CLEAN, ORIGIN-SYNCED state of $PROD_BRANCH ($worktree_head)."
-echo "It will NOT include anything from your current working directory ($MAIN_REPO),"
-echo "committed or not — if you have local commits not yet pushed to origin, push them"
-echo "first or they will not go live."
-read -r -p "Deploy commit $worktree_head ($PROD_BRANCH) to production? [y/N] " confirm
-if [[ "$confirm" != "y" && "$confirm" != "Y" ]]; then
-  echo "Aborted. Deploy worktree left in place at $DEPLOY_WORKTREE for inspection."
-  exit 1
+log "== 4. Prepare disposable deploy worktree =="
+if git -C "$MAIN_REPO" worktree list --porcelain | grep -qF "worktree $DEPLOY_WORKTREE"; then
+  if [[ -d "$DEPLOY_WORKTREE" ]]; then
+    log "Reusing existing worktree at $DEPLOY_WORKTREE"
+    git -C "$DEPLOY_WORKTREE" reset --hard --quiet
+    git -C "$DEPLOY_WORKTREE" clean -fdx --quiet -e node_modules || true
+    rm -rf "$DEPLOY_WORKTREE/.vercel"
+    git -C "$DEPLOY_WORKTREE" checkout --detach --force "$CANDIDATE_SHA" --quiet
+  else
+    log "Pruning stale worktree registration for $DEPLOY_WORKTREE"
+    git -C "$MAIN_REPO" worktree remove --force "$DEPLOY_WORKTREE" 2>/dev/null || true
+    git -C "$MAIN_REPO" worktree prune --expire now 2>/dev/null || true
+    if git -C "$MAIN_REPO" worktree list --porcelain | grep -qF "worktree $DEPLOY_WORKTREE"; then
+      admin_base="$(git -C "$MAIN_REPO" rev-parse --git-dir)/worktrees"
+      for d in "$admin_base"/*; do
+        if [[ -f "$d/gitdir" ]] && grep -qF "$DEPLOY_WORKTREE" "$d/gitdir" 2>/dev/null; then rm -rf "$d"; fi
+      done
+      git -C "$MAIN_REPO" worktree prune --expire now 2>/dev/null || true
+    fi
+    rm -rf "$DEPLOY_WORKTREE"
+    git -C "$MAIN_REPO" worktree add --detach "$DEPLOY_WORKTREE" "$CANDIDATE_SHA"
+  fi
+else
+  rm -rf "$DEPLOY_WORKTREE"
+  git -C "$MAIN_REPO" worktree add --detach "$DEPLOY_WORKTREE" "$CANDIDATE_SHA"
+fi
+WORKTREE_HEAD="$(git -C "$DEPLOY_WORKTREE" rev-parse HEAD)"
+[[ "$WORKTREE_HEAD" == "$CANDIDATE_SHA" ]] || fail "Worktree HEAD mismatch (expected $CANDIDATE_SHA, got $WORKTREE_HEAD)"
+if [[ -n "$(git -C "$DEPLOY_WORKTREE" status --porcelain --untracked-files=normal)" ]]; then
+  fail "Deploy worktree is not clean after checkout."
+fi
+log "OK: clean disposable worktree at $DEPLOY_WORKTREE @ $WORKTREE_HEAD"
+
+log "== 5. Link Vercel project in worktree =="
+mkdir -p "$DEPLOY_WORKTREE/.vercel"
+cp "$MAIN_REPO/.vercel/project.json" "$DEPLOY_WORKTREE/.vercel/project.json"
+log "OK: project.json copied"
+
+log "== 6. Pull PRODUCTION env (no alias change) =="
+if [[ "$DRY_RUN" == "true" ]]; then
+  log "DRY RUN: pulling production env for validation (no deploy/promotion will occur)"
+fi
+(cd "$DEPLOY_WORKTREE" && vercel pull --yes --environment=production >/dev/null)
+
+log "== 7. Validate environment (no secrets printed) =="
+ENV_FILE="$DEPLOY_WORKTREE/.vercel/.env.production.local"
+[[ -f "$ENV_FILE" ]] || fail "Expected production env file missing: $ENV_FILE"
+if grep -q "$STAGING_SUPABASE_REF" "$ENV_FILE"; then
+  fail "Staging Supabase ref ($STAGING_SUPABASE_REF) found in production env pull. Refusing to deploy."
+fi
+if ! grep -q "$EXPECTED_PROD_SUPABASE_REF" "$ENV_FILE"; then
+  fail "Expected production Supabase ref ($EXPECTED_PROD_SUPABASE_REF) NOT found in production env pull. Refusing to deploy."
+fi
+log "OK: production env references correct Supabase project (no staging ref present)."
+
+log "== 8. Build candidate with production env =="
+if [[ "$DRY_RUN" == "true" ]]; then
+  log "DRY RUN: would run 'npm install --no-audit --no-fund' and 'vercel build --prod' in worktree"
+else
+  (cd "$DEPLOY_WORKTREE" && npm install --no-audit --no-fund)
+  (cd "$DEPLOY_WORKTREE" && vercel build --prod)
+  [[ -d "$DEPLOY_WORKTREE/.vercel/output" ]] || fail "Vercel build output missing (.vercel/output)."
+  # Defense-in-depth: ensure staging Supabase ref is not baked into build output.
+  if grep -R -q "$STAGING_SUPABASE_REF" "$DEPLOY_WORKTREE/.vercel/output" 2>/dev/null; then
+    fail "Staging Supabase ref found in build output. Refusing to deploy."
+  fi
+  if ! grep -R -q "$EXPECTED_PROD_SUPABASE_REF" "$DEPLOY_WORKTREE/.vercel/output" 2>/dev/null; then
+    fail "Expected production Supabase ref NOT found in build output. Refusing to deploy."
+  fi
+  log "OK: build completed and output references expected production Supabase project."
 fi
 
-echo "== 5. Build (in deploy worktree) =="
-( cd "$DEPLOY_WORKTREE" && npm install --no-audit --no-fund && npm run build )
+log "== 9. Deploy immutable production-env candidate (NO production alias) =="
+DEPLOY_URL=""
+if [[ "$DRY_RUN" == "true" ]]; then
+  log "DRY RUN: would run 'vercel deploy --prebuilt --prod --skip-domain --yes' (production target, no alias assignment)"
+  log "DRY RUN: would run release gate against immutable candidate URL"
+  log "DRY RUN: would verify rollback target $ROLLBACK_ID remains valid and prod alias unchanged"
+  log "DRY RUN: would prompt for promotion confirmation, then run 'vercel promote <url> --yes'"
+  log "DRY RUN: would run release gate against $PROD_ALIAS after promotion"
+  log "DRY RUN COMPLETE: all preflight validations passed."
+  exit 0
+fi
 
-echo "== 6. Deploy (from deploy worktree) =="
-( cd "$DEPLOY_WORKTREE" && vercel --prod )
+DEPLOY_LOG="$(mktemp)"
+(cd "$DEPLOY_WORKTREE" && vercel deploy --prebuilt --prod --skip-domain --yes 2>&1 | tee "$DEPLOY_LOG")
+DEPLOY_URL="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.vercel\.app' "$DEPLOY_LOG" | tail -1 || true)"
+rm -f "$DEPLOY_LOG"
+[[ -n "$DEPLOY_URL" ]] || fail "Could not capture immutable candidate deployment URL."
+log "immutable candidate deployment: $DEPLOY_URL"
 
-echo "== 7. Post-deploy cleanup =="
-git -C "$DEPLOY_WORKTREE" clean -fdx --quiet -e node_modules -e .vercel
-echo "Deploy worktree reset to a clean state (kept at $DEPLOY_WORKTREE, node_modules cached"
-echo "for next deploy — nothing left behind for another session to accidentally build on)."
-echo
-echo "Verify the alias now serves this build:"
-echo "  vercel inspect $PROD_ALIAS"
-echo "Then spot-check the features listed in docs/DEPLOYMENT.md 'Live feature checklist'."
+log "== 10. Verify immutable candidate metadata =="
+CANDIDATE_DEPLOY_ID="$(vercel inspect "$DEPLOY_URL" 2>/dev/null | grep -m1 -oE 'dpl_[A-Za-z0-9]+' | head -1 || true)"
+[[ -n "$CANDIDATE_DEPLOY_ID" ]] || fail "Could not determine candidate deployment id from '$DEPLOY_URL'."
+CANDIDATE_JSON="$(vercel api "/v13/deployments/$CANDIDATE_DEPLOY_ID" 2>/dev/null || true)"
+CANDIDATE_ID="$($PYTHON_BIN -c "import json,sys; j=json.loads(sys.stdin.read() or '{}'); print(j.get('id',''))" <<<"${CANDIDATE_JSON:-{}}")"
+CANDIDATE_TARGET="$($PYTHON_BIN -c "import json,sys; j=json.loads(sys.stdin.read() or '{}'); print(j.get('target') or '')" <<<"${CANDIDATE_JSON:-{}}")"
+CANDIDATE_COMMIT="$($PYTHON_BIN -c "import json,sys; j=json.loads(sys.stdin.read() or '{}'); m=j.get('meta') or {}; print(m.get('githubCommitSha') or m.get('gitCommitSha') or '')" <<<"${CANDIDATE_JSON:-{}}")"
+[[ -n "$CANDIDATE_ID" ]] || fail "Could not determine candidate deployment id."
+[[ "$CANDIDATE_TARGET" == "production" ]] || fail "Candidate deployment target is not production (got '${CANDIDATE_TARGET:-none}'). Refusing to promote a non-production-target build."
+if [[ -n "$CANDIDATE_COMMIT" && "$CANDIDATE_COMMIT" != "$CANDIDATE_SHA" ]]; then
+  fail "Candidate deployment commit mismatch (expected $CANDIDATE_SHA, got $CANDIDATE_COMMIT)."
+fi
+# Ensure production alias was NOT moved by the deploy step.
+ALIAS_ID_NOW="$(vercel inspect "$PROD_ALIAS" 2>/dev/null | grep -m1 -oE 'dpl_[A-Za-z0-9]+' | head -1 || true)"
+[[ "$ALIAS_ID_NOW" == "$ROLLBACK_ID" ]] || fail "Production alias moved during candidate deploy (was $ROLLBACK_ID, now ${ALIAS_ID_NOW:-unknown}). Refusing to continue."
+log "candidate deployment id: $CANDIDATE_ID (target=$CANDIDATE_TARGET)"
+log "OK: production alias unchanged ($PROD_ALIAS -> $ROLLBACK_ID)"
+
+log "== 11. Pre-promotion release gate on immutable candidate =="
+$PYTHON_BIN "$MAIN_REPO/scripts/release-gate.py" --url "$DEPLOY_URL" --expected-commit "$CANDIDATE_SHA" --expected-env "production" --expect-self-destroying-sw
+
+log "== 12. Confirm rollback target and alias still unchanged =="
+CURRENT_PROD_ID="$(vercel inspect "$PROD_ALIAS" 2>/dev/null | grep -m1 -oE 'dpl_[A-Za-z0-9]+' | head -1 || true)"
+[[ "$CURRENT_PROD_ID" == "$ROLLBACK_ID" ]] || fail "Production deployment changed during release (was $ROLLBACK_ID, now ${CURRENT_PROD_ID:-unknown}). Refusing to promote."
+log "OK: rollback target unchanged ($ROLLBACK_ID)"
+
+log ""
+log "READY TO PROMOTE"
+log "  candidate commit:  $CANDIDATE_SHA"
+log "  immutable candidate: $DEPLOY_URL ($CANDIDATE_ID, target=$CANDIDATE_TARGET)"
+log "  rollback target:   $ROLLBACK_ID (${ROLLBACK_URL:-no-url})"
+log "  production alias:  $PROD_ALIAS (currently unchanged)"
+echo "Type PROMOTE to promote $CANDIDATE_ID to production (anything else aborts):"
+read -r confirm_promote
+[[ "$confirm_promote" == "PROMOTE" ]] || fail "Promotion not confirmed. Candidate remains unpromoted: $DEPLOY_URL"
+
+log "== 13. Promote immutable deployment to production =="
+vercel promote "$DEPLOY_URL" --yes
+
+log "== 14. Verify promoted deployment identity =="
+PROMOTED_ID="$(vercel inspect "$PROD_ALIAS" 2>/dev/null | grep -m1 -oE 'dpl_[A-Za-z0-9]+' | head -1 || true)"
+[[ "$PROMOTED_ID" == "$CANDIDATE_ID" ]] || fail "Promoted production deployment id mismatch (expected $CANDIDATE_ID, got ${PROMOTED_ID:-unknown}). Run rollback immediately: vercel promote $ROLLBACK_ID --yes"
+log "OK: production alias now points to promoted candidate $PROMOTED_ID"
+
+log "== 15. Post-promotion release gate on production alias =="
+if ! $PYTHON_BIN "$MAIN_REPO/scripts/release-gate.py" --url "https://$PROD_ALIAS" --expected-commit "$CANDIDATE_SHA" --expected-env "production" --expect-self-destroying-sw; then
+  warn "POST-PROMOTION GATE FAILED. Attempting automatic rollback to $ROLLBACK_ID..."
+  if vercel promote "$ROLLBACK_ID" --yes; then
+    warn "Rollback promote command issued for $ROLLBACK_ID. Verify production alias and run release gate manually."
+  else
+    warn "Automatic rollback command failed. Manual rollback required: vercel promote $ROLLBACK_ID --yes"
+  fi
+  fail "POST-PROMOTION GATE FAILED. Automatic rollback attempted. Verify production immediately."
+fi
+
+log "== 15. Post-promotion smoke checklist (manual) =="
+cat <<'SMOKE'
+Manual smoke (required):
+- Public home/login loads
+- Admin Dashboard loads and key pages render
+- Teacher Dashboard loads
+- Teacher /students page loads (known issue under investigation; confirm status)
+- Student Portal loads
+- Homework submission/grading flows unaffected (regression check only)
+- Language switching works
+- Mobile viewport sanity check
+- Light/Dark mode
+- Seasonal snowfall behavior (if in-season) / absence (if out-of-season)
+SMOKE
+
+log "== 16. Cleanup =="
+git -C "$DEPLOY_WORKTREE" clean -fdx --quiet -e node_modules -e .vercel || true
+log "DONE. Production promoted. Rollback: vercel promote <rollback-deployment-url-or-id> --yes (target: $ROLLBACK_ID / ${ROLLBACK_URL:-see vercel inspect})"
