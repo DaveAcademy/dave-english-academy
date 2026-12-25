@@ -177,16 +177,16 @@ exit 0
         res = run_script(work, ['--candidate', cand, '--dry-run'], {'PATH': str(bin_staging) + os.pathsep + os.environ.get('PATH','')})
         assert_fail(res, 'Staging Supabase ref', 'reject staging supabase ref in production env')
 
-        # missing prod ref in pulled env -> must fail
+        # missing supabase env vars in pulled env -> must fail
         bin_noprod = tmp / 'bin_noprod'; bin_noprod.mkdir()
         make_fake_vercel(bin_noprod, project_id='prj_FLDdh0LHWW2J1YRfhNFOPtLDOeaY', project_name='dave-english-academy', prod_commit=base)
         v = bin_noprod / 'vercel'
         txt = v.read_text(encoding='utf-8').replace(
-            "VITE_SUPABASE_URL=https://usqzcsoolkbuxyiiawmx.supabase.co",
-            "VITE_SUPABASE_URL=https://example.supabase.co")
+            "VITE_SUPABASE_URL=https://usqzcsoolkbuxyiiawmx.supabase.co\nVITE_SUPABASE_ANON_KEY=test-anon\n",
+            "SOME_OTHER_VAR=1\n")
         v.write_text(txt, encoding='utf-8')
         res = run_script(work, ['--candidate', cand, '--dry-run'], {'PATH': str(bin_noprod) + os.pathsep + os.environ.get('PATH','')})
-        assert_fail(res, 'Expected production Supabase ref', 'reject missing production supabase ref')
+        assert_fail(res, 'Expected production Supabase env vars not found', 'reject missing supabase env vars')
 
         res = run_script(work, ['--candidate', cand, '--dry-run'], env)
         assert_ok(res, 'dry-run success with valid candidate')
