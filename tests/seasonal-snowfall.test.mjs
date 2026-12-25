@@ -1,4 +1,4 @@
-// Focused tests for the decorative seasonal snowfall config/helpers.
+﻿// Focused tests for the decorative seasonal snowfall config/helpers.
 // Run: node tests/seasonal-snowfall.test.mjs
 
 import {
@@ -28,7 +28,7 @@ const uzbek = (iso) => new Date(iso);
 // ---- Central configuration ----
 check(cfg.enabled === true, 'snowfall is enabled by default');
 check(cfg.startDate === '2026-12-25T00:00:00+05:00', 'season starts Dec 25 2026 00:00 Uzbekistan time');
-check(cfg.endDateExclusive === '2027-01-11T00:00:00+05:00', 'season ends after Jan 10 2027 Uzbekistan time');
+check(cfg.endDateExclusive === '2027-02-16T00:00:00+05:00', 'season ends after Feb 15 2027 Uzbekistan time');
 check(cfg.density.mobile >= 10 && cfg.density.mobile <= 15, 'mobile density 10-15');
 check(cfg.density.tablet >= 15 && cfg.density.tablet <= 25, 'tablet density 15-25');
 check(cfg.density.desktop >= 25 && cfg.density.desktop <= 40, 'desktop density 25-40');
@@ -36,11 +36,11 @@ check(cfg.density.desktop >= 25 && cfg.density.desktop <= 40, 'desktop density 2
 // ---- Season boundaries (Tashkent = UTC+05:00) ----
 check(!isSnowfallSeasonActive(uzbek('2026-12-24T18:59:59.999Z')), '1ms before Dec 25 local is inactive');
 check(isSnowfallSeasonActive(uzbek('2026-12-24T19:00:00.000Z')), 'Dec 25 00:00 local is active');
-check(isSnowfallSeasonActive(uzbek('2027-01-10T18:59:59.999Z')), 'Jan 10 23:59:59.999 local is active (inclusive)');
-check(!isSnowfallSeasonActive(uzbek('2027-01-10T19:00:00.000Z')), 'Jan 11 00:00 local is inactive (expired)');
+check(isSnowfallSeasonActive(uzbek('2027-02-15T18:59:59.999Z')), 'Feb 15 23:59:59.999 local is active (inclusive)');
+check(!isSnowfallSeasonActive(uzbek('2027-02-15T19:00:00.000Z')), 'Feb 16 00:00 local is inactive (expired)');
 check(getSnowfallSeasonState(uzbek('2026-12-24T18:00:00Z')).reason === 'before-season', 'reason before-season');
 check(getSnowfallSeasonState(uzbek('2026-12-25T12:00:00Z')).reason === 'active', 'reason active');
-check(getSnowfallSeasonState(uzbek('2027-01-11T12:00:00Z')).reason === 'after-season', 'reason after-season');
+check(getSnowfallSeasonState(uzbek('2027-02-16T12:00:00Z')).reason === 'after-season', 'reason after-season');
 check(
   getSnowfallSeasonState(uzbek('2026-12-25T12:00:00Z'), { ...cfg, enabled: false }).reason === 'disabled',
   'config enabled=false disables snowfall',
@@ -222,3 +222,5 @@ check(dim[0].opacity <= 0.5 && dim[0].opacity > 0, 'opacity multiplier scales fl
 check(generateSnowflakes(0).length === 0, 'zero density yields no flakes');
 
 console.log(`\n${passed} checks passed`);
+
+

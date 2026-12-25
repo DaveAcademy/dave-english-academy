@@ -10,11 +10,11 @@ export const SEASONAL_SNOWFALL_CONFIG = Object.freeze({
   enabled: true,
 
   // Active season in Uzbekistan time (Asia/Tashkent, UTC+05:00, no DST).
-  // December 25, 2026 00:00:00 through January 10, 2027 23:59:59.999,
+  // December 25, 2026 00:00:00 through February 15, 2027 23:59:59.999,
   // inclusive. After endDateExclusive the overlay switches itself off without
   // any deployment or network call.
   startDate: '2026-12-25T00:00:00+05:00',
-  endDateExclusive: '2027-01-11T00:00:00+05:00',
+  endDateExclusive: '2027-02-16T00:00:00+05:00',
 
   // Snowflake counts per viewport class.
   density: Object.freeze({ desktop: 34, tablet: 20, mobile: 12 }),
