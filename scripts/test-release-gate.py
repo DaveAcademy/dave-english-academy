@@ -124,8 +124,73 @@ def main():
                 # invalid env-like runtime crash (simulated by app throwing config error)
                 cfg = "throw new Error('Invalid supabaseUrl: Must be a valid HTTP or HTTPS URL.');"
                 t(port, browser_routes(good_index, cfg), ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'JS/page errors', 'reject invalid env config crash')
+
+                # protected route redirect/behavior: unauthenticated app redirects to /login
+                protected_app = '''
+                  const p = location.pathname;
+                  const root = document.getElementById('root');
+                  if (p.startsWith('/login')) {
+                    root.innerHTML = '<h1>Sign in</h1><form><input type="email" /><input type="password" /><button type="submit">Login</button></form>';
+                  } else if (p.startsWith('/dashboard')) {
+                    location.replace('/login');
+                  } else {
+                    root.innerHTML = '<nav><a href="/">Home</a></nav><main><h1>Dave English Academy</h1><p>Welcome</p></main>';
+                  }
+                '''
+                # gate still passes because it checks / and /login; protected-route behavior is validated separately
+                t(port, browser_routes(good_index, protected_app), ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 0, 'browser rendering checks passed', 'gate passes with protected-route redirect app')
+
+                # login interaction check is covered by form presence; simulate missing submit -> fails
+                no_submit = "const p=location.pathname; const r=document.getElementById('root'); if(p.startsWith('/login')){r.innerHTML='<h1>Sign in</h1><form><input type=\"email\" /><input type=\"password\" /></form>';} else {r.innerHTML='<nav><a href=\"/\">Home</a></nav><main><h1>Dave English Academy</h1><p>Welcome</p></main>'; }"
+                t(port, browser_routes(good_index, no_submit), ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw'], 1, 'login submit missing', 'reject login missing submit control')
             finally:
                 httpd.shutdown()
+
+    # Supabase identity / env validation (HTTP-level, skip-browser)
+    H.routes = base
+    with socketserver.TCPServer(('127.0.0.1',0), H) as httpd:
+        port = httpd.server_address[1]
+        t2 = threading.Thread(target=httpd.serve_forever); t2.daemon=True; t2.start()
+        try:
+            good_app_url = "const u='https://usqzcsoolkbuxyiiawmx.supabase.co'; const k='sb_publishable_abcdefghijklmnopqrstuvwxyz123456';"
+            placeholder_app = "const u='https://your-project.supabase.co'; const k='sb_publishable_placeholder';"
+            wrong_host_app = "const u='https://houmgtsywbxtgsccrkpi.supabase.co'; const k='sb_publishable_abcdefghijklmnopqrstuvwxyz123456';"
+            secret_app = "const u='https://usqzcsoolkbuxyiiawmx.supabase.co'; const k='sb_secret_abcdefghijklmnopqrstuvwxyz123456';"
+            routes_ok = {**base, '/login': (200,'text/html','<html><script src="/assets/app.js"></script></html>'), '/assets/app.js': (200,'application/javascript', good_app_url)}
+            routes_placeholder = {**routes_ok, '/assets/app.js': (200,'application/javascript', placeholder_app)}
+            routes_wrong = {**routes_ok, '/assets/app.js': (200,'application/javascript', wrong_host_app)}
+            routes_secret = {**routes_ok, '/assets/app.js': (200,'application/javascript', secret_app)}
+            # exact hostname validation pass (may warn/fail on connectivity in local test; check hostname line)
+            # We use a non-routable expectation? Instead test wrong host/placeholder/secret rejection deterministically.
+            t(port, routes_placeholder, ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw','--skip-browser','--expected-supabase-ref','usqzcsoolkbuxyiiawmx'], 1, 'supabase URL hostname mismatch', 'reject placeholder supabase hostname')
+            t(port, routes_wrong, ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw','--skip-browser','--expected-supabase-ref','usqzcsoolkbuxyiiawmx'], 1, 'supabase URL hostname mismatch', 'reject wrong/staging supabase hostname')
+            t(port, routes_secret, ['--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw','--skip-browser','--expected-supabase-ref','usqzcsoolkbuxyiiawmx'], 1, 'secret key detected', 'reject secret key in client bundle')
+        finally:
+            httpd.shutdown()
+
+    # Browser execution failures must fail gate
+    H.routes = base
+    with socketserver.TCPServer(('127.0.0.1',0), H) as httpd:
+        port = httpd.server_address[1]
+        t2 = threading.Thread(target=httpd.serve_forever); t2.daemon=True; t2.start()
+        try:
+            # missing Playwright / bad node
+            env_bad = os.environ.copy(); env_bad['NODE_BIN'] = 'node-does-not-exist-xyz'
+            url = f'http://127.0.0.1:{port}'
+            cmd = [sys.executable, os.path.join(os.path.dirname(__file__), 'release-gate.py'), '--url', url, '--expected-commit','abc123','--expected-env','production','--expect-self-destroying-sw']
+            r = subprocess.run(cmd, text=True, capture_output=True, env=env_bad)
+            if r.returncode == 0: bad('missing playwright/node must fail gate', r.stdout+r.stderr)
+            if 'browser' not in (r.stdout+r.stderr).lower(): bad('missing playwright/node must fail gate', 'missing browser failure message')
+            ok('missing playwright/node causes gate failure')
+
+            # browser execution failure / bad playwright dir (no playwright module)
+            env_bad2 = os.environ.copy(); env_bad2['PLAYWRIGHT_DIR'] = os.path.dirname(__file__)
+            r = subprocess.run(cmd, text=True, capture_output=True, env=env_bad2)
+            if r.returncode == 0: bad('browser execution failure must fail gate', r.stdout+r.stderr)
+            if 'browser' not in (r.stdout+r.stderr).lower(): bad('browser execution failure must fail gate', 'missing browser failure message')
+            ok('browser execution failure causes gate failure')
+        finally:
+            httpd.shutdown()
     print('ALL GATE TESTS PASSED')
 
 if __name__=='__main__': main()

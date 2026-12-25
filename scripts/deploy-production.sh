@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # Hardened production deploy for dave-english-academy.
 # Run via: npm run deploy:production -- --candidate <sha>  (or directly via Git Bash)
 #

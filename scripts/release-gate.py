@@ -1,4 +1,4 @@
-﻿import argparse, json, os, re, subprocess, sys, tempfile, urllib.request
+﻿import argparse, json, os, pathlib, re, subprocess, sys, tempfile, urllib.request
 
 def fetch(url):
     req=urllib.request.Request(url, headers={'User-Agent':'release-gate'})
@@ -12,7 +12,15 @@ def browser_check(base, expect_sw=False):
     # Real browser render check (catches white-page / JS crash / missing bundle).
     node = os.environ.get('NODE_BIN', 'node')
     # try to find playwright from known location
-    pw_dir = os.environ.get('PLAYWRIGHT_DIR', r'C:\Users\miste\dave-english-academy-github')
+    explicit = os.environ.get('PLAYWRIGHT_DIR')
+    if explicit:
+        pw_dir = explicit
+    else:
+        candidates = [os.getcwd(), str(pathlib.Path(__file__).resolve().parent.parent), r'C:\Users\miste\dave-english-academy-github']
+        pw_dir = os.getcwd()
+        for c in candidates:
+            if c and os.path.isdir(os.path.join(c, 'node_modules', 'playwright')):
+                pw_dir = c; break
     js = r'''
 import { createRequire } from 'module';
 const require = createRequire(process.cwd() + '/package.json');
@@ -117,6 +125,128 @@ console.log(JSON.stringify(results));
                 if extra.get('visible') and (extra.get('email') or 0) >= 1: good('login form rendered')
         return all_ok, msgs
 
+def extract_supabase_config(base):
+    # Extract VITE_SUPABASE_URL/ANON_KEY from deployed JS bundles (no secrets printed).
+    try:
+        _,_,html = fetch(base + '/login')
+        htmlt = html.decode('utf-8','ignore')
+        assets = re.findall(r'(?:src|href)="(/assets/[^"]+\.js)"', htmlt)
+    except Exception:
+        assets = []
+    url = None
+    key = None
+    for a in assets[:20]:
+        try:
+            _,_,b = fetch(base+a)
+            js = b.decode('utf-8','ignore')
+        except Exception:
+            continue
+        if not url:
+            # look for full supabase URL
+            m = re.search(r'https://([a-z0-9-]+)\.supabase\.co/?', js)
+            if m:
+                url = m.group(0)
+        if not key:
+            # publishable key
+            m = re.search(r'sb_publishable_[A-Za-z0-9_-]+', js)
+            if m:
+                key = m.group(0)
+            else:
+                # secret key (must be detected and rejected)
+                m = re.search(r'sb_secret_[A-Za-z0-9_-]+', js)
+                if m:
+                    key = m.group(0)
+                else:
+                    # anon JWT (public client key) - capture but never print
+                    m = re.search(r'eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}', js)
+                    if m:
+                        key = m.group(0)
+        if url and key:
+            break
+    return url, key
+
+def verify_supabase_identity(base, expected_ref, expected_url=''):
+    msgs = []
+    ok_all = True
+    def bad(m):
+        nonlocal ok_all; ok_all=False; msgs.append(('FAIL', m))
+    def good(m):
+        msgs.append(('OK', m))
+    url, key = extract_supabase_config(base)
+    if not url:
+        bad('supabase URL not found in deployed bundles')
+        return ok_all, msgs
+    # parse/validate URL
+    try:
+        from urllib.parse import urlparse
+        pu = urlparse(url)
+        host = (pu.hostname or '').lower()
+        if pu.scheme != 'https':
+            bad(f'supabase URL scheme is not https ({pu.scheme})')
+        expected_host = f'{expected_ref}.supabase.co'.lower()
+        if host == expected_host:
+            good(f'supabase URL hostname matches expected ({expected_host})')
+        else:
+            bad(f'supabase URL hostname mismatch (expected {expected_host}, got {host})')
+        if expected_url and url.rstrip('/') != expected_url.rstrip('/'):
+            bad('supabase URL does not exactly match expected URL')
+        # reject placeholders
+        if not host or 'example' in host or 'placeholder' in host or 'your' in host:
+            bad('supabase URL appears to be placeholder/invalid')
+    except Exception as e:
+        bad(f'supabase URL parse/validation error: {e}')
+
+    if not key:
+        bad('supabase public key not found in deployed bundles')
+        return ok_all, msgs
+    # key checks (never print key)
+    if 'service_role' in key.lower():
+        bad('service_role key detected in client bundle (FORBIDDEN)')
+    if key.lower() in ('undefined','null','none',''):
+        bad('supabase key is placeholder/empty')
+    if key.startswith('sb_secret_'):
+        bad('secret key detected in client bundle (FORBIDDEN)')
+    if key.startswith('sb_publishable_'):
+        good('supabase key format: publishable')
+    elif key.startswith('eyJ'):
+        # decode JWT payload shape only (no print)
+        try:
+            payload = key.split('.')[1]
+            payload += '=' * (-len(payload) % 4)
+            import base64
+            data = json.loads(base64.urlsafe_b64decode(payload))
+            role = (data.get('role') or '').lower()
+            ref = (data.get('ref') or '').lower()
+            if role == 'service_role':
+                bad('service_role JWT detected in client bundle (FORBIDDEN)')
+            elif role in ('anon','authenticated',''):
+                good(f'supabase key format: JWT (role={role or "unknown"})')
+            else:
+                good(f'supabase key format: JWT (role present)')
+            if ref and expected_ref and ref != expected_ref.lower():
+                bad(f'supabase JWT ref mismatch (expected {expected_ref})')
+            elif ref:
+                good('supabase JWT ref matches expected project')
+        except Exception:
+            good('supabase key format: JWT (payload not decoded)')
+    else:
+        bad('supabase key has unknown/invalid format')
+
+    # read-only connectivity check
+    try:
+        supabase_url = f'https://{expected_ref}.supabase.co'
+        req = urllib.request.Request(supabase_url + '/auth/v1/health', headers={'apikey': key})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            status = r.status
+            body = r.read().decode('utf-8','ignore')
+        if status == 200:
+            good('supabase auth health reachable with configured key (read-only)')
+        else:
+            bad(f'supabase auth health unexpected status {status}')
+    except Exception as e:
+        bad(f'supabase read-only connectivity check failed: {e}')
+    return ok_all, msgs
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--url', required=True)
@@ -124,6 +254,8 @@ def main():
     ap.add_argument('--expected-env', default='')
     ap.add_argument('--expected-build-id', default='')
     ap.add_argument('--expect-self-destroying-sw', action='store_true')
+    ap.add_argument('--expected-supabase-ref', default='')
+    ap.add_argument('--expected-supabase-url', default='')
     ap.add_argument('--skip-browser', action='store_true', help='Skip real browser rendering check (not recommended)')
     args=ap.parse_args()
     passed=True
@@ -186,6 +318,17 @@ def main():
         else: passed &= ok(f'assets reachable ({len(assets)} refs)')
     except Exception as e:
         passed &= fail(f'asset check error {e}')
+    # Supabase environment identity (no secret values printed)
+    if args.expected_supabase_ref:
+        sok, smsgs = verify_supabase_identity(base, args.expected_supabase_ref, args.expected_supabase_url)
+        for kind, msg in smsgs:
+            if kind == 'OK': ok(msg)
+            else: passed &= fail(msg)
+        if not sok:
+            passed = False
+    else:
+        print('SKIP: supabase identity check (no --expected-supabase-ref)')
+
     # Browser rendering assertions (white-page / crash / missing-bundle protection)
     if args.skip_browser:
         print('SKIP: browser rendering check (--skip-browser)')
