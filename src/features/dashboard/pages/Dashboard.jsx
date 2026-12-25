@@ -9,7 +9,7 @@ import {
   CalendarClock,
   BarChart3,
   BookOpen,
-  ChevronRight,
+  ClipboardList,
   FileCheck2,
   AlertTriangle,
   Clock3,
@@ -23,6 +23,8 @@ import {
   listStudentLoginInfo,
 } from '../../../lib/storageBridge';
 import { useAuth } from '../../../lib/AuthContext';
+import StatCard from '../../../components/StatCard';
+import AttentionCard from '../../../components/AttentionCard';
 import Panel from '../../../components/Panel';
 import DashboardHero from '../../../components/DashboardHero';
 import QuickActions from '../../../components/QuickActions';
@@ -67,29 +69,6 @@ function MetricCard({ label, value, context, icon: Icon }) {
       </div>
       <div className="ar-kvalue">{value}</div>
       {context ? <div className="ar-kmeta">{context}</div> : null}
-    </article>
-  );
-}
-
-function AttentionCard({ title, sub, icon: Icon, count, tone = 'warn', viewTo, viewLabel, children, showingLabel }) {
-  const countClass = tone === 'bad' ? 'ar-count bad' : 'ar-count warn';
-  return (
-    <article className="ar-card ar-panel">
-      <div className="ar-phead">
-        <div className="ar-ptitle-wrap">
-          <div className="ar-picon">{Icon ? <Icon aria-hidden="true" /> : null}</div>
-          <div>
-            <p className="ar-ptitle">{title}</p>
-            {sub ? <p className="ar-psub">{sub}</p> : null}
-          </div>
-        </div>
-        <span className={countClass}>{count}</span>
-      </div>
-      <ul className="ar-list">{children}</ul>
-      <div className="ar-rowfoot">
-        <span className="ar-muted">{showingLabel || ''}</span>
-        <Link to={viewTo} className="ar-link">{viewLabel}</Link>
-      </div>
     </article>
   );
 }

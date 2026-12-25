@@ -65,9 +65,17 @@ assert(/<ChevronDown[\s/>]/.test(lh), 'LessonHub still references ChevronDown (r
 assert(/ChevronDown,/.test(lh.split("from 'lucide-react'")[0]), 'LessonHub imports ChevronDown from lucide-react');
 
 // Dashboard regression anchors.
+// Admin dashboard redesign (c93f60c) replaced ActionCard/ChevronRight with
+// AlertRow links, so ChevronRight is no longer referenced. The TeacherDashboard
+// branch in the same file still renders shared StatCard/AttentionCard and the
+// ClipboardList icon (broken 2026-12-25 when f73dc6f dropped their imports).
 const dash = readFileSync(join(root, 'src/features/dashboard/pages/Dashboard.jsx'), 'utf8');
-assert(/<ChevronRight[\s/>]/.test(dash), 'Dashboard still references ChevronRight (regression scenario present)');
-assert(/ChevronRight,/.test(dash.split("from 'lucide-react'")[0]), 'Dashboard imports ChevronRight from lucide-react');
+assert(/<StatCard[\s/>]/.test(dash), 'Dashboard still references StatCard (teacher KPI cards)');
+assert(/<AttentionCard[\s/>]/.test(dash), 'Dashboard still references AttentionCard (teacher panels)');
+assert(/ClipboardList/.test(dash), 'Dashboard still references ClipboardList icon');
+assert(/import StatCard from '.*\/components\/StatCard'/.test(dash), 'Dashboard imports shared StatCard');
+assert(/import AttentionCard from '.*\/components\/AttentionCard'/.test(dash), 'Dashboard imports shared AttentionCard');
+assert(/ClipboardList,/.test(dash.split("from 'lucide-react'")[0]), 'Dashboard imports ClipboardList from lucide-react');
 
 // Every guarded file must fully resolve.
 for (const rel of GUARDED_FILES) {
