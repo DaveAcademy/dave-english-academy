@@ -12,7 +12,7 @@ security definer
 set search_path to 'public', 'storage'
 as $fn$
 begin
-  if not public.is_admin() then
+  if not (public.is_admin() or (auth.jwt() ->> 'role') = 'service_role') then
     raise exception 'not authorized';
   end if;
   return query
