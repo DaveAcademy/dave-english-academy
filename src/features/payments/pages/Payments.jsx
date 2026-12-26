@@ -126,6 +126,7 @@ export default function Payments() {
   const [recordForm, setRecordForm] = useState({ amount: '', transactionType: 'monthly', paymentMethod: '', paidAt: todayISO() });
   const [recordError, setRecordError] = useState('');
   const [recording, setRecording] = useState(false);
+  const [pendingPaymentKey, setPendingPaymentKey] = useState(null);
   const [recordSuccess, setRecordSuccess] = useState(null);
   const [adminNames, setAdminNames] = useState({});
   const [correctionTx, setCorrectionTx] = useState(null);
@@ -601,8 +602,9 @@ export default function Payments() {
     setRecording(true);
     setRecordError('');
     setRecordSuccess(null);
+    const idempotencyKey = pendingPaymentKey || crypto.randomUUID();
+    if (!pendingPaymentKey) setPendingPaymentKey(idempotencyKey);
     try {
-      const idempotencyKey = crypto.randomUUID();
       await recordPayment({
         studentId,
         amount: entered,
@@ -615,6 +617,7 @@ export default function Payments() {
       setRecordForm({ amount: '', transactionType: 'monthly', paymentMethod: '', paidAt: todayISO() });
       setFeeConfirming(false);
       setAdvanceConfirming(false);
+      setPendingPaymentKey(null);
       const [st2, tl] = await Promise.all([getStudentPaymentStatus(studentId), getPaymentTimeline(studentId)]);
       setNewStatuses((prev) => ({ ...prev, [studentId]: st2 }));
       setTimelines((prev) => ({ ...prev, [studentId]: tl }));
@@ -622,6 +625,7 @@ export default function Payments() {
       refreshMonthCollection();
     } catch (e) {
       setRecordError(e.message || String(e));
+      // keep pendingPaymentKey so retry reuses same idempotency key
     } finally {
       setRecording(false);
     }
