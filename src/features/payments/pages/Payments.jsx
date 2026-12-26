@@ -549,6 +549,7 @@ export default function Payments() {
         continue;
       }
       try {
+        const idempotencyKey = crypto.randomUUID();
         const newDate = await recordPayment({
           studentId: s.id,
           amount: entered,
@@ -556,6 +557,7 @@ export default function Payments() {
           paymentMethod: bulkForm.paymentMethod || null,
           paidAt: bulkForm.paidAt || undefined,
           createdBy: session.user.id,
+          idempotencyKey,
         });
         results.success.push({ id: s.id, name: s.real_name, newDate });
         const [st2, tl] = await Promise.all([getStudentPaymentStatus(s.id), getPaymentTimeline(s.id)]);
@@ -600,6 +602,7 @@ export default function Payments() {
     setRecordError('');
     setRecordSuccess(null);
     try {
+      const idempotencyKey = crypto.randomUUID();
       await recordPayment({
         studentId,
         amount: entered,
@@ -607,6 +610,7 @@ export default function Payments() {
         paymentMethod: recordForm.paymentMethod || null,
         paidAt: recordForm.paidAt || undefined,
         createdBy: session.user.id,
+        idempotencyKey,
       });
       setRecordForm({ amount: '', transactionType: 'monthly', paymentMethod: '', paidAt: todayISO() });
       setFeeConfirming(false);

@@ -505,6 +505,7 @@ export async function recordPayment({
   paidAt = null,
   referenceNumber = null,
   notes = null,
+  idempotencyKey = null,
 }) {
   const { data, error } = await supabase.rpc('record_student_payment', {
     p_student_id: studentId,
@@ -517,6 +518,7 @@ export async function recordPayment({
     p_covers_period_end: coversPeriodEnd,
     p_reference_number: referenceNumber,
     p_notes: notes,
+    p_idempotency_key: idempotencyKey,
   });
   if (error) throw error;
   return data;
