@@ -1092,3 +1092,25 @@
 @media (max-width: 359px) {
   .admin-premium.admin-premium .ap-lang-grid { grid-template-columns: 1fr; }
 }
+
+/* Groups premium workspace additions (scoped, additive) */
+.admin-premium.admin-premium .ap-stat-card { min-height: 96px; }
+.admin-premium.admin-premium .ap-stat-icon { background: var(--adm-info-soft); color: var(--adm-accent-ink); border: 1px solid var(--adm-info-border); }
+.admin-premium.admin-premium .ap-stats-grid .ap-panel { padding: 16px 18px; }
+.admin-premium.admin-premium .ap-alert-success { border-color: var(--adm-good-border); background: var(--adm-good-soft); color: var(--adm-good); }
+.admin-premium.admin-premium .ap-modal { overscroll-behavior: contain; }
+.admin-premium.admin-premium .ap-modal:focus-visible { outline: 2px solid var(--adm-accent); outline-offset: 2px; }
+.admin-premium.admin-premium .ap-modal-sm { max-width: 28rem; }
+.admin-premium.admin-premium .ap-rowbtn:focus-visible,
+.admin-premium.admin-premium .ap-btn:focus-visible,
+.admin-premium.admin-premium .ap-linkbtn:focus-visible,
+.admin-premium.admin-premium .ap-input:focus-visible,
+.admin-premium.admin-premium .ap-select:focus-visible,
+.admin-premium.admin-premium .ap-search-input:focus-visible { outline: 2px solid var(--adm-accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .admin-premium.admin-premium .ap-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .admin-premium.admin-premium .ap-stat-card { min-height: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-premium.admin-premium *, .admin-premium.admin-premium *::before, .admin-premium.admin-premium *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
