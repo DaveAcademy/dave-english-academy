@@ -37,33 +37,13 @@ export const SEASONAL_SNOWFALL_CONFIG = Object.freeze({
   storageKey: 'dave-academy-seasonal-snowfall',
 });
 
-// Routes where the decoration is hidden to protect concentration: active
-// exams, placement tests, homework, online tests, lesson study, reading
-// exercises, vocabulary library and game play. List pages (e.g. /lessons,
-// /games) keep the decoration; active task screens do not.
+// Routes where snowfall is hidden: ONLY active student homework exercises,
+// examinations, assessments, and reading exercises. Admin/teacher management
+// sections and student overview/navigation pages keep snowfall.
 export const SNOWFALL_EXCLUDED_ROUTES = Object.freeze([
-  /^\/exams(?:\/|$)/,
-  /^\/my-exams(?:\/|$)/,
-  /^\/homework(?:\/|$)/,
-  /^\/my-homework(?:\/|$)/,
-  /^\/online-tests(?:\/|$)/,
-  /^\/placement(?:\/|$)/,
-  /^\/placement-review(?:\/|$)/,
-  /^\/reading(?:\/|$)/,
-  /^\/vocab-library(?:\/|$)/,
-  /^\/lessons\/[^/]+(?:\/|$)/, // Lesson Hub (list page /lessons is allowed)
-  /^\/my-lessons\/[^/]+(?:\/|$)/, // Student Lesson Hub
-  /^\/word-scramble(?:\/|$)/,
-  /^\/vocabulary-quiz(?:\/|$)/,
-  /^\/word-match(?:\/|$)/,
-  /^\/speed-challenge(?:\/|$)/,
-  /^\/word-builder(?:\/|$)/,
-  /^\/sentence-scramble(?:\/|$)/,
-  /^\/hangman(?:\/|$)/,
-  /^\/grammar-battle(?:\/|$)/,
-  /^\/picture-quiz(?:\/|$)/,
-  /^\/picture-word(?:\/|$)/,
-  /^\/geography(?:\/|$)/,
+  /^\/online-tests\/[^/]+(?:\/|$)/, // active online test runner (list /online-tests stays enabled)
+  /^\/placement(?:\/|$)/, // placement assessment (landing + active attempt)
+  /^\/reading\/[^/]+(?:\/|$)/, // active reading exercise (library /reading stays enabled)
 ]);
 
 function getDefaultStorage() {
@@ -140,6 +120,20 @@ export function getSnowfallDensity(viewportWidth, config = SEASONAL_SNOWFALL_CON
 export function isExcludedSnowfallPath(pathname, patterns = SNOWFALL_EXCLUDED_ROUTES) {
   const path = typeof pathname === 'string' && pathname ? pathname : '/';
   return (patterns || []).some((pattern) => pattern.test(path));
+}
+
+// Temporary runtime suspension for active in-page exercises (e.g. homework
+// doing mode on a list/overview route). Does not persist.
+export function isSnowfallSuspended() {
+  try { return document.documentElement.dataset.snowfallSuspended === '1'; } catch { return false; }
+}
+
+export function setSnowfallSuspended(suspended) {
+  try {
+    if (suspended) document.documentElement.dataset.snowfallSuspended = '1';
+    else delete document.documentElement.dataset.snowfallSuspended;
+    window.dispatchEvent(new CustomEvent('snowfall-suspend-change', { detail: { suspended: !!suspended } }));
+  } catch { /* no-op */ }
 }
 
 // Local decorative preference. Defaults to enabled; only an explicit local

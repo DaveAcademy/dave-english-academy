@@ -6,6 +6,7 @@
 // premium empty state, 320px+ mobile, motion-safe animations, >=44px tap targets.
 
 import { useState, useMemo, useEffect } from 'react';
+import { setSnowfallSuspended } from '../../../lib/seasonalSnowfall.js';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -71,6 +72,10 @@ export default function MyHomework() {
   const { me } = useAcademy(); // single source, no fallback
   const [actionError, setActionError] = useState(null);
   const [activeHomeworkStage, setActiveHomeworkStage] = useState(null);
+  useEffect(() => {
+    setSnowfallSuspended(!!activeHomeworkStage);
+    return () => setSnowfallSuspended(false);
+  }, [activeHomeworkStage]);
   const [retrying, setRetrying] = useState(false);
   // Expanded teacher-assignment card (details) and open interactive flow.
   // Separate states: details is for reading (description/files/feedback),

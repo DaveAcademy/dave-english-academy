@@ -10,8 +10,10 @@ import {
   getSnowfallViewportBucket,
   isExcludedSnowfallPath,
   isSnowfallSeasonActive,
+  isSnowfallSuspended,
   msUntilSnowfallBoundary,
   readSnowfallEnabled,
+  setSnowfallSuspended,
   writeSnowfallEnabled,
 } from '../src/lib/seasonalSnowfall.js';
 
@@ -84,33 +86,13 @@ check(getSnowfallDensity(1280) === cfg.density.desktop, '1280 density is desktop
 check(getSnowfallDensity(1440) === cfg.density.desktop, '1440 density is desktop');
 
 // ---- Route exclusions ----
+// Disabled only during active student homework exercises, examinations,
+// assessments, and reading exercises.
 for (const route of [
-  '/exams',
-  '/my-exams',
-  '/homework',
-  '/my-homework',
-  '/online-tests',
-  '/online-tests/abc-123',
-  '/placement',
-  '/placement/attempt/42',
-  '/placement-review',
-  '/reading',
-  '/reading/ex-1',
-  '/vocab-library',
-  '/lessons/12',
-  '/my-lessons/12',
-  '/word-scramble',
-  '/vocabulary-quiz',
-  '/word-match',
-  '/speed-challenge',
-  '/word-builder',
-  '/sentence-scramble',
-  '/hangman',
-  '/grammar-battle',
-  '/picture-quiz',
-  '/picture-word',
-  '/geography',
-  '/geography/play',
+  '/online-tests/abc-123',   // active online test runner
+  '/placement',               // placement assessment
+  '/placement/attempt/42',    // active placement attempt
+  '/reading/ex-1',            // active reading exercise
 ]) {
   check(isExcludedSnowfallPath(route) === true, `excluded: ${route}`);
 }
@@ -128,7 +110,9 @@ for (const route of [
   '/payments',
   '/attendance',
   '/lessons',
+  '/lessons/12',
   '/my-lessons',
+  '/my-lessons/12',
   '/vocabulary',
   '/games',
   '/game-results',
@@ -142,12 +126,42 @@ for (const route of [
   '/pet-collection',
   '/my-certificates',
   '/dashboard-v3',
+  '/exams',
+  '/exams/123',
+  '/my-exams',
+  '/homework',
+  '/homework/123',
+  '/my-homework',
+  '/online-tests',
+  '/placement-review',
+  '/reading',
+  '/vocab-library',
+  '/word-scramble',
+  '/vocabulary-quiz',
+  '/word-match',
+  '/speed-challenge',
+  '/word-builder',
+  '/sentence-scramble',
+  '/hangman',
+  '/grammar-battle',
+  '/picture-quiz',
+  '/picture-word',
+  '/geography',
+  '/geography/play',
+  '/reading-analytics',
+  '/online-test-analytics',
   '/exams-history', // must not match /exams prefix without a path boundary
   '/homework-help',
 ]) {
   check(isExcludedSnowfallPath(route) === false, `allowed: ${route}`);
 }
 check(Array.isArray(SNOWFALL_EXCLUDED_ROUTES) && SNOWFALL_EXCLUDED_ROUTES.length > 0, 'excluded routes are centralized in config');
+
+// ---- Runtime suspension (no-op without DOM) ----
+check(isSnowfallSuspended() === false, 'suspend defaults to false without DOM');
+setSnowfallSuspended(true);
+setSnowfallSuspended(false);
+check(isSnowfallSuspended() === false, 'suspend setters no-op safely without DOM');
 
 // ---- Local preference storage ----
 function mockStorage(initial = {}) {

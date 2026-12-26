@@ -15,6 +15,7 @@ import {
   getSnowfallSeasonState,
   getSnowfallViewportBucket,
   isExcludedSnowfallPath,
+  isSnowfallSuspended,
   msUntilSnowfallBoundary,
   readSnowfallEnabled,
   writeSnowfallEnabled,
@@ -303,7 +304,14 @@ export default function SeasonalSnowfall({ config = SEASONAL_SNOWFALL_CONFIG }) 
     return () => window.removeEventListener('storage', onStorage);
   }, [config]);
 
-  const excluded = isExcludedSnowfallPath(location.pathname);
+  const [suspended, setSuspended] = useState(() => isSnowfallSuspended());
+  useEffect(() => {
+    const onSuspend = () => setSuspended(isSnowfallSuspended());
+    window.addEventListener('snowfall-suspend-change', onSuspend);
+    return () => window.removeEventListener('snowfall-suspend-change', onSuspend);
+  }, []);
+
+  const excluded = isExcludedSnowfallPath(location.pathname) || suspended;
   const canDecorate = config.enabled && seasonActive && !prefersReducedMotion && !excluded;
   const showOverlay = canDecorate && userEnabled;
   const showToggle = canDecorate;
