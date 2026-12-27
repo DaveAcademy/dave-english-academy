@@ -8,7 +8,7 @@ import { LEVELS, levelToken } from '../../../lib/levels';
 const EMPTY_FORM = {
   real_name: '',
   english_name: '',
-  level: 'A',
+  level: '',
   group_id: '',
   phone: '',
   parent_phone: '',
@@ -35,7 +35,7 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
         ? {
             real_name: student.real_name || '',
             english_name: student.english_name || '',
-            level: student.level || 'A',
+            level: student.level || '',
             group_id: student.group_id || '',
             phone: student.phone || '',
             parent_phone: student.parent_phone || '',
@@ -66,7 +66,7 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
     setError('');
     setSaving(true);
     try {
-      await onSave({ ...form, group_id: form.group_id || null, payment_deadline: deadline, monthly_fee: fee, telegram_chat_id: form.telegram_chat_id.trim() || null });
+      await onSave({ ...form, level: form.level || null, group_id: form.group_id || null, payment_deadline: deadline, monthly_fee: fee, telegram_chat_id: form.telegram_chat_id.trim() || null });
     } catch (err) {
       setError(err.message || t('genericError'));
     } finally {
@@ -97,8 +97,9 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
                 <input value={form.english_name} onChange={(e) => update({ english_name: e.target.value })} className="input" />
               </Field>
 
-              <Field label={t('levelLabel')} required>
+              <Field label={t('levelLabel')}>
                 <select value={form.level} onChange={(e) => update({ level: e.target.value })} className="input">
+                  <option value="">{t('noAcademicLevel')}</option>
                   {LEVELS.map((lv) => (
                     <option key={lv} value={lv}>{levelToken(lv)}</option>
                   ))}

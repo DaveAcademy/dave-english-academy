@@ -297,6 +297,22 @@ export async function removeTeacherGroupAssignment(id) {
   if (error) throw error;
 }
 
+export async function getTeacherStudentAssignments() {
+  const { data, error } = await supabase.from('teacher_student_assignments').select('id, teacher_id, student_id').order('created_at', { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function addTeacherStudentAssignment(teacherId, studentId) {
+  const { error } = await supabase.from('teacher_student_assignments').insert({ teacher_id: teacherId, student_id: studentId });
+  if (error) throw error;
+}
+
+export async function removeTeacherStudentAssignment(id) {
+  const { error } = await supabase.from('teacher_student_assignments').delete().eq('id', id);
+  if (error) throw error;
+}
+
 // Finalized (not superseded) recognition awards for one student - the
 // table is readable by any signed-in user (see migration 0022), so this
 // is a plain filtered select rather than an RPC.
