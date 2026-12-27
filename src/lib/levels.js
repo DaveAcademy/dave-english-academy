@@ -5,6 +5,10 @@ export { LEVELS } from '../features/games/utils/levels.js';
 // and falls back to the `t` lookup, then to `Level X` - so pages render
 // identically where no custom label was ever saved.
 export function levelDisplayName(level, labels, t) {
+  if (!level) {
+    if (typeof t === 'function') return t('common:noLevel', { defaultValue: 'No level' });
+    return 'No level';
+  }
   const stored = labels?.[level];
   if (typeof stored === 'string' && stored.trim()) return stored;
   if (typeof t === 'function') return t(`common:level${level}`, { defaultValue: `Level ${level}` });

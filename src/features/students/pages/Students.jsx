@@ -11,6 +11,7 @@ import StudentForm from '../components/StudentForm';
 import ConfirmDialog from '../../../components/ConfirmDialog';
 import ImportModal from '../../../components/ImportModal';
 import StudentAchievementsModal from '../../../components/StudentAchievementsModal';
+import TeacherStudentAssignmentModal from '../components/TeacherStudentAssignmentModal';
 import { formatUZS } from '../../../utils/format';
 import { listAllStudentLessonProgress, listStudentLoginInfo, adminResetStudentPassword } from '../../../lib/storageBridge';
 import { buildStudentProgressRows } from '../../../lib/progressAnalytics';
@@ -65,6 +66,7 @@ export default function Students() {
   const [resetResult, setResetResult] = useState(null); // { name, tempPassword } | { name, error }
   const [achievementsStudent, setAchievementsStudent] = useState(null);
   const [importOpen, setImportOpen] = useState(false);
+  const [teacherAccessStudent, setTeacherAccessStudent] = useState(null);
 
   const activeGroups = useMemo(() => groups.filter((g) => g.active).sort((a, b) => a.name.localeCompare(b.name)), [groups]);
 
@@ -80,7 +82,8 @@ export default function Students() {
           (s.parent_phone || '').includes(q)
       );
     }
-    if (filters.level) list = list.filter((s) => s.level === filters.level);
+    if (filters.level === '__none__') list = list.filter((s) => !s.level);
+    else if (filters.level) list = list.filter((s) => s.level === filters.level);
     if (filters.status) list = list.filter((s) => s.status === filters.status);
     if (filters.group) {
       list =
@@ -195,6 +198,7 @@ export default function Students() {
         </div>
         <select value={filters.level} onChange={(e) => setFilters({ ...filters, level: e.target.value })} aria-label={t('common:allLevels')} className="ap-select input sm:w-auto">
           <option value="">{t('common:allLevels')}</option>
+          <option value="__none__">{t('common:noLevel')}</option>
           {LEVELS.map((lvl) => (
             <option key={lvl} value={lvl}>{t(`common:level${lvl}`)}</option>
           ))}
@@ -315,6 +319,11 @@ export default function Students() {
                             >
                               {t('resetPasswordAction', { defaultValue: 'Reset password' })}
                             </button>
+                            {!s.level && (
+                              <button onClick={() => setTeacherAccessStudent(s)} className="ap-rowbtn rounded-md px-2 py-1 text-xs font-semibold text-ink/60 hover:bg-ink/5">
+                                {t('teacherAccessBtn', { defaultValue: 'Teacher access' })}
+                              </button>
+                            )}
                             <button onClick={() => setDeletingStudent(s)} className="ap-rowbtn ap-rowbtn-danger rounded-md px-2 py-1 text-xs font-semibold text-inactive hover:bg-inactive/10">
                               {t('common:delete')}
                             </button>
@@ -460,6 +469,9 @@ export default function Students() {
 
       {achievementsStudent && (
         <StudentAchievementsModal student={achievementsStudent} onClose={() => setAchievementsStudent(null)} />
+      )}
+      {teacherAccessStudent && (
+        <TeacherStudentAssignmentModal student={teacherAccessStudent} onClose={() => setTeacherAccessStudent(null)} />
       )}
 
       {importOpen && <ImportModal onClose={() => setImportOpen(false)} onImport={importStudents} />}

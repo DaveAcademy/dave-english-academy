@@ -41,5 +41,6 @@
   "update": "Yangilash",
   "openNavMenu": "Navigatsiya menyusini ochish",
   "studentPortal": "O'quvchi portali",
-  "routeError": "Bu sahifani yuklashda xatolik yuz berdi."
+  "routeError": "Bu sahifani yuklashda xatolik yuz berdi.",
+  "noLevel": "Daraja yo'q"
 }
