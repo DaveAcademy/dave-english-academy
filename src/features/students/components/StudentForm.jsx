@@ -98,15 +98,15 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
 
             <div className="ap-form-grid grid grid-cols-2 gap-4">
               <Field label={t('realNameLabel')} required span={2}>
-                <input required value={form.real_name} onChange={(e) => update({ real_name: e.target.value })} className="input" />
+                <input required aria-label={t('realNameLabel')} value={form.real_name} onChange={(e) => update({ real_name: e.target.value })} className="input" />
               </Field>
 
               <Field label={t('englishNameLabel')} span={2}>
-                <input value={form.english_name} onChange={(e) => update({ english_name: e.target.value })} className="input" />
+                <input aria-label={t('englishNameLabel')} value={form.english_name} onChange={(e) => update({ english_name: e.target.value })} className="input" />
               </Field>
 
               <Field label={t('levelLabel')}>
-                <select value={form.level} onChange={(e) => update({ level: e.target.value })} className="input">
+                <select aria-label={t('levelLabel')} value={form.level} onChange={(e) => update({ level: e.target.value })} className="input">
                   <option value="">{t('noAcademicLevel')}</option>
                   {LEVELS.map((lv) => (
                     <option key={lv} value={lv}>{levelToken(lv)}</option>
@@ -115,7 +115,7 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
               </Field>
 
               <Field label={t('groupOptionalLabel')}>
-                <select value={form.group_id} onChange={(e) => update({ group_id: e.target.value })} className="input">
+                <select aria-label={t('groupOptionalLabel')} value={form.group_id} onChange={(e) => update({ group_id: e.target.value })} className="input">
                   <option value="">{t('groupNone')}</option>
                   {activeGroups.map((g) => (
                     <option key={g.id} value={g.id}>
@@ -126,7 +126,7 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
               </Field>
 
               <Field label={t('statusLabel')}>
-                <select value={form.status} onChange={(e) => update({ status: e.target.value })} className="input">
+                <select aria-label={t('statusLabel')} value={form.status} onChange={(e) => update({ status: e.target.value })} className="input">
                   <option value="Active">{t('common:active')}</option>
                   <option value="Inactive">{t('common:inactive')}</option>
                 </select>
