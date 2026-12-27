@@ -1,6 +1,6 @@
 // StudentForm.jsx
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId, cloneElement, isValidElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { LEVELS, levelToken } from '../../../lib/levels';
@@ -26,6 +26,14 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const isEditing = Boolean(student);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); onClose?.(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   const activeGroups = groups.filter((g) => g.active).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -75,11 +83,11 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
   };
 
   return (
-    <div className="ap-overlay fixed inset-0 z-30 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4">
-      <div className="ap-modal ap-modal-form flex max-h-[92vh] w-full flex-col rounded-t-2xl bg-white shadow-xl sm:max-w-lg sm:rounded-2xl">
+    <div className="ap-overlay fixed inset-0 z-30 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget && !saving) onClose?.(); }}>
+      <div role="dialog" aria-modal="true" aria-labelledby="student-form-title" tabIndex={-1} className="ap-modal ap-modal-form flex max-h-[92vh] w-full flex-col rounded-t-2xl bg-white shadow-xl outline-none sm:max-w-lg sm:rounded-2xl">
         <div className="ap-modal-head flex flex-shrink-0 items-center justify-between border-b border-ink/10 px-5 py-4">
-          <h2 className="font-display text-lg font-bold text-ink">{isEditing ? t('editStudent') : t('addStudent')}</h2>
-          <button onClick={onClose} aria-label={t('common:close', { defaultValue: 'Close' })} className="ap-modal-close rounded-md p-1 text-ink/40 hover:bg-ink/5 hover:text-ink">
+          <h2 id="student-form-title" className="font-display text-lg font-bold text-ink">{isEditing ? t('editStudent') : t('addStudent')}</h2>
+          <button type="button" onClick={onClose} aria-label={t('common:close', { defaultValue: 'Close' })} className="ap-modal-close rounded-md p-1 text-ink/40 hover:bg-ink/5 hover:text-ink">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -190,12 +198,14 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
 }
 
 function Field({ label, required, span = 1, children }) {
+  const id = useId();
+  const child = isValidElement(children) ? cloneElement(children, { id }) : children;
   return (
     <div className={`ap-form-field ${span === 2 ? 'ap-span-2 col-span-2' : 'col-span-2 sm:col-span-1'}`}>
-      <label className="mb-1 block text-xs font-semibold text-ink/60">
+      <label htmlFor={id} className="mb-1 block text-xs font-semibold text-ink/60">
         {label} {required && <span className="text-inactive">*</span>}
       </label>
-      {children}
+      {child}
     </div>
   );
 }
