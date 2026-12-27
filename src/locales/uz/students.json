@@ -31,7 +31,7 @@
   "deleteStudentMessage": "Bu {{name}} va uning to'lov/davomat tarixini butunlay o'chirib tashlaydi. Buni ortga qaytarib bo'lmaydi.",
   "realNameLabel": "Haqiqiy ism",
   "englishNameLabel": "Ingliz tilidagi ism",
-  "levelLabel": "Daraja",
+  "levelLabel": "Akademik daraja (ixtiyoriy)",
   "groupOptionalLabel": "Guruh (ixtiyoriy)",
   "groupPlaceholder": "masalan, Ertalabki D",
   "groupNone": "Guruh yo'q",
@@ -79,5 +79,11 @@
   "impAddedRest": ". Yangi o'quvchilar standart bo'yicha Faol va to'lovi 0 qilib qo'shiladi — har bir to'lovni Tahrirlash bo'limida belgilang.",
   "impError": "Hech qanday to'g'ri qator topilmadi. Formatni tekshirib, qayta urinib ko'ring.",
   "impImporting": "Import qilinmoqda...",
-  "impImport": "Import qilish"
+  "impImport": "Import qilish",
+  "noAcademicLevel": "Akademik daraja yo'q",
+  "teacherAccessBtn": "O'qituvchi kirishi",
+  "teacherAccessTitle": "O'qituvchi kirishi",
+  "teacherAccessHint": "Akademik darajasi yo'q talabalar uchun kirishni har bir o'qituvchiga alohida bering.",
+  "selectTeacher": "O'qituvchini tanlang",
+  "noTeacherAssignments": "Hali o'qituvchi biriktirilmagan."
 }

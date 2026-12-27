@@ -17,8 +17,15 @@ const LEVEL_STYLES = {
 
 export function LevelBadge({ level }) {
   const { t } = useTranslation('common');
+  if (!level) {
+    return (
+      <span className="inline-flex items-center rounded-full border border-ink/15 bg-ink/[0.04] px-2.5 py-0.5 text-xs font-semibold text-ink/55">
+        {t('noLevel', { defaultValue: 'No level' })}
+      </span>
+    );
+  }
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${LEVEL_STYLES[level] || ''}`}>
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${LEVEL_STYLES[level] || 'border-ink/15 bg-ink/[0.04] text-ink/55'}`}>
       {t(`level${level}`, { defaultValue: `Level ${level}` })}
     </span>
   );
