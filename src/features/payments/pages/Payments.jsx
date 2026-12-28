@@ -2,7 +2,7 @@
 import { useState, useMemo, useEffect, useCallback, Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Search, ShieldAlert, X, History, MessageSquare, Download } from 'lucide-react';
+import { Search, ShieldAlert, X, History, MessageSquare, Download, Calendar } from 'lucide-react';
 import { useAcademy } from '../../../lib/AcademyDataContext';
 import { useAuth } from '../../../lib/AuthContext';
 import { LevelBadge } from '../../../components/Badge';
@@ -10,6 +10,7 @@ import { LEVELS, levelToken } from '../../../lib/levels';
 import { formatUZS } from '../../../utils/format';
 import { formatDateOnly, todayISO } from '../../../utils/date';
 import { DUE_SOON_DAYS, TIMELINE_INITIAL_LIMIT } from '../config';
+import HolidayAdjustment from '../components/HolidayAdjustment';
 import {
   getStudentPaymentStatus,
   getAdminBatchPaymentStatus,
@@ -140,6 +141,7 @@ export default function Payments() {
   const [advanceConfirming, setAdvanceConfirming] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState('');
+  const [holidayAdjustmentOpen, setHolidayAdjustmentOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState(() => new Set());
   const [bulkOpen, setBulkOpen] = useState(false);
   const [bulkForm, setBulkForm] = useState({ amount: '', transactionType: 'monthly', paymentMethod: '', paidAt: todayISO() });
@@ -706,8 +708,19 @@ export default function Payments() {
   return (
     <div>
       <header className="ap-pagehead mb-3 sm:mb-4">
-        <h1 className="font-display text-xl font-bold text-ink sm:text-2xl">{t('payments:title')}</h1>
-        <p className="mt-1 text-sm text-ink/50">{t('payments:subtitle')}</p>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h1 className="font-display text-xl font-bold text-ink sm:text-2xl">{t('payments:title')}</h1>
+            <p className="mt-1 text-sm text-ink/50">{t('payments:subtitle')}</p>
+          </div>
+          <button
+            onClick={() => setHolidayAdjustmentOpen(true)}
+            aria-label={t('payments:holidayAdjustment')}
+            className="inline-flex items-center gap-2 rounded-lg border border-ink/10 bg-white px-3 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-ink/5 min-h-[44px]"
+          >
+            <Calendar size={18} /> {t('payments:holidayAdjustment')}
+          </button>
+        </div>
       </header>
 
       {error && <div className="mb-4 rounded-lg border border-inactive/30 bg-inactive/5 px-4 py-3 text-sm text-inactive">{error}</div>}
@@ -1375,6 +1388,27 @@ export default function Payments() {
                 )}
               </>
             )}
+          </div>
+        </div>
+      )}
+
+      {holidayAdjustmentOpen && (
+        <div className="ap-overlay ap-overlay-center fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 sm:p-6" onClick={() => setHolidayAdjustmentOpen(false)}>
+          <div className="ap-modal max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-4 flex items-start justify-between">
+              <div>
+                <h2 className="font-display text-lg font-bold text-ink">{t('payments:holidayTitle')}</h2>
+                <p className="text-sm text-ink/50">{t('payments:holidaySubtitle')}</p>
+              </div>
+              <button onClick={() => setHolidayAdjustmentOpen(false)} aria-label={t('common:close')} className="rounded-md p-2 text-ink/40 hover:bg-ink/5 min-h-[36px] min-w-[36px] flex items-center justify-center">
+                <X size={18} />
+              </button>
+            </div>
+            <HolidayAdjustment
+              students={activeStudents}
+              t={t}
+              currentUserId={session.user.id}
+            />
           </div>
         </div>
       )}

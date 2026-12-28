@@ -639,6 +639,57 @@ export async function getPaymentDataAudit() {
   return data;
 }
 
+// ---------- Holiday Billing Adjustment (Option B: permanent schedule shift) ----------
+// Additive feature. Writes only to new schedule/audit tables; never touches
+// payment_transactions, paid_through_date, tuition fees, or historical rows.
+
+export async function previewBillingAdjustment({ studentIds, holidayStart, holidayEnd, adjustmentDays }) {
+  const { data, error } = await supabase.rpc('preview_billing_adjustment', {
+    p_student_ids: studentIds,
+    p_holiday_start: holidayStart,
+    p_holiday_end: holidayEnd,
+    p_adjustment_days: adjustmentDays,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function getBillingAdjustmentBatches() {
+  const { data, error } = await supabase.rpc('get_billing_adjustment_batches');
+  if (error) throw error;
+  return data;
+}
+
+export async function getStudentBillingScheduleVersions(studentId) {
+  const { data, error } = await supabase.rpc('get_student_billing_schedule_versions', {
+    p_student_id: studentId,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function createBillingAdjustmentBatch({ studentIds, holidayStart, holidayEnd, adjustmentDays, reason, idempotencyKey }) {
+  const { data, error } = await supabase.rpc('create_billing_adjustment_batch', {
+    p_student_ids: studentIds,
+    p_holiday_start: holidayStart,
+    p_holiday_end: holidayEnd,
+    p_adjustment_days: adjustmentDays,
+    p_reason: reason,
+    p_idempotency_key: idempotencyKey,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function reverseBillingAdjustmentBatch({ batchId, idempotencyKey }) {
+  const { data, error } = await supabase.rpc('reverse_billing_adjustment_batch', {
+    p_batch_id: batchId,
+    p_idempotency_key: idempotencyKey,
+  });
+  if (error) throw error;
+  return data;
+}
+
 // ---------- Attendance ----------
 
 // Paginated: Supabase caps responses at 1000 rows and silently truncates,
