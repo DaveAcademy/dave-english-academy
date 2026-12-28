@@ -308,9 +308,9 @@ export default function Exams() {
                     <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-ink/65">
                       <p><span className="text-ink/40">{t('colType')}:</span> {t(`examType.${e.exam_type || 'Written'}`)}</p>
                       <p><span className="text-ink/40">{t('colDate')}:</span> {e.exam_date}{e.starts_at ? ` ${formatTashkentTime(e.starts_at)}` : ''}</p>
-                      <p className="col-span-2 break-words"><span className="text-ink/40">{t('colLesson')}:</span> {lessonOf(e.lesson_id)?.topic || '�?"'}</p>
+                      <p className="col-span-2 break-words"><span className="text-ink/40">{t('colLesson')}:</span> {lessonOf(e.lesson_id)?.topic || '—'}</p>
                       <p><span className="text-ink/40">{t('colStudentCount')}:</span> {studentCountOf(e)}</p>
-                      {section === 'active' && <p><span className="text-ink/40">{t('colProgress')}:</span> {progress.total === 0 ? '�?"' : `${progress.graded}/${progress.total}`}</p>}
+                      {section === 'active' && <p><span className="text-ink/40">{t('colProgress')}:</span> {progress.total === 0 ? '—' : `${progress.graded}/${progress.total}`}</p>}
                     </div>
                   </div>
                   <div className="flex flex-shrink-0 items-center gap-1">
@@ -350,10 +350,10 @@ export default function Exams() {
                     </div>
                   </td>
                   <td className="px-3 py-2 text-ink/70">{t(`examType.${e.exam_type || 'Written'}`)}</td>
-                  <td className="px-3 py-2 text-ink/70">{lessonOf(e.lesson_id)?.topic || '�?"'}</td>
+                  <td className="px-3 py-2 text-ink/70">{lessonOf(e.lesson_id)?.topic || '—'}</td>
                   <td className="px-3 py-2 text-ink/70">{e.exam_date}{e.starts_at ? ` ${formatTashkentTime(e.starts_at)}` : ''}</td>
                   <td className="px-3 py-2 text-ink/70">{studentCountOf(e)}</td>
-                  {section === 'active' && <td className="px-3 py-2 text-ink/70">{progress.total === 0 ? '�?"' : `${progress.graded}/${progress.total}`}</td>}
+                  {section === 'active' && <td className="px-3 py-2 text-ink/70">{progress.total === 0 ? '—' : `${progress.graded}/${progress.total}`}</td>}
                   <td className="px-3 py-2">
                     <div className="flex items-center justify-end gap-3">
                       <button onClick={(ev) => { ev.stopPropagation(); startEdit(e); }} className="rounded-lg p-2 text-brand-600 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-1" aria-label={t('editExamAria')}><Pencil size={14} /></button>
