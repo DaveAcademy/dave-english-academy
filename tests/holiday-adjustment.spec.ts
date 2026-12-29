@@ -20,6 +20,7 @@ test.describe('Holiday Billing Adjustment - Staging E2E', () => {
 
     await page.goto('/payments');
     await expect(page.locator('body')).toContainText('Payments', { timeout: 20000 });
+    await page.waitForTimeout(5000);
 
     await page.getByRole('button', { name: 'Holiday Billing Adjustment' }).first().click();
     await expect(page.getByRole('heading', { name: 'Holiday Billing Adjustment' }).first()).toBeVisible();
