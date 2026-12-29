@@ -1,0 +1,66 @@
+{
+  "lessons": [
+    {
+      "n": 180,
+      "title": "Speaking Circle: B2 Foundation Review",
+      "sub": "180-dars: Gapirish to'garagi — B2 Foundation takrori",
+      "icon": "🏅",
+      "accent": "ef6c00",
+      "band": "b2found",
+      "type": "speaking",
+      "goals": [
+        ["🏅 Use the whole B2 Foundation toolkit", "Butun B2 Foundation vositalarini qo'llash"],
+        ["🔄 Move between debate, report and story modes", "Bahs, hisobot va hikoya uslublarini almashtirish"],
+        ["🏆 Speak two minutes unprepared with register control", "Uslubni boshqarib, tayyorlansiz gapirish"]
+      ],
+      "warmup": [
+        ["🎲 Topic wheel", "Spin: AI, privacy, media, law, inequality, volunteering, memory, wonders, history. 25 seconds each! / G'ildirakni aylantiring."],
+        ["🧠 Register gauntlet", "One minute: an impersonal passive, a cleft, a participle clause, and 'seems to'. / Bir daqiqada to'rtta unsur."]
+      ],
+      "vocab": [
+        {"w": "milestone", "p": "/MAYL-stohn/", "u": "muhim bosqich", "i": "🚩", "x": ["Lesson 180 is a milestone.", "180-dars — muhim bosqich."]},
+        {"w": "versatile", "p": "/VER-se-til/", "u": "ko'p qirrali", "i": "🧰", "x": ["Versatile speakers switch registers.", "Ko'p qirrali so'zlovchilar uslub almashtiradi."]},
+        {"w": "precision", "p": "/pri-SIZH-en/", "u": "aniqlik", "i": "🎯", "x": ["Precision comes from revision.", "Aniqlik takrorlashdan keladi."]},
+        {"w": "confidence", "p": "/KON-fi-dens/", "u": "ishonch", "i": "💪", "x": ["Confidence is built in circles like this.", "Ishonch shu to'garaklarda o'sadi."]},
+        {"w": "reflect", "p": "/ri-FLEKT/", "u": "fikr yuritmoq", "i": "🪞", "x": ["Reflect before you set targets.", "Maqsad qo'yishdan oldin o'ylab ko'ring."]},
+        {"w": "momentum", "p": "/mo-MEN-tem/", "u": "shiddat, harakat kuchi", "i": "🚀", "x": ["Keep the momentum into the final band.", "Shiddatni oxirgi bosqichgacha saqlang."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Speed Chairs", "items": [
+          "Inner/outer circles. 90 seconds per question, rotate.",
+          "Q1: 'Report one thing about our class — impersonal passive required.' (L178-179)",
+          "Q2: 'Describe a wonder or a turning point — one cleft, one participle clause.' (L175, 177)",
+          "Q3: 'Judge a technology decision — one should have / needn't have.' (L162)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Versatile", "Ko'p qirrali"],
+          ["Precision", "Aniqlik"],
+          ["Milestone", "Bosqich"],
+          ["Momentum", "Harakat kuchi"],
+          ["Reflect", "Fikr yuritmoq"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Two-Minute Milestone", "body": "'What I can do now that I couldn't at Lesson 160.' Include one cleft and one passive. / Ikki daqiqa: 160-darsdan beri o'sish."},
+        {"t": "partner", "title": "The Panel", "table": [
+          ["Panel asks any question from 161–179", "Answer fully, then ask the panel back"],
+          ["Panel must use 'It is believed that...'", "You must answer with a hedge ('may', 'appears')"],
+          ["Panel must end with a cleft question", "You must end with a participle-clause answer"]
+        ]},
+        {"t": "mission", "title": "Appreciation Round", "body": "Tell one classmate something specific they mastered this band — with an example. / Bitta sinfdoshga aniq yutuqini ayting."}
+      ],
+      "quiz": [
+        "Self-check: strongest register? Weakest grammar tool?",
+        "Report one classmate's best idea today.",
+        "One mixed conditional about your progress."
+      ],
+      "homework": "Write your 'B2 Foundation certificate': 8 sentences — progress, favourite lesson, targets for 181-200. / 'B2 Foundation sertifikati'ni yozing: 8 gap.",
+      "teacher": [
+        "Answer key — quiz: open answers; check register markers and the mixed conditional form.",
+        "Closes the B2 Foundation band — preview the final band: 'Next: precision, masterclasses, capstone.'",
+        "If recordings exist from L160, play a before/after moment.",
+        "Collect self-checks; they steer the first weeks of 181-200."
+      ]
+    }
+  ]
+}

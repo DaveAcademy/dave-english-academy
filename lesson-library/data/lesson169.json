@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 169,
+      "title": "Memory and Learning",
+      "sub": "169-dars: Xotira va o'rganish",
+      "icon": "🧠",
+      "accent": "5e35b1",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["🧠 Explain how memory techniques work", "Xotira usullari qanday ishlashini tushuntirish"],
+        ["🧵 Use participle clauses (Having + V3, V-ing)", "Qurilmali qurilmalarni ishlatish"],
+        ["📅 Build a personal revision system", "Shaxsiy takrorlash tizimini qurish"]
+      ],
+      "warmup": [
+        ["🧠 Memory test", "Look at 12 words for 30 seconds. How many survive after an hour? / 12 so'zni 30 sekund ko'rib, soatdan keyin sanang."],
+        ["📅 Revision habits", "When do you revise — and when do you avoid it? / Qachon takrorlaysiz, qachon qochasiz?"]
+      ],
+      "vocab": [
+        {"w": "recall", "p": "/ri-KAWL/", "u": "eslab olish", "i": "🧠", "x": ["Active recall beats re-reading.", "Faol eslab olish qayta o'qishdan kuchli."]},
+        {"w": "technique", "p": "/tek-NEEK/", "u": "usul", "i": "🛠️", "x": ["Spacing is a simple, proven technique.", "Oraliqlar usuli oddiy va isbotlangan."]},
+        {"w": "revise", "p": "/ri-VAYZ/", "u": "takrorlamoq", "i": "📖", "x": ["Having revised once, revise again in three days.", "Bir marta takrorlagach, uch kundan keyin yana qiling."]},
+        {"w": "association", "p": "/e-so-see-AY-shen/", "u": "assotsiatsiya", "i": "🔗", "x": ["Strong associations survive stress.", "Kuchli assotsiatsiyalar stressda ham qoladi."]},
+        {"w": "routine", "p": "/roo-TEEN/", "u": "doimiy tartib", "i": "🔁", "x": ["A fixed routine removes decisions.", "Doimiy tartib qarorlarni oladi."]},
+        {"w": "spacing", "p": "/SPAY-sing/", "u": "oraliqlar bilan o'qish", "i": "📅", "x": ["Spacing beats cramming every time.", "Oraliqlar usuli doim yig'ilishdan kuchli."]},
+        {"w": "cramming", "p": "/KRAM-ing/", "u": "oxirgi kecha yig'ilish", "i": "🌙", "x": ["Cramming feels productive and isn't.", "Yig'ilish samarali tuyuladi, lekin emas."]},
+        {"w": "flashcard", "p": "/FLASH-kard/", "u": "kartochka (so'zlar)", "i": "🃏", "x": ["Flashcards work if you shuffle them.", "Kartochkalar aralashtirilsa ishlaydi."]},
+        {"w": "overwrite", "p": "/oh-ver-RYT/", "u": "ustidan yozmoq (eski ma'lumotni)", "i": "💾", "x": ["New memories overwrite weak ones.", "Yangi xotiralar kuchsizlarini bosadi."]},
+        {"w": "retention", "p": "/ri-TEN-shen/", "u": "eslab qolish darajasi", "i": "📈", "x": ["Spaced revision doubles retention.", "Oraliqli takrorlash eslab qolishni ikki barobar oshiradi."]}
+      ],
+      "grammar": {
+        "rule": "**Participle clauses** shorten sentences: **Having + V3** (earlier action): *Having revised the list, she tested herself.* **V-ing** (simultaneous/cause): *Walking to school, I listen to flashcards.* Replaces 'After she had revised...' / 'While I walk...'.",
+        "uz": "Qurilmali qurilmalar gapni qisqartiradi: 'Having + V3' — avvalgi harakat; '-ing' — bir vaqtdagi yoki sabab.",
+        "ex": [
+          ["**Having tested** himself, Bekzod knew which words were weak.", "O'zini sinagach, qaysi so'zlar kuchsiz ekanini bildi."],
+          ["**Walking** to school, I review yesterday's words.", "Maktabga ketayotib, kechagi so'zlarni takrorlayman."],
+          ["**Written** by hand, flashcards stick better.", "Qo'lda yozilsa, kartochkalar yaxshi esda qoladi."]
+        ],
+        "mistake": ["Wrong: *Having revise the list, she slept.*", "Right: *Having revised the list, she slept.*", "'Having'dan keyin V3 keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Participle Clauses", "items": [
+          "___ (finish) the chapter, close the book and recall it aloud.",
+          "___ (revise) on Monday, review again on Thursday.",
+          "___ (walk) home, he repeats formulas.",
+          "___ (write) by hand, the cards stick in memory."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Recall", "Eslab olish"],
+          ["Spacing", "Oraliqlar usuli"],
+          ["Cramming", "Oxirgi kecha yig'ilish"],
+          ["Association", "Assotsiatsiya"],
+          ["Retention", "Eslab qolish"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Studying everything the night before: → a) spacing b) cramming c) routine"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "tested / Having / himself / , he smiled / .",
+          "Walking / , / I / listen / to flashcards / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Forgetting Curve Fights Back",
+        "passage": "Memory researchers have known for a century that we forget fastest right after learning; the trick is to interrupt the fall. Having measured their own forgetting curves, two of our students redesigned their revision: new words on Monday, tested on Tuesday, again on Friday, again two weeks later. Walking to school, they quiz each other aloud — five minutes, no phones. Written by hand, their flashcards carry a personal example on the back, because strong associations survive exam stress. Their retention, they claim, has roughly doubled; the evidence is a calendar full of green ticks. Cramming, they admit, still happens before deadlines. 'But cramming is borrowing,' one says. 'Spacing is owning.' Having borrowed enough times, they finally tried owning — and the difference, both insist, feels like a superpower.",
+        "qs": [
+          "What did the two students redesign?",
+          "How do they use the walk to school?",
+          "Why do their flashcards carry personal examples?",
+          "What is the difference between cramming and spacing, in their words?"
+        ]
+      },
+      "listening": {
+        "title": "Study Coach Interview",
+        "qs": [
+          "1. What does the coach say beats re-reading?",
+          "2. Having tried cramming, what did the coach discover?",
+          "3. What routine is recommended?",
+          "4. What doubles retention, according to studies?",
+          "5. What will listeners do tonight?"
+        ],
+        "script": "Coach: Active recall beats re-reading — close the book and speak! Having crammed for years, I discovered the truth at university: borrowed knowledge disappears in a week. My routine: twenty minutes, one subject, then sleep. Studies show spacing doubles retention. Tonight: write five flashcards by hand — and test yourself tomorrow, not today!"
+      },
+      "writing": {
+        "title": "My Revision System",
+        "task": "Write 100–120 words: your personal revision system (what, when, how). Use two participle clauses.",
+        "uz": "100-120 so'z: shaxsiy takrorlash tizimingiz. Ikkita participle clause ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Memory Clinic", "table": [
+          ["Patient: 'I forget everything after a week.'", "Doctor: diagnose (cramming?) and prescribe spacing"],
+          ["Doctor: 'Having tried my plan for a week, report back.'", "Patient: agree and commit"],
+          ["Swap roles with a new complaint", "Use one participle clause each"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Try spaced repetition on 10 words this week (Mon/Wed/Fri test). Report the retention result. / 10 so'zni dush/juma/oraliq bilan takrorlab, natijani ayting."}
+      ],
+      "quiz": [
+        "___ (try) both methods, I prefer spacing.",
+        "___ (revise) on the bus, she reviews verbs.",
+        "Study all night before the exam = ___ (spacing/cramming)",
+        "Order: Having / the list / tested / , / she smiled / .",
+        "Correct: 'Having revise the words, I slept.'"
+      ],
+      "homework": "Learn the 10 new words. Start your own spaced plan for the 10 words and bring the calendar next week. / 10 ta so'zni o'rganing. Oraliqli rejani boshlang.",
+      "teacher": [
+        "Answer key — fill: 1 Having finished, 2 Having revised, 3 Walking, 4 Written | circle: b | order: Having tested himself, he smiled. / Walking, I listen to flashcards.",
+        "Quiz answers: 1 Having tried, 2 Revising (Walking also fine), 3 cramming, 4 Having tested the list, she smiled., 5 Having revised the words, I slept.",
+        "Participle clauses polish register — connect to L121 (study stress) and the students' real exam calendar.",
+        "The spaced-repetition mission is the course's own medicine — run it yourself visibly."
+      ]
+    }
+  ]
+}

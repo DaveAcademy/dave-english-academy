@@ -1,0 +1,12 @@
+{
+  "dataset_file": "C:\\Users\\miste\\dave-english-academy-github\\docs\\vocabulary-library\\approved\\approved-dataset.csv",
+  "total_rows": 565,
+  "inserts": 350,
+  "updates": 215,
+  "topic_links": 565,
+  "errors": 0,
+  "error_list": [],
+  "duplicate_headwords": false,
+  "valid": true,
+  "generated": "local-dry-run (no DB connection)"
+}

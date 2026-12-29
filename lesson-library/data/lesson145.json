@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 145,
+      "title": "House Repairs and DIY",
+      "sub": "145-dars: Uy ta'miri va DIY",
+      "icon": "🔧",
+      "accent": "e64a19",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["🔧 Describe household problems and repairs", "Uydagi muammolar va ta'mirni tasvirlash"],
+        ["🛠️ Use the causative: have / get something done", "Causative tuzilmani ishlatish"],
+        ["📞 Arrange a repair service by phone", "Ta'mir xizmatini telefon orqali uyushtirish"]
+      ],
+      "warmup": [
+        ["🔧 What broke?", "Tell one thing that broke at home this year. Who fixed it? / Bu yili uyda nimа buzildi? Kim ta'mirladi?"],
+        ["🛠️ DIY or call?", "Which jobs do you do yourself? Which need a professional? / Qaysi ishlarni o'zingiz qilasiz?"]
+      ],
+      "vocab": [
+        {"w": "leak", "p": "/leek/", "u": "oqish (suv)", "i": "💧", "x": ["There is a leak under the sink.", "Dovonda suv oqmoqda."]},
+        {"w": "tap", "p": "/tap/", "u": "krain", "i": "🚰", "x": ["The tap drips all night.", "Krain butun kecha tomchilaydi."]},
+        {"w": "wiring", "p": "/WY-ring/", "u": "elektr o'tkazgichlari", "i": "⚡", "x": ["Old wiring is dangerous.", "Eski o'tkazgichlar xavfli."]},
+        {"w": "plumber", "p": "/PLUM-ber/", "u": "suv ta'mirlovchi usta", "i": "🧑‍🔧", "x": ["The plumber had the pipes ready by noon.", "Usta tarmoqlarni tushga qadar tayyorlagan edi."]},
+        {"w": "drill", "p": "/dril/", "u": "burg'ulash moslamasi", "i": "🛠️", "x": ["He drilled three holes for the shelf.", "U javon uchun uch teshik burg'uladi."]},
+        {"w": "repair", "p": "/ri-PAIR/", "u": "ta'mirlamoq", "i": "🔧", "x": ["The repair took two hours.", "Ta'mir ikki soat oldi."]},
+        {"w": "maintenance", "p": "/MAYN-te-nens/", "u": "profilaktik parvarish", "i": "🗓️", "x": ["Regular maintenance prevents big problems.", "Muntazam parvarish katta muammolarni oldini oladi."]},
+        {"w": "toolbox", "p": "/TOOLS-boks/", "u": "asboblar qutisi", "i": "🧰", "x": ["My father's toolbox has everything.", "Otamning asboblar qutisida hamma narsa bor."]},
+        {"w": "estimate", "p": "/ES-ti-meyt/", "u": "taxminiy hisob", "i": "🧮", "x": ["Get an estimate before they start.", "Ishdan oldin taxminiy narx oling."]},
+        {"w": "appointment", "p": "/e-POYNT-ment/", "u": "uchrashuv vaqti", "i": "📅", "x": ["The plumber arrived at the appointed time.", "Usta belgilangan vaqtda keldi."]}
+      ],
+      "grammar": {
+        "rule": "**Causative have/get something done** = someone does it for you: *I **had the tap repaired**. / We **got the wiring checked**.* Compare: *I repaired the tap* (you did it).",
+        "uz": "Causative — ishni boshqaga qildirish: 'krainni ta'mirlatdim'. O'zingiz qilsangiz oddiy fe'l: 'I repaired it'.",
+        "ex": [
+          ["We **had the leaking pipe replaced**.", "Oqayotgan trubkani almashtirdik."],
+          ["She **got her laptop fixed** yesterday.", "U noutbukini ta'mirlatdi."],
+          ["You should **have the wiring inspected** every five years.", "O'tkazgichlarni har besh yilda tekshirtirish kerak."]
+        ],
+        "mistake": ["Wrong: *I had repaired the tap by a plumber.*", "Right: *I had the tap repaired by a plumber.*", "Tuzilma: have + obyekt + V3."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Causative or Active?", "items": [
+          "We ___ (have / paint) the kitchen last spring — professionals did it.",
+          "I ___ (fix) the shelf myself with a drill.",
+          "You should ___ (get / check) the gas system yearly.",
+          "They ___ (have / install) a new boiler next week."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Leak", "Suv oqishi"],
+          ["Tap", "Krain"],
+          ["Wiring", "Elektr o'tkazgichlari"],
+          ["Plumber", "Suv ustasi"],
+          ["Maintenance", "Profilaktik parvarish"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You paid someone to fix your roof. You: → a) fixed the roof b) had the roof fixed c) have fixed the roof"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "had / We / the pipes / replaced / .",
+          "get / She / her laptop / to / wants / fixed / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Sunday Disaster",
+        "passage": "It started with a small stain on the kitchen ceiling — and ended with the whole family learning about maintenance. First, Father had the attic inspected: the water tank had a slow leak. Then Mother got two estimates, because the first plumber, whose van broke down, never came. While the pipes were being replaced, my brother and I painted the wall that had been damaged; we had it checked by our uncle, a painter, who told us honestly that our first attempt was terrible. Lesson one: DIY is cheaper, but some jobs need professionals. Lesson two: regular maintenance costs little; neglect costs a great deal. The ceiling is now spotless — and the tank gets inspected every spring.",
+        "qs": [
+          "How did the problem start?",
+          "Why did Mother get two estimates?",
+          "What did the uncle say about their painting?",
+          "What are the two lessons?"
+        ]
+      },
+      "listening": {
+        "title": "Calling the Repair Service",
+        "qs": [
+          "1. What is broken?",
+          "2. When did the problem start?",
+          "3. What will they have done by Friday?",
+          "4. What does the operator ask for?",
+          "5. What would the customer rather they do?"
+        ],
+        "script": "Operator: HomeFix, good morning. Customer: My washing machine is leaking — it started on Tuesday. Operator: We can send a technician on Thursday; by Friday, the job will have been finished. Customer: Good. Operator: Your address and phone number, please. Customer: Chilonzor 9, ... And I'd rather have a morning visit, if possible. Operator: Noted — eight to ten."
+      },
+      "writing": {
+        "title": "Repair Report",
+        "task": "Write 80–100 words: describe a repair at your home (real or invented). Use the causative at least twice.",
+        "uz": "80-100 so'z: uydagi ta'mir haqida. Causative'ni kamida ikki marta ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Service Call", "table": [
+          ["Customer: describe the problem clearly", "Receptionist: ask two questions (when, where)"],
+          ["Customer: 'I'd rather have a morning appointment.'", "Receptionist: offer two time slots"],
+          ["Customer: confirm the price estimate", "Receptionist: promise a call-back"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find the price of one real repair service online. Report: service, price, and whether an estimate is free. / Bir xizmat narxini topib, uch faktini ayting."}
+      ],
+      "quiz": [
+        "She ___ her hair cut every month. (have/has — causative)",
+        "I fixed it myself. I ___ it myself. (had repaired / repaired)",
+        "A person who fixes pipes: a) plumber b) ranger c) tenant",
+        "Order: had / They / the windows / cleaned / .",
+        "Correct: 'We had painting the wall.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences: 2 causative, 2 about what you fixed yourself. / 10 ta so'zni o'rganing. 2 ta causative va 2 ta o'zim qildim gapini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 had the kitchen painted, 2 fixed, 3 get the gas system checked, 4 will have a new boiler installed | circle: b | order: We had the pipes replaced. / She wants to get her laptop fixed.",
+        "Quiz answers: 1 has, 2 repaired, 3 a, 4 They had the windows cleaned., 5 We had the wall painted.",
+        "Causative = have + OBJECT + V3 — the object position is where errors live; drill with swaps.",
+        "Recycle L130 (phone requests) in the service-call role-play."
+      ]
+    }
+  ]
+}

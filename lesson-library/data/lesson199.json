@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 199,
+      "title": "Graduation Project Workshop",
+      "sub": "199-dars: Bitiruv loyihasi tayyorgaragi",
+      "icon": "🎓",
+      "accent": "3949ab",
+      "band": "b2conf",
+      "type": "workshop",
+      "goals": [
+        ["🎓 Rehearse capstone presentations properly", "Bitiruv taqdimotlarini to'g'ri mashq qilish"],
+        ["🧭 Signpost under pressure", "Bosim ostida yo'naltirish"],
+        ["🛠️ Fix the weakest 30 seconds", "Eng kuchsiz 30 sekundni tuzatish"]
+      ],
+      "warmup": [
+        ["🎓 Run order", "Draw the presentation order. Check tech, props, timings! / Taqdimot tartibini belgilang."],
+        ["🧭 Signpost sprint", "Open your talk with three signposts in ten seconds. / Uchta yo'nalish bilan boshlang."]
+      ],
+      "vocab": [
+        {"w": "run order", "p": "/run OR-der/", "u": "chiqish tartibi", "i": "📋", "x": ["The run order is on the door.", "Tartib eshikda."]},
+        {"w": "cue", "p": "/kyoo/", "u": "ishora (chiqishga)", "i": "🎬", "x": ["Your cue is my applause.", "Sizning ishorangiz — olqishim."]},
+        {"w": "tech check", "p": "/TEK chek/", "u": "texnika tekshiruvi", "i": "🔌", "x": ["Tech check at nine sharp.", "Texnika soat to'qqizda."]},
+        {"w": "rehearsal", "p": "/ri-HER-sel/", "u": "mashq (to'liq)", "i": "🔁", "x": ["One full rehearsal minimum.", "Kamida bitta to'liq mashq."]},
+        {"w": "nerves", "p": "/nervz/", "u": "asabiylik", "i": "😮‍💨", "x": ["Give nerves a job: hold your outline.", "Asabiylikka ish bering: rejani ushlab turing."]},
+        {"w": "debrief", "p": "/DEE-breef/", "u": "yakuniy tahlil", "i": "🔍", "x": ["The debrief happens today, kindly.", "Tahlil bugun, muloyim o'tadi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Full Rehearsal", "items": [
+          "Each presenter delivers the FULL capstone (3 minutes) with signposts and a planned Q&A answer.",
+          "Peers time it, note the weakest 30 seconds, and write one strength + one fix.",
+          "Presenters revise that 30 seconds immediately and re-deliver just that section. Tech check for visuals after each turn."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Run order", "Chiqish tartibi"],
+          ["Cue", "Ishora"],
+          ["Rehearsal", "To'liq mashq"],
+          ["Tech check", "Texnika tekshiruvi"],
+          ["Debrief", "Yakuniy tahlil"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Revising only the weakest 30 seconds is: → a) full rewrite b) targeted fix c) cue"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "The Opening Line", "body": "Deliver your opening line to the whole room. If hands shake, plant your feet — nerves get a job. / Birinchi satrni butun zalga ayting."},
+        {"t": "partner", "title": "Stage Manager", "table": [
+          ["Presenter: run the full talk", "Manager: time each section"],
+          ["Manager: flag the weakest 30 seconds", "Presenter: re-deliver that section only"],
+          ["Manager: confirm Q&A readiness", "Presenter: answer the planned hard question"]
+        ]},
+        {"t": "mission", "title": "Tomorrow's Promise", "body": "Write your promise card: 'Tomorrow I will...'. Read it once before you sleep. / Va'da kartochkasini yozib, kechqurun bir marta o'qing."}
+      ],
+      "quiz": [
+        "Give your opening line aloud, now.",
+        "Name the weakest 30 seconds of your talk and the fix.",
+        "What is your planned answer to the hardest question?"
+      ],
+      "homework": "Full final rehearsal at home, recorded once. Sleep well — tomorrow you graduate this course. / Uyda to'liq mashq qiling va erta uqlang.",
+      "teacher": [
+        "Answer key — quiz: open; listen for the signposted opening and a concrete 30-second fix.",
+        "Keep transitions brisk: cue, applause, next — the run order trains the room's energy.",
+        "The targeted 30-second fix is the workshop's engine; forbid full rewrites today.",
+        "Tonight's homework is recovery: a recorded rehearsal and sleep beat extra slides."
+      ]
+    }
+  ]
+}

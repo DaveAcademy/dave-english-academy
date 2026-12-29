@@ -1,0 +1,66 @@
+{
+  "lessons": [
+    {
+      "n": 160,
+      "title": "Speaking Circle: B2 Bridge Review",
+      "sub": "160-dars: Gapirish to'garagi — B2 Bridge takrori",
+      "icon": "🎯",
+      "accent": "ef6c00",
+      "band": "b2bridge",
+      "type": "speaking",
+      "goals": [
+        ["🎯 Use the whole LEVEL-D-first-half toolkit", "LEVEL D birinchi yarmi vositalarini qo'llash"],
+        ["🔄 Shift between register and topics smoothly", "Uslub va mavzular orasida erkin o'tish"],
+        ["🏆 Speak for two minutes unprepared", "Tayyorlansiz ikki daqiqa gapirish"]
+      ],
+      "warmup": [
+        ["🎲 Topic wheel", "Spin: advertising, business, budgets, renting, repairs, remote work, teams, presentations, trends, heritage. 25 seconds each! / G'ildirakni aylantiring."],
+        ["🧠 Grammar gauntlet", "In 60 seconds: a future perfect, a causative, 'would rather', and a verb+preposition pair. / Bir daqiqada to'rtta unsur."]
+      ],
+      "vocab": [
+        {"w": "milestone", "p": "/MAYL-stohn/", "u": "muhim bosqich", "i": "🚩", "x": ["Lesson 160 is a milestone.", "160-dars — muhim bosqich."]},
+        {"w": "toolbox", "p": "/TOOLS-boks/", "u": "vositalar to'plami", "i": "🧰", "x": ["Your English toolbox is filling up.", "Ingliz tili qutimingiz to'ldi."]},
+        {"w": "fluent", "p": "/FLOO-ent/", "u": "ravon", "i": "🌊", "x": ["Fluent means smooth, not perfect.", "Ravonlik — silliq, mukammal emas."]},
+        {"w": "confidence", "p": "/KON-fi-dens/", "u": "ishonch", "i": "💪", "x": ["Confidence grows with practice.", "Ishonch mashq bilan o'sadi."]},
+        {"w": "reflect", "p": "/ri-FLEKT/", "u": "fikr yuritmoq", "i": "🪞", "x": ["Reflect on your strongest skill.", "Eng kuchli ko'nikmangizni o'ylab ko'ring."]},
+        {"w": "target", "p": "/TAR-git/", "u": "maqsad", "i": "🎯", "x": ["Set one target for the next band.", "Keyingi bosqich uchun bitta maqsad qo'ying."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Speed Chairs", "items": [
+          "Inner/outer circles. 90 seconds per question, rotate.",
+          "Q1: 'Pitch a small business — what will you have achieved by next year?' (L141–142)",
+          "Q2: 'Negotiate your dream flat with me.' (L143–144)",
+          "Q3: 'Describe a repair you arranged and a team you led.' (L145, 148–149)"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Milestone", "Bosqich"],
+          ["Fluent", "Ravon"],
+          ["Confidence", "Ishonch"],
+          ["Reflect", "Fikr yuritmoq"],
+          ["Target", "Maqsad"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Two-Minute Milestone", "body": "'What I can do now that I couldn't at Lesson 140.' Use four tools from the gauntlet. / Ikki daqiqa: 140-darsdan beri o'sganingiz."},
+        {"t": "partner", "title": "The Panel", "table": [
+          ["Panel asks any question from 141–159", "Answer fully; then ask the panel back"],
+          ["Panel must use a causative or would rather", "You must answer with a purpose clause"],
+          ["Panel must end with a future perfect question", "You must end with a future passive answer"]
+        ]},
+        {"t": "mission", "title": "Appreciation Round", "body": "Tell one classmate something specific they mastered this half-band. / Bitta sinfdoshga aniq yutuqini ayting."}
+      ],
+      "quiz": [
+        "Self-check: strongest grammar tool of this half? Weakest?",
+        "Report one thing a classmate said today.",
+        "One third-conditional about your term so far."
+      ],
+      "homework": "Write your 'B2 Bridge certificate': 8 sentences — progress, favourite lesson, targets for 161+. / 'B2 Bridge sertifikati'ni yozing: 8 gap.",
+      "teacher": [
+        "Answer key — quiz: open answers; check backshift in 2 and 'if...had...would have' in 3.",
+        "Closes the first half of LEVEL D — preview 161+: 'Next: technology ethics, media literacy, global issues.'",
+        "Panel format from L140 works — repeat with the new grammar list.",
+        "Note self-checks for the first weeks of the B2 Foundation band."
+      ]
+    }
+  ]
+}

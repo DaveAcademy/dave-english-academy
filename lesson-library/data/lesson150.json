@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 150,
+      "title": "Presentations and Public Speaking",
+      "sub": "150-dars: Taqdimot va ommaviy nutq",
+      "icon": "🎤",
+      "accent": "6a1b9a",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["🎤 Structure a clear three-part talk", "Uch qismli aniq nutq tuzish"],
+        ["🧭 Signpost your speech (First of all, Moving on...)", "Nutqni yo'nalish so'zlari bilan boshqarish"],
+        ["😌 Manage stage nerves with technique", "Sahnada asabiylashtirishni texnika bilan yengish"]
+      ],
+      "warmup": [
+        ["🎤 30-second intro", "Introduce yourself to the class as if at a conference: name, role, one fact. / Konferentsiyadagidek o'zingizni tanishtiring."],
+        ["😌 Nerves check", "What happens to your body before public speaking? Hands, voice, breath? / Sahnadan oldin tanangizda nimа bo'ladi?"]
+      ],
+      "vocab": [
+        {"w": "audience", "p": "/OR-dee-ens/", "u": "auditoriya", "i": "👤", "x": ["Know your audience before you speak.", "Gapirishdan oldin auditoriyani o'rganing."]},
+        {"w": "outline", "p": "/OWT-layn/", "u": "reja, tuzilma", "i": "🗒️", "x": ["A three-point outline keeps you on track.", "Uch nuqtali reja yo'lda ushlab turadi."]},
+        {"w": "signpost", "p": "/SIGN-pohst/", "u": "yo'nalish so'zlari", "i": "🧭", "x": ["Signposts guide the audience.", "Yo'nalish so'zlari auditoriyani boshqaradi."]},
+        {"w": "visual aid", "p": "/VIZH-oo-el ayd/", "u": "ko'rgazmali vosita", "i": "🖼️", "x": ["One good visual aid beats ten slides.", "Bitta yaxshi vosita o'n slayddan kuchli."]},
+        {"w": "gesture", "p": "/JES-cher/", "u": "imо-ishora", "i": "🙌", "x": ["Open gestures build trust.", "Ochiq ishoralarni ishonch beradi."]},
+        {"w": "pace", "p": "/pays/", "u": "temp (nutq tezligi)", "i": "⏱️", "x": ["Slow your pace for key points.", "Asosiy nuqtalarda sekinlashtiring."]},
+        {"w": "engage", "p": "/en-GAYJ/", "u": "jalb qilmoq", "i": "🎣", "x": ["A question engages the audience at once.", "Savol auditoriyani darhol jalb qiladi."]},
+        {"w": "summary", "p": "/SUM-e-ree/", "u": "xulosa", "i": "📌", "x": ["End with a one-line summary.", "Bir qatorli xulosa bilan tugating."]},
+        {"w": "Q&A", "p": "/kyoo-and-ay/", "u": "savol-javob", "i": "❓", "x": ["The Q&A is where trust is won.", "Ishonch savol-javobda yutuq olinadi."]},
+        {"w": "rehearse", "p": "/ri-HERS/", "u": "mashq qilmoq", "i": "🔁", "x": ["Rehearse twice aloud — always.", "Ikkі marta ovoz chiqarib mashq qiling."]}
+      ],
+      "grammar": {
+        "rule": "**Signposting language** organises speech: *First of all... / Moving on to... / This brings me to... / To sum up...* — fixed phrases, no new grammar, but they control the flow: *Moving on to my second point, **let's look at** the numbers.*",
+        "uz": "Yo'nalish iboralari nutqni tashkil qiladi: 'First of all', 'Moving on to', 'To sum up' — tayyor iboralar.",
+        "ex": [
+          ["**First of all**, thank you for coming.", "Avvalo, kelganingiz uchun rahmat."],
+          ["**Moving on to** the results — **let's look at** this chart.", "Natijalarga o'tsak — shu diagrammaga qaraymiz."],
+          ["**To sum up**, one idea: small steps, big change.", "Xulosa qilib aytganda, bitta g'oya: kichik qadamlar, katta o'zgarish."]
+        ],
+        "mistake": ["Wrong: *First of all, I will talk, second, after, next...*", "Right: *First of all... Moving on to... Finally...*", "Tartib iboralari bir tizim bo'lishi kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Signpost", "items": [
+          "___, let me introduce myself.",
+          "___ to my second point — the results.",
+          "This ___ me to the main question.",
+          "___ ___, one sentence: practice beats talent."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Outline", "Reja"],
+          ["Signpost", "Yo'nalish so'zi"],
+          ["Visual aid", "Ko'rgazmali vosita"],
+          ["Pace", "Nutq tezligi"],
+          ["Summary", "Xulosa"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The part where listeners ask questions: → a) outline b) Q&A c) summary"
+        ]},
+        {"t": "order", "title": "Build the Signpost", "items": [
+          "of / First / all / , / thank you / .",
+          "sum / To / up / , / small steps win / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Science-Fair Speech",
+        "passage": "Two years ago, Zilola froze during her first science-fair presentation; this year, she coached three younger students. Her method is simple. First of all, know your outline — three points, no more. Moving on to delivery: rehearse aloud twice, record yourself once, and slow your pace by ten percent; nerves make everyone rush. Signposts matter more than slides: 'First of all', 'Moving on to', 'To sum up' guide listeners who might drift. A single visual aid engages the audience more than a wall of text. Finally, prepare two answers for the Q&A — the question you hope for, and the question you fear. 'Nerves never disappear,' Zilola tells her students. 'You just give them a job: hold your outline.'",
+        "qs": [
+          "What happened to Zilola two years ago?",
+          "How many points does her outline have?",
+          "What does she say about pace?",
+          "Which two Q&A answers should you prepare?"
+        ]
+      },
+      "listening": {
+        "title": "Coach's Feedback",
+        "qs": [
+          "1. What did the speaker do well?",
+          "2. What pace advice does the coach give?",
+          "3. What signpost is missing?",
+          "4. What should replace the wall of text?",
+          "5. What will they rehearse next?"
+        ],
+        "script": "Coach: Strong opening — you engaged us with the question. However, your pace raced in the middle; slow down ten percent. 'Moving on to' — that signpost is missing before the results. And please, replace the wall of text with one visual aid: a single chart. Next rehearsal: signposts only. To sum up: you are ninety percent there."
+      },
+      "writing": {
+        "title": "My Three-Point Talk",
+        "task": "Write 80–100 words: the outline and opening of a talk you would give (hobby, idea, project). Include four signposts.",
+        "uz": "80-100 so'z: nutq reja va ochilishi. To'rtta yo'nalish iborasini ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "One-Minute Talk", "table": [
+          ["Speaker: give a 60-second talk with three signposts", "Coach: time it and count the signposts"],
+          ["Coach: give one pace and one gesture tip", "Speaker: repeat the talk, improved"],
+          ["Swap roles and repeat", "Choose the stronger version for the class"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Watch one short English talk online. Write down three signpost phrases you hear. / Inglizcha qisqa nutqdan uchta ibora yozib oling."}
+      ],
+      "quiz": [
+        "___ of all, welcome everyone.",
+        "Moving ___ to the results. (on/in)",
+        "A chart or image that supports your talk: a) pace b) visual aid c) outline",
+        "Order: to / This / brings / me / the main point / .",
+        "Give one phrase to open a Q&A politely."
+      ],
+      "homework": "Rehearse your one-minute talk twice at home, once recorded. Bring the recording (optional) or your notes. / Nutqingizni ikki marta mashq qilib keling.",
+      "teacher": [
+        "Answer key — fill: 1 First, 2 Moving, 3 brings, 4 To sum up | circle: b | order: First of all, thank you. / To sum up, small steps win.",
+        "Quiz answers: 1 First, 2 on, 3 b, 4 This brings me to the main point., 5 e.g. 'Thank you — who would like to ask the first question?'",
+        "This lesson feeds L153/159/199/200 workshops — keep the signpost list on the wall all year.",
+        "Nerves: teach one concrete trick (breathe 4-4, plant both feet) — names it, normalises it."
+      ]
+    }
+  ]
+}

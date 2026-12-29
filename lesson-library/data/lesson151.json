@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 151,
+      "title": "Describing Trends",
+      "sub": "151-dars: Tendensiyalarni tasvirlash",
+      "icon": "📈",
+      "accent": "00695c",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["📈 Describe graphs and changes precisely", "Diagramma va o'zgarishlarni aniq tasvirlash"],
+        ["🧭 Use the language of rise, fall and speed", "O'sish, pasayish va tezlik tilini ishlatish"],
+        ["📊 Tell the story behind a chart", "Diagramma ortidagi hikoyani ayting"]
+      ],
+      "warmup": [
+        ["📈 Chart talk", "Describe your mood this week as a line graph. Where are the peaks? / Kayfiyatingizni chiziq diagramma sifatida tasvirlang."],
+        ["📊 Business sense", "Why do companies love charts? What can a chart lie about? / Kompaniyalar diagrammani nimа uchun yaxshi ko'radi?"]
+      ],
+      "vocab": [
+        {"w": "graph", "p": "/graf/", "u": "grafik", "i": "📈", "x": ["The graph shows two clear peaks.", "Grafikda ikkita aniq cho'qqi bor."]},
+        {"w": "chart", "p": "/chart/", "u": "diagramma", "i": "📊", "x": ["This chart compares three years.", "Bu diagramma uch yilni taqqoslaydi."]},
+        {"w": "rise", "p": "/ryz/", "u": "o'smoq", "i": "⬆️", "x": ["Prices rose steadily last year.", "Narxlar o'tgan yili barqaror o'sdi."]},
+        {"w": "fall", "p": "/fawl/", "u": "pasaymoq", "i": "⬇️", "x": ["Sales fell sharply in winter.", "Sotuvlar qishda keskin pasaydi."]},
+        {"w": "fluctuate", "p": "/FLUK-choo-ayt/", "u": "tebranmoq", "i": "🌊", "x": ["The dollar fluctuated all month.", "Dollar butun oy tebranib turdi."]},
+        {"w": "peak", "p": "/peek/", "u": "cho'qqi, eng yuqori nuqta", "i": "⛰️", "x": ["Demand peaked in August.", "Talab avgustda cho'qqiga chiqdi."]},
+        {"w": "decline", "p": "/de-KLYN/", "u": "kamayish", "i": "📉", "x": ["A slow decline began in 2020.", "Sekin kamayish 2020-yilda boshlandi."]},
+        {"w": "steadily", "p": "/STED-e-lee/", "u": "barqaror ravishda", "i": "🚶", "x": ["Costs grew steadily, not suddenly.", "Xarajatlar to'satdan emas, barqaror o'sdi."]},
+        {"w": "sharply", "p": "/SHAHP-lee/", "u": "keskin", "i": "⚡", "x": ["Numbers dropped sharply after Friday.", "Raqamlar jumadan keyin keskin tushdi."]},
+        {"w": "forecast", "p": "/FOR-karst/", "u": "bashorat", "i": "🔮", "x": ["The forecast predicts gradual growth.", "Bashorat asta-sekin o'sishni ko'rsatyapti."]}
+      ],
+      "grammar": {
+        "rule": "**Verbs of change** + adverbs of manner: *Sales **rose steadily**. / Costs **fell sharply**.* Noun versions: *a sharp **fall**, a steady **rise**, a slight **decline**.* Combine with doubles: *The number **doubled** between May and June.*",
+        "uz": "O'zgarish fe'llari + hol: 'barqaror o'sdi', 'keskin pasaydi'. Otlash shakllari: 'keskin pasayish', 'barqaror o'sish'.",
+        "ex": [
+          ["Sales **rose steadily** through the spring.", "Sotuvlar bahor davomida barqaror o'sdi."],
+          ["There was a **sharp fall** in October.", "Oktabrda keskin pasayish bo'ldi."],
+          ["Online orders **doubled**, while shop sales **declined slightly**.", "Onlayn buyurtmalar ikki barobar o'sdi, do'kon sotuvlari esa biroz kamaydi."]
+        ],
+        "mistake": ["Wrong: *The sales increased up very fastly.*", "Right: *Sales increased sharply.*", "Hol shakli '-ly': sharply, steadily."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Describe the Line", "items": [
+          "Prices ___ (rise) steadily from 2022 to 2024.",
+          "There was a ___ (sharply) drop in March.",
+          "Numbers ___ (double) between May and June.",
+          "The line ___ (fluctuate) around 50 all year."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Rise", "O'sish"],
+          ["Fall", "Pasayish"],
+          ["Peak", "Cho'qqi"],
+          ["Fluctuate", "Tebranmoq"],
+          ["Forecast", "Bashorat"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Going up and down repeatedly: → a) declining b) fluctuating c) peaking"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "steadily / Sales / rose / last year / .",
+          "sharply / Costs / fell / in winter / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Reading the Coffee Chart",
+        "passage": "The café's monthly report fits on one page, but the chart tells a whole story. Morning coffee sales rose steadily from January to May, peaking at 1,200 cups in May — exam season, the manager explains. Then came a sharp fall in June, when the university closed; numbers fluctuated around 400 all summer. In September, orders doubled in a single week as students returned, and by December the graph showed a slight decline as home delivery took over. The manager's forecast for next year is cautious: gradual growth, a smaller summer dip, and one experiment — evening study hours, which will be launched if the spring numbers hold. 'Charts don't make decisions,' she says. 'They just make the story impossible to ignore.'",
+        "qs": [
+          "When did sales peak, and why?",
+          "What happened in June?",
+          "What doubled in September?",
+          "What is the manager's forecast?"
+        ]
+      },
+      "listening": {
+        "title": "The Business Review",
+        "qs": [
+          "1. What rose steadily this year?",
+          "2. What fell sharply, and when?",
+          "3. What doubled?",
+          "4. What fluctuated?",
+          "5. What is the forecast for next year?"
+        ],
+        "script": "Director: The year in one chart. Subscriptions rose steadily — good. Shop visits fell sharply in March, when the road works started. Online orders doubled after the app update. Returns fluctuated between two and five percent — watch that. The forecast: gradual growth, and if the trend holds, we double the team by autumn."
+      },
+      "writing": {
+        "title": "Chart Story",
+        "task": "Write 90–110 words: describe the line graph your teacher shows (or invent one). Use at least four trend verbs with adverbs or noun forms.",
+        "uz": "90-110 so'z: diagrammani tasvirlab bering. Kamida to'rtta trend fe'li ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Chart Duel", "table": [
+          ["A: describe your line for 30 seconds", "B: draw it from hearing only"],
+          ["B: compare the two lines (while... meanwhile...)", "A: check the drawing against the truth"],
+          ["Both: predict the next six months", "Give the forecast with 'will probably'"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one chart in any app or report (steps, prices, followers). Describe its trend in two sentences. / Ilovadagi bitta grafikni topib, tendensiyasini ikki gapda ayting."}
+      ],
+      "quiz": [
+        "Sales ___ (fall) sharply after the price change.",
+        "A slow continuous decrease: a sharp fall / a gradual decline",
+        "Up and down repeatedly: → ___",
+        "Order: steadily / Visitors / grew / through spring / .",
+        "Correct: 'The costs increased fastly.'"
+      ],
+      "homework": "Learn the 10 new words. Track one real number for three days (steps, prices) and write its trend in 2 sentences. / 10 ta so'zni o'rganing. Uch kun bir raqamni kuzatib, trendini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 rose, 2 sharp, 3 doubled, 4 fluctuated | circle: b | order: Sales rose steadily last year. / Costs fell sharply in winter.",
+        "Quiz answers: 1 fell, 2 a gradual decline, 3 fluctuating, 4 Visitors grew steadily through spring., 5 The costs increased sharply/fast.",
+        "Chart-drawing-from-speech is the fastest accuracy check — allow two rounds.",
+        "This vocabulary feeds L152 (surveys) and L178 (reports) — keep the verb bank on the wall."
+      ]
+    }
+  ]
+}

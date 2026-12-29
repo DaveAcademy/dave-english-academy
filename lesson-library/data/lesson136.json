@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 136,
+      "title": "Music and Musicians",
+      "sub": "136-dars: Musiqa va musiqachilar",
+      "icon": "🎵",
+      "accent": "00acc1",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🎵 Describe music and musicians in detail", "Musiqani va musiqachilarni batafsil tasvirlash"],
+        ["🔗 Use 'whose' in relative clauses", "Ta'riflovchi qurilmada 'whose' ishlatish"],
+        ["🥁 Talk about a concert experience", "Konsert tajribangiz haqida gapirish"]
+      ],
+      "warmup": [
+        ["🎧 Speed playlist", "Name a song for: studying, running, feeling sad, celebrating. / Har holatga bitta qo'shiq ayting."],
+        ["🎻 Instrument hunt", "Which instruments can your family play? / Oila a'zolaringiz qaysi cholg'ularda chaladi?"]
+      ],
+      "vocab": [
+        {"w": "lyrics", "p": "/LIR-iks/", "u": "qo'shiq matni", "i": "📝", "x": ["I learn English from song lyrics.", "Qo'shiq matnidan ingliz tilini o'rganaman."]},
+        {"w": "melody", "p": "/MEL-e-dee/", "u": "kuy", "i": "🎶", "x": ["The melody stays in your head all day.", "Kuy butun kun boshingizda qoladi."]},
+        {"w": "chorus", "p": "/KOR-es/", "u": "qo'shiqning takrorlanadigan qismi", "i": "🔁", "x": ["Everybody sang the chorus together.", "Hammа birga naqoratni kuyladi."]},
+        {"w": "band", "p": "/band/", "u": "guruh", "i": "🎸", "x": ["The band whose album won the prize is from Termez.", "Albomi mukofot olgan guruh Termizdan."]},
+        {"w": "instrument", "p": "/IN-stroo-ment/", "u": "cholg'u", "i": "🎻", "x": ["The instrument which he plays is the rubab.", "U chaladigan cholg'u — rubob."]},
+        {"w": "release", "p": "/ri-LEES/", "u": "chiqarmoq (albomni)", "i": "💿", "x": ["They released their second album in May.", "Ular mayda ikkinchi albomini chiqardi."]},
+        {"w": "tour", "p": "/toor/", "u": " gastro'l", "i": "🚌", "x": ["The singer whose voice is famous is touring Asia.", "Ovozi mashhur xonanda Osiyoda gastro'lda."]},
+        {"w": "stage", "p": "/stayj/", "u": "sahna", "i": "🎪", "x": ["The stage was full of lights.", "Sahna chiroqlar bilan to'la edi."]},
+        {"w": "rhythm", "p": "/RITH-em/", "u": "ritm", "i": "🥁", "x": ["Doira players have an amazing sense of rhythm.", "Doirachilarning ritm hissi ajoyib."]},
+        {"w": "audience", "p": "/OR-dee-ens/", "u": "tamoshabinlar", "i": "👏", "x": ["The audience which filled the hall stood up.", "Zalni to'ldirgan tamoshabinlar o'rindi."]}
+      ],
+      "grammar": {
+        "rule": "**whose** shows possession in a relative clause: *a singer **whose** voice is amazing* (= his/her voice). Compare: **who** = he/she, **which** = it, **whose** = his/her/its.",
+        "uz": "'whose' egalikni bildiradi: 'ovozasi ajoyib xonanda'. 'who' — u (odam), 'which' — u (narsa), 'whose' — uning.",
+        "ex": [
+          ["That's the musician **whose** song we heard on the radio.", "Bu radio eshitgan qo'shiqining muallifi (musiqachi)."],
+          ["She is a singer **whose** concerts sell out in minutes.", "U konsertlari daqiqalar ichida tugaydigan xonanda."],
+          ["The band, **whose** drummer is only fifteen, plays every Friday.", "Barabanchisi o'n besh yoshli guruh har jumada chiqadi."]
+        ],
+        "mistake": ["Wrong: *The singer which voice is amazing...*", "Right: *The singer whose voice is amazing...*", "Egalik uchun 'whose' kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "whose or who?", "items": [
+          "The singer ___ album went gold is only nineteen.",
+          "Musicians ___ practise daily improve fastest.",
+          "The pianist ___ hands tremble with emotion played for an hour.",
+          "A composer ___ works are known worldwide visited our school."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Lyrics", "Qo'shiq matni"],
+          ["Melody", "Kuy"],
+          ["Chorus", "Naqorat"],
+          ["Rhythm", "Ritm"],
+          ["Audience", "Tamoshabinlar"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The words of a song are the: → a) melody b) lyrics c) rhythm"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "whose / That's / the musician / song / we heard / .",
+          "released / They / second album / their / in May / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Drummer from Khorezm",
+        "passage": "The musician whose doira video went viral last winter is a seventeen-year-old from Khorezm named Sanjar. He is the son of a baker whose family has played folk music for three generations. The video which made him famous shows a twelve-minute rhythm duel with his uncle, whose drum almost never misses a beat. After it was released, the young drummer whose talent had been hidden in small village weddings was invited to a national TV show. 'The rhythm which lives in our house is not mine,' Sanjar told the audience. 'It belongs to my grandmother, whose hands taught everyone.' His first tour, whose tickets sold out in two days, begins in spring.",
+        "qs": [
+          "Who is Sanjar and where is he from?",
+          "What does the famous video show?",
+          "Who taught the family rhythm?",
+          "What happened to the tour tickets?"
+        ]
+      },
+      "listening": {
+        "title": "Backstage Interview",
+        "qs": [
+          "1. Whose song opened the concert?",
+          "2. How long had the band prepared?",
+          "3. What does the singer say about the audience?",
+          "4. Whose idea was the silent chorus?",
+          "5. What will be released next year?"
+        ],
+        "script": "Interviewer: The song whose melody everyone is humming opened the show! Singer: Yes — we had prepared for six months. Interviewer: And the audience which filled the hall tonight? Singer: They sang louder than the speakers! The silent chorus was my mother's idea — she's a musician whose advice always works. Next year, we release a live album."
+      },
+      "writing": {
+        "title": "Musician Profile",
+        "task": "Write 70–90 words about a musician you admire (any genre). Use whose at least once and who/which once.",
+        "uz": "70-90 so'z: hurmat qilgan musiqachi haqida. Bir marta 'whose', bir marta 'who/which' ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Fan Meeting", "table": [
+          ["Fan: 'You're the singer whose song... — I love it!'", "Star: thank + one interesting fact"],
+          ["Fan: 'Whose music inspired you?'", "Star: answer with whose/who"],
+          ["Fan: ask for advice for young musicians", "Star: advise with one sentence"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Play one song for your family in English class style: say its title, whose song it is, and why you chose it. / Bir qo'shiqni oilada yoqib, u haqida inglizcha ma'lumot bering."}
+      ],
+      "quiz": [
+        "The drummer ___ solo was amazing is fifteen. (whose/who)",
+        "The song ___ you played is my favourite. (whose/which)",
+        "The repeated part of a song: a) chorus b) melody c) tour",
+        "Order: whose / The singer / voice / is famous / is touring / .",
+        "Correct: 'The band which drummer is young played well.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about your favourite song using whose and which. / 10 ta so'zni o'rganing. Sevimli qo'shiqingiz haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 whose, 2 who, 3 whose, 4 whose | circle: b | order: That's the musician whose song we heard. / They released their second album in May.",
+        "Quiz answers: 1 whose, 2 which, 3 a, 4 The singer whose voice is famous is touring., 5 The band whose drummer is young played well.",
+        "Test 'whose' ownership with a quick swap: who→whose transforms ('a singer / her voice is amazing').",
+        "Non-defining commas appear here gently (reading, sentence 3) — name them, don't drill them yet."
+      ]
+    }
+  ]
+}

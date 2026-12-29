@@ -1,0 +1,649 @@
+{
+ "generatedAt": "2026-12-06T14:09:06.898Z",
+ "purpose": "pre-label-fix backup (curriculum correction plan task 7 rollback)",
+ "project": "usqzcsoolkbuxyiiawmx",
+ "count": 64,
+ "files": [
+  {
+   "lesson": 13,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/audit-pdfs-1-100/Lesson_013.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_013.pdf",
+   "storagePath": "lesson-pdfs/52/1785941563243-y1jl66i2si.pdf",
+   "pdfName": "Lesson_013_Have_Has_Describing_Possessions.pdf",
+   "sha256": "e45481b7d4e8d11068cc05af8a204c2e4142cc3069a5593a16fa185225168cbf",
+   "bytes": 1984255,
+   "provenance": "audit download from Production Storage (byte-for-byte)"
+  },
+  {
+   "lesson": 50,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/audit-pdfs-1-100/Lesson_050.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_050.pdf",
+   "storagePath": "lesson-pdfs/102/Lesson_050_Making_Plans.pdf",
+   "pdfName": "Lesson_050_Making_Plans.pdf",
+   "sha256": "f698b782c2913612e1acf1733cf318b4a371cf959b5947f759bd8376f27736b2",
+   "bytes": 1667213,
+   "provenance": "audit download from Production Storage (byte-for-byte)"
+  },
+  {
+   "lesson": 97,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/audit-pdfs-1-100/Lesson_097.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_097.pdf",
+   "storagePath": "lesson-pdfs/147/Lesson_097_Giving_Advice.pdf",
+   "pdfName": "Lesson_097_Giving_Advice.pdf",
+   "sha256": "3fd38a1defd28a545afc005487545836b91bb6f8db771b5d605fcc68c918e032",
+   "bytes": 1242679,
+   "provenance": "audit download from Production Storage (byte-for-byte)"
+  },
+  {
+   "lesson": 104,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_104_Consumer_Rights.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_104_Consumer_Rights.pdf",
+   "storagePath": "lesson-pdfs/156/Lesson_104_Consumer_Rights.pdf",
+   "pdfName": "Lesson_104_Consumer_Rights.pdf",
+   "sha256": "485cbd2c3e3543f57c2ee6d566e360b45fe902a544ce4fa74978c87dc17d7816",
+   "bytes": 1443642,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 141,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_141_Advertising_and_Brands.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_141_Advertising_and_Brands.pdf",
+   "storagePath": "lesson-pdfs/193/Lesson_141_Advertising_and_Brands.pdf",
+   "pdfName": "Lesson_141_Advertising_and_Brands.pdf",
+   "sha256": "6e3594c728827fd66509b9679f8fb5ff9906a163b494b94f25757e93113194d5",
+   "bytes": 1257790,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 142,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_142_Business_and_Start_ups.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_142_Business_and_Start_ups.pdf",
+   "storagePath": "lesson-pdfs/194/Lesson_142_Business_and_Start_ups.pdf",
+   "pdfName": "Lesson_142_Business_and_Start_ups.pdf",
+   "sha256": "5ad91cf4e5fbb8cd5dbc6f2728b0ca6f4195f95b795268c9556d78f7a2fb360f",
+   "bytes": 1494486,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 143,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_143_Budgets_and_Saving.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_143_Budgets_and_Saving.pdf",
+   "storagePath": "lesson-pdfs/195/Lesson_143_Budgets_and_Saving.pdf",
+   "pdfName": "Lesson_143_Budgets_and_Saving.pdf",
+   "sha256": "da765723e050d6664b932384e8a91f820958104e0095b304fe4ca58b2288089b",
+   "bytes": 1745086,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 144,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_144_Renting_a_Home.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_144_Renting_a_Home.pdf",
+   "storagePath": "lesson-pdfs/196/Lesson_144_Renting_a_Home.pdf",
+   "pdfName": "Lesson_144_Renting_a_Home.pdf",
+   "sha256": "0fd1656c7f16c2d35991e895fd951153e04643b5b6d610a03352f2a64fc4fac1",
+   "bytes": 1706795,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 145,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_145_House_Repairs_and_DIY.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_145_House_Repairs_and_DIY.pdf",
+   "storagePath": "lesson-pdfs/197/Lesson_145_House_Repairs_and_DIY.pdf",
+   "pdfName": "Lesson_145_House_Repairs_and_DIY.pdf",
+   "sha256": "c6fbeff2922c85694b7946cc69c6799537b8e10121606cfc58bf3413bfa9cd93",
+   "bytes": 1747754,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 146,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_146_Negotiation_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_146_Negotiation_Workshop.pdf",
+   "storagePath": "lesson-pdfs/198/Lesson_146_Negotiation_Workshop.pdf",
+   "pdfName": "Lesson_146_Negotiation_Workshop.pdf",
+   "sha256": "59ef952db53ce44f82c7ea41e6e7c05d5a6697955a7b8ab5e49a98e753e2cfc8",
+   "bytes": 1087785,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 147,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_147_Speaking_Circle_Money_Talks.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_147_Speaking_Circle_Money_Talks.pdf",
+   "storagePath": "lesson-pdfs/199/Lesson_147_Speaking_Circle_Money_Talks.pdf",
+   "pdfName": "Lesson_147_Speaking_Circle_Money_Talks.pdf",
+   "sha256": "d7187d516068aa93346eeece36ecb14785524bc11c488c082635558856d4ae43",
+   "bytes": 1004912,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 148,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_148_Remote_Work.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_148_Remote_Work.pdf",
+   "storagePath": "lesson-pdfs/200/Lesson_148_Remote_Work.pdf",
+   "pdfName": "Lesson_148_Remote_Work.pdf",
+   "sha256": "0cf720a0502671fc5c2125fe74f4ef7bd412a6f7dab8dab2a751a2b8c29f2727",
+   "bytes": 1628383,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 149,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_149_Teamwork_and_Leadership.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_149_Teamwork_and_Leadership.pdf",
+   "storagePath": "lesson-pdfs/201/Lesson_149_Teamwork_and_Leadership.pdf",
+   "pdfName": "Lesson_149_Teamwork_and_Leadership.pdf",
+   "sha256": "13e72bc1fa6c246be77d186c215f8be1b3c064e330f575c4d86078fccb38bb44",
+   "bytes": 1419376,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 150,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_150_Presentations_and_Public_Speaking.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_150_Presentations_and_Public_Speaking.pdf",
+   "storagePath": "lesson-pdfs/202/Lesson_150_Presentations_and_Public_Speaking.pdf",
+   "pdfName": "Lesson_150_Presentations_and_Public_Speaking.pdf",
+   "sha256": "d83e6ddcb1dad791b678b9e4a51ba397e75800945b2a6c2ed0d18e23f5695419",
+   "bytes": 1352564,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 151,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_151_Describing_Trends.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_151_Describing_Trends.pdf",
+   "storagePath": "lesson-pdfs/203/Lesson_151_Describing_Trends.pdf",
+   "pdfName": "Lesson_151_Describing_Trends.pdf",
+   "sha256": "653ed97e503f8326ac5c498394a97c6646c88edf07781473525739920f79ce85",
+   "bytes": 1416936,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 152,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_152_Statistics_and_Surveys.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_152_Statistics_and_Surveys.pdf",
+   "storagePath": "lesson-pdfs/204/Lesson_152_Statistics_and_Surveys.pdf",
+   "pdfName": "Lesson_152_Statistics_and_Surveys.pdf",
+   "sha256": "034e17c08114c9aa88cb99da67649a36519ace59f8825404198b7619200bab11",
+   "bytes": 1455411,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 153,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_153_Data_Story_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_153_Data_Story_Workshop.pdf",
+   "storagePath": "lesson-pdfs/205/Lesson_153_Data_Story_Workshop.pdf",
+   "pdfName": "Lesson_153_Data_Story_Workshop.pdf",
+   "sha256": "fe52b5aa1b6b62bf0db04011ba8d8c3a2f2e2f7060385bb8e58571cf044b0adc",
+   "bytes": 930490,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 154,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_154_Speaking_Circle_Numbers_and_Trends.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_154_Speaking_Circle_Numbers_and_Trends.pdf",
+   "storagePath": "lesson-pdfs/206/Lesson_154_Speaking_Circle_Numbers_and_Trends.pdf",
+   "pdfName": "Lesson_154_Speaking_Circle_Numbers_and_Trends.pdf",
+   "sha256": "f7545c3505ad95a248d5f7140cb44a5e02b573f30ccd9f664c096355cb59c46b",
+   "bytes": 881639,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 155,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_155_Travel_and_Tourism.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_155_Travel_and_Tourism.pdf",
+   "storagePath": "lesson-pdfs/207/Lesson_155_Travel_and_Tourism.pdf",
+   "pdfName": "Lesson_155_Travel_and_Tourism.pdf",
+   "sha256": "c61ade9b0af53312f7b5d3d77449ca536acc2d5c3c97d813d08af10aa04ab9cc",
+   "bytes": 1590586,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 156,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_156_Cultural_Heritage.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_156_Cultural_Heritage.pdf",
+   "storagePath": "lesson-pdfs/208/Lesson_156_Cultural_Heritage.pdf",
+   "pdfName": "Lesson_156_Cultural_Heritage.pdf",
+   "sha256": "b424666a11f19b82373643242752b8956c788f5223eed13adc56304f8e9a64ac",
+   "bytes": 1587891,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 157,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_157_Sustainable_Living.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_157_Sustainable_Living.pdf",
+   "storagePath": "lesson-pdfs/209/Lesson_157_Sustainable_Living.pdf",
+   "pdfName": "Lesson_157_Sustainable_Living.pdf",
+   "sha256": "fa2e41cded4196bfd766fdf285398101c517d15a0da55feb3bedc1f3700059f6",
+   "bytes": 1470257,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 158,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_158_Cities_of_Tomorrow.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_158_Cities_of_Tomorrow.pdf",
+   "storagePath": "lesson-pdfs/210/Lesson_158_Cities_of_Tomorrow.pdf",
+   "pdfName": "Lesson_158_Cities_of_Tomorrow.pdf",
+   "sha256": "d62ab375a8ba4ede564a8ca5cd3aad898ef545095e1c27f4e630c6f14c81ae58",
+   "bytes": 1528682,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 159,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_159_City_Project_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_159_City_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/211/Lesson_159_City_Project_Workshop.pdf",
+   "pdfName": "Lesson_159_City_Project_Workshop.pdf",
+   "sha256": "6736ce62229c7908d829f0f3a6c288798c303b447725c13c08df780750461b40",
+   "bytes": 967585,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 160,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_160_Speaking_Circle_B2_Bridge_Review.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_160_Speaking_Circle_B2_Bridge_Review.pdf",
+   "storagePath": "lesson-pdfs/212/Lesson_160_Speaking_Circle_B2_Bridge_Review.pdf",
+   "pdfName": "Lesson_160_Speaking_Circle_B2_Bridge_Review.pdf",
+   "sha256": "ed6f083b792081d76fb82cfae69bab327d50f343bec693a1e0817b6662f5a217",
+   "bytes": 807908,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 161,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_161_Technology_and_AI.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_161_Technology_and_AI.pdf",
+   "storagePath": "lesson-pdfs/213/Lesson_161_Technology_and_AI.pdf",
+   "pdfName": "Lesson_161_Technology_and_AI.pdf",
+   "sha256": "3836aee7566ad909d12be68df5e21e589cde3b1f6554740a978a38c5f9b8e1d1",
+   "bytes": 1692004,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 162,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_162_Digital_Privacy.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_162_Digital_Privacy.pdf",
+   "storagePath": "lesson-pdfs/214/Lesson_162_Digital_Privacy.pdf",
+   "pdfName": "Lesson_162_Digital_Privacy.pdf",
+   "sha256": "b140ad05b12ad790b8dc3cae59ffca23bb670b0719a7aacd628a344424507000",
+   "bytes": 1356812,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 163,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_163_Media_Literacy.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_163_Media_Literacy.pdf",
+   "storagePath": "lesson-pdfs/215/Lesson_163_Media_Literacy.pdf",
+   "pdfName": "Lesson_163_Media_Literacy.pdf",
+   "sha256": "dcac10d008686521ecc31cd65ea364b52cbb2f7336c20a6833295e34ab3c8638",
+   "bytes": 1354927,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 164,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_164_Law_and_Justice.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_164_Law_and_Justice.pdf",
+   "storagePath": "lesson-pdfs/216/Lesson_164_Law_and_Justice.pdf",
+   "pdfName": "Lesson_164_Law_and_Justice.pdf",
+   "sha256": "092733db9c475ee2b94c9711d631e0ed80b6421c1f1c1853cb39168fec67ba59",
+   "bytes": 1642094,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 165,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_165_Global_Issues_Inequality.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_165_Global_Issues_Inequality.pdf",
+   "storagePath": "lesson-pdfs/217/Lesson_165_Global_Issues_Inequality.pdf",
+   "pdfName": "Lesson_165_Global_Issues_Inequality.pdf",
+   "sha256": "9b187bdf218c6c7fe46c657293e02a8fd3174bc5099617c9e7cf98ebc38f0f3c",
+   "bytes": 1485115,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 166,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_166_Volunteering_and_Community.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_166_Volunteering_and_Community.pdf",
+   "storagePath": "lesson-pdfs/218/Lesson_166_Volunteering_and_Community.pdf",
+   "pdfName": "Lesson_166_Volunteering_and_Community.pdf",
+   "sha256": "e15b3180269a52175ab39adf38de2779f9b3b067ad61bb7a6bd402cc5230c713",
+   "bytes": 1641320,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 167,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_167_Charity_Project_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_167_Charity_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/219/Lesson_167_Charity_Project_Workshop.pdf",
+   "pdfName": "Lesson_167_Charity_Project_Workshop.pdf",
+   "sha256": "0aee25e4234493269e7f5a630f491e94df5d0eecd5946918476489dac42ed46b",
+   "bytes": 969294,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 168,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_168_Speaking_Circle_Global_Citizens.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_168_Speaking_Circle_Global_Citizens.pdf",
+   "storagePath": "lesson-pdfs/220/Lesson_168_Speaking_Circle_Global_Citizens.pdf",
+   "pdfName": "Lesson_168_Speaking_Circle_Global_Citizens.pdf",
+   "sha256": "bc4958236766d4907b29a8e6047e11f6e3567e6eda5158536e2493e1ec574c43",
+   "bytes": 949756,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 169,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_169_Memory_and_Learning.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_169_Memory_and_Learning.pdf",
+   "storagePath": "lesson-pdfs/221/Lesson_169_Memory_and_Learning.pdf",
+   "pdfName": "Lesson_169_Memory_and_Learning.pdf",
+   "sha256": "efa3f5586d90c93c1d5cb4b617fe73491f910a7c99bcc2fa14e628a09cb10631",
+   "bytes": 1323917,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 170,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_170_Body_Language.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_170_Body_Language.pdf",
+   "storagePath": "lesson-pdfs/222/Lesson_170_Body_Language.pdf",
+   "pdfName": "Lesson_170_Body_Language.pdf",
+   "sha256": "a336db1b432f135dff3ee7169bb39da4f4fc94d40b9ed37212ab7169df985fbc",
+   "bytes": 1388180,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 171,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_171_Collocations_with_Get_Take_Make.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_171_Collocations_with_Get_Take_Make.pdf",
+   "storagePath": "lesson-pdfs/223/Lesson_171_Collocations_with_Get_Take_Make.pdf",
+   "pdfName": "Lesson_171_Collocations_with_Get_Take_Make.pdf",
+   "sha256": "d53faceeec8c097e2d1349eaf828ba35126d812f80a3f6ddadf644b9bdfdd6e5",
+   "bytes": 1601023,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 172,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_172_Idioms_and_Informal_English.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_172_Idioms_and_Informal_English.pdf",
+   "storagePath": "lesson-pdfs/224/Lesson_172_Idioms_and_Informal_English.pdf",
+   "pdfName": "Lesson_172_Idioms_and_Informal_English.pdf",
+   "sha256": "d895de828fe46abc148b9629a84ab42fd4726dd73a14d566f3ea0027505bdf8c",
+   "bytes": 1520070,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 173,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_173_Comedy_Sketch_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_173_Comedy_Sketch_Workshop.pdf",
+   "storagePath": "lesson-pdfs/225/Lesson_173_Comedy_Sketch_Workshop.pdf",
+   "pdfName": "Lesson_173_Comedy_Sketch_Workshop.pdf",
+   "sha256": "d96d3490261840dd3ed9604878446eb9519c02456ab4fef8136ef123707ac7e7",
+   "bytes": 893699,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 174,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_174_Speaking_Circle_Language_and_Culture.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_174_Speaking_Circle_Language_and_Culture.pdf",
+   "storagePath": "lesson-pdfs/226/Lesson_174_Speaking_Circle_Language_and_Culture.pdf",
+   "pdfName": "Lesson_174_Speaking_Circle_Language_and_Culture.pdf",
+   "sha256": "14a8a1513295e357789b177f1dfae4a2ebc1dcde94a2908633777f702a8a31f1",
+   "bytes": 956048,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 175,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_175_Natural_Wonders.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_175_Natural_Wonders.pdf",
+   "storagePath": "lesson-pdfs/227/Lesson_175_Natural_Wonders.pdf",
+   "pdfName": "Lesson_175_Natural_Wonders.pdf",
+   "sha256": "6d87d32095626276d9060e886d6526fc08abaec1a240df3a9423e0c0697e82d3",
+   "bytes": 1582388,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 176,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_176_Moments_in_History.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_176_Moments_in_History.pdf",
+   "storagePath": "lesson-pdfs/228/Lesson_176_Moments_in_History.pdf",
+   "pdfName": "Lesson_176_Moments_in_History.pdf",
+   "sha256": "6288be68b13a982ba72fb08cc2b7f63dd2bed2afabe18cb07c8c5c1c948d6c02",
+   "bytes": 1388126,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 177,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_177_Turning_Points_and_Regrets.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_177_Turning_Points_and_Regrets.pdf",
+   "storagePath": "lesson-pdfs/229/Lesson_177_Turning_Points_and_Regrets.pdf",
+   "pdfName": "Lesson_177_Turning_Points_and_Regrets.pdf",
+   "sha256": "d5edac1546697bd3fc74948c5598703579e9514f09f026bd4688972bb3429a1c",
+   "bytes": 1458226,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 178,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_178_Research_and_Reports.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_178_Research_and_Reports.pdf",
+   "storagePath": "lesson-pdfs/230/Lesson_178_Research_and_Reports.pdf",
+   "pdfName": "Lesson_178_Research_and_Reports.pdf",
+   "sha256": "6d36ac09d1630598bbb581c50e3e355ae3faa778820ab70609f4eae19bd36643",
+   "bytes": 1763482,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 179,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_179_Research_Project_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_179_Research_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/231/Lesson_179_Research_Project_Workshop.pdf",
+   "pdfName": "Lesson_179_Research_Project_Workshop.pdf",
+   "sha256": "c839d431c9f90af2bc4ec9b240210836526118119847420944f97debf21ab358",
+   "bytes": 980186,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 180,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_180_Speaking_Circle_B2_Foundation_Review.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_180_Speaking_Circle_B2_Foundation_Review.pdf",
+   "storagePath": "lesson-pdfs/232/Lesson_180_Speaking_Circle_B2_Foundation_Review.pdf",
+   "pdfName": "Lesson_180_Speaking_Circle_B2_Foundation_Review.pdf",
+   "sha256": "5636c05b9925bb62ac9d445853c28a1d38c7a14860b49c98c76052f5bdc38a35",
+   "bytes": 821734,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 181,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_181_Life_Plans_and_Milestones.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_181_Life_Plans_and_Milestones.pdf",
+   "storagePath": "lesson-pdfs/233/Lesson_181_Life_Plans_and_Milestones.pdf",
+   "pdfName": "Lesson_181_Life_Plans_and_Milestones.pdf",
+   "sha256": "53c32ad2dfc100c6911bbdd8f9c67e0c133b36f476eb55fd591aa648d6b1b671",
+   "bytes": 1539329,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 182,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_182_Dreams_and_Ambitions.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_182_Dreams_and_Ambitions.pdf",
+   "storagePath": "lesson-pdfs/234/Lesson_182_Dreams_and_Ambitions.pdf",
+   "pdfName": "Lesson_182_Dreams_and_Ambitions.pdf",
+   "sha256": "c2f730185e416e537db7a2cd8339549256a3c3bd1ec46698e1219f599fdeb91c",
+   "bytes": 1529167,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 183,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_183_Careers_of_the_Future.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_183_Careers_of_the_Future.pdf",
+   "storagePath": "lesson-pdfs/235/Lesson_183_Careers_of_the_Future.pdf",
+   "pdfName": "Lesson_183_Careers_of_the_Future.pdf",
+   "sha256": "8964d568834424fef66dbeb60bab0c60feff2743242e0ed18d5bd1cea7143a04",
+   "bytes": 1503807,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 184,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_184_Ethics_and_Decisions.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_184_Ethics_and_Decisions.pdf",
+   "storagePath": "lesson-pdfs/236/Lesson_184_Ethics_and_Decisions.pdf",
+   "pdfName": "Lesson_184_Ethics_and_Decisions.pdf",
+   "sha256": "e22b3b47c5cc3ed7eb7a22fac3eb4436f006baa9fa5b13b0ab1c98b008d98ded",
+   "bytes": 1409150,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 185,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_185_Writing_a_Blog.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_185_Writing_a_Blog.pdf",
+   "storagePath": "lesson-pdfs/237/Lesson_185_Writing_a_Blog.pdf",
+   "pdfName": "Lesson_185_Writing_a_Blog.pdf",
+   "sha256": "74eb69534f53b0260f3311d7d911623a3128a2dfcefb6b08ff023c347b2ea144",
+   "bytes": 1449316,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 186,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_186_Creative_Writing_Short_Stories.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_186_Creative_Writing_Short_Stories.pdf",
+   "storagePath": "lesson-pdfs/238/Lesson_186_Creative_Writing_Short_Stories.pdf",
+   "pdfName": "Lesson_186_Creative_Writing_Short_Stories.pdf",
+   "sha256": "731938cf8b90f4ade53c224023e2aff275024e9027cc41535f544ed573ade349",
+   "bytes": 1377698,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 187,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_187_Debate_Championship_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_187_Debate_Championship_Workshop.pdf",
+   "storagePath": "lesson-pdfs/239/Lesson_187_Debate_Championship_Workshop.pdf",
+   "pdfName": "Lesson_187_Debate_Championship_Workshop.pdf",
+   "sha256": "20a32152477f17c5082449960c7bcf1cca043b439910a99a2aecfc444d60d13e",
+   "bytes": 885314,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 188,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_188_Speaking_Circle_Big_Questions.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_188_Speaking_Circle_Big_Questions.pdf",
+   "storagePath": "lesson-pdfs/240/Lesson_188_Speaking_Circle_Big_Questions.pdf",
+   "pdfName": "Lesson_188_Speaking_Circle_Big_Questions.pdf",
+   "sha256": "b80272bbeb0cea061ad942a8ecba94796d60eed268504877cba1d1f2ac43bcaf",
+   "bytes": 937728,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 189,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_189_Plans_That_Changed.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_189_Plans_That_Changed.pdf",
+   "storagePath": "lesson-pdfs/241/Lesson_189_Plans_That_Changed.pdf",
+   "pdfName": "Lesson_189_Plans_That_Changed.pdf",
+   "sha256": "46cefc1b4cda2e2d3a792602555008751aa6c7eddad8fbfdafe6fdccb339e60f",
+   "bytes": 1140926,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 190,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_190_Travel_Writing.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_190_Travel_Writing.pdf",
+   "storagePath": "lesson-pdfs/242/Lesson_190_Travel_Writing.pdf",
+   "pdfName": "Lesson_190_Travel_Writing.pdf",
+   "sha256": "b1d8b728ba219d05a07262a839dd7640a4379bdcaf6e9141d7da92aba2846183",
+   "bytes": 1554886,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 191,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_191_Emails_Masterclass.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_191_Emails_Masterclass.pdf",
+   "storagePath": "lesson-pdfs/243/Lesson_191_Emails_Masterclass.pdf",
+   "pdfName": "Lesson_191_Emails_Masterclass.pdf",
+   "sha256": "882aa5578719d8af019a9f8324a9a77284e0baae1354162323ab156368fe7a5c",
+   "bytes": 1316058,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 192,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_192_Cross_Cultural_Communication.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_192_Cross_Cultural_Communication.pdf",
+   "storagePath": "lesson-pdfs/244/Lesson_192_Cross_Cultural_Communication.pdf",
+   "pdfName": "Lesson_192_Cross_Cultural_Communication.pdf",
+   "sha256": "6bc3ffa1a66066153772f7d8fde1c76d257fcc0d0917914e92dfb14e26a3b185",
+   "bytes": 1493886,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 193,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_193_Capstone_Project_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_193_Capstone_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/245/Lesson_193_Capstone_Project_Workshop.pdf",
+   "pdfName": "Lesson_193_Capstone_Project_Workshop.pdf",
+   "sha256": "970952a62b6b055b3a005b358fd212ed0dc2a9acd1b037b68dbbdd74bccb249a",
+   "bytes": 910519,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 194,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_194_Speaking_Circle_My_Learning_Journey.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_194_Speaking_Circle_My_Learning_Journey.pdf",
+   "storagePath": "lesson-pdfs/246/Lesson_194_Speaking_Circle_My_Learning_Journey.pdf",
+   "pdfName": "Lesson_194_Speaking_Circle_My_Learning_Journey.pdf",
+   "sha256": "fd0309590795aeab9a7201caba55a8508d3148903f1dbeb13ae4ffac32442b66",
+   "bytes": 814915,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 195,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_195_Interview_Masterclass.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_195_Interview_Masterclass.pdf",
+   "storagePath": "lesson-pdfs/247/Lesson_195_Interview_Masterclass.pdf",
+   "pdfName": "Lesson_195_Interview_Masterclass.pdf",
+   "sha256": "f7ae3b311c0d303b207c59ad34f087348dc6cc867469152699a7d5f1d751f967",
+   "bytes": 1516805,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 196,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_196_The_Final_Portfolio.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_196_The_Final_Portfolio.pdf",
+   "storagePath": "lesson-pdfs/248/Lesson_196_The_Final_Portfolio.pdf",
+   "pdfName": "Lesson_196_The_Final_Portfolio.pdf",
+   "sha256": "b8dce4d78d76f90841ceac3e8265a1ba0442b420fd7ab40d73b89f9fa1204f4b",
+   "bytes": 1424265,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 197,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_197_Mock_Exam_and_Feedback_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_197_Mock_Exam_and_Feedback_Workshop.pdf",
+   "storagePath": "lesson-pdfs/249/Lesson_197_Mock_Exam_and_Feedback_Workshop.pdf",
+   "pdfName": "Lesson_197_Mock_Exam_and_Feedback_Workshop.pdf",
+   "sha256": "19988a154d15880c8ac992a336c53fbde5cdaf231e0a8fff3965e777aa76111f",
+   "bytes": 1007517,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 198,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_198_Speaking_Circle_Gratitude_and_Goals.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_198_Speaking_Circle_Gratitude_and_Goals.pdf",
+   "storagePath": "lesson-pdfs/250/Lesson_198_Speaking_Circle_Gratitude_and_Goals.pdf",
+   "pdfName": "Lesson_198_Speaking_Circle_Gratitude_and_Goals.pdf",
+   "sha256": "e5382d42dada83f9d77850d7b1a7f0ced03dbe9a3048341cc3bc73a83c812432",
+   "bytes": 977206,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 199,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_199_Graduation_Project_Workshop.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_199_Graduation_Project_Workshop.pdf",
+   "storagePath": "lesson-pdfs/251/Lesson_199_Graduation_Project_Workshop.pdf",
+   "pdfName": "Lesson_199_Graduation_Project_Workshop.pdf",
+   "sha256": "5df86be1e62c12d9cb0c4eedf5a80376b807825258a1bc57e06ad1ba089a2549",
+   "bytes": 989875,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  },
+  {
+   "lesson": 200,
+   "originalLocal": "C:/Users/miste/dave-english-academy-github/lesson-library/pdf/Lesson_200_Final_Presentations_and_Next_Steps.pdf",
+   "backupCopy": "C:/Users/miste/dave-english-academy-github/lesson-library/backups/pre-label-fix-pdfs/Lesson_200_Final_Presentations_and_Next_Steps.pdf",
+   "storagePath": "lesson-pdfs/252/Lesson_200_Final_Presentations_and_Next_Steps.pdf",
+   "pdfName": "Lesson_200_Final_Presentations_and_Next_Steps.pdf",
+   "sha256": "ea4b12769fe4512b9346f7572e268393f7991830e4681b521a52751d39ab91fc",
+   "bytes": 868296,
+   "provenance": "local upload-source file (importer uploaded these bytes verbatim; object untouched since import)"
+  }
+ ],
+ "missingOrAmbiguous": []
+}

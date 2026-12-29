@@ -1,0 +1,730 @@
+{
+ "capturedAt": "2026-12-02T07:35:29.634Z",
+ "project": "usqzcsoolkbuxyiiawmx",
+ "functionDefinitions": [
+  {
+   "proname": "can_read_lesson_pdf",
+   "def": "CREATE OR REPLACE FUNCTION public.can_read_lesson_pdf(p_lesson_id bigint)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\n  select exists (\n    select 1\n    from public.lessons l\n    join public.students s on s.profile_id = auth.uid()\n    left join public.curriculum_lessons cl on cl.id = l.curriculum_lesson_id\n    left join public.curriculum_progress cp on cp.level = s.level\n    where l.id = p_lesson_id\n      and (l.level is null or l.level = s.level)\n      and (cl.lesson_number is null or cl.lesson_number <= coalesce(cp.max_available_lesson, 100000))\n  );\n$function$\n"
+  },
+  {
+   "proname": "can_read_lesson_vocabulary",
+   "def": "CREATE OR REPLACE FUNCTION public.can_read_lesson_vocabulary(p_lesson_id bigint)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\n  select exists (\r\n    select 1\r\n    from public.lessons l\r\n    join public.students s on s.profile_id = auth.uid()\r\n    where l.id = p_lesson_id\r\n      and (l.level is null or l.level = s.level)\r\n  );\r\n$function$\n"
+  }
+ ],
+ "curriculum_1_100": [
+  {
+   "lesson_number": 1,
+   "title": "Hello! Nice to Meet You",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 2,
+   "title": "How Old Are You?",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 3,
+   "title": "Colors All Around",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 4,
+   "title": "Classroom Language",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 5,
+   "title": "Numbers 20-100 and More",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 6,
+   "title": "Asking Questions - The Toolbox",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 7,
+   "title": "Numbers & Colors Games Day",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 8,
+   "title": "Speaking Circle: Introducing Yourself",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 9,
+   "title": "Animals",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 10,
+   "title": "Can You...? - Abilities",
+   "month": 1,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 11,
+   "title": "Where Are You From?",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 12,
+   "title": "My Family",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 13,
+   "title": "Have / Has - Describing Possessions",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 14,
+   "title": "Days and Months",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 15,
+   "title": "Describing People - Adjectives",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 16,
+   "title": "All About Me - My Introduction",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 17,
+   "title": "Family Tree Workshop",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 18,
+   "title": "Speaking Circle: All About My Family",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 19,
+   "title": "My School",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 20,
+   "title": "Speaking Circle: All About My Life",
+   "month": 2,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 21,
+   "title": "Daily Routine",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 22,
+   "title": "Telling the Time",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 23,
+   "title": "Food and Drinks",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 24,
+   "title": "At the Restaurant",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 25,
+   "title": "Shopping for Clothes",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 26,
+   "title": "Weather and Seasons",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 27,
+   "title": "Action Games Workshop",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 28,
+   "title": "Speaking Circle: My Day",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 29,
+   "title": "My House",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 30,
+   "title": "Furniture",
+   "month": 3,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 31,
+   "title": "Where Is It?",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 32,
+   "title": "My Neighborhood",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 33,
+   "title": "Design Your Room Workshop",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 34,
+   "title": "Prepositions",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 35,
+   "title": "Describing a Room",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 36,
+   "title": "Giving Directions",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 37,
+   "title": "City Map Workshop",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 38,
+   "title": "Speaking Circle: My House and Town",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 39,
+   "title": "Big Numbers and Prices",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 40,
+   "title": "Speaking Circle: Elementary Review",
+   "month": 4,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 41,
+   "title": "Past Simple: Regular Verbs",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 42,
+   "title": "Past Simple: Irregular Verbs",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 43,
+   "title": "Food and Quantities",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 44,
+   "title": "How Many / How Much",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 45,
+   "title": "At the Supermarket",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 46,
+   "title": "Jobs and Occupations",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 47,
+   "title": "Supermarket Role-Play Workshop",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 48,
+   "title": "Speaking Circle: Talking About Yesterday",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 49,
+   "title": "Present Continuous",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 50,
+   "title": "Making Plans",
+   "month": 5,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 51,
+   "title": "Comparing Things",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 52,
+   "title": "Free Time Activities",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 53,
+   "title": "Making Invitations",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 54,
+   "title": "Weekend Plans Workshop",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 55,
+   "title": "Speaking Circle: My Free Time",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 56,
+   "title": "My Weekend",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 57,
+   "title": "Adverbs of Frequency",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 58,
+   "title": "A Typical Week",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 59,
+   "title": "Plan a Weekend Trip",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 60,
+   "title": "Speaking Circle: Pre-Intermediate Review",
+   "month": 6,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 61,
+   "title": "Holidays and Celebrations",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 62,
+   "title": "Travel and Transport",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 63,
+   "title": "At the Airport and Station",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 64,
+   "title": "Describing a Trip",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 65,
+   "title": "Comparing Cities",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 66,
+   "title": "Cultural Traditions",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 67,
+   "title": "Class Trip Workshop",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 68,
+   "title": "Speaking Circle: Holiday",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 69,
+   "title": "Healthy Habits",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 70,
+   "title": "Feelings and Emotions",
+   "month": 7,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 71,
+   "title": "Body Parts",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 72,
+   "title": "Health Problems",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 73,
+   "title": "At the Doctor's",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 74,
+   "title": "Emergencies",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 75,
+   "title": "Clinic Role-Play Workshop",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 76,
+   "title": "Speaking Circle: Health",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 77,
+   "title": "Career Dreams",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 78,
+   "title": "At Work",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 79,
+   "title": "Job Interview Workshop",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 80,
+   "title": "Speaking Circle: Strong A2 Review",
+   "month": 8,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 81,
+   "title": "Technology",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 82,
+   "title": "Social Media",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 83,
+   "title": "Giving Opinions",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 84,
+   "title": "Agreeing and Disagreeing",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 85,
+   "title": "Environment",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 86,
+   "title": "First Conditional",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 87,
+   "title": "Debate Workshop",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 88,
+   "title": "Speaking Circle: Opinions",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 89,
+   "title": "City vs Countryside",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 90,
+   "title": "Global Cultures",
+   "month": 9,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 91,
+   "title": "Famous People",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 92,
+   "title": "Telling a Story",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 93,
+   "title": "Mini Documentary Workshop",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 94,
+   "title": "Speaking Circle: Storytelling",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 95,
+   "title": "Job Applications",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 96,
+   "title": "Email Writing",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 97,
+   "title": "Giving Advice",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 98,
+   "title": "Problems and Solutions",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 99,
+   "title": "Final Project Workshop",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  },
+  {
+   "lesson_number": 100,
+   "title": "Final Presentations",
+   "month": 10,
+   "lesson_type": "normal",
+   "description": ""
+  }
+ ],
+ "curriculum_1_100_sha256_16": "d83e5d0aa9fda64d",
+ "lessons_count": 100,
+ "lesson_vocabulary_count": 938,
+ "studentData": {
+  "students": 61,
+  "progress": 938,
+  "homework": 98,
+  "homework_status": 2,
+  "exams": 45,
+  "exam_scores": 482,
+  "points": 3796,
+  "game_sessions": 10152,
+  "auth_users": 61
+ }
+}

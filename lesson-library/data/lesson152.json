@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 152,
+      "title": "Statistics and Surveys",
+      "sub": "152-dars: Statistika va so'rovnomalar",
+      "icon": "📊",
+      "accent": "5e35b1",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["📊 Read and report statistics", "Statistikani o'qish va xabar qilish"],
+        ["🫧 Use impersonal passives (It is believed that...)", "Shaxssiz passivlarni ishlatish"],
+        ["📝 Run a mini survey in English", "Inglizcha mini so'rov o'tkazish"]
+      ],
+      "warmup": [
+        ["📊 Number sense", "What percentage of your class walks to school? Guess first! / Sinfning necha foizi piyoda keladi? Avval taxmin qiling!"],
+        ["🫧 News style", "Why do reporters say 'It is believed that...' instead of 'We think...'? / Yangiliklarda nimа uchun shunday aytiladi?"]
+      ],
+      "vocab": [
+        {"w": "survey", "p": "/SER-vay/", "u": "so'rov", "i": "📋", "x": ["A survey of 100 students was carried out.", "Yuz talaba o'rtasida so'rov o'tkazildi."]},
+        {"w": "respondents", "p": "/ris-PON-dents/", "u": "so'rovda qatnashganlar", "i": "🧍", "x": ["Most respondents preferred mornings.", "Ko'pchilik ertalabni afzal ko'rdi."]},
+        {"w": "percentage", "p": "/per-SEN-tij/", "u": "foiz", "i": "％", "x": ["The percentage doubled in a year.", "Foiz bir yilda ikki barobar o'sdi."]},
+        {"w": "average", "p": "/AV-e-rij/", "u": "o'rtacha", "i": "⚖️", "x": ["The average was 6.2 hours.", "O'rtacha 6.2 soat edi."]},
+        {"w": "majority", "p": "/me-JOR-e-tee/", "u": "ko'pchilik", "i": "👥", "x": ["The majority supported the change.", "Ko'pchilik o'zgarishni qo'llab-quvvatladi."]},
+        {"w": "minority", "p": "/my-NOR-e-tee/", "u": "ozchilik", "i": "🔹", "x": ["A small minority disagreed.", "Kichik ozchilik qarshi edi."]},
+        {"w": "sample", "p": "/SAM-pel/", "u": "namuna (tanlanma)", "i": "🧪", "x": ["The sample was too small to trust.", "Namuna juda kichik edi."]},
+        {"w": "data", "p": "/DAY-te/", "u": "ma'lumotlar", "i": "🗃️", "x": ["The data was collected in May.", "Ma'lumotlar mayda yig'ilgan."]},
+        {"w": "questionnaire", "p": "/kwes-che-NAIR/", "u": "so'rovnama", "i": "📝", "x": ["Ten questions were asked in the questionnaire.", "So'rovnomada o'n savol berildi."]},
+        {"w": "findings", "p": "/FYND-ings/", "u": "natijalar (tadqiqot)", "i": "🔍", "x": ["The findings were published in June.", "Natijalar iyunda e'lon qilindi."]}
+      ],
+      "grammar": {
+        "rule": "**Impersonal passive** = it + passive + that-clause: ***It is believed that** students read more online. / **It was found that** 62% walk to school. / **It is estimated that**...* — the agent disappears; the fact stays.",
+        "uz": "Shaxssiz passiv: 'It is believed that...' — kim aytkani muhim emas, fakt qoladi.",
+        "ex": [
+          ["**It is believed that** tea helps concentration.", "Choy diqqatni yaxshilaydi deb ishoniladi."],
+          ["**It was found that** most students sleep under seven hours.", "Ko'pchilik yetti soatdan kam uqlaydi degan natija chiqdi."],
+          ["**It is estimated that** a third of food **is wasted**.", "Ovqatning uchdan bir qismi isrof bo'lishi taxmin qilinadi."]
+        ],
+        "mistake": ["Wrong: *It is believe that...*", "Right: *It is believed that...*", "Passivda V3 shakli kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Impersonal Passive", "items": [
+          "___ ___ ___ (believe) that morning study works better.",
+          "___ ___ ___ (find) that 70% prefer online books.",
+          "___ ___ ___ (estimate) that students spend two hours on apps daily.",
+          "___ ___ ___ (report) that the average was 5.8."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Survey", "So'rov"],
+          ["Respondents", "Qatnashchilar"],
+          ["Average", "O'rtacha"],
+          ["Majority", "Ko'pchilik"],
+          ["Findings", "Tadqiqot natijalari"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The people who answer a survey: → a) samples b) respondents c) majorities"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "is / It / believed / that / tea / helps / .",
+          "was / It / found / that / 62% / walk / ."
+        ]}
+      ],
+      "reading": {
+        "title": "What 200 Students Told Us",
+        "passage": "Last month, our class surveyed 200 students about study habits, and the findings surprised us. It was found that the majority — 64% — study with music, although it was believed that silence wins. The average phone time was 3.4 hours a day; it is estimated that a fifth of that happens during homework. A small minority, 9%, reported never using paper notes, and it was reported that most of them use voice recordings instead. When the questionnaire asked about stress, it was discovered that the weeks before exams are the hardest for 71% of respondents. Our sample had one weakness: only two schools took part, so it is believed that city results may differ. Even so, the data gave our student council plenty to discuss.",
+        "qs": [
+          "What percentage study with music?",
+          "What was the average phone time?",
+          "What did the stress question reveal?",
+          "What weakness did the sample have?"
+        ]
+      },
+      "listening": {
+        "title": "Survey on Air",
+        "qs": [
+          "1. How many people were surveyed?",
+          "2. What was found about breakfast?",
+          "3. What is estimated about walking?",
+          "4. What did the minority say?",
+          "5. What will be surveyed next?"
+        ],
+        "script": "Presenter: Two thousand people took part. It was found that 58% skip breakfast on weekdays. It is estimated that the average person walks 4,000 steps — half the healthy target. A minority of 11% said they never eat fruit. Next month, it is believed, sleep habits will be surveyed — the questionnaire is already online."
+      },
+      "writing": {
+        "title": "Survey Report",
+        "task": "Write 90–110 words: report the results of a small class survey. Use three impersonal passives and three statistics words.",
+        "uz": "90-110 so'z: sinf so'rovini natijasini yozing. Uchta shaxssiz passiv va uchta statistik so'z ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Mini Survey", "table": [
+          ["Researcher: ask your five survey questions", "Respondent: answer honestly"],
+          ["Researcher: 'Anything you'd like to add?'", "Respondent: one extra comment"],
+          ["Together: compute the majority in percents", "Researcher reports one finding impersonally"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask five people one question tonight ('Do you...?'). Report: 'It was found that 3 of 5...'. / Besh kishidan bitta savol bering va natijani xabar qiling."}
+      ],
+      "quiz": [
+        "___ ___ ___ (estimate) that we check our phones 80 times a day.",
+        "Most people = the ___ (majority/minority)",
+        "___ ___ ___ (find) that the average was 6.2.",
+        "Order: is / It / believed / that / mornings / win / .",
+        "Correct: 'It is believe that students agree.'"
+      ],
+      "homework": "Learn the 10 new words. Collect five answers to one question and write two impersonal-passive findings. / 10 ta so'zni o'rganing. Besh javob yig'ib, ikkita xulosa yozing.",
+      "teacher": [
+        "Answer key — fill: 1 It is estimated, 2 It was found, 3 It is estimated (accept was), 4 It was reported | circle: b | order: It is believed that tea helps. / It was found that 62% walk.",
+        "Quiz answers: 1 It is estimated, 2 majority, 3 It was found, 4 It is believed that mornings win., 5 It is believed that students agree.",
+        "Impersonal passives are formula chunks — teach three verbs only (believe, find, estimate) and drill them hard.",
+        "The mini survey must finish in 10 minutes; pair slow groups with smaller samples."
+      ]
+    }
+  ]
+}

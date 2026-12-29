@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 162,
+      "title": "Digital Privacy",
+      "sub": "162-dars: Raqamli maxfiylik",
+      "icon": "🔐",
+      "accent": "00695c",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["🔐 Explain how to protect personal data", "Shaxsiy ma'lumotlarni himoya qilish"],
+        ["⏮️ Evaluate past choices with should have / needn't have", "O'tmish qarorlarini baholash"],
+        ["🛡️ Audit your own digital habits", "Raqamli odatlaringizni tekshirish"]
+      ],
+      "warmup": [
+        ["🔐 Password check", "How many accounts use the same password? Be honest! / Nechta akkaat bitta parolda? Halol javob!"],
+        ["⏮️ Regret check", "Have you ever posted something you'd rather delete? / O'chirishni xohlagan post yozganmisiz?"]
+      ],
+      "vocab": [
+        {"w": "privacy", "p": "/PRY-ve-see/", "u": "maxfiylik", "i": "🕵️", "x": ["Privacy settings should be checked monthly.", "Maxfiylik sozlamalari oyda tekshirilishi kerak."]},
+        {"w": "password", "p": "/PAHS-werd/", "u": "parol", "i": "🔑", "x": ["You shouldn't have used your birthday as a password.", "Parol sifatida tug'ilgan kuningizni ishlatmasligingiz kerak edi."]},
+        {"w": "two-factor", "p": "/too-FAK-ter/", "u": "ikki bosqichli tasdiqlash", "i": "🛡️", "x": ["Two-factor should be turned on everywhere.", "Ikki bosqichli tasdiqlash hamma joyda yoqilishi kerak."]},
+        {"w": "personal data", "p": "/PER-se-nel DAY-te/", "u": "shaxsiy ma'lumot", "i": "🪪", "x": ["Apps collect personal data quietly.", "Ilovalar shaxsiy ma'lumotni jim yig'adi."]},
+        {"w": "leak", "p": "/leek/", "u": "oqib chiqish (ma'lumot)", "i": "💧", "x": ["A million emails leaked last year.", "O'tgan yili million email oqib chiqdi."]},
+        {"w": "settings", "p": "/SET-ings/", "u": "sozlamalar", "i": "⚙️", "x": ["Check your settings twice a year.", "Sozlamalarni yiliga ikki marta tekshiring."]},
+        {"w": "tracking", "p": "/TRAK-ing/", "u": "kuzatuv", "i": "🎯", "x": ["Tracking might have followed you across three sites.", "Kuzatuv uch saytdan kuzatib borgan bo'lishi mumkin."]},
+        {"w": "consent", "p": "/ken-SENT/", "u": "rozilik", "i": "✍️", "x": ["Read what you consent to.", "Nimaga rozilik berganingizni o'qing."]},
+        {"w": "phishing", "p": "/FISH-ing/", "u": "tarmoq urdirmoq (aldash)", "i": "🎣", "x": ["That email was phishing — I needn't have replied.", "O'sha email firibgarlik edi — javob berardim emas kerak edi."]},
+        {"w": "encrypt", "p": "/en-KRIPT/", "u": "shifrlamoq", "i": "🔒", "x": ["Messages should be encrypted by default.", "Xabarlar standart bo'yicha shifrlanishi kerak."]}
+      ],
+      "grammar": {
+        "rule": "**Modal perfects** judge the past: **should have + V3** (it was right, you didn't), **shouldn't have + V3** (it was wrong, you did), **needn't have + V3** (you did it, but it wasn't necessary). *I **should have backed up** my files. / You **needn't have worried** — the photo was private.*",
+        "uz": "Modal perfectlar o'tmishni baholaydi: 'should have + V3' — kerak edi; 'shouldn't have' — kerak emas edi; 'needn't have' — shart emas edi (lekin qildingiz).",
+        "ex": [
+          ["I **should have changed** that password years ago.", "O'sha parolni yillar oldin o'zgartirishim kerak edi."],
+          ["She **shouldn't have shared** her address online.", "U manzilini onlayn ulashmasligi kerak edi."],
+          ["We **needn't have paid** for the antivirus — the phone had one built in.", "Antivirusga pul to'lashning hojat yo'q edi — telefondа bor edi."]
+        ],
+        "mistake": ["Wrong: *You should have check the link.*", "Right: *You should have checked the link.*", "'Have'dan keyin V3 keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Judge the Past", "items": [
+          "My account was hacked — I ___ ___ ___ (use) the same password everywhere.",
+          "The email was official, so I ___ ___ ___ (worry). (it was unnecessary)",
+          "You ___ ___ ___ (post) your ticket photo — the code is visible!",
+          "Luckily, the app ___ ___ ___ (store) my card — it only saved the last four digits."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Privacy", "Maxfiylik"],
+          ["Consent", "Rozilik"],
+          ["Tracking", "Kuzatuv"],
+          ["Phishing", "Aldash (tarmoqda)"],
+          ["Encrypt", "Shifrlamoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You did something, but it turned out unnecessary: → a) should have done b) needn't have done c) must have done"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "have / I / checked / should / the settings / .",
+          "have / She / needn't / paid / for storage / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Quiz That Cost a Password",
+        "passage": "It looked harmless: 'Which Uzbek city should you live in?' — a fun quiz that asked for an email 'to send your result'. Kamola needn't have bothered: the result never came, but a week later her email was sending strange links to her contacts. She had been phished, and the quiz page must have harvested passwords from anyone who reused them. She shouldn't have used her main email for a quiz, and she definitely shouldn't have had the same password on four sites. The recovery took a weekend: new passwords, two-factor on everything, a password manager installed. 'One careless click cost me three years of trust,' she told our class. Now she checks settings monthly, and our whole group has switched on two-factor — a lesson that needn't have been this expensive.",
+        "qs": [
+          "What was the 'harmless' quiz?",
+          "What must the quiz page have done?",
+          "What two mistakes should Kamola not have made?",
+          "What did the class do afterwards?"
+        ]
+      },
+      "listening": {
+        "title": "Security Tips on the Radio",
+        "qs": [
+          "1. What should you have done if you reused passwords?",
+          "2. What needn't you have shared, according to the expert?",
+          "3. What should you turn on today?",
+          "4. What mustn't you ever do with codes?",
+          "5. What will be discussed next week?"
+        ],
+        "script": "Expert: If you reused passwords, you should have changed them yesterday. You needn't have shared your birthday on profiles — no site needs it. Turn on two-factor today; it stops most attacks. And never, ever read out a confirmation code — banks will never ask. Next week: are smart speakers listening? The answer might surprise you."
+      },
+      "writing": {
+        "title": "Digital Regret Letter",
+        "task": "Write 100–120 words: a letter to your past self about one digital mistake. Use should have / shouldn't have / needn't have once each.",
+        "uz": "100-120 so'z: o'tgan o'zingizga raqamli xato haqida xat. Uchta modal perfectni ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Privacy Audit", "table": [
+          ["Auditor: 'When did you last check your settings?'", "Client: answer honestly"],
+          ["Auditor: name one risk ('You shouldn't have...')", "Client: agree and commit to one fix"],
+          ["Auditor: 'What can't be fixed — and what can?'", "Client: separate the two"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Turn on two-factor on one account tonight. Report tomorrow: 'I should have done it earlier because...'. / Bugun bitta akkaatda ikki bosqichli tasdiqlashni yoqing."}
+      ],
+      "quiz": [
+        "I ___ ___ ___ (back up) my photos — the phone died. (it was necessary!)",
+        "You ___ ___ ___ (send) that code to anyone. (wrong action!)",
+        "A fake email that steals data: a) phishing b) consent c) leak",
+        "Order: have / should / We / read / the consent box / .",
+        "Correct: 'He should have went private.'"
+      ],
+      "homework": "Learn the 10 new words. Change one weak password tonight and write 2 sentences about what you should have done earlier. / 10 ta so'zni o'rganing. Bitta parolni o'zgartirib, 2 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 should have used different passwords / shouldn't have used the same, 2 needn't have worried, 3 shouldn't have posted, 4 needn't have stored (can't have stored also logical — accept) | circle: b | order: I should have checked the settings. / She needn't have paid for storage.",
+        "Quiz answers: 1 should have backed up, 2 shouldn't have sent, 3 a, 4 We should have read the consent box., 5 He should have gone private.",
+        "should have vs needn't have is THE contrast — the quiz fail and the radio script both carry it; drill until instant.",
+        "Practical safety lesson: students often leave with real fixes done the same evening."
+      ]
+    }
+  ]
+}

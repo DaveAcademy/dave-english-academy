@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 147,
+      "title": "Speaking Circle: Money Talks",
+      "sub": "147-dars: Gapirish to'garagi — Pul haqida ochiq",
+      "icon": "🗣️",
+      "accent": "00695c",
+      "band": "b2bridge",
+      "type": "speaking",
+      "goals": [
+        ["💬 Discuss money, business and home decisions", "Pul, biznes va uy qarorlarini muhokama qilish"],
+        ["🎯 Defend a choice with numbers and reasons", "Tanlovni raqam va sabab bilan himoya qilish"],
+        ["👂 Challenge ideas respectfully", "Fikrlarni hurmat bilan sinovdan o'tkazish"]
+      ],
+      "warmup": [
+        ["💰 Big decisions", "The best money decision our family made. Tell it in 30 seconds. / Oilaning eng yaxshi pul qarori."],
+        ["🎯 Would you rather...", "Would you rather have a high salary with a long commute, or the opposite? / Uzoq yo'l + baland maosh yoki teskarisi?"]
+      ],
+      "vocab": [
+        {"w": "financial", "p": "/fy-NAN-shel/", "u": "moliyaviy", "i": "🏦", "x": ["Financial decisions need thought.", "Moliyaviy qarorlar o'ylov talab qiladi."]},
+        {"w": "invest in yourself", "p": "/in-VEST in yer-SELF/", "u": "o'zingizga sarmoya kiritmoq", "i": "🌱", "x": ["Courses are investing in yourself.", "Kurslar — o'zingizga sarmoya."]},
+        {"w": "trade-off", "p": "/TRAYD-of/", "u": "muvozanat (ayirboshlash)", "i": "⚖️", "x": ["Every choice has a trade-off.", "Har tanlovning o'z narxi bor."]},
+        {"w": "long-term", "p": "/long-term/", "u": "uzoq muddatli", "i": "🔭", "x": ["Think long-term about renting.", "Ijara haqida uzoq muddatda o'ylang."]},
+        {"w": "worth it", "p": "/werth it/", "u": "arziydi", "i": "💎", "x": ["The deposit was worth it.", "Garov o'z narxini oqladi."]},
+        {"w": "affordable", "p": "/e-FOR-de-bel/", "u": "qo'l keladigan", "i": "🤲", "x": ["We need affordable housing near the university.", "Universitet yonida arzon uy kerak."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Decision Cards", "items": [
+          "Card 1: 'Buy a car or rent one for five years?' Choose a side with two numbers.",
+          "Card 2: 'Your friend spends everything on food delivery.' Give three pieces of advice.",
+          "Card 3: 'A start-up offers you a job: low salary, high risk.' Would you take it?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Financial", "Moliyaviy"],
+          ["Trade-off", "Muvozanat"],
+          ["Long-term", "Uzoq muddatli"],
+          ["Affordable", "Qo'l keladigan"],
+          ["Worth it", "Arziydi"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "One-Minute Stand", "body": "One minute, no notes: 'The most useful thing money can buy is...' — persuade the circle. / Bir daqiqa: 'Pul sotib olishi mumkin bo'lgan eng foydali narsa...'"},
+        {"t": "partner", "title": "Family Council", "table": [
+          ["Parent: 'We need to cut expenses by 20%.'", "Teen: propose two cuts and defend them"],
+          ["Parent: challenge one idea ('That's a great deal of sacrifice for little gain.')", "Teen: respond with a trade-off argument"],
+          ["Both: agree the final plan", "Teen reports the plan to the class"]
+        ]},
+        {"t": "mission", "title": "Number Hunt", "body": "Bring one real price (rent, phone plan, course) and argue in class whether it is worth it. / Bitta real narx olib keling va arzimasligini muhokama qiling."}
+      ],
+      "quiz": [
+        "Say one sentence with 'trade-off'.",
+        "Persuade me in one sentence: 'Courses are worth it because...'",
+        "Correct: 'I'd rather to save than spend.'"
+      ],
+      "homework": "Ask a parent: 'What financial decision do you regret?' Report the answer and your reaction (3 sentences). / Kattadan savol bering va javobini fikringiz bilan yozing.",
+      "teacher": [
+        "Answer key — quiz: 1 any correct; 2 any correct persuasion with because; 3 'I'd rather save than spend.'",
+        "Money talk can get personal — keep hypothetical cards central, share your own neutral example first.",
+        "The Family Council task reuses L144 would rather + L143 quantifiers.",
+        "Circle back to L101 for/since if students drop perfect forms."
+      ]
+    }
+  ]
+}

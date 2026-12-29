@@ -1,0 +1,72 @@
+{
+  "lessons": [
+    {
+      "n": 146,
+      "title": "Negotiation Workshop",
+      "sub": "146-dars: Muzokara ustaxonasi",
+      "icon": "🤝",
+      "accent": "f9a825",
+      "band": "b2bridge",
+      "type": "workshop",
+      "goals": [
+        ["🤝 Negotiate price, salary and agreements", "Narx, maosh va kelishuvlar bo'yicha muzokara"],
+        ["💬 Reuse preference and persuasion language", "Afzallik va ishontirish tilini qayta ishlatish"],
+        ["🧠 Find win-win solutions", "Ikkala tomonga foydali yechim topish"]
+      ],
+      "warmup": [
+        ["🤝 Soften it", "Make this polite: 'Give me 20% off.' / Bu gapni muloyimlashtiring."],
+        ["🧠 Win-win", "What does a 'win-win' negotiation mean? Give an example from life. / 'Ikkala tomonga foyda' nimа degani?"]
+      ],
+      "vocab": [
+        {"w": "negotiate", "p": "/ne-GOH-shee-ayt/", "u": "muzokara olib bormoq", "i": "🤝", "x": ["They negotiated a lower price.", "Ular arzonroq narxga kelishdi."]},
+        {"w": "offer", "p": "/OF-er/", "u": "taklif", "i": "📩", "x": ["Their offer was close to our target.", "Taklif maqsadimizga yaqin edi."]},
+        {"w": "counter-offer", "p": "/KOWN-ter OF-er/", "u": "qarshi taklif", "i": "↩️", "x": ["She made a counter-offer immediately.", "U darhol qarshi taklif berdi."]},
+        {"w": "compromise", "p": "/KOM-pre-mayz/", "u": "o'rtaga kelishmoq", "i": "⚖️", "x": ["Both sides made a compromise.", "Ikkala tomon o'rtaga keldi."]},
+        {"w": "discount", "p": "/DIS-kownt/", "u": "chegirma", "i": "🏷️", "x": ["Can you offer a discount for two?", "Ikkisi uchun chegirma bera olasizmi?"]},
+        {"w": "salary", "p": "/SAL-e-ree/", "u": "maosh", "i": "💵", "x": ["He negotiated his starting salary.", "U boshlang'ich maoshni muzokara qildi."]},
+        {"w": "terms", "p": "/termz/", "u": "shartlar", "i": "📋", "x": ["We agreed on the terms quickly.", "Shartlarga tez kelishdik."]},
+        {"w": "firm", "p": "/ferm/", "u": "qat'iy (narxda)", "i": "🪨", "x": ["Sorry, the price is firm.", "Kechirasiz, narx o'zgarmas."]},
+        {"w": "bargain", "p": "/BAR-gen/", "u": "kelishib olish; foydali savdo", "i": "🛒", "x": ["In the bazaar, everybody bargains.", "Bozorda hammа kelishadi."]},
+        {"w": "agreement", "p": "/e-GREE-ment/", "u": "kelishuv", "i": "✍️", "x": ["We shook hands on the agreement.", "Kelishuvni qo'l siqish bilan tasdiqladik."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Three Negotiations", "items": [
+          "Round 1 — The Bazaar: buyer wants 20% off a jacket; seller starts firm. Reach a deal both accept.",
+          "Round 2 — The Job: candidate wants a higher salary; manager has a fixed budget. Negotiate terms (start date, training, bonus).",
+          "Round 3 — The Flat: tenant wants utilities included; landlord prefers separate. Find a compromise both would rather accept."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Counter-offer", "Qarshi taklif"],
+          ["Compromise", "O'rtaga kelishmoq"],
+          ["Terms", "Shartlar"],
+          ["Salary", "Maosh"],
+          ["Agreement", "Kelishuv"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "'The price is firm' means: → a) it can change b) it cannot change c) it is cheap"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Opening Positions", "body": "State your opening offer politely and one reason: 'I'd rather pay 800,000 because...' / Boshlang'ich taklifingizni sababi bilan ayting."},
+        {"t": "partner", "title": "The Dance", "table": [
+          ["A: make an offer", "B: reject politely + counter-offer"],
+          ["A: persuade with one benefit ('If you include delivery...')", "B: move a little ('I could do... if...')"],
+          ["Both: shake on the compromise", "State the final terms in one sentence each"]
+        ]},
+        {"t": "mission", "title": "Debrief", "body": "Class vote: best negotiator of the day. They share their one secret sentence. / Kun eng yaxshi muzokarachisini tanlang va sirlarini eshiting."}
+      ],
+      "quiz": [
+        "Make it polite: 'Lower the price!' → '___'",
+        "Complete: 'I'd rather you ___ (not/move) the deadline.'",
+        "A response to an offer is a: a) compromise b) counter-offer c) term"
+      ],
+      "homework": "Write the final 'agreement' from your best negotiation: 5 sentences with the exact terms. / Eng yaxshi muzokarangiz kelishuvini 5 gapda yozing.",
+      "teacher": [
+        "Answer key — quiz: 1 e.g. 'Could you give me a discount, please?', 2 didn't move, 3 b.",
+        "Ban real money stakes; the workshop runs on role-cards, not real transactions.",
+        "Require at least one 'would rather' and one 'persuade/convince' per round — that's the grammar recycle.",
+        "Watch for the win-win point: negotiators who 'win' by silencing the other side lose the vote."
+      ]
+    }
+  ]
+}

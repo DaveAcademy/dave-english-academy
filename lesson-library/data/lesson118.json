@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 118,
+      "title": "Speaking Circle: Entertainment",
+      "sub": "118-dars: Gapirish to'garagi — Ko'ngilochar hayot",
+      "icon": "🎤",
+      "accent": "009688",
+      "band": "b1cons",
+      "type": "speaking",
+      "goals": [
+        ["💬 Talk about music, films and free time fluently", "Musiqa, film va bo'sh vaqt haqida ravon gapirish"],
+        ["🎯 Compare preferences with reasons", "Afzalliklarni sabablari bilan taqqoslash"],
+        ["👂 React to others' opinions politely", "Boshqalar fikriga muloyim javob berish"]
+      ],
+      "warmup": [
+        ["🎵 Sound check", "One song you love and why — 20 seconds each, circle style. / Sizmga yoqqan bitta qo'shiq va sababi."],
+        ["🎯 Preference line", "'I prefer ... to ... because ...' — finish it about films, series or games. / Gapni to'ldiring."]
+      ],
+      "vocab": [
+        {"w": "series", "p": "/SEER-eez/", "u": "serial", "i": "📺", "x": ["We watched a detective series last month.", "O'tgan oy detektiv serial ko'rdik."]},
+        {"w": "concert", "p": "/KON-sert/", "u": "konsert", "i": "🎶", "x": ["I have been to only one live concert.", "Faqat bitta jonli konsertda bo'lganman."]},
+        {"w": "stream", "p": "/streem/", "u": "onlayn ko'rish/tinglash", "i": "📡", "x": ["We stream music while doing homework.", "Uy vazifasi qilayotib musiqani onlayn tinglaymiz."]},
+        {"w": "channel", "p": "/CHAN-el/", "u": "kanal", "i": "📻", "x": ["Which channel shows the matches?", "O'yinlarni qaysi kanal ko'rsatadi?"]},
+        {"w": "hobby", "p": "/HOB-ee/", "u": "sevimli mashg'ulot", "i": "🎨", "x": ["Photography is my newest hobby.", "Fotosurat — eng yangi mashg'ulotim."]},
+        {"w": "relax", "p": "/ri-LAKS/", "u": "dam olish, bo'shashmoq", "i": "🛋️", "x": ["Comedies help me relax after school.", "Komediya maktabdan keyin bo'shashtiradi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Entertainment Cards", "items": [
+          "Card 1: 'A film everyone should see once.' Explain for 30 seconds.",
+          "Card 2: 'Live concert or streaming — which is better?' Take a side.",
+          "Card 3: 'Your hobby for one week with no phone.' What would you do?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Series", "Serial"],
+          ["Concert", "Konsert"],
+          ["Stream", "Onlayn ko'rish"],
+          ["Hobby", "Sevimli mashg'ulot"],
+          ["Relax", "Dam olish"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "My Best Entertainment Week", "body": "Describe an imaginary perfect week of entertainment: what you would watch, hear and play. Use 'so/such' once. / Tasavvuriy 'mukammal ko'ngilochi hafta'ni tasvirlab bering; 'so/such' ishlating."},
+        {"t": "partner", "title": "The Panel", "table": [
+          ["A: 'What have you watched recently?'", "B: answer with Present Perfect + a detail"],
+          ["A: 'When did you last go to the cinema?'", "B: answer with Past Simple"],
+          ["A: disagree politely with B's last answer", "B: respond and give a reason"]
+        ]},
+        {"t": "mission", "title": "Active Listening", "body": "Remember one thing from each speaker and report it at the end: 'Aziza said...'. / Har bir gapirdan bitta fikrni eslab, oxirda aytib bering."}
+      ],
+      "quiz": [
+        "Say one sentence with 'prefer ... to ...'.",
+        "Ask your partner one Present Perfect question about films.",
+        "Correct: 'I have seen the concert last spring.'"
+      ],
+      "homework": "Prepare 3 questions about entertainment to ask a friend in English. / Do'stingizdan so'rash uchun 3 ta savol tayyorlang.",
+      "teacher": [
+        "Answer key — quiz: 1 any correct 'I prefer X to Y because...', 2 e.g. 'Have you ever seen ...?', 3 'I saw the concert last spring.'",
+        "Speaking circles are fluency-first: note errors on a private list, teach ONE of them at the end (2 minutes max).",
+        "Encourage polite disagreement phrases from L84 ('I see your point, but...').",
+        "Group confident speakers with hesitant ones for the panel task."
+      ]
+    }
+  ]
+}

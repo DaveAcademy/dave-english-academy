@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 153,
+      "title": "Data Story Workshop",
+      "sub": "153-dars: Ma'lumot hikoyasi ustaxonasi",
+      "icon": "📉",
+      "accent": "00897b",
+      "band": "b2bridge",
+      "type": "workshop",
+      "goals": [
+        ["📉 Turn numbers into a story", "Raqamlarni hikoyaga aylantirish"],
+        ["🧵 Reuse trend verbs and impersonal passives", "Trend fe'llari va shaxssiz passivlarni qayta ishlatish"],
+        ["🎤 Present data honestly", "Ma'lumotni halol taqdim etish"]
+      ],
+      "warmup": [
+        ["📉 Headline hunt", "Turn '62% walk to school' into a headline. Best one wins! / Faktni sarlavhaga aylantiring."],
+        ["🧵 Story spine", "Every data story has: a question, a number, a change, a reason. Match them! / Har hikoyada: savol, raqam, o'zgarish, sabab."]
+      ],
+      "vocab": [
+        {"w": "headline", "p": "/HED-layn/", "u": "sarlavha", "i": "🗞️", "x": ["A good headline is five words or fewer.", "Yaxshi sarlavha besh so'zdan kam."]},
+        {"w": "trend", "p": "/trend/", "u": "tendensiya", "i": "📈", "x": ["The trend is clear: mornings win.", "Tendensiya aniq: ertalab yutadi."]},
+        {"w": "insight", "p": "/IN-syt/", "u": "chuqur xulosa", "i": "💡", "x": ["The key insight surprised the class.", "Asosiy xulosa sinfni hayron qoldirdi."]},
+        {"w": "figure", "p": "/FIG-er/", "u": "raqam (ko'rsatkich)", "i": "🔢", "x": ["Compare the two figures before you speak.", "Gapirishdan oldin ikki raqamni taqqoslang."]},
+        {"w": " misleading", "p": "/mis-LEE-ding/", "u": "chalg'ituvchi", "i": "⚠️", "x": ["A missing axis makes charts misleading.", "Yo'q o'q diagrammani chalg'ituvchi qiladi."]},
+        {"w": "honest", "p": "/ON-ist/", "u": "halol", "i": "🤝", "x": ["Honest data needs its weaknesses named.", "Halol ma'lumot kuchsiz tomonlarini aytadi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Data Story Machine", "items": [
+          "Teams of three take ONE dataset (class survey, steps, prices, weather). Write: headline, trend paragraph (4 trend verbs), one impersonal passive, one honest weakness.",
+          "Draw the chart on A4 — label axes properly so it can't mislead.",
+          "Present in 60 seconds. Class checks: verbs? passive? weakness named? axes labelled?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Trend", "Tendensiya"],
+          ["Insight", "Chuqur xulosa"],
+          ["Figure", "Ko'rsatkich"],
+          ["Misleading", "Chalg'ituvchi"],
+          ["Headline", "Sarlavha"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A chart that starts its axis at 90 instead of 0 is: → a) honest b) misleading c) average"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "60-Second Data Story", "body": "Tell the story behind your chart: question → numbers → trend → insight → weakness. / Diagramma hikoyasini ayting: savol, raqamlar, trend, xulosa, kuchsizlik."},
+        {"t": "partner", "title": "The Editors", "table": [
+          ["Presenter: give your data story", "Editor: check one trend verb usage"],
+          ["Editor: 'What's the weakness of your data?'", "Presenter: name it honestly"],
+          ["Editor: rewrite the headline live", "Presenter: accept or defend it"]
+        ]},
+        {"t": "mission", "title": "Wall of Numbers", "body": "Post your chart and story on the class wall. Read two others; leave one data question each. / Ishingizni devorga iling va ikkita savol qoldiring."}
+      ],
+      "quiz": [
+        "Turn '7 of 10 students like tea' into one impersonal passive sentence.",
+        "Give one trend verb + adverb pair.",
+        "Why must weaknesses be named? One sentence."
+      ],
+      "homework": "Finish your chart and story for the wall. / Diagramma va hikoyani yakunlang.",
+      "teacher": [
+        "Answer key — quiz: 1 'It was found that 70% of students like tea.', 2 e.g. 'rose steadily', 3 e.g. 'So the audience can judge how far to trust it.'",
+        "The checklist (verbs/passive/weakness/axes) IS the assessment — quick ticks on a roster.",
+        "Push back on hype numbers: 'doubled' needs a base to be meaningful.",
+        "Best stories go to the school noticeboard — real audiences lift quality."
+      ]
+    }
+  ]
+}

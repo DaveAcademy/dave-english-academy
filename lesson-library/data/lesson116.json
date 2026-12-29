@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 116,
+      "title": "Films and Cinema",
+      "sub": "116-dars: Kino va filmlar",
+      "icon": "🎬",
+      "accent": "c026d3",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["🎬 Discuss films you have and haven't seen", "Ko'rgan va ko'rmagan filmlaringiz haqida gapirish"],
+        ["⚖️ Contrast Present Perfect and Past Simple", "Present Perfect va Past Simple farqini bilish"],
+        ["🎭 Describe a film without spoilers", "Filmni voqea buzmasdan tasvirlash"]
+      ],
+      "warmup": [
+        ["🍿 Last film", "Have you seen a good film recently? What was it about? / Yaqinda yaxshi film ko'rganmisiz? Nima haqida edi?"],
+        ["🎭 Genre talk", "Which do you prefer: comedy, action, animation or documentary? Why? / Qaysi janrni yoqtirasiz? Nega?"]
+      ],
+      "vocab": [
+        {"w": "plot", "p": "/plot/", "u": "syujet", "i": "🧵", "x": ["The plot has a clever twist.", "Syujutdda aqlli burilish bor."]},
+        {"w": "scene", "p": "/seen/", "u": "sahna, epizod", "i": "🎥", "x": ["My favourite scene is the last one.", "Sevimli sahnamm — oxirgisi."]},
+        {"w": "cast", "p": "/karst/", "u": "akterlar tarkibi", "i": "👥", "x": ["The cast includes two famous singers.", "Tarkibda ikki mashhur qo'shiqchi bor."]},
+        {"w": "subtitle", "p": "/SUB-tay-tel/", "u": "subtitr", "i": "💬", "x": ["I watched it with English subtitles.", "Uni inglizcha subtitr bilan ko'rdim."]},
+        {"w": "soundtrack", "p": "/SOWND-trak/", "u": "filmmning musiqasi", "i": "🎵", "x": ["The soundtrack won an award.", "Film musiqasi mukofot oldi."]},
+        {"w": "recommend", "p": "/rek-e-MEND/", "u": "tavsiya qilmoq", "i": "👍", "x": ["Can you recommend a family film?", "Oilaviy film tavsiya qilasizmi?"]},
+        {"w": "spoiler", "p": "/SPOY-ler/", "u": "voqea buzuvchi ma'lumot", "i": "🤐", "x": ["Don't tell me the ending — no spoilers!", "Oxirini aytmang — voqeani buzma!"]},
+        {"w": "ending", "p": "/EN-ding/", "u": "tugash, yakun", "i": "🏁", "x": ["The ending surprised everyone.", "Yakun hammani hayron qoldirdi."]},
+        {"w": "screen", "p": "/skreen/", "u": "ekran", "i": "🖥️", "x": ["We watched it on the big screen.", "Uni katta ekranda tomosha qildik."]},
+        {"w": "download", "p": "/DOWN-lohd/", "u": "yuklab olmoq", "i": "⬇️", "x": ["I downloaded the film before the trip.", "Sayohatdan oldin filmmi yuklab oldim."]}
+      ],
+      "grammar": {
+        "rule": "**Present Perfect** for experience without a time: *I **have seen** that film three times.* **Past Simple** when the time is said or known: *I **saw** it **last Friday**.* Question pair: *Have you seen...? → When did you see it?*",
+        "uz": "Vaqt ko'rsatilmaganda (tajriba) Present Perfect; aniq vaqt aytilganda Past Simple ishlatiladi.",
+        "ex": [
+          ["I **have seen** this cartoon twice.", "Bu multfilmni ikki marta ko'rganman."],
+          ["I **saw** it **in January**, at the cinema.", "Uni yanvarda kinoda ko'rganman."],
+          ["**Have** you **ever watched** a film in English?", "Inglizcha film ko'rganmisiz?"]
+        ],
+        "mistake": ["Wrong: *I have seen it yesterday.*", "Right: *I saw it yesterday.*", "'Yesterday' bilan Past Simple kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Present Perfect or Past Simple?", "items": [
+          "I ___ (see) that film last weekend.",
+          "She ___ (watch) over fifty films this year.",
+          "___ you ever ___ (cry) at a cartoon?",
+          "We ___ (download) the film two days ago."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Plot", "Syujet"],
+          ["Cast", "Akterlar tarkibi"],
+          ["Subtitle", "Subtitr"],
+          ["Soundtrack", "Film musiqasi"],
+          ["Spoiler", "Voqea buzuvchi ma'lumot"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You liked a film and want your friend to watch it. You: → a) recommend it b) spoil it c) screen it"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "seen / Have / you / it / ever / ?",
+          "last / saw / We / it / night / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Movie Night Rules",
+        "passage": "Our family has a tradition: on the last Friday of every month, we watch a film together and follow three rules. First, no phones — the story deserves attention. Second, whoever chooses the film cannot tell the plot in advance; no spoilers, even for the ending. Third, after the film we each give one sentence: what we liked or didn't like. My sister has chosen animated films for six months straight. Last month, though, she picked an old black-and-white comedy, and we saw something surprising: without colourful graphics, the actors' faces had to do all the work. It has become our family's favourite film so far.",
+        "qs": [
+          "How often does the family watch a film?",
+          "What are the three rules?",
+          "What did the sister choose last month?",
+          "Why were the actors' faces important?"
+        ]
+      },
+      "listening": {
+        "title": "Choosing a Film",
+        "qs": [
+          "1. What kind of film does the man want?",
+          "2. Has the woman already seen 'Space Rabbit'?",
+          "3. When did she see it?",
+          "4. What does she say about the ending?",
+          "5. What do they decide to watch?"
+        ],
+        "script": "Man: Let's pick something funny. Woman: Have you seen 'Space Rabbit'? Man: No — is it good? Woman: I saw it in March with my cousins. It's hilarious. Man: Tell me the plot! Woman: No spoilers! But the ending is perfect. Man: Hmm, my brother has watched it twice, so... OK, let's watch it. Woman: Subtitles on or off? Man: On — I want to learn some jokes."
+      },
+      "writing": {
+        "title": "No-Spoiler Review",
+        "task": "Write 70–90 words recommending a film WITHOUT spoiling it. Say what kind of film it is, when you saw it, and why others should watch it. Use Present Perfect once and Past Simple once.",
+        "uz": "70-90 so'z: filmmi voqeani ochmasdan tavsiya qiling. Bir marta Present Perfect, bir marta Past Simple ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Cinema Interview", "table": [
+          ["Have you ever seen a film twice at the cinema?", "Yes, I have — I saw ... twice because ..."],
+          ["What's the best film you have seen this year?", "The best film I have seen is ..."],
+          ["When did you last watch something in English?", "I last watched ... and I used subtitles."]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Watch 5 minutes of any English film or cartoon this week. Note two words you understood thanks to context. / Inglizcha filmming 5 daqiqasini ko'rib, kontekstdan tushungan ikkita so'zni yozing."}
+      ],
+      "quiz": [
+        "I ___ (see) that film in 2023.",
+        "I ___ (see) that film three times.",
+        "Information that ruins the story is a: a) plot b) scene c) spoiler",
+        "Order: ever / Have / you / a documentary / watched / ?",
+        "Correct: 'She has watched the film two days ago.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 sentences about a film you have seen and 2 about when you saw it. / 10 ta so'zni o'rganing. Film haqida 3 ta Present Perfect va 2 ta Past Simple gapini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 saw, 2 has watched, 3 Have / ever cried, 4 downloaded | circle: a | order: Have you ever seen it? / We saw it last night.",
+        "Quiz answers: 1 saw, 2 have seen, 3 c, 4 Have you ever watched a documentary?, 5 She watched the film two days ago.",
+        "Anchor the rule with a time-word sort: 'yesterday / last year / ever / this month / in 2020'.",
+        "Set homework mission BEFORE the weekend so students bring context examples."
+      ]
+    }
+  ]
+}

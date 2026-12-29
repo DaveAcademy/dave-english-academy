@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 164,
+      "title": "Law and Justice",
+      "sub": "164-dars: Qonun va adolat",
+      "icon": "⚖️",
+      "accent": "5d4037",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["⚖️ Describe how a court case works", "Sud jarayonini tasvirlash"],
+        ["🔗 Use passive + preposition (accused of, charged with)", "Passiv + predlog tuzilmalarini ishlatish"],
+        ["🤔 Debate a fair punishment", "Adolatli jazoni muhokama qilish"]
+      ],
+      "warmup": [
+        ["⚖️ Court words", "Which court words do you know from films? List five. / Filmlardan qaysi sud so'zlarini bilasiz?"],
+        ["🤔 Fair sentence", "Someone steals medicine to save a life. Guilty or not? Why? / Kishi jon saqlash uchun dori o'g'irladi. Ayblimi?"]
+      ],
+      "vocab": [
+        {"w": "court", "p": "/kort/", "u": "sud", "i": "🏛️", "x": ["The case was heard in a criminal court.", "Ish jinoiy suda ko'rildi."]},
+        {"w": "judge", "p": "/juj/", "u": "sudya", "i": "🧑‍⚖️", "x": ["The judge explained the verdict.", "Sudya hukmni tushuntirdi."]},
+        {"w": "jury", "p": "/JOOR-ee/", "u": "hakamlar hay'ati", "i": "👥", "x": ["The jury was chosen from ordinary citizens.", "Hay'at oddiy fuqarolardan tanlangan."]},
+        {"w": "trial", "p": "/TRY-el/", "u": "sud jarayoni", "i": "📋", "x": ["The trial lasted three weeks.", "Jarayon uch hafta davom etdi."]},
+        {"w": "verdict", "p": "/VER-dikt/", "u": "hukm (ayb xulosasi)", "i": "🔨", "x": ["The verdict was announced at noon.", "Hukm tushda e'lon qilindi."]},
+        {"w": "lawyer", "p": "/LOY-er/", "u": "advokat", "i": "🧑‍💼", "x": ["The lawyer was accused of nothing — she defended.", "Advokat hech nimada ayblanmagan — u himoya qilgan."]},
+        {"w": "guilty", "p": "/GIL-tee/", "u": "aybli", "i": "😰", "x": ["He was found guilty of theft.", "U o'g'irlikda aybli deb topildi."]},
+        {"w": "sentence (n)", "p": "/SEN-tens/", "u": "jazo (sud hukmi)", "i": "⛓️", "x": ["A light sentence was given to the first-time offender.", "Birinchi marta jinoyat qilgannga yengil jazo berildi."]},
+        {"w": "evidence", "p": "/EV-e-dens/", "u": "dalil", "i": "🔍", "x": ["All the evidence was checked twice.", "Barcha dalillar ikki marta tekshirildi."]},
+        {"w": "witness", "p": "/WIT-nes/", "u": "guvoh", "i": "👀", "x": ["Three witnesses were called to the stand.", "Uch guvoh maydongа chaqirildi."]}
+      ],
+      "grammar": {
+        "rule": "**Passive + preposition** chains describe the process: *be **accused of** theft, be **charged with** fraud, be **sentenced to** five years, be **fined** for...* The crime follows 'of/with/for'; the punishment follows 'to'.",
+        "uz": "Passiv + predlog jarayonni tasvirlaydi: 'accused of' — ayblangan, 'charged with' — ayblov qilingan, 'sentenced to' — jazolangan.",
+        "ex": [
+          ["She **was accused of** taking the documents.", "U hujjatlarni olganlikda ayblandi."],
+          ["They **were charged with** driving without a licence.", "Ular guvohnomasiz haydashda ayblov qilindi."],
+          ["He **was sentenced to** community service, not prison.", "Unga qamoq emas, jamoat ishi jazosi berildi."]
+        ],
+        "mistake": ["Wrong: *He was accused for theft.*", "Right: *He was accused of theft.*", "'Accused' bilan 'of' keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Chain", "items": [
+          "She was accused ___ lying to the court.",
+          "He was charged ___ dangerous driving.",
+          "The company was fined ___ breaking safety rules.",
+          "They were sentenced ___ 200 hours of community work."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Verdict", "Hukm"],
+          ["Trial", "Sud jarayoni"],
+          ["Jury", "Hakamlar hay'ati"],
+          ["Sentence", "Jazo"],
+          ["Evidence", "Dalil"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The group of citizens who decide guilt: → a) the judge b) the jury c) the lawyer"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "of / was / He / accused / theft / .",
+          "to / was / She / sentenced / community service / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Case of the Borrowed Bicycle",
+        "passage": "It looked simple: a bicycle was taken from a school rack and found two days later, undamaged. But the trial took three sessions. The teenager, who was accused of theft, said he had 'borrowed' the bike to visit his grandmother, whose medicine was running out; he planned to return it the same evening, but buses had stopped. The lawyer explained that taking without permission is still theft, even for a kind reason. Two witnesses were called: the caretaker, who had seen him wheel the bike out, and the grandmother, who admitted her grandson had arrived on it. The jury — four teachers and three students — found him guilty but recommended a light sentence. He was sentenced to forty hours of community service at a bike-repair charity. The judge's final words were read by every class: 'Justice is not only punishment; it is repair.'",
+        "qs": [
+          "Why was the bike taken?",
+          "What did the lawyer explain?",
+          "Who found him guilty?",
+          "What was the final message?"
+        ]
+      },
+      "listening": {
+        "title": "Court Report",
+        "qs": [
+          "1. What was the driver charged with?",
+          "2. What evidence was heard?",
+          "3. What verdict was reached?",
+          "4. What sentence was given?",
+          "5. What was the judge's warning?"
+        ],
+        "script": "Reporter: In today's case, a delivery driver was charged with running a red light. Camera evidence was shown; two witnesses were heard. The driver admitted that he had been checking his phone. A guilty verdict was reached, and a fine plus a one-month licence suspension was ordered. The judge warned that the next offence would be punished more severely."
+      },
+      "writing": {
+        "title": "Case Summary",
+        "task": "Write 100–120 words: report a (real or invented) small court case. Use three passive+preposition structures.",
+        "uz": "100-120 so'z: kichik sud ishi. Uchta passiv+predlog tuzilmasini ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Mock Court", "table": [
+          ["Judge: read the charge ('You are accused of...')", "Defendant: admit or deny"],
+          ["Lawyer: present one piece of evidence", "Witness: confirm or deny it"],
+          ["Jury: give the verdict and suggest a sentence", "Judge: close the case"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask an adult: 'What do people in our country go to court for most often?' Report the answer. / Kattadan savol bering va javobini ayting."}
+      ],
+      "quiz": [
+        "He was accused ___ stealing. (of/with)",
+        "She was charged ___ fraud. (of/with)",
+        "The final decision of guilt is the: a) trial b) verdict c) jury",
+        "Order: sentenced / was / He / to / 100 hours / .",
+        "Correct: 'They was charged with speeding.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about a fictional case with passive + preposition. / 10 ta so'zni o'rganing. Tasavvuriy ish haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 of, 2 with, 3 for, 4 to | circle: b | order: He was accused of theft. / She was sentenced to community service.",
+        "Quiz answers: 1 of, 2 with, 3 b, 4 He was sentenced to 100 hours., 5 They were charged with speeding.",
+        "Preposition selection (of/with/for/to) is memory-based — drill as a chant table.",
+        "The mock court must stay small and kind; choose a light 'charge' (borrowed charger, late homework)."
+      ]
+    }
+  ]
+}

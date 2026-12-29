@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 126,
+      "title": "Natural Disasters",
+      "sub": "126-dars: Tabiiy ofatlar",
+      "icon": "🌪️",
+      "accent": "d84315",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🌪️ Report what happened during a disaster", "Tabiiy ofat paytidagi voqealarni bayon qilish"],
+        ["⏪ Use the Past Simple passive (was/were + V3)", "O'tmish passivini ishlatish (was/were + V3)"],
+        ["🆘 Explain what should be done in an emergency", "Favqulodda vaziyatda nimа qilinishi kerakligini tushuntirish"]
+      ],
+      "warmup": [
+        ["🌪️ Imagine", "The alarm sounds at night: flood warning. What do you take first? / Kechqurun signal: suv toshini ogohlantirishi. Nimani olasiz?"],
+        ["🆘 Emergency numbers", "Do you know the emergency numbers here? Say them in English. / Favqulodda raqamlarni bilasizmi?"]
+      ],
+      "vocab": [
+        {"w": "earthquake", "p": "/ERTH-kwayk/", "u": "zilzila", "i": "🌋", "x": ["The earthquake was felt in three regions.", "Zilzila uch viloyatda his qilingan."]},
+        {"w": "flood", "p": "/flud/", "u": "suv toshqini", "i": "🌊", "x": ["The village was flooded in May.", "Mayda qishloq suv ostida qoldi."]},
+        {"w": "rescue", "p": "/RES-kyoo/", "u": "qutqarmoq", "i": "🚁", "x": ["Thirty people were rescued by helicopter.", "O'ttiz kishi vertolyotda qutqarildi."]},
+        {"w": "evacuate", "p": "/e-VAK-yoo-ayt/", "u": "evakuatsiya qilmoq", "i": "🚸", "x": ["The school was evacuated in minutes.", "Maktab bir necha daqiqada bo'shatildi."]},
+        {"w": "warning", "p": "/WOR-ning/", "u": "ogohlantirish", "i": "⚠️", "x": ["A storm warning was announced at noon.", "Tushda bo'ron ogohlantirishi e'lon qilindi."]},
+        {"w": "damage", "p": "/DAM-ij/", "u": "shikast, zarar", "i": "🏚️", "x": ["The damage was estimated at millions.", "Zarar millionlab deb baholandi."]},
+        {"w": "shelter", "p": "/SHEL-ter/", "u": "boshpana", "i": "⛺", "x": ["Families were given shelter in the school.", "Oilalarga maktabda boshpana berildi."]},
+        {"w": "rebuild", "p": "/ree-BILD/", "u": "qayta qurmoq", "i": "🏗️", "x": ["The bridge was rebuilt in a year.", "Ko'prik bir yilda qayta qurildi."]},
+        {"w": "aid", "p": "/ayd/", "u": "yordam (yordam kuchlari)", "i": "🤲", "x": ["Food aid was sent by train.", "Oziq-ovqat yordami poyezdda yuborildi."]},
+        {"w": "survivor", "p": "/ser-VY-ver/", "u": "tirik qolgan odam", "i": "🧍", "x": ["The survivors were interviewed by reporters.", "Tirik qolganlar muxbirlar tomonidan so'roq qilindi."]}
+      ],
+      "grammar": {
+        "rule": "**Past Simple Passive** = was/were + V3: *The village **was flooded**. Hundreds **were rescued**.* Use it to report events when the doer is unknown or obvious.",
+        "uz": "O'tmish passiv — was/were + 3-shakl: 'Qishloq suv ostida qoldi', 'Yuzlab odam qutqarildi'.",
+        "ex": [
+          ["The school **was evacuated** before the flood arrived.", "Toshqin kelishidan oldin maktab bo'shatildi."],
+          ["Hundreds of people **were rescued** by boat.", "Yuzlab odam qayiqda qutqarildi."],
+          ["The old bridge **was destroyed**, and a new one **was built** in spring.", "Eski ko'prik vayron bo'ldi, yangisi bahorda qurildi."]
+        ],
+        "mistake": ["Wrong: *The people was rescued.*", "Right: *The people were rescued.*", "Ko'plik uchun 'were' ishlatiladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Make It Passive (Past)", "items": [
+          "The alarm ___ (hear) across the whole town.",
+          "Fifty families ___ (move) to the shelter.",
+          "The roads ___ (block) by fallen trees.",
+          "Aid ___ (send) within two days."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Earthquake", "Zilzila"],
+          ["Rescue", "Qutqarish"],
+          ["Shelter", "Boshpana"],
+          ["Aid", "Yordam"],
+          ["Survivor", "Tirik qolgan odam"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "People leave a dangerous area in an organised way. They: → a) rebuild b) evacuate c) float"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "was / The village / flooded / in May / .",
+          "were / rescued / Thirty people / by helicopter / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Night of the Flood",
+        "passage": "At 2 a.m., a flood warning was announced on local radio, and within minutes the village was awake. Families were evacuated to the school on the hill, which was turned into a shelter. By morning, the lower street was under water, and two cars were carried away — but nobody was hurt, because the warning had been heard in time. Food and blankets were sent by train the next day, and volunteers were organised by the mahalla committee. The bridge was damaged but was rebuilt by August. Reporters came a week later and were shown a village that had already started to repair itself. 'We were lucky,' the head of the mahalla said, 'but we were also ready.'",
+        "qs": [
+          "When was the warning announced?",
+          "Where were families evacuated to?",
+          "Why was nobody hurt?",
+          "Who organised the volunteers?"
+        ]
+      },
+      "listening": {
+        "title": "News Report: Mountain Rescue",
+        "qs": [
+          "1. Where were the climbers rescued?",
+          "2. How many climbers were found?",
+          "3. What was used in the rescue?",
+          "4. What were the climbers given first?",
+          "5. What was announced by the governor?"
+        ],
+        "script": "Reporter: Good evening. Two climbers were rescued this afternoon in the Tien Shan. They were found near the glacier by a rescue team that had been searching since Tuesday. A helicopter was used because the paths were blocked by snow. The climbers were given hot tea and blankets first, then they were flown to hospital. An investigation was announced by the governor — the climbers had ignored the weather warning."
+      },
+      "writing": {
+        "title": "Emergency Plan",
+        "task": "Write 70–90 words: an emergency plan for your school. Use passive sentences for what must be done (e.g. 'Students are moved to...').",
+        "uz": "70-90 so'z: maktabingiz uchun favqulodda rejа. Passiv gaplar bilan yozing."
+      },
+      "speaking": [
+        {"t": "partner", "title": "News Desk", "table": [
+          ["Reporter: report the disaster (three passives)", "Witness: confirm and add one detail"],
+          ["Reporter: ask about rescue", "Witness: what was done and when"],
+          ["Reporter: close with the recovery plan", "Witness: thank the rescuers"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Prepare a 30-second 'emergency announcement' for a flood: what is happening, what must be done, where to go. Record it if possible. / 30 soniyalik favqulodda e'lon tayyorlang."}
+      ],
+      "quiz": [
+        "The town ___ (hit) by a storm last night.",
+        "People ___ (rescue) by boats on Monday.",
+        "A safe place to stay: a) aid b) shelter c) warning",
+        "Order: were / by train / sent / Blankets / .",
+        "Change to passive: 'The storm destroyed the bridge.' → '___'"
+      ],
+      "homework": "Learn the 10 new words. Write a 5-sentence news report about a (real or imaginary) natural event using four passives. / 10 ta so'zni o'rganing. To'rtta passivli 5 gaplik xabar yozing.",
+      "teacher": [
+        "Answer key — fill: 1 was heard, 2 were moved, 3 were blocked, 4 was sent | circle: b | order: The village was flooded in May. / Thirty people were rescued by helicopter.",
+        "Quiz answers: 1 was hit, 2 were rescued, 3 b, 4 Blankets were sent by train., 5 The bridge was destroyed by the storm.",
+        "Sequence the lesson: active story first, then 'reporter voice' (passive) — news style motivates the tense.",
+        "Sensitivity check: if your students have lived through a real disaster, use the imaginary mission option instead."
+      ]
+    }
+  ]
+}

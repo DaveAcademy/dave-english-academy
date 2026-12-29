@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 131,
+      "title": "Crime and Rules",
+      "sub": "131-dars: Jinoyat va qoidalar",
+      "icon": "🕵️",
+      "accent": "455a64",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🕵️ Discuss a mystery logically", "Sirni mantiqan muhokama qilish"],
+        ["🔮 Make deductions with must / might / can't", "'must/might/can't' bilan xulosa chiqarish"],
+        ["⚖️ Talk about rules and their reasons", "Qoidalar va sabablarini muhokama qilish"]
+      ],
+      "warmup": [
+        ["🔮 Face deduction", "Your partner's hands are covered in paint. Deduce! 'You must have been...' / Do'stingiz qo'li bo'yoq ichida. Xulosa qiling!"],
+        ["⚖️ School rules", "Which school rule is the most important? Why? / Qaysi maktab qoidasi eng muhim? Nega?"]
+      ],
+      "vocab": [
+        {"w": "suspect", "p": "/SUS-pekt/", "u": "shubhali shaxs", "i": "🕴️", "x": ["The police questioned three suspects.", "Politsiya uch shubhali shaxsni so'roq qildi."]},
+        {"w": "evidence", "p": "/EV-e-dens/", "u": "dalil", "i": "🔍", "x": ["The evidence points to one person.", "Dalillar bitta odamga ko'rsatyapti."]},
+        {"w": "alibi", "p": "/AL-e-by/", "u": "mutlaqo boshqa joydaligi dalili", "i": "🕐", "x": ["Her alibi is solid: she was at the hospital.", "Uning alibisi mustahkam: kasalxonada edi."]},
+        {"w": "steal", "p": "/steel/", "u": "o'g'irlamoq", "i": "🥷", "x": ["Someone stole the trophy last night.", "Kechqurun kimdir sovrinni o'g'irladi."]},
+        {"w": "investigate", "p": "/in-VES-ti-gayt/", "u": "tergov qilmoq", "i": "🕵️", "x": ["Detectives are investigating the case.", "Detektivlar ishni tergov qilmoqda."]},
+        {"w": "innocent", "p": "/IN-e-sent/", "u": "aybsiz", "i": "😇", "x": ["He is innocent — the camera proves it.", "U aybsiz — kamera buni isbotlaydi."]},
+        {"w": "guilty", "p": "/GIL-tee/", "u": "aybli", "i": "😰", "x": ["The guilty person always looks nervous.", "Aybli odam doim asabi ko'rinadi."]},
+        {"w": "clue", "p": "/kloo/", "u": "dalil, iz", "i": "🧩", "x": ["A muddy shoe was the first clue.", "Birinchi iz loyqa krossovka edi."]},
+        {"w": "law", "p": "/lo/", "u": "qonun", "i": "⚖️", "x": ["Everyone is equal before the law.", "Hammа qonun oldida teng."]},
+        {"w": "punishment", "p": "/PUN-ish-ment/", "u": "jazo", "i": "⛓️", "x": ["The punishment must fit the rule.", "Jazo qoidaga mos bo'lishi kerak."]}
+      ],
+      "grammar": {
+        "rule": "**Modals of deduction:** **must be** = I'm sure it's true; **might/could be** = it's possible; **can't be** = I'm sure it's impossible. *He **must be** the thief — his fingerprints are on the door. / It **can't be** her; she was in Bukhara.*",
+        "uz": "Xulosa modallari: 'must be' — aniq shu; 'might/could be' — mumkin; 'can't be' — aniq emas.",
+        "ex": [
+          ["The door is open — someone **must be** inside.", "Eshik ochiq — ichida kimdir bo'lishi kerak."],
+          ["She **might know** the password.", "U parolni bilishi mumkin."],
+          ["It **can't be** Aziz; he **was** in Samarkand all day.", "Bu Aziz bo'lolmaydi; u butun kun Samarqandda edi."]
+        ],
+        "mistake": ["Wrong: *He must be not the thief.*", "Right: *He can't be the thief.*", "'Aniq emas' uchun 'can't be' ishlatiladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "must / might / can't", "items": [
+          "The window is broken from inside. Someone ___ be careful — or the thief had a key.",
+          "She was in class all day, so she ___ be the thief.",
+          "The dog is barking, so there ___ be someone at the gate.",
+          "I'm not sure — it ___ be a bird or a cat."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Evidence", "Dalil"],
+          ["Alibi", "Boshqa joydalik dalili"],
+          ["Suspect", "Shubhali shaxs"],
+          ["Clue", "Iz"],
+          ["Punishment", "Jazo"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You are 100% sure it is impossible. You say: → a) It must be true. b) It can't be true. c) It might be true."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "be / must / The thief / still / here / .",
+          "be / can't / It / Dilnoza / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Missing Trophy",
+        "passage": "On Monday morning, the school's football trophy was gone from the glass case. The door was locked, and the key was kept in the office, so the thief must have had help — or must be somebody with another key. Detectives (two teachers and four students from the debate club) investigated quietly. Clue one: the case glass was cut, not broken, so the thief had tools and patience. Clue two: a white thread was found on the handle. Three suspects appeared: the caretaker, an older student, and the goalkeeper. The caretaker's alibi was perfect — he had been fixing the boiler with the director. The goalkeeper was crying because the trophy mattered to him — innocent people cry too. The older student? He was in Tashkent at a chess contest... but the white thread was from a chess-team scarf. The mystery continues next lesson.",
+        "qs": [
+          "Why must the thief have had help or a key?",
+          "What were the two clues?",
+          "Who had a perfect alibi?",
+          "What points to the older student?"
+        ]
+      },
+      "listening": {
+        "title": "The Detective's Notes",
+        "qs": [
+          "1. What does the detective say the thief must have had?",
+          "2. Where can't the goalkeeper have been at nine?",
+          "3. What might explain the muddy footprints?",
+          "4. What must somebody have taken from the office?",
+          "5. What will happen tomorrow?"
+        ],
+        "script": "Detective: Notes, please. The thief must have known the building well. The goalkeeper can't have been here at nine — the match was in Andijan. The muddy footprints might belong to the gardener; it rained all evening. Someone must have taken the spare key from the office drawer — it's missing. Tomorrow: fingerprints on the glass case."
+      },
+      "writing": {
+        "title": "My Theory",
+        "task": "Write 70–90 words: your theory about the missing trophy. Use must be, might be and can't be once each.",
+        "uz": "70-90 so'z: sovrin yo'qolishi haqidagi nazariyangiz. 'must/might/can't be' har birini ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Deduction Duel", "table": [
+          ["Detective: state one fact from the case", "Assistant: deduce with must/might/can't"],
+          ["Detective: present a suspect", "Assistant: defend or accuse with evidence"],
+          ["Detective: close the notebook", "Assistant: predict what happens next"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "At home, find one 'mystery' (a missing sock, an empty fridge...). Report it with two deductions. / Uyda bitta 'sir' toping va ikki xulosa bilan aytib bering."}
+      ],
+      "quiz": [
+        "She has a plane ticket for yesterday morning. She ___ be here now. (must/can't)",
+        "I'm not sure whose phone it is. It ___ be Dilshod's. (must/might)",
+        "Proof that someone is elsewhere: a) alibi b) clue c) evidence",
+        "Order: be / might / It / the caretaker / .",
+        "Correct: 'He musts be the thief.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 deductions about a picture in your textbook. / 10 ta so'zni o'rganing. Rasm haqida 3 ta xulosa yozing.",
+      "teacher": [
+        "Answer key — fill: 1 must, 2 can't, 3 must, 4 might | circle: b | order: The thief must still be here. / It can't be Dilnoza.",
+        "Quiz answers: 1 can't, 2 might, 3 a, 4 It might be the caretaker., 5 He must be the thief.",
+        "The two-part mystery (131-132) is a serial hook — end this lesson exactly on the scarf clue.",
+        "Deduction modals take no '-s' and no 'to' after them — drill 'must be', never 'musts be'."
+      ]
+    }
+  ]
+}

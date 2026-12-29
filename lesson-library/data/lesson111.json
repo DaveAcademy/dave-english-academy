@@ -1,0 +1,115 @@
+{
+  "lessons": [
+    {
+      "n": 111,
+      "title": "Friendship and Relationships",
+      "sub": "111-dars: Do'stlik va munosabatlar",
+      "icon": "🤝",
+      "accent": "00acc1",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["🤝 Talk about friendship and conflict", "Do'stlik va janjal haqida gapirish"],
+        ["🔀 Use stop/try/remember + -ing vs + to correctly", "'stop/try/remember' + '-ing/to' farqini bilish"],
+        ["💌 Apologize and forgive in English", "Inglizcha uzr so'rash va kechirish"]
+      ],
+      "warmup": [
+        ["👥 Old friends", "How do you keep in touch with friends who live far away? / Uzoqda yashovchi do'stlaringiz bilan qanday aloqadasiz?"],
+        ["😢 Small fights", "What do friends usually argue about? / Do'stlar odatda nima uchun janjal qiladi?"]
+      ],
+      "vocab": [
+        {"w": "get on well", "p": "/get on wel/", "u": "yaxshi chiqishib yashamoq", "i": "😄", "x": ["I get on well with my classmates.", "Sinfdoshlarim bilan yaxshi chiqishamiz."]},
+        {"w": "argue", "p": "/AR-gyoo/", "u": "bahslashamoq, janjal qilmoq", "i": "😤", "x": ["We argued about the film, then laughed.", "Film haqida janjallashdik, keyin kuldik."]},
+        {"w": "trust", "p": "/trast/", "u": "ishonmoq", "i": "🛡️", "x": ["I trust her with my secrets.", "Sirlarimni unga ishonib topshiraman."]},
+        {"w": "support", "p": "/se-PORT/", "u": "qo'llab-quvvatlamoq", "i": "🫂", "x": ["True friends support you in bad times.", "Haqiqiy do'stlar qiyin kunda qo'llab-quvvatlaydi."]},
+        {"w": "forgive", "p": "/fer-GIV/", "u": "kechirmoq", "i": "🕊️", "x": ["She forgave me immediately.", "U meni darhol kechirdi."]},
+        {"w": "keep in touch", "p": "/keep in tuch/", "u": "aloqani uzmaslik", "i": "📱", "x": ["We keep in touch by messaging every week.", "Har hafta xabar bilan aloqadamiz."]},
+        {"w": "fall out", "p": "/fol owt/", "u": "janglashib qolmoq", "i": "💔", "x": ["They fell out over a small misunderstanding.", "Kichik tushunmovchilik sabab janglashib qolishdi."]},
+        {"w": "apologize", "p": "/a-PO-lo-jayz/", "u": "uzr so'ramoq", "i": "🙇", "x": ["I apologized for being late.", "Kechikkanim uchun uzr so'radim."]},
+        {"w": "count on", "p": "/kownt on/", "u": "umid qilmoq, tayanmoq", "i": "🤲", "x": ["You can count on me at any hour.", "Har qanday vaqtda menga tayanasiz."]},
+        {"w": "jealous", "p": "/JEL-es/", "u": "hasad qiluvchi", "i": "😠", "x": ["He was jealous of her success.", "U uning muvaffaqiyatiga hasad qildi."]}
+      ],
+      "grammar": {
+        "rule": "Some verbs change meaning: **stop + -ing** = end an action (*stop arguing*), **stop + to + verb** = pause in order to do it (*stop to say hello*). **remember + -ing** = memory of a past action; **remember + to** = not forget a duty. **try + -ing** = experiment; **try + to** = make an effort.",
+        "uz": "Ba'zi fe'llar ma'noni o'zgaradi: 'stop + -ing' (to'xtatmoq), 'stop to + fe'l' (to'xtab, keyin qilmoq); 'remember + -ing' (eslayman), 'remember to + fe'l' (unutmaslik); 'try + -ing' (sinab ko'rmоq), 'try to + fe'l' (harakat qilmoq).",
+        "ex": [
+          ["They **stopped arguing** and listened.", "Ular janjalni to'xtatib tinglashdi."],
+          ["We **stopped to take** a photo together.", "Biz birga suratga tushish uchun to'xtadik."],
+          ["I **remember meeting** her at your party.", "Sizning bazmingizda u bilan tanishganimni eslayman."],
+          ["Please **remember to call** your grandmother.", "Buvangizga qo'ng'iroq qilishni unutmang."]
+        ],
+        "mistake": ["Wrong: *I remember to meet her last year.*", "Right: *I remember meeting her last year.*", "O'tmish xotira uchun '-ing' kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "-ing or to?", "items": [
+          "Stop ___ (shout) — I can hear you!",
+          "On the way home we stopped ___ (buy) ice cream.",
+          "I remembered ___ (send) her a birthday message.",
+          "Try ___ (write) to him — he always replies to messages."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Argue", "Janjal qilmoq"],
+          ["Forgive", "Kechirmoq"],
+          ["Keep in touch", "Aloqani uzmaslik"],
+          ["Fall out", "Janglashib qolmoq"],
+          ["Count on", "Tayanmoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Your friend is angry because of a mistake you made. You: → a) apologize b) fall out c) argue"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "on / You / can / me / count / .",
+          "touch / We / by / keep in / video calls / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Argument About Nothing",
+        "passage": "Sardor and Dilshod have been friends since primary school, and they rarely argue. Last month they fell out over something small: Sardor told other boys Dilshod's secret — that he was afraid of dogs. Dilshod stopped speaking to him for a week. Sardor remembered hearing the secret weeks before, and he realized he had shared it without thinking. He wrote a long message: 'I'm sorry. I trust you, and I broke that trust. I promise to keep your secrets from now on.' Dilshod read it twice and forgave him. Now they both say the small fight made their friendship stronger: they learned that trust needs looking after.",
+        "qs": [
+          "What was the secret?",
+          "How did Dilshod react at first?",
+          "What did Sardor promise?",
+          "What did they both learn?"
+        ]
+      },
+      "listening": {
+        "title": "Two Friends, Different Cities",
+        "qs": [
+          "1. Where does Nodira live now?",
+          "2. How long have she and Zuhra been friends?",
+          "3. How often do they video call?",
+          "4. What almost made them fall out?",
+          "5. What do they plan next summer?"
+        ],
+        "script": "Zuhra: I can't believe you moved to Bukhara! Nodira: I know, but we've kept in touch for two years — a call every Sunday. Zuhra: Remember arguing about whose handwriting was neater? Nodira: Ha! We nearly fell out in fifth grade. Zuhra: Over a notebook! Nodira: And now? We trust each other completely. Zuhra: So — next summer, a trip together? Nodira: Deal. Samarkand, July."
+      },
+      "writing": {
+        "title": "An Apology Message",
+        "task": "Write 60–80 words: a message apologizing to a friend for something (real or imagined). Use 'remember + -ing' and 'promise to...' once each.",
+        "uz": "60-80 so'z: do'stingizdan uzr so'raydigan xabar yozing. 'remember + -ing' va 'promise to...' har birini bir marta ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Friendship Interview", "table": [
+          ["How long have you known your closest friend?", "I have known ... for/since ..."],
+          ["What do true friends do?", "True friends are people who ..."],
+          ["What do you never do to a friend?", "I never ... because ..."]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Send a real message to a friend you haven't spoken to for a while. Report (in English) how they replied. / Uzoq vaqtdan beri gaplashmagan do'stingizga xabar yuboring va javobini inglizcha ayting."}
+      ],
+      "quiz": [
+        "We stopped ___ (take) photos because it started to rain.",
+        "Remember ___ (lock) the door when you leave.",
+        "She ___ me for the mistake — she is not jealous at all. (forgave/fell out)",
+        "Order: friends / on / True / you / count / can / .",
+        "Correct: 'I remember to meet him in 2020.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about a good friendship you know, using two new words. / 10 ta so'zni o'rganing. Yaxshi do'stlik haqida 4 ta gap yozing (2 ta yangi so'z bilan).",
+      "teacher": [
+        "Answer key — fill: 1 shouting, 2 to buy, 3 to send, 4 writing | circle: a | order: You can count on true friends. / We keep in touch by video calls.",
+        "Quiz answers: 1 to take, 2 to lock, 3 forgave, 4 You can count on true friends., 5 I remember meeting him in 2020.",
+        "The stop/try/remember contrast needs two-pass practice: meaning first, then rapid oral drills.",
+        "The reading contains 'trust needs looking after' — good springboard for gerund review from L102."
+      ]
+    }
+  ]
+}

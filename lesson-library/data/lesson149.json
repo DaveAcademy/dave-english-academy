@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 149,
+      "title": "Teamwork and Leadership",
+      "sub": "149-dars: Jamoa va rahbarlik",
+      "icon": "👥",
+      "accent": "00838f",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["👥 Discuss what makes teams succeed", "Jamoa muvaffaqiyatini muhokama qilish"],
+        ["🔗 Link ideas with although / however / therefore / despite", "G'oyalarni 'although/however/therefore/despite' bilan bog'lash"],
+        ["🎤 Give constructive feedback", "Quriluvchi fikr-mulohaza bering"]
+      ],
+      "warmup": [
+        ["👥 Best team ever", "The best team you have worked in. What made it work? / Eng yaxshi jamoangiz. Nimа ishladi?"],
+        ["🎤 Feedback drill", "Make this kind AND useful: 'Your part was bad.' / Bu fikrni muloyim va foydali qiling."]
+      ],
+      "vocab": [
+        {"w": "team", "p": "/teem/", "u": "jamoa", "i": "👥", "x": ["Our team achieved the goal early.", "Jamoa maqsadga erta erishdi."]},
+        {"w": "leader", "p": "/LEE-der/", "u": "rahbar", "i": "🧭", "x": ["A good leader delegates wisely.", "Yaxshi rahbar dono topshiradi."]},
+        {"w": "delegate", "p": "/DEL-e-gayt/", "u": "topshirmoq (vazifani)", "i": "📋", "x": ["She delegates tasks by strength.", "U vazifalarni kuchga qarab topshiradi."]},
+        {"w": "encourage", "p": "/en-KUR-ij/", "u": "rag'batlantirmoq", "i": "🌟", "x": ["Leaders encourage questions.", "Rahbarlar savollarni rag'batlantiradi."]},
+        {"w": "conflict", "p": "/KON-flikt/", "u": "nizo", "i": "⚡", "x": ["Despite the conflict, they finished together.", "Nizoga qaramay, birga tugatishdi."]},
+        {"w": "feedback", "p": "/FEED-bak/", "u": "fikr-mulohaza", "i": "🔁", "x": ["Honest feedback improves teamwork.", "Halol fikr jamoani yaxshilaydi."]},
+        {"w": "motivate", "p": "/MOH-ti-vayt/", "u": "ilhomlantirmoq, rag'bat bermoq", "i": "🔥", "x": ["Clear goals motivate people.", "Aniq maqsadlar odamlarni rag'batlantiradi."]},
+        {"w": "contribute", "p": "/kon-TRIB-yoot/", "u": "hissa qo'shmoq", "i": "🧩", "x": ["Everyone contributed ideas.", "Hammа g'oya berdi."]},
+        {"w": "responsibility", "p": "/ris-pon-se-BIL-e-tee/", "u": "mas'uliyat", "i": "🎖️", "x": ["Responsibility builds trust.", "Mas'uliyat ishonch beradi."]},
+        {"w": "deadline", "p": "/DED-layn/", "u": "muddat", "i": "⏰", "x": ["Therefore, we set mini-deadlines.", "Shuning uchun kichik muddatlar belgiladik."]}
+      ],
+      "grammar": {
+        "rule": "Link ideas: **although/however** (contrast), **therefore** (result — new sentence, comma), **despite + noun/-ing** (contrast). *The plan was clear; **therefore**, nobody wasted time. ***Despite** the noise, we finished early.*",
+        "uz": "Bog'lovchilar: 'although/however' — qarama-qarshilik, 'therefore' — natija, 'despite + ot/-ing' — 'ga qaramay'.",
+        "ex": [
+          ["The roles were unclear. **Therefore**, work slowed down.", "Rollar aniq emas edi. Shuning uchun ish sekinlashdi."],
+          ["**Although** the team was new, they delivered on time.", "Jamoa yangi bo'lsa-da, o'z vaqtda topshirdi."],
+          ["She was tired. **However**, she **encouraged** everyone until the end.", "U charchagan edi. Biroq oxirigacha rag'batlantirdi."]
+        ],
+        "mistake": ["Wrong: *It rained, therefore we stayed, but however...*", "Right: *It rained; therefore, we stayed.*", "Har bog'lovchi bitta vazifa o'taydi — ularni st Plan qilib ishlatmang."]
+      },
+      "practice": [
+        {"t": "fill", "title": "although / however / therefore / despite", "items": [
+          "The budget was small; ___, the team improvised brilliantly.",
+          "___ being the youngest, she led the project.",
+          "The deadline was tight. ___, nobody panicked.",
+          "___ he disagreed with the plan, he contributed fully."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Leader", "Rahbar"],
+          ["Delegate", "Topshirmoq"],
+          ["Feedback", "Fikr-mulohaza"],
+          ["Conflict", "Nizo"],
+          ["Responsibility", "Mas'uliyat"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Giving tasks to the right people is: → a) contributing b) delegating c) motivating"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "therefore / The plan was clear / nobody / wasted time / , / .",
+          "despite / They finished / the conflict / early / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Relay Team That Almost Failed",
+        "passage": "Our school relay team had the fastest runners; therefore, everyone expected an easy win. However, week one exposed a problem: although each runner was strong, nobody trusted the handover. Two runners, whose times were the best in the region, nearly left the team after a conflict about order. The PE teacher, despite pressure to change the line-up, refused to replace anyone. Instead, she made the leaders swap roles for one training session: the fastest runner had to encourage, time and encourage the slowest. The training she designed was strange — running with an egg on a spoon — but it worked. Therefore, the lesson was bigger than relay: teams fail at the handovers, not the speed. They won silver that spring; however, they still call that egg race their greatest victory.",
+        "qs": [
+          "What problem appeared in week one?",
+          "Why did two runners nearly leave?",
+          "What strange training did the teacher design?",
+          "What was the bigger lesson?"
+        ]
+      },
+      "listening": {
+        "title": "Project Retrospective",
+        "qs": [
+          "1. What went well despite the tight deadline?",
+          "2. What went wrong, according to the leader?",
+          "3. What will the team delegate differently next time?",
+          "4. What feedback did the client give?",
+          "5. What is therefore the team's new rule?"
+        ],
+        "script": "Leader: Despite the deadline, we delivered. However, communication failed in week two — therefore, we'll hold short daily check-ins. We'll delegate the design fully to Aziza; she encouraged the client brilliantly. Client feedback: 'Excellent product; however, email replies were slow.' Therefore — new rule: every email gets an answer within a day."
+      },
+      "writing": {
+        "title": "Team Charter",
+        "task": "Write 80–100 words: rules for a great student team. Use although/however/therefore/despite at least three times.",
+        "uz": "80-100 so'z: zo'r o'quvchilar jamoasi qoidalari. Kamida uch marta bog'lovchilarni ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Feedback Sandwich", "table": [
+          ["A: present your part of a project", "B: give feedback (positive + however + suggestion)"],
+          ["B: 'What would you delegate?'", "A: answer with a reason (therefore...)"],
+          ["A: respond despite criticism", "B: end with genuine praise"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Think of a team you are in (family, class, sport). Tell your partner one thing its 'leader' does well. / Siz bo'lgan jamoa haqida rahbarining yaxshi tomonini ayting."}
+      ],
+      "quiz": [
+        "The bus was late; ___, we missed the meeting. (therefore/however)",
+        "___ the noise, the team stayed focused. (Despite/Although)",
+        "She encourages people and shares credit. She is a good: a) deadline b) leader c) conflict",
+        "Order: however / The work was hard / , / nobody complained / .",
+        "Correct: 'Despite of the rain, we trained.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about your dream team with two connectors. / 10 ta so'zni o'rganing. Orzu jamoa haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 however, 2 Despite, 3 However, 4 Although | circle: b | order: The plan was clear; therefore, nobody wasted time. / They finished early despite the conflict.",
+        "Quiz answers: 1 therefore, 2 Despite, 3 b, 4 The work was hard; however, nobody complained., 5 Despite the rain, we trained.",
+        "'Despite of' is the fossil error — hunt it in the quiz correction out loud.",
+        "The reading's egg-race story works as a springboard: ask which 'handover' fails in class projects."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "lessons": [
+    {
+      "n": 127,
+      "title": "Newsroom Workshop",
+      "sub": "127-dars: Yangiliklar studiyasi ustaxonasi",
+      "icon": "🗞️",
+      "accent": "37474f",
+      "band": "b1strong",
+      "type": "workshop",
+      "goals": [
+        ["🗞️ Write and present a short news report", "Qisqa yangilik yozish va taqdim etish"],
+        ["🛡️ Reuse passive and perfect tenses in reporting", "Xabarda passiv va perfect zamonlarni qayta ishlatish"],
+        ["🎙️ Work as a real news team", "Haqiqiy yangiliklar jamoasi bo'lib ishlash"]
+      ],
+      "warmup": [
+        ["🎙️ Anchor warm-up", "Read this headline in a news-anchor voice: 'A new park was opened yesterday.' / Bu sarlavhani diktor ovozida o'qing."],
+        ["🗂️ Story sort", "Sort the cards: sport, science, weather, community. Choose your desk! / Kartalarni bo'limlarga ajrating."]
+      ],
+      "vocab": [
+        {"w": "newsroom", "p": "/NYOOZ-room/", "u": "yangiliklar studiyasi", "i": "🏢", "x": ["The newsroom was busy all morning.", "Studiya butun ertalab band bo'ldi."]},
+        {"w": "broadcast", "p": "/BROHD-karst/", "u": "efirga uzatmoq; efir", "i": "📡", "x": ["The report was broadcast at eight.", "Xabar soat sakkizda efirga uzatildi."]},
+        {"w": "interview", "p": "/IN-ter-vyoo/", "u": "intervyu", "i": "🎤", "x": ["Three witnesses were interviewed.", "Uch guvoh bilan suhbat qilindi."]},
+        {"w": "source", "p": "/sohrs/", "u": "manba", "i": "🔗", "x": ["Every fact needs a source.", "Har fakt manbaga tayanadi."]},
+        {"w": "edit", "p": "/ED-it/", "u": "tahrirlamoq", "i": "✂️", "x": ["The report was edited twice.", "Xabar ikki marta tahrirlandi."]},
+        {"w": "deadline", "p": "/DED-layn/", "u": "muddat", "i": "⏰", "x": ["The deadline was midday sharp.", "Muddat tush, aniq."]
+        }
+      ],
+      "practice": [
+        {"t": "task", "title": "Build the Bulletin", "items": [
+          "Teams of four: anchor, reporter, witness, weather voice. Pick ONE event from Lessons 121–126 (exam result, discovery, rescue, reserve news...).",
+          "Write a 90-second bulletin: headline → report (2 passives + 1 perfect) → witness quote → weather.",
+          "Rehearse twice, then broadcast to the class. Listeners note every passive they hear."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Broadcast", "Efirga uzatmoq"],
+          ["Source", "Manba"],
+          ["Edit", "Tahrirlamoq"],
+          ["Newsroom", "Studiya"],
+          ["Deadline", "Muddat"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "'The road was blocked by snow.' The doer: → a) unknown/obvious — passive is natural b) impossible to say c) must be named"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "The Big Story", "body": "Anchor opens with the headline and one perfect tense: 'Our top story: a new library has just opened...' / Diktor sarlavha va bitta perfect bilan ochadi."},
+        {"t": "partner", "title": "Field Interview", "table": [
+          ["Reporter: 'What happened?'", "Witness: one passive + one detail"],
+          ["Reporter: 'What was done after that?'", "Witness: two passives (was/were + V3)"],
+          ["Reporter: close the report", "Witness: thanks the community"]
+        ]},
+        {"t": "mission", "title": "Live Broadcast", "body": "Perform the bulletin. The audience's job: count passives and perfects — the team with the most correct grammar wins 'Best Broadcast'. / Efirga chiqing; auditoriya passivlarni sanaydi."}
+      ],
+      "quiz": [
+        "Give one headline from your bulletin in passive form.",
+        "Say one sentence with 'has just / have already'.",
+        "Why do reporters use the passive? Answer in one sentence."
+      ],
+      "homework": "Polish your team's bulletin and record it as audio (optional). Bring the script on Monday. / Byulletenni takomillashtirib, skriptini olib keling.",
+      "teacher": [
+        "Answer key — quiz: 1 any correct passive headline, 2 any correct perfect sentence, 3 e.g. 'Because the doer is unknown, obvious or unimportant.'",
+        "Assign team roles before writing begins — mixed teams work faster.",
+        "Grammar check during rehearsal, not during broadcast (protect fluency).",
+        "The audience-counting mechanic keeps listeners active without interrupting."
+      ]
+    }
+  ]
+}

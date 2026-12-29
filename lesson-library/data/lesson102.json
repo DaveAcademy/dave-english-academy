@@ -1,0 +1,115 @@
+{
+  "lessons": [
+    {
+      "n": 102,
+      "title": "Online Shopping",
+      "sub": "102-dars: Onlayn xarid",
+      "icon": "🛒",
+      "accent": "8e24aa",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["🛒 Describe how to buy things online", "Onlayn xarid qilish jarayonini tasvirlash"],
+        ["🔤 Use -ing after enjoy/finish/mind and to after want/need/decide", "'enjoy/finish/mind' dan keyin -ing, 'want/need/decide' dan keyin 'to' ishlatish"],
+        ["⭐ Give opinions about a product", "Mahsulot haqida fikr bildirish"]
+      ],
+      "warmup": [
+        ["🛍️ Experience", "What did you last buy online? Was it a good experience? / Oxirgi marta onlayn nima sotib oldingiz? Yaxmi?"],
+        ["📱 Apps", "Which shopping apps do people your age use most? / Sizning yoshdagilar qaysi ilovalardan foydalanadi?"]
+      ],
+      "vocab": [
+        {"w": "online store", "p": "/ON-layn stor/", "u": "internet do'koni", "i": "🏬", "x": ["I found this online store yesterday.", "Bu internet do'konini kecha topdim."]},
+        {"w": "add to cart", "p": "/ad tu KART/", "u": "savatga qo'shmoq", "i": "🛒", "x": ["Add the shoes to your cart.", "Krossovkilarni savatga qo'shing."]},
+        {"w": "checkout", "p": "/CHEK-owt/", "u": "to'lovni yakunlamoq", "i": "💳", "x": ["Pay at the checkout page.", "To'lov sahifasida to'lang."]},
+        {"w": "delivery", "p": "/di-LIV-e-ri/", "u": "yetkazib berish", "i": "🚚", "x": ["Delivery is free this week.", "Bu hafta yetkazib berish bepul."]},
+        {"w": "discount", "p": "/DIS-kownt/", "u": "chegirma", "i": "🏷️", "x": ["There is a twenty-percent discount today.", "Bugun yigirma foizli chegirma bor."]},
+        {"w": "review", "p": "/ri-VYOO/", "u": "sharh", "i": "⭐", "x": ["Read the reviews before you buy.", "Xariddan oldin sharhlarni o'qing."]},
+        {"w": "order", "p": "/OR-der/", "u": "buyurtma", "i": "📦", "x": ["My order arrived this morning.", "Buyurtmam bugn ertalab keldi."]},
+        {"w": "payment", "p": "/PAY-ment/", "u": "to'lov", "i": "🧾", "x": ["The payment went through successfully.", "To'lov muvaffaqiyatli o'tdi."]},
+        {"w": "search", "p": "/serch/", "u": "qidirmoq", "i": "🔍", "x": ["Search for 'winter jacket' and filter by price.", "'Qishki kurtka' deb qidiring va narx bo'yicha filtrlang."]},
+        {"w": "sold out", "p": "/sohld OWt/", "u": "tugagan", "i": "❌", "x": ["Sorry, that size is sold out.", "Kechirasiz, bu o'lcham tugagan."]}
+      ],
+      "grammar": {
+        "rule": "After **enjoy, finish, mind, avoid, suggest** use **-ing**: *I enjoy shopping.* After **want, need, decide, choose, hope** use **to + verb**: *I want to buy a jacket.*",
+        "uz": "'enjoy, finish, mind, avoid, suggest' dan keyin '-ing'; 'want, need, decide, choose, hope' dan keyin 'to + fe'l' keladi.",
+        "ex": [
+          ["I **enjoy comparing** prices online.", "Onlayn narxlarni taqqoslashni yaxshi ko'raman."],
+          ["I **want to buy** new headphones.", "Yangi quloqchin sotib olmoqchiman."],
+          ["She **decided to order** it online.", "U uni onlayn buyurtma qilishga qaror qildi."]
+        ],
+        "mistake": ["Wrong: *I enjoy to shop online.*", "Right: *I enjoy shopping online.*", "'Enjoy'dan keyin '-ing' keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Fill in the Gaps", "items": [
+          "I enjoy ___ (read) reviews before buying.",
+          "We need ___ (pay) at the checkout.",
+          "He decided ___ (choose) the blue model.",
+          "Do you mind ___ (wait) two days for delivery?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Add to cart", "Savatga qo'shmoq"],
+          ["Delivery", "Yetkazib berish"],
+          ["Discount", "Chegirma"],
+          ["Payment", "To'lov"],
+          ["Sold out", "Tugagan"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The price is lower for a short time. This is a: → a) review b) discount c) delivery"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "enjoy / I / online / shopping / .",
+          "to / wants / She / order / a gift / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Aziz's First Online Order",
+        "passage": "Aziz enjoys finding bargains, so he often compares prices in different online stores. Last week he decided to buy new running shoes. First, he searched for 'running shoes' and filtered by rating. He read thirty reviews — most buyers loved them, but two people said the sizes were small. Aziz chose a bigger size and added them to his cart. At the checkout he used a discount code, so delivery was free. The parcel arrived in three days, and the shoes fit perfectly. Now he is reading reviews again because he wants to order a sports watch.",
+        "qs": [
+          "What did Aziz decide to buy?",
+          "How did he filter his search?",
+          "Why did he choose a bigger size?",
+          "What does he want to order next?"
+        ]
+      },
+      "listening": {
+        "title": "Tracking a Parcel",
+        "qs": [
+          "1. What did the woman order?",
+          "2. When did she order it?",
+          "3. Where is the parcel now?",
+          "4. When will it arrive?",
+          "5. What two options does the agent give her?"
+        ],
+        "script": "Agent: Thanks for calling ShopUz, how can I help? Woman: I ordered a backpack on Monday and I can't track my parcel. Agent: One moment... It left our Tashkent warehouse yesterday, so it will arrive on Thursday. Woman: Perfect. But nobody is at home on Thursday. Agent: No problem — you can choose 'leave with neighbour' at checkout, or collect it from the pickup point."
+      },
+      "writing": {
+        "title": "My Online Order",
+        "task": "Write 60–80 words about something you bought online (or would like to buy). Use one -ing verb and one to + verb.",
+        "uz": "60-80 so'z: onlayn olgan (yoki olmoqchi bo'lgan) narsangiz haqida yozing. Bitta '-ing' fe'l va bitta 'to + fe'l' ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Shopper's Questions", "table": [
+          ["What do you enjoy buying online?", "I enjoy buying..."],
+          ["What do you never want to buy online?", "I never want to buy... because..."],
+          ["Do you mind waiting for delivery?", "I don't mind waiting... / I mind waiting..."],
+          ["What did you decide to buy last month?", "I decided to buy..."]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Open a real online store in front of your partner and describe what you see in English: product, price, rating, reviews. / Haqiqiy internet do'konini oching va inglizcha tasvirlab bering."}
+      ],
+      "quiz": [
+        "I enjoy ___ (shop) with a discount code.",
+        "We decided ___ (order) two T-shirts.",
+        "Your parcel left the warehouse. It is in: a) your cart b) delivery c) a review",
+        "Order: mind / waiting / Do / you / ?",
+        "True or false: 'sold out' means the item is cheaper today."
+      ],
+      "homework": "Learn the 10 new words. Find a real product online and write 3 sentences about it (price, rating, delivery). / 10 ta so'zni o'rganing. Haqiqiy mahsulot topib, 3 ta gap yozing (narx, reyting, yetkazish).",
+      "teacher": [
+        "Answer key — fill: 1 reading, 2 to pay, 3 to choose, 4 waiting | circle: b | order: I enjoy online shopping. / She wants to order a gift.",
+        "Quiz answers: 1 shopping, 2 to order, 3 b, 4 Do you mind waiting?, 5 False (it means none left).",
+        "Drill the two verb-pattern lists as chants; test with quick 'enjoy or want?' call-outs.",
+        "The mission needs phones or a projector — prepare a backup screenshot if devices are limited."
+      ]
+    }
+  ]
+}

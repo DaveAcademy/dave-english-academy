@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 178,
+      "title": "Research and Reports",
+      "sub": "178-dars: Tadqiqot va hisobotlar",
+      "icon": "📊",
+      "accent": "00695c",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["📊 Structure a short formal report", "Qisqa rasmiy hisobot tuzish"],
+        ["🫧 Use report register (impersonal passives, nominalisation)", "Hisobot uslubini ishlatish"],
+        ["🔍 Support claims with sources", "Da'volarni manbalar bilan mustahkamlash"]
+      ],
+      "warmup": [
+        ["📊 Report hunt", "Where have you seen 'It is estimated that...' outside class? / Bu ibora hayotda qayerda uchraydi?"],
+        ["🔍 Source check", "What makes a source strong: freshness, author, data, design? Rank them! / Kuchli manba belgilari."]
+      ],
+      "vocab": [
+        {"w": "estimate", "p": "/ES-ti-meyt/", "u": "baholamoq (taxminiy)", "i": "🧮", "x": ["It is estimated that usage doubled.", "Foydalanish ikki barobar o'sgani taxmin qilinmoqda."]},
+        {"w": "findings", "p": "/FYND-ings/", "u": "tadqiqot natijalari", "i": "🔍", "x": ["The findings were presented on Friday.", "Natijalar juma kuni taqdim etildi."]},
+        {"w": "cite", "p": "/syt/", "u": "manba keltirmoq", "i": "📎", "x": ["Every claim must be cited.", "Har da'voga manba berilishi shart."]},
+        {"w": "outline", "p": "/OWT-layn/", "u": "reja", "i": "🗒️", "x": ["The report follows a five-part outline.", "Hisobot besh qismli rejaga amal qiladi."]},
+        {"w": "conclusion", "p": "/ken-KLOO-zhen/", "u": "xulosa", "i": "📌", "x": ["The conclusion avoided over-claiming.", "Xulosa ortiqcha da'vodan qochdi."]},
+        {"w": "recommendation", "p": "/rek-e-men-DAY-shen/", "u": "tavsiya", "i": "✅", "x": ["Three recommendations were accepted.", "Uch tavsiya qabul qilindi."]},
+        {"w": "appendix", "p": "/e-PEN-diks/", "u": "ilova (jadval)", "i": "📄", "x": ["Raw data is in the appendix.", "Xom ma'lumot ilovada."]},
+        {"w": "survey", "p": "/SER-vay/", "u": "so'rov", "i": "📋", "x": ["The survey was conducted in two weeks.", "So'rov ikki haftada o'tkazildi."]},
+        {"w": "hedge", "p": "/hej/", "u": "mоlуalroq aytmoq (aniqdan qochmoq)", "i": "🌫️", "x": ["Reports hedge: 'may', 'appears', 'suggests'.", "Hisobotlar 'mumkin', 'ko'rinadi' deydi."]},
+        {"w": "peer", "p": "/peer/", "u": "teng hurmatli (kollega)", "i": "👥", "x": ["The draft was reviewed by two peers.", "Qoralama ikki tengdosh tomonidan ko'rib chiqildi."]}
+      ],
+      "grammar": {
+        "rule": "**Report register** = impersonal passives + nominalisation + hedging: ***It was found that**... / The **analysis** shows... / This **may suggest**...* Avoid 'I think' — the data speaks. Structure: Introduction → Method → Findings → Conclusion → Recommendations.",
+        "uz": "Hisobot uslubi: shaxssiz passiv + otlash + ehtiyotkor iboralar ('may', 'suggests'). 'I think' o'rniga ma'lumot gapiradi.",
+        "ex": [
+          ["**It was found that** 68% walk to school.", "68% piyoda kelishi aniqlandi."],
+          ["The **analysis** **suggests** a link between sleep and marks.", "Tahlil uyqu va baholar orasida aloqa borligini ko'rsatyapti."],
+          ["These results **may not apply** to rural schools.", "Bu natijalar qishloq maktablariga tegishli bo'lmasligi mumkin."]
+        ],
+        "mistake": ["Wrong: *I think that students like tea a lot.*", "Right: *The findings suggest that a majority of students prefer tea.*", "Hisobotda shaxsiy fikr yo'q."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Report Register", "items": [
+          "___ ___ ___ (estimate) that 40% of students skip breakfast.",
+          "The ___ (analyse) of responses took two days. (nominalisation)",
+          "The data ___ (suggest) a small seasonal effect.",
+          "The results ___ (may / not / generalise) beyond our school."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Findings", "Natijalar"],
+          ["Cite", "Manba keltirmoq"],
+          ["Conclusion", "Xulosa"],
+          ["Recommendation", "Tavsiya"],
+          ["Appendix", "Ilova"]
+        ]},
+        {"t": "circle", "title": "Circle the Report Sentence", "items": [
+          "→ a) I think our food is bad! b) The findings suggest that canteen variety could be improved. c) Everyone knows the food is bad."
+        ]},
+        {"t": "order", "title": "Build the Register", "items": [
+          "was / It / found / that / 62% walk / .",
+          "that / The analysis / suggests / sleep matters / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Student Council Report No. 7",
+        "passage": "Summary: This report examines water-drinking habits in Years 9 and 10. Introduction: Hydration is linked to concentration in published studies; however, no school-level data existed. Method: A ten-question survey was conducted over two weeks; 148 responses were collected; two focus groups were held. Findings: It was found that 61% of respondents drink under one litre on school days. The analysis suggests a link between bottle availability and intake — where fountains are broken, intake falls by a third. It is estimated that improving fountain maintenance would raise intake school-wide. Limitations: The sample covers two year groups, so results may not generalise. Conclusion: Access, not knowledge, is the barrier. Recommendations: (1) fountain repairs should be prioritised; (2) bottle refill points should be added in the gym; (3) a follow-up survey should be conducted in spring. Appendix: full data tables.",
+        "qs": [
+          "What was examined?",
+          "What was found?",
+          "What limitation is named?",
+          "What three recommendations are made?"
+        ]
+      },
+      "listening": {
+        "title": "Research Supervisor Meeting",
+        "qs": [
+          "1. What was the survey's weakness?",
+          "2. What is estimated about the trend?",
+          "3. What must be cited properly?",
+          "4. What is the supervisor's recommendation about hedging?",
+          "5. When is the final draft due?"
+        ],
+        "script": "Supervisor: Your findings are promising, but the sample is small — state it. It is estimated that the trend continues, but 'estimated' needs a citation. Cite the two studies properly; the analysis must be yours. Hedge where data is thin: 'may', 'appears'. Recommendation section: keep it to three. Final draft: Monday."
+      },
+      "writing": {
+        "title": "Mini Report",
+        "task": "Write 120–140 words: a five-part mini report on a class question (sleep, phones, lunch...). Use two impersonal passives, one nominalisation and one hedge.",
+        "uz": "120-140 so'z: besh qismli mini hisobot. Ikkita shaxssiz passiv, bitta otlash, bitta 'may/suggests' bilan."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Peer Review", "table": [
+          ["Author: present your findings in 60 seconds", "Peer: check one claim — is it cited?"],
+          ["Peer: 'Where does your data end?'", "Author: name the limitation honestly"],
+          ["Peer: suggest one improvement", "Author: accept or justify"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one real report summary online. Identify: one impersonal passive, one recommendation. / Onlayn hisobotdan ikki unsurni topib keling."}
+      ],
+      "quiz": [
+        "___ ___ ___ (believe) that habits form in three weeks.",
+        "The ___ (recommend) was accepted unanimously. (nominalisation)",
+        "The results ___ (may / vary) by region.",
+        "Order: was / It / found / that / marks improved / .",
+        "Correct: 'I think that the data proves everything.'"
+      ],
+      "homework": "Learn the 10 new words. Finish your mini report for peer review. / 10 ta so'zni o'rganing. Hisobotni yakunlang.",
+      "teacher": [
+        "Answer key — fill: 1 It is believed, 2 recommendation, 3 may vary, 4 It was found that marks improved. | circle: b",
+        "Quiz answers: 1 It is believed, 2 recommendation, 3 may vary, 4 It was found that marks improved., 5 The findings suggest that... (rephrase without 'I think').",
+        "The five-part structure is the skeleton — students who follow it always finish in time.",
+        "Peer review teaches humility with data — praise honest limitations loudly."
+      ]
+    }
+  ]
+}

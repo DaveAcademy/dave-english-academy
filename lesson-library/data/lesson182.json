@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 182,
+      "title": "Dreams and Ambitions",
+      "sub": "182-dars: Orzular va undovlar",
+      "icon": "🌠",
+      "accent": "6a1b9a",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["🌠 Talk about ambitions with precision", "Undovlar haqida aniq gapirish"],
+        ["🔮 Distinguish wish + would from hope", "'wish + would' va 'hope' farqi"],
+        ["🔥 Build a personal action plan", "Shaxsiy harakat rejasi tuzish"]
+      ],
+      "warmup": [
+        ["🌠 Ambition check", "One ambition you'd defend in a debate. One sentence! / Bahsda himoya qiladigan bitta undov!"],
+        ["🔮 Hope vs wish", "'I hope it rains' vs 'I wish it would rain' — what's the difference? / Farq nimа?"]
+      ],
+      "vocab": [
+        {"w": "ambition", "p": "/am-BISH-en/", "u": "undov, orzu", "i": "🌠", "x": ["Her ambition is to build a school.", "Uning undovi — maktab qurish."]},
+        {"w": "aspire", "p": "/es-PY-er/", "u": "intilmoq", "i": "🧗", "x": ["He aspires to lead the lab.", "U laboratoriyaga rahbarlikka intilyapti."]},
+        {"w": "determination", "p": "/de-ter-me-NAY-shen/", "u": "qat'iyat", "i": "💪", "x": ["Talent is common; determination is rare.", "Iqtido ko'p, qat'iyat kam."]},
+        {"w": "obstacle", "p": "/OB-stek-el/", "u": "to'siq", "i": "🚧", "x": ["Every obstacle teaches a route.", "Har to'siq yo'l o'rgatadi."]},
+        {"w": "setback", "p": "/SET-bak/", "u": "orqaga qaytish, muvaffaqiyatsizlik", "i": "📉", "x": ["One setback doesn't end a story.", "Bitta muvaffaqiyatsizlik hikoyani tugatmaydi."]},
+        {"w": "vision", "p": "/VIZH-en/", "u": "tasavvur (kelajak haqida)", "i": "🔮", "x": ["A clear vision attracts allies.", "Aniq tasavvur hamkor jalb qiladi."]},
+        {"w": "pursue", "p": "/per-SOO/", "u": "davom etmoq (maqsadni)", "i": "🏹", "x": ["She pursued the idea for six years.", "U g'oyani olti yil davom ettirdi."]},
+        {"w": "mentor", "p": "/MEN-tor/", "u": "ustoz, murabbiy", "i": "🧑‍🏫", "x": ["A mentor shortens the road.", "Ustoz yo'lni qisqartiradi."]},
+        {"w": "step by step", "p": "/step by step/", "u": "bosqichma-bosqich", "i": "👣", "x": ["Big dreams move step by step.", "Katta orzular bosqichma-bosqich yuradi."]},
+        {"w": "give up on", "p": "/giv up on/", "u": "umidni uzmoq", "i": "🚫", "x": ["Never give up on the whole plan because of one bad week.", "Bitta yomon hafta uchun butun rejadan voz kechma."]}
+      ],
+      "grammar": {
+        "rule": "**wish + would** = you want a change in someone/something else (often annoyance): *I wish my neighbour **would practise** daytime.* Compare **hope** = a real chance: *I hope she **passes**.* (hope + present, not would).",
+        "uz": "'wish + would' — boshqaning harakatini o'zgartirishni xohlash; 'hope' — real umid, hozirgi zamon bilan.",
+        "ex": [
+          ["I wish the bus **would come** — I've waited twenty minutes!", "Avtobus kelsa-edi — yigirma daqiqa kutdim!"],
+          ["I **hope** you **pass** the exam. (real chance)", "Umid qilaman imtihondan o'tasan."],
+          ["She wishes her team **would communicate** more.", "U jamoa ko'proq gaplashishini xohlaydi."]
+        ],
+        "mistake": ["Wrong: *I wish I would pass.* (about yourself!)", "Right: *I hope I pass.* / *I wish I could pass.*", "O'zingiz haqida 'wish + would' ishlatilmaydi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "wish or hope?", "items": [
+          "I ___ the repair ___ (finish) today. (real chance)",
+          "I ___ my brother ___ (turn) his music down. (annoyance!)",
+          "They ___ the funding ___ (arrive) next month. (possible)",
+          "She ___ people ___ (stop) doubting young leaders."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Ambition", "Undov"],
+          ["Determination", "Qat'iyat"],
+          ["Obstacle", "To'siq"],
+          ["Setback", "Muvaffaqiyatsizlik"],
+          ["Mentor", "Ustoz"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You want YOURSELF to improve: → a) I wish I would improve. b) I hope to improve. c) I wish improving."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "would / I / the neighbour / wish / his dog / quiet / kept / .",
+          "hope / We / the grant / arrives / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Bakery Notebook",
+        "passage": "Zuhra's ambition fits in a notebook: thirty pages of recipes, costs, and one line on the last page — 'a bakery of my own, in my district, by twenty-five'. The obstacles filled the middle pages: no licence experience, no oven, a setback when her first investor withdrew. She wishes banks would take first-time founders seriously, and she wishes the local council would answer letters faster — but wishes, she writes, are for Mondays. Hope is for plans. She hopes to pass the food-safety course in March; she hopes her mentor, a baker of thirty years, will keep reviewing her numbers; and step by step, the notebook is turning into a business plan. Her vision statement sits on page one: 'People should be able to buy fresh bread at seven in the morning, two streets from home.' Page thirty is dated. The rest, she says, is determination.",
+        "qs": [
+          "What is written on the last page of the notebook?",
+          "What setbacks does she list?",
+          "What are her two 'wishes' about others?",
+          "What is the vision statement?"
+        ]
+      },
+      "listening": {
+        "title": "Mentor's Advice",
+        "qs": [
+          "1. What does the student wish would change?",
+          "2. What does the mentor hope?",
+          "3. What setback does the student describe?",
+          "4. What must she stop doing?",
+          "5. What will she do this weekend?"
+        ],
+        "script": "Student: I wish judges would see past my age! Mentor: They will — but I hope you see past their ages too. Student: Last week's rejection... Mentor: One setback is data, not a verdict. You must stop rehearsing failure and start rehearsing the pitch. Student: This weekend I'm presenting to the small business club. Mentor: And I'll be in the front row."
+      },
+      "writing": {
+        "title": "Ambition Page",
+        "task": "Write 110–130 words: your ambition page (vision, two hopes, one 'I wish... would...', first three steps).",
+        "uz": "110-130 so'z: undov sahifangiz (tasavvur, ikkita umid, bitta 'wish + would', uch qadam)."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Ambition Clinic", "table": [
+          ["A: present your ambition in 40 seconds", "B: name the biggest obstacle"],
+          ["B: 'What do you wish would change — and what do you hope for?'", "A: separate wishes from hopes"],
+          ["A: state step one (this month)", "B: commit to checking on it"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one person (in life or online) who achieved your kind of ambition. Report their first three steps. / Sizga o'xshash undovga erishgan odam topib, dastlabki uch qadamini ayting."}
+      ],
+      "quiz": [
+        "I ___ the package ___ (arrive) today. (real chance)",
+        "I ___ my team ___ (reply) faster. (annoyance)",
+        "She ___ to lead the project one day. (aspires/hopes)",
+        "Order: wish / I / the noise / would / stop / .",
+        "Correct: 'I wish I would become a doctor.'"
+      ],
+      "homework": "Learn the 10 new words. Write your ambition page — keep it, you'll read it again at Lesson 200. / 10 ta so'zni o'rganing. Undov sahifangizni yozib qo'ying.",
+      "teacher": [
+        "Answer key — fill: 1 hope / will finish (arrives), 2 wish / would turn, 3 hope / will arrive (arrives), 4 wishes / would stop | circle: b | order: I wish the neighbour would keep his dog quiet. / We hope the grant arrives.",
+        "Quiz answers: 1 hope / will arrive (arrives), 2 wish / would reply, 3 aspires, 4 I wish the noise would stop., 5 I hope to become a doctor. / I wish I could become a doctor.",
+        "The wish+would vs hope line is subtle — the annoyance test ('can you hear the irritation?') is the fastest check.",
+        "Keep the ambition pages — Lesson 200's presentations will reference them."
+      ]
+    }
+  ]
+}

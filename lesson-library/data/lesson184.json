@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 184,
+      "title": "Ethics and Decisions",
+      "sub": "184-dars: Axloq va qarorlar",
+      "icon": "🧭",
+      "accent": "5d4037",
+      "band": "b2conf",
+      "type": "normal",
+      "goals": [
+        ["🧭 Reason through moral dilemmas", "Axloqiy tanlovlarni o'ylab ko'rish"],
+        ["🔗 Use unless / provided that / as long as", "'unless / provided that / as long as' ishlatish"],
+        ["🤝 Justify a position respectfully", "Pozitsiyani hurmat bilan asoslash"]
+      ],
+      "warmup": [
+        ["🧭 Dilemma card", "Your friend cheated; the whole class risks punishment. Speak or stay silent? / Do'stingiz ko'chirdi; sinf jazolanishi mumkin. Nimа qilasiz?"],
+        ["🔗 Condition drill", "Finish: 'I'll tell the truth as long as...' / Gapni to'ldiring."]
+      ],
+      "vocab": [
+        {"w": "dilemma", "p": "/de-LEM-e/", "u": "ikkiyoqli tanlov", "i": "🧭", "x": ["A dilemma has no clean exit.", "Ikkiyoqli tanlovda toza chiqish yo'q."]},
+        {"w": "principle", "p": "/PRIN-se-pel/", "u": "prinsip", "i": "📜", "x": ["Stick to your principles when it costs you.", "Qimmatga tushganda ham prinsipda qol."]},
+        {"w": "integrity", "p": "/in-TEG-re-tee/", "u": "halollik (butunligi)", "i": "🛡️", "x": ["Integrity shows when nobody watches.", "Halollik kuzatmaganda ko'rinadi."]},
+        {"w": "consequence", "p": "/KON-si-kwens/", "u": "oqibat", "i": "➡️", "x": ["Every choice carries consequences.", "Har tanlov oqibat olib yuradi."]},
+        {"w": "compromise", "p": "/KOM-pre-mayz/", "u": "kelishuv (o'rtada)", "i": "⚖️", "x": ["A compromise isn't always a betrayal.", "Kelishuv har doim xiyonat emas."]},
+        {"w": "justify", "p": "/JUS-ti-fy/", "u": "asoslash", "i": "🧾", "x": ["Can you justify it to yourself?", "O'zingizga asoslay olasizmi?"]},
+        {"w": "harm", "p": "/harm/", "u": "zarar", "i": "💔", "x": ["Does it harm anyone?", "Kimdirga zarar yetadimi?"]},
+        {"w": "consent", "p": "/ken-SENT/", "u": "rozilik", "i": "✍️", "x": ["Nothing without consent.", "Roziliksiz — hech narsa."]},
+        {"w": "transparent", "p": "/trans-PAIR-ent/", "u": "shaffof", "i": "🔍", "x": ["Transparent decisions survive questions.", "Shaffof qarorlar savollarga chidaydi."]},
+        {"w": "conscience", "p": "/KON-shens/", "u": "vijdan", "i": "🕊️", "x": ["Sleep follows a clear conscience.", "Pok vijdan tinch uqlash keltiradi."]}
+      ],
+      "grammar": {
+        "rule": "**Conditional connectors**: **unless** = if...not (*You **can't** grow **unless** you try*); **provided that / as long as** = only if (*You may speak, **provided that** you stay respectful*; *We'll help, **as long as** you ask honestly*).",
+        "uz": "'unless' — agar...masa; 'provided that / as long as' — faqat...bo'lsa.",
+        "ex": [
+          ["You won't be trusted **unless** you keep your word.", "So'zingda turmasangiz, ishonch bo'lmaydi."],
+          ["Debate is welcome, **provided that** it stays kind.", "Bahs xush keladi, faqat muloyim bo'lsa."],
+          ["I'll help **as long as** you tell me everything.", "Hammasini aytganingizda yordam beraman."]
+        ],
+        "mistake": ["Wrong: *You can't pass unless you don't study.*", "Right: *You can't pass unless you study.*", "'Unless' o'zi inkorni o'z ichiga oladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "unless / provided that / as long as", "items": [
+          "The debate continues ___ everyone stays respectful.",
+          "___ you vote, you can't complain about the result.",
+          "Data may be shared ___ it is anonymised.",
+          "I'll keep the secret ___ you're safe."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Dilemma", "Ikkiyoqli tanlov"],
+          ["Principle", "Prinsip"],
+          ["Integrity", "Halollik"],
+          ["Consequence", "Oqibat"],
+          ["Conscience", "Vijdan"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "'Unless you speak, nothing changes' means: → a) If you speak, nothing changes. b) If you don't speak, nothing changes. c) Speak and nothing changes."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "that / provided / You may go / / you ask first / .",
+          "unless / Growth / happens / you try / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Camera in the Corridor",
+        "passage": "When the school installed a camera in the old corridor, the student council split in two. One side argued that safety comes first: as long as the footage stays sealed, nobody is harmed. The other replied that trust cannot be built by watching: unless students are told exactly who reviews the recordings and when, the camera will teach obedience, not responsibility. A compromise emerged — provided that three conditions held. First, a sign had to state the camera's purpose plainly. Second, a council member had to be present whenever footage was reviewed. Third, the recordings had to be deleted after two weeks unless an incident was officially logged. The head teacher accepted all three. 'You may not have won,' she told the council, 'but you made the school more transparent — and you did it without breaking anything.' The vote, afterwards, was unanimous.",
+        "qs": [
+          "What was the first side's argument?",
+          "What was the objection?",
+          "What three conditions were set?",
+          "What did the head teacher say they achieved?"
+        ]
+      },
+      "listening": {
+        "title": "The Ethics Panel",
+        "qs": [
+          "1. What is the dilemma?",
+          "2. What is allowed, provided that what?",
+          "3. What won't happen unless something changes?",
+          "4. What is the harm test?",
+          "5. What is the panel's final question?"
+        ],
+        "script": "Host: Today's dilemma: using AI to draft homework. Guest one: allowed, provided that the student rewrites and understands every line. Guest two: learning won't happen unless the struggle happens first. The harm test: who is deceived, and who loses a skill? Final question for you at home: would you sign your name to it?"
+      },
+      "writing": {
+        "title": "My Code of Decisions",
+        "task": "Write 110–130 words: your personal three-rule code for hard decisions. Use unless, provided that and as long as once each.",
+        "uz": "110-130 so'z: qiyin qarorlar uchun uch qoida. Uchala bog'lovchini ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Ethics Court", "table": [
+          ["Judge: present the dilemma", "Panel A: argue yes with one condition"],
+          ["Panel B: argue no with one consequence", "Panels: find a compromise with as long as"],
+          ["Judge: rule and justify", "All: would everyone's conscience accept it?"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask an adult about a hard decision they made. Report it with one 'unless/provided that' condition. / Kattaning qiyin qarori haqida so'rang va shart bilan aytib bering."}
+      ],
+      "quiz": [
+        "___ you try, you'll never know. (unless/provided that)",
+        "You may borrow it ___ ___ you return it by Friday. (as long as)",
+        "Doing right when nobody watches = ___ (integrity/consent)",
+        "Order: that / provided / Data may be shared / is anonymised / it / .",
+        "Correct: 'You can't learn unless you don't practise.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 condition sentences about your own rules. / 10 ta so'zni o'rganing. O'z qoidalaringiz haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 as long as / provided that, 2 Unless, 3 as long as / provided that, 4 as long as | circle: b | order: You may go provided that you ask first. / Growth happens unless you try — CORRECTION: 'unless' here means 'if you don't try', so accept: Growth doesn't happen unless you try.",
+        "Quiz answers: 1 Unless, 2 as long as, 3 integrity, 4 Data may be shared provided that it is anonymised., 5 You can't learn unless you practise.",
+        "NOTE: fix any student who produces 'unless you don't' — double negative of conditions.",
+        "This lesson builds the L187 debate workshop's ethical toolkit — keep the condition bank visible."
+      ]
+    }
+  ]
+}

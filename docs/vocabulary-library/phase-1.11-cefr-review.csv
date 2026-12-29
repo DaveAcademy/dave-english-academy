@@ -1,0 +1,125 @@
+entry_reference,batch,english,current_cefr,reviewed_cefr,verdict,rationale
+B1-017,cousin,A2,A2,confirmed,Everyday kinship word; lowered from legacy B1 with evidence
+B1-018,relative,A2,A2,confirmed,High-frequency; lowered from legacy B1
+B1-023,marriage,A2,A2,confirmed,Social vocabulary; gerund/noun distinction documented
+B1-041,adult,A2,A2,confirmed,Life-stage word; lowered from legacy B1
+B1-055,roof,A2,A2,confirmed,Concrete house part; lowered from legacy B1
+B2-013,neighbor,A2,A2,confirmed,Community word (spelling convention tracked in O4)
+B2-017,relative,confirmed,duplicate row,confirmed,covered by B1-018
+B2-021,handsome,A2,A2,confirmed,Pairs with beautiful; gender note recorded
+B2-043,serious,B1,B1,confirmed,Abstract trait; not premature at B1
+B2-029,shy,B1,B1,confirmed,Personality word; uyatchan natural equivalent
+B2-035,brave,B1,B1,confirmed,Register word from stories; dict intermediate label kept
+B2-036,generous,B1,B1,confirmed,Abstract trait; saxiy natural
+B2-043,beard,B1,B1,confirmed,Less central but concrete
+B2-049,hallway,A2,A2,confirmed,Less frequent room word; dahliz natural
+B2-050,balcony,A2,A2,confirmed,Loanword cognate helps recognition
+B2-052,yard,A2,A2,confirmed,Central to Uzbek housing (hovli)
+B2-054,floor,A2,A2,confirmed,Polysemy (pol/qavat) documented
+B2-064,wardrobe,A2,A2,confirmed,Loanword cognate
+B2-067,carpet,A2,A2,confirmed,Culturally central household item
+B2-071,fridge,A2,A2,confirmed,Household basic; full form noted
+B2-086,orange,A1,A1,confirmed,Fruit sense primary; color sense secondary
+B2-092,cucumber,A2,A2,confirmed,Everyday food
+B2-094,cabbage,A2,A2,confirmed,Everyday food
+B2-095,garlic,A2,A2,confirmed,Uncountable note recorded
+B2-104,cheese,A2,A2,confirmed,Everyday food; loanword forms vary
+B2-105,butter,A2,A2,confirmed,Everyday food
+B2-117,boil,A2,A2,confirmed,Kitchen verb; transparent meaning
+B2-118,fry,A2,A2,confirmed,Kitchen verb
+B2-119,bake,A2,A2,confirmed,Uzbek non yopmoq equivalence documented
+B2-121,taste,A2,A2,confirmed,Verb primary; noun sense noted
+B2-122,recipe,B1,B1,confirmed,Cooking register; loanword cognate
+B2-124,waiter,A2,A2,confirmed,Restaurant role; loanword cognate
+B2-125,order,A2,A2,confirmed,Verb primary; noun recorded
+B2-126,bill,A2,A2,confirmed,Restaurant register
+B2-140,beer,A2,A2,confirmed,Adult beverage; loanword cognate
+B2-141,wine,B1,B1,confirmed,Less culturally central; loanword cognate
+B2-143,glass,A1,A1,confirmed,Polysemy (container/material) recorded
+B2-147,get up,A1,A1,confirmed,Core routine verb
+B2-150,brush,A2,A2,confirmed,Phrase-based usage recorded
+B2-151,shower,A2,A2,confirmed,Take a shower collocation recorded
+B2-154,dream,A2,A2,confirmed,Verb primary; sense split documented (Phase 1.5)
+B2-156,hurry,A2,A2,confirmed,Hurry up collocation recorded
+B2-165,tidy up,A2,A2,confirmed,Phrasal; synonym of clean up
+B2-166,make the bed,A2,A2,confirmed,Idiom-like collocation
+B2-168,laundry,B1,B1,confirmed,Uncountable; do the laundry collocation
+B2-169,iron,A2,A2,confirmed,Verb primary; noun utyug noted
+B2-170,sweep,A2,A2,confirmed,Household chore verb
+B2-171,rubbish,A2,A2,confirmed,UK term; US garbage/trash noted
+B2-174,feed,A2,A2,confirmed,Irregular forms recorded
+B2-176,relax,A2,A2,confirmed,Hordiq chiqarmoq natural equivalent
+B2-185,go out,A2,A2,confirmed,Phrasal; social sense
+B2-186,enjoy,B1,B1,confirmed,Gerund pattern raises level
+B2-192,rarely,A2,A2,confirmed,Frequency adverb; formal register noted
+B2-193,routine,B1,B1,confirmed,Abstract time-management noun
+B2-198,on time,A2,A2,confirmed,Prepositional phrase; vs in time noted
+B3-014,knee,A2,A2,confirmed,Body part; less frequent than core set
+B3-021,handsome,A2,A2,confirmed,Pairs with beautiful
+B3-023,glasses,A2,A2,confirmed,Plural-only noun
+B3-030,teenager,A2,A2,confirmed,Life-stage word
+B3-035,elderly,B1,B1,confirmed,Polite register word
+B3-049,hallway,A2,A2,confirmed,Less frequent room word
+B3-050,balcony,A2,A2,confirmed,Loanword cognate
+B3-053,stairs,A2,A2,confirmed,Plural usage note
+B3-054,floor,A2,A2,confirmed,Polysemy surface/storey
+B3-059,furniture,A2,A2,confirmed,Uncountable note
+B3-064,wardrobe,A2,A2,confirmed,Loanword cognate
+B3-065,shelf,A2,A2,confirmed,Irregular plural shelves
+B3-066,mirror,A2,A2,confirmed,Concrete object
+B3-067,carpet,A2,A2,confirmed,Culturally central
+B3-068,curtain,A2,A2,confirmed,Usually plural
+B3-071,fridge,A2,A2,confirmed,Household basic
+B3-072,stove,A2,A2,confirmed,Oven distinction noted
+B3-073,washing machine,A2,A2,confirmed,Transparent compound
+B3-075,kettle,A2,A2,confirmed,Culturally central for tea
+B3-076,towel,A2,A2,confirmed,Household basic
+B3-077,blanket,A2,A2,confirmed,Household basic
+B3-081,apartment,A2,A2,confirmed,Urban living; loanword cognate
+B3-082,rent,B1,B1,confirmed,Money/housing register
+B3-083,landlord,B1,B1,confirmed,Compound of known words
+B3-084,neighborhood,A2,A2,confirmed,Lowered from legacy intermediate; mahalla primary
+B3-092,cucumber,confirmed,duplicate,confirmed,covered by B2-092
+B3-094,cabbage,confirmed,duplicate,confirmed,covered by B2-094
+B3-095,garlic,confirmed,duplicate,confirmed,covered by B1-095
+B3-105,butter,confirmed,duplicate,confirmed,covered by B2-105
+B3-117,boil,confirmed,duplicate,confirmed,covered by B2-117
+B3-118,fry,confirmed,duplicate,confirmed,covered by B2-118
+B3-119,bake,confirmed,duplicate,confirmed,covered by B2-119
+B3-121,taste,confirmed,duplicate,confirmed,covered by B2-121
+B3-122,recipe,confirmed,duplicate,confirmed,covered by B2-122
+B3-124,waiter,confirmed,duplicate,confirmed,covered by B2-124
+B3-125,order,confirmed,duplicate,confirmed,covered by B2-125
+B3-126,bill,confirmed,duplicate,confirmed,covered by B2-126
+B4-026,allergy,B2,B2,confirmed,Modern medical word
+B4-030,diet,B2,B2,confirmed,Healthy diet collocation
+B4-031,fit,B2,B2,confirmed,Stay fit collocation
+B4-036,checkup,B2,B2,confirmed,Yearly checkup collocation
+B4-037,treatment,B2,B2,confirmed,Medical register
+B4-052,operation,B2,B2,confirmed,Medical register
+B4-053,surgeon,B2,B2,confirmed,Medical specialist
+B4-055,X-ray,B2,B2,confirmed,Loanword cognate
+B4-056,ward,B2,B2,confirmed,Hospital room register
+B4-062,dishwasher,B1,B1,confirmed,Rare in Uzbek homes - cultural note
+B4-063,vacuum cleaner,B1,B1,confirmed,Short form vacuum noted
+B4-064,air conditioner,B1,B1,confirmed,Common in Uzbek summers
+B4-065,heater,B1,B1,confirmed,Winter appliance
+B4-067,microwave,B1,B1,confirmed,Modern appliance
+B5-013,hope,A2,A2,proposed-amend,Raising from A1: frequency band + hope-clause pattern (correction candidate PED-28)
+B5-018,mood,B2,B2,confirmed,Idiomatic collocation in a good/bad mood
+B5-036,creative,B2,B2,confirmed,Abstract trait
+B5-037,imagine,B2,B2,confirmed,Abstract verb; gerund patterns
+B5-038,curious,B2,B2,confirmed,Abstract trait
+B5-040,solve,B2,B2,confirmed,Pairs with solution
+B5-043,generation,B2,B2,confirmed,Abstract social noun
+B5-044,tenant,B2,B2,confirmed,Legal/housing register
+B5-045,deposit,B2,B2,confirmed,Formal housing/finance term
+B5-046,furnished,B2,B2,confirmed,Derived from furniture
+B5-048,utilities,B2,B2,confirmed,Formal housing term
+B5-055,painkiller,B2,B2,confirmed,Transparent compound
+B5-057,tip,B2,B2,proposed-approve,Cultural term choychaqa; owner decision O1 pending
+B5-060,workout,B2,B2,confirmed,Fitness register
+B5-062,worth,B2,B2,confirmed,Value register; gerund pattern
+B5-063,afford,B2,B2,confirmed,Can/cannot afford collocation
+B5-071,revise,B1,B1,confirmed,BrE revise = study again; AmE review labeled
+B5-073,napkin,B2,B2,confirmed,Table setting; loanword cognate

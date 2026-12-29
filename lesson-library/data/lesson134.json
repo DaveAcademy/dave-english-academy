@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 134,
+      "title": "Speaking Circle: Books and Stories",
+      "sub": "134-dars: Gapirish to'garagi — Kitob va hikoyalar",
+      "icon": "📖",
+      "accent": "795548",
+      "band": "b1strong",
+      "type": "speaking",
+      "goals": [
+        ["📖 Talk about books you have read", "O'qigan kitoblaringiz haqida gapirish"],
+        ["🎭 Tell stories with suspense", "Hikoyalarni taranglik bilan aytish"],
+        ["👂 React as an engaged listener", "Faol tinglovchi sifatida reaksiya bildirish"]
+      ],
+      "warmup": [
+        ["📖 Book spine", "Describe a book you love in exactly 5 words. / Yoqtirgan kitobingizni aynan 5 so'z bilan tasvirlang."],
+        ["🎭 Suspense drill", "End this sentence with maximum suspense: 'When I opened the door, ...' / Gapni maksimal taranglik bilan davom ettiring."]
+      ],
+      "vocab": [
+        {"w": "novel", "p": "/NOV-el/", "u": "roman", "i": "📕", "x": ["This novel has 400 pages.", "Bu romanda 400 bet bor."]},
+        {"w": "author", "p": "/OR-ther/", "u": "muallif", "i": "✒️", "x": ["The author signed my copy.", "Muallif kitobimni imzoladi."]},
+        {"w": "chapter", "p": "/CHAP-ter/", "u": "bob", "i": "📑", "x": ["Read chapter three for homework.", "Uy vazifasi uchun uchinchi bobni o'qing."]},
+        {"w": "fiction", "p": "/FIK-shen/", "u": "badiiy adabiyot", "i": "🌟", "x": ["I prefer fiction to textbooks.", "Men darsliklardan ko'ra badiiy adabiyotni afzal ko'raman."]},
+        {"w": "plot", "p": "/plot/", "u": "syujet", "i": "🧵", "x": ["The plot of the story is simple but clever.", "Hikoya syujutdi oddiy, lekin aqlli."]},
+        {"w": "imagination", "p": "/e-MAJ-i-NAY-shen/", "u": "tasavvur", "i": "🌠", "x": ["Good books train your imagination.", "Yaxshi kitoblar tasavvurni o'stiradi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Story Cards", "items": [
+          "Card 1: 'The best book I have ever read' — 60 seconds, why it changed you.",
+          "Card 2: 'A character I would like to meet' — say what you would ask.",
+          "Card 3: 'A story from my family' — retell it in English, suspense included."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Novel", "Roman"],
+          ["Author", "Muallif"],
+          ["Chapter", "Bob"],
+          ["Fiction", "Badiiy adabiyot"],
+          ["Imagination", "Tasavvur"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Openings and Endings", "body": "Invent the first and last line of a story about our school. Make the middle a mystery. / Maktab haqida hikoyaning birinchi va oxirgi satrini o'ylab toping."},
+        {"t": "partner", "title": "Book Club", "table": [
+          ["A: 'What have you been reading recently?'", "B: answer + one detail (no spoilers)"],
+          ["A: 'When did you first read it?'", "B: answer with Past Simple"],
+          ["A: 'Why must everybody read it?'", "B: deduce/argue with must/might"]
+        ]},
+        {"t": "mission", "title": "Two-Minute Story", "body": "Pair up: one tells a real childhood story, the other retells it in third person ('She said that...'). / Bittа hikoyani aytib, boshqasi uchinchi shaxsda qayta aytadi."}
+      ],
+      "quiz": [
+        "Say one sentence with 'must have + V3' about a story.",
+        "Ask a partner one reported question about reading.",
+        "Correct: 'I have read this novel last summer.'"
+      ],
+      "homework": "Bring (or name) one book for the class 'book shelf' list, with a 2-line English description. / Sinf 'kitob javoni' uchun bitta kitob va 2 qatorli inglizcha izoh olib keling.",
+      "teacher": [
+        "Answer key — quiz: 1 any correct sentence, 2 e.g. 'He asked me what I was reading.', 3 'I read this novel last summer.'",
+        "Reported speech (L129-130) gets its fluency workout here — listen for correct backshift.",
+        "Encourage reluctant readers to tell FILM stories instead — same skill, same tense practice.",
+        "Collect the book list and keep it visible — it feeds L138's reading lesson."
+      ]
+    }
+  ]
+}

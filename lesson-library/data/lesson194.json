@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 194,
+      "title": "Speaking Circle: My Learning Journey",
+      "sub": "194-dars: Gapirish to'garagi — O'quv yo'lim",
+      "icon": "🛤️",
+      "accent": "ef6c00",
+      "band": "b2conf",
+      "type": "speaking",
+      "goals": [
+        ["🛤️ Tell your 200-lesson story", "200 darslik hikoyangizni aytish"],
+        ["📊 Show evidence of progress", "Taraqqiyot dalillarini ko'rsatish"],
+        ["🎯 Name what still scares you", "Nimа hali qo'rqitishini ayting"]
+      ],
+      "warmup": [
+        ["🛤️ First memory", "Your earliest memory of this classroom. Thirty seconds! / Sinfdagi eng ilk xotirangiz."],
+        ["📊 Evidence drawer", "Collect proof: old notebooks, recordings, marked quizzes. Bring one to the circle! / Bir dalil olib keling."]
+      ],
+      "vocab": [
+        {"w": "journey", "p": "/JER-nee/", "u": "yo'l (hayotda)", "i": "🛤️", "x": ["The journey measured itself in lessons.", "Yo'l darslar bilan o'lchandi."]},
+        {"w": "breakthrough", "p": "/BRAYK-throo/", "u": "keskin yutuq", "i": "💡", "x": ["My breakthrough was phrasal verbs.", "Mening yutuqim — phrasal fe'llar edi."]},
+        {"w": "setback", "p": "/SET-bak/", "u": "orqaga qaytish", "i": "📉", "x": ["Setbacks are data, not verdicts.", "Orqaga qaytishlar — ma'lumot, hukm emas."]},
+        {"w": "milestone", "p": "/MAYL-stohn/", "u": "bosqich", "i": "🚩", "x": ["Lesson 100 felt like a mountain.", "Yuzinchi dars tog'dek tuyuldi."]},
+        {"w": "resilience", "p": "/ri-ZIL-yens/", "u": "bardoshlilik", "i": "🛡️", "x": ["Resilience is the hidden subject here.", "Bardoshlilik — shu yerda yashirin fan."]},
+        {"w": "proud", "p": "/prowd/", "u": "faxrlanuvchi", "i": "🎖️", "x": ["Name one thing you are proud of — out loud.", "Faxrlangan narsangizni ovoz bilan ayting."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Journey Map", "items": [
+          "Draw your journey as a line with five points: start, first struggle, breakthrough, setback, now. Label each in English.",
+          "Prepare 90 seconds of speaking from the map — evidence included ('Here is my notebook from Lesson 23').",
+          "Circle time: share, then one listener asks one evidence question."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Breakthrough", "Keskin yutuq"],
+          ["Setback", "Orqaga qaytish"],
+          ["Milestone", "Bosqich"],
+          ["Resilience", "Bardoshlilik"],
+          ["Evidence", "Dalil"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "The Ninety-Second Story", "body": "Tell the journey: where you started, what nearly stopped you, what pushed you through. End with one fear that remains. / Yo'l hikoyasini ayting va qolgan bitta qo'rquv bilan tugating."},
+        {"t": "partner", "title": "Evidence Check", "table": [
+          ["Speaker: claim one achievement", "Listener: 'Show me the evidence.'"],
+          ["Speaker: present the evidence", "Listener: verify and praise specifically"],
+          ["Listener: 'What's next?'", "Speaker: one target with a date"]
+        ]},
+        {"t": "mission", "title": "Appreciation Wall", "body": "Write one line about the classmate whose journey surprised you most. Sign it. / Sizni eng ko'p hayron qilgan sinfdosh haqida bitta qator yozib, devorga iling."}
+      ],
+      "quiz": [
+        "State your breakthrough in one sentence.",
+        "Show or name one piece of evidence.",
+        "Correct: 'I am proud of me for keeping going.'"
+      ],
+      "homework": "Keep your journey map — it becomes part of the Lesson 200 presentation. / Xaritani saqlang — 200-darsda kerak bo'ladi.",
+      "teacher": [
+        "Answer key — quiz: open; praise specificity in 1 and real evidence in 2.",
+        "This circle is emotional infrastructure for Lesson 200 — protect the tone, no mockery of old mistakes.",
+        "The fear question ('what still scares you') normalises growth — answer it yourself first.",
+        "Collect photocopies of journey maps for the graduation display if you run one."
+      ]
+    }
+  ]
+}

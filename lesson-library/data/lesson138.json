@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 138,
+      "title": "Books and Reading",
+      "sub": "138-dars: Kitoblar va o'qish",
+      "icon": "📚",
+      "accent": "8d6e63",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["📚 Talk about reading habits and choices", "O'qish odatlari va tanlovlar haqida gapirish"],
+        ["🕐 Imagine different pasts with the third conditional", "Uchinchi shartli gap bilan boshqacha o'tmishni tasavvur qilish"],
+        ["🎯 Build a personal reading plan", "Shaxsiy o'qish rejasi tuzish"]
+      ],
+      "warmup": [
+        ["📚 Book self", "Which character in any book is most like you? Why? / Qaysi kitob qahramoni sizga o'xshaydi?"],
+        ["🕐 What if...", "If you had read more as a child, how would your life be different? / Bolaligida ko'proq o'qiganingizda hayotingiz qanday boshqacha bo'lardi?"]
+      ],
+      "vocab": [
+        {"w": "novel", "p": "/NOV-el/", "u": "roman", "i": "📗", "x": ["I borrowed two novels from the library.", "Kutubxonadan ikki roman oldim."]},
+        {"w": "fiction", "p": "/FIK-shen/", "u": "badiiy adabiyot", "i": "🌟", "x": ["She reads only historical fiction.", "U faqat tarixiy badiiy adabiyot o'qiydi."]},
+        {"w": "chapter", "p": "/CHAP-ter/", "u": "bob", "i": "🔖", "x": ["One chapter a night is my rule.", "Bir kechada bitta bob — qoidam."]},
+        {"w": "unputdownable", "p": "/un-PUT-dOW-ne-bel/", "u": "qo'ymay qo'yuvsiz (javobsiz o'qiyveradigan)", "i": "🧲", "x": ["The novel was completely unputdownable.", "Romanni qo'ymay o'qidim."]},
+        {"w": "borrow", "p": "/BOR-oh/", "u": "olmoq (vaqtincha)", "i": "🤲", "x": ["You can borrow three books at a time.", "Bir vaqtda uch kitob olish mumkin."]},
+        {"w": "imagination", "p": "/e-MAJ-i-NAY-shen/", "u": "tasavvur", "i": "🌠", "x": ["Reading feeds the imagination.", "O'qish tasavvurni oziqlantiradi."]},
+        {"w": "library card", "p": "/LY-bra-ree kard/", "u": "kutubxona kartasi", "i": "🪪", "x": ["I got my library card at school.", "Kutubxona kartasini maktabda oldim."]},
+        {"w": "audiobook", "p": "/OR-dee-oh-book/", "u": "audio kitob", "i": "🎧", "x": ["Audiobooks save my eyes at night.", "Audio kitoblar kechqurun ko'zimni asraydi."]},
+        {"w": "review", "p": "/ri-VYOO/", "u": "taqriz", "i": "📝", "x": ["The review praised the first chapter.", "Taqriz birinchi bobni maqtadi."]},
+        {"w": "recommendation", "p": "/rek-e-men-DAY-shen/", "u": "tavsiya", "i": "🤝", "x": ["Thanks to her recommendation, I found my favourite author.", "Uning tavsiyasi bilan sevimli muallifimni topdim."]}
+      ],
+      "grammar": {
+        "rule": "**Third conditional** = imaginary past: **If + had + V3, would have + V3**. *If I **had read** that book, I **would have passed** the quiz.* It changes the past in our imagination only.",
+        "uz": "Uchinchi shartli gap — tasavvuriy o'tmish: 'agar ... bo'lganida, ... bo'lur edi'.",
+        "ex": [
+          ["**If** I **had known** about the library, I **would have joined** earlier.", "Kutubxona haqida bilganimda, oldinroq a'zo bo'lur edim."],
+          ["She **would have finished** the novel **if** she **hadn't lost** it.", "Yo'qotmaganida, romanni tugatgan bo'lur edi."],
+          ["**If** we **had brought** the book, we **could have read** it on the train.", "Kitobni olib borganimizda, poyezdda o'qigan bo'lardik."]
+        ],
+        "mistake": ["Wrong: *If I would have read it, I would have known.*", "Right: *If I had read it, I would have known.*", "'if' qismida 'had + V3' keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Third Conditional", "items": [
+          "If I ___ (know) the ending, I ___ (not/start) the book at midnight!",
+          "She ___ (enjoy) the film if she ___ (read) the book first.",
+          "If we ___ (leave) earlier, we ___ (catch) the book sale.",
+          "I ___ (choose) a different novel if the review ___ (be) honest."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Novel", "Roman"],
+          ["Borrow", "Vaqtincha olmoq"],
+          ["Audiobook", "Audio kitob"],
+          ["Imagination", "Tasavvur"],
+          ["Recommendation", "Tavsiya"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A book you cannot stop reading is: → a) unputdownable b) unfinished c) unlucky"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "had / If / I / known / I / would have joined / .",
+          "would have finished / She / it / if / hadn't lost / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Book That Waited",
+        "passage": "For three years, a thick blue novel sat on Shahzoda's shelf — a gift she never opened. 'If I had known it was about chess, I would have read it immediately,' she says now. Last winter, bored during a power cut, she finally opened chapter one and finished the book in two nights. It was completely unputdownable. The story, whose hero is a village girl who becomes a national champion, changed how Shahzoda sees practice and patience. 'If I had opened it earlier, I would have trained differently this year,' she admits. Now she borrows one book a week from the school library and has started a reading club. If someone had told her that a novel could change a season, she would have laughed. Now she believes it.",
+        "qs": [
+          "Why had Shahzoda never opened the novel?",
+          "When did she finally read it?",
+          "Whose story does the novel tell?",
+          "What would she have done differently if she had read it earlier?"
+        ]
+      },
+      "listening": {
+        "title": "Library Recommendations",
+        "qs": [
+          "1. What does the visitor want?",
+          "2. What had she read by the same author?",
+          "3. Why does the librarian recommend the second novel?",
+          "4. What would have happened if she had started it earlier, according to the librarian?",
+          "5. How many books can she borrow?"
+        ],
+        "script": "Visitor: I loved 'The Glass Garden'. Librarian: Then you must read the author's first novel — if she had written it after 'Garden', it would be famous too! Visitor: What is it about? Librarian: A family of beekeepers. Short chapters, warm humour. If you had started it yesterday, you would have finished it by now! Visitor: Ha! Can I borrow it? Librarian: With your card — up to three books."
+      },
+      "writing": {
+        "title": "If I Had Known",
+        "task": "Write 80–100 words: an imaginary 'what if' about your reading, sport or study life. Use the third conditional at least twice.",
+        "uz": "80-100 so'z: o'qish, sport yoki o'qish hayotingiz haqida 'agar bo'lganida' yozing. Uchinchi shartli gapni kamida ikki marta ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "What If...?", "table": [
+          ["A: 'If you had learned English earlier, what would have changed?'", "B: answer with would have + V3"],
+          ["A: 'If your favourite book had never existed...'", "B: finish the sentence"],
+          ["A: give one book recommendation", "B: 'If I had known about it, I would have...'"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask a family member: 'What would you have studied if you had had a choice?' Report their answer. / Kattadan savol bering va javobini ko'chiring."}
+      ],
+      "quiz": [
+        "If I ___ (see) the review, I would have chosen another book.",
+        "She would ___ (pass) the test if she had read chapter two.",
+        "You take books from a library with a: a) review b) library card c) chapter",
+        "Order: had / If / we / left earlier / would have caught / the sale / .",
+        "Correct: 'If I would have known, I would have come.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 third-conditional sentences about your week. / 10 ta so'zni o'rganing. Haftangiz haqida 3 ta uchinchi shartli gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 had known / wouldn't have started, 2 would have enjoyed / had read, 3 had left / would have caught, 4 would have chosen / had been | circle: a | order: If I had known, I would have joined. / She would have finished it if she hadn't lost it.",
+        "Quiz answers: 1 had seen, 2 have passed, 3 b, 4 If we had left earlier, we would have caught the sale., 5 If I had known, I would have come.",
+        "Third conditional is heavy — anchor with the two halves: 'if + had V3' / 'would have V3', then drill pairs.",
+        "Connect to L97 (second conditional): present imaginary vs past imaginary — one comparison sentence is enough."
+      ]
+    }
+  ]
+}

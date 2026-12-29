@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 132,
+      "title": "Detective Stories",
+      "sub": "132-dars: Detektiv hikoyalar",
+      "icon": "🔎",
+      "accent": "00695c",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🔎 Follow and retell a detective story", "Detektiv hikoyani tushunish va qayta aytish"],
+        ["🧠 Combine deduction with Past Perfect", "Xulosa va Past Perfect'ni birlashtirish"],
+        ["✍️ Write the solution to a mystery", "Sirni yechimini yozish"]
+      ],
+      "warmup": [
+        ["🧠 Recap", "What do we know so far about the missing trophy? One fact each! / Sovrin haqida bilgan faktlaringizni ayting."],
+        ["🔎 Detective quiz", "In detective stories, who is usually innocent: the person who cries or the person who lies? / Kim ko'proq aybsiz chiqadi: yo'layotganmi yoki yolg'on aytkanmi?"]
+      ],
+      "vocab": [
+        {"w": "mystery", "p": "/MIS-te-ree/", "u": "sir", "i": "🌫️", "x": ["The mystery was solved in one night.", "Sir bir kechada yechildi."]},
+        {"w": "solve", "p": "/solV/", "u": "yechmoq (sirni)", "i": "✅", "x": ["Detectives solve puzzles with logic.", "Detektivlar mantiq bilan yechadi."]},
+        {"w": "footprint", "p": "/FOOT-print/", "u": "oyoq izi", "i": "👣", "x": ["A footprint led to the garden door.", "Oyoq izi bog' eshigiga olib bordi."]},
+        {"w": "lock", "p": "/lok/", "u": "qulflamoq; qulf", "i": "🔐", "x": ["The door had been locked from inside.", "Eshik ichidan qulflangan edi."]},
+        {"w": "disappear", "p": "/dis-e-PEER/", "u": "g'oyib bo'lmoq", "i": "💨", "x": ["The key had disappeared by morning.", "Kalit ertalabgа g'oyib bo'lgan edi."]},
+        {"w": "trace", "p": "/trays/", "u": "izlamoq (izni)", "i": "🕸️", "x": ["They traced the call to a shop.", "Ular qo'ng'iroqni do'kongacha izladilar."]},
+        {"w": "confess", "p": "/kon-FES/", "u": "iqror bo'lmoq", "i": "😞", "x": ["The boy confessed that he had taken the book.", "O'g'il cha kitobni olganini iqror qildi."]},
+        {"w": "motive", "p": "/MOH-tiv/", "u": "sabab, manfaat", "i": "🎯", "x": ["Money was the only motive.", "Pul — yagona sabab edi."]},
+        {"w": "case", "p": "/kays/", "u": "ish (tergov)", "i": "🗃️", "x": ["It was the strangest case of the year.", "Bu yilning eng g'alati ishi edi."]},
+        {"w": "solution", "p": "/so-LOO-shen/", "u": "yechim", "i": "🔑", "x": ["The solution surprised everybody.", "Yechim hammani hayron qoldirdi."]}
+      ],
+      "grammar": {
+        "rule": "Deduction about the PAST: **must have + V3** (sure it happened), **might have + V3** (possible), **can't have + V3** (sure it didn't). *The thief **must have entered** with a key. / She **can't have taken** the bus — it had stopped running.*",
+        "uz": "O'tmish haqidagi xulosa: 'must have + V3' (aniq bo'lgan), 'might have + V3' (mumkin), 'can't have + V3' (aniq bo'lmagan).",
+        "ex": [
+          ["The thief **must have used** the spare key.", "O'g'ri zaxira kalitdan foydalangan bo'lishi kerak."],
+          ["He **can't have left** — his coat is still here.", "U ketmagan bo'lishi kerak — kurtkasi joyida."],
+          ["She **might have forgotten** the meeting.", "U uchrashuvni unutgan bo'lishi mumkin."]
+        ],
+        "mistake": ["Wrong: *He must have went home.*", "Right: *He must have gone home.*", "'Have'dan keyin V3 (gone) keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "must have / might have / can't have", "items": [
+          "The window is open, so the cat ___ ___ ___ (jump) out.",
+          "Dilnoza was in Tashkent, so she ___ ___ ___ (write) the note here.",
+          "Somebody ___ ___ ___ (call) the guard — the lights turned on.",
+          "The thief ___ ___ ___ (know) about the camera; it was hidden."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Mystery", "Sir"],
+          ["Footprint", "Oyoq izi"],
+          ["Confess", "Iqror bo'lmoq"],
+          ["Motive", "Sabab"],
+          ["Solution", "Yechim"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You are sure he did NOT do it. → a) He must have done it. b) He can't have done it. c) He might have done it."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "have / must / used / The thief / the spare key / .",
+          "have / can't / She / seen / us / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Case of the White Thread",
+        "passage": "By Wednesday, the detectives had collected everything: the white thread, the cut glass, and one muddy footprint, size 41. The chess contest had ended on Tuesday, so the older student must have returned to the city that night. But could he have entered the school without help? The caretaker confessed a small secret: he had lent the chess team a room for training, and the team had copied the office key 'for safety'. The final clue was the scarf — it had been found behind the bookshelf, where the trophy had been hidden. The older student must have hidden the trophy as a joke and lost his nerve. He confessed, the trophy came back, and the school gave him a 'detective of the month' award — for the worst hiding place of the year.",
+        "qs": [
+          "What had the detectives collected by Wednesday?",
+          "Why must the older student have returned?",
+          "What secret did the caretaker confess?",
+          "Where had the trophy been hidden?"
+        ]
+      },
+      "listening": {
+        "title": "Closing the Case",
+        "qs": [
+          "1. What must the thief have copied?",
+          "2. Where had the trophy been all week?",
+          "3. Why can't the chess contest story be true?",
+          "4. What had the student planned at first?",
+          "5. What happens to him now?"
+        ],
+        "script": "Head teacher: The case is closed. The student must have copied the key during training — we found a wax copy in his bag. The trophy had been behind the bookshelf all week. He can't have attended the contest final — his badge says he left at noon. He had planned a 'mystery prank' at first, but he panicked. Now he must write a 500-word essay on honesty — and clean the trophy cabinet for a month!"
+      },
+      "writing": {
+        "title": "Your Own Mystery",
+        "task": "Write 80–100 words: a mini mystery (real or invented) with a solution. Use two Past Perfects and one 'must have + V3'.",
+        "uz": "80-100 so'z: kichik sir va yechimi. Ikkita Past Perfect va bitta 'must have + V3' ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Case Conference", "table": [
+          ["Lead detective: summarise the evidence", "Partner: deduce with must/might/can't have + V3"],
+          ["Lead detective: present the motive", "Partner: challenge one point"],
+          ["Lead detective: announce the solution", "Partner: ask one final question"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Retell today's solved mystery to a family member in Uzbek, then give them one English sentence from it. / Sirni oila a'zosiga aytib bering va bitta inglizcha jumla o'rgating."}
+      ],
+      "quiz": [
+        "The floor is wet. It ___ have rained. (must/can't)",
+        "He was with me all evening. He ___ have stolen it. (must/can't)",
+        "To say officially that you did something wrong: a) confess b) deny c) solve",
+        "Order: have / must / They / hidden / it somewhere / .",
+        "Correct: 'She must have saw the note.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 sentences about this morning using must/might/can't have + V3. / 10 ta so'zni o'rganing. Ertalab haqida 3 ta xulosa gapini yozing.",
+      "teacher": [
+        "Answer key — fill: 1 must have jumped, 2 can't have written, 3 must have called, 4 can't have known | circle: b | order: The thief must have used the spare key. / She can't have seen us.",
+        "Quiz answers: 1 must, 2 can't, 3 a, 4 They must have hidden it somewhere., 5 She must have seen the note.",
+        "This closes the two-part mystery — students who missed L131 need the two-line recap at the start.",
+        "Parallel structure check: 'must have + V3' mirrors 'should have + V3', which arrives in L162."
+      ]
+    }
+  ]
+}

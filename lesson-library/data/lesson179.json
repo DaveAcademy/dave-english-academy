@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 179,
+      "title": "Research Project Workshop",
+      "sub": "179-dars: Tadqiqot loyihasi ustaxonasi",
+      "icon": "🔬",
+      "accent": "00897b",
+      "band": "b2found",
+      "type": "workshop",
+      "goals": [
+        ["🔬 Run a real mini-study in class", "Sinfga haqiqiy mini-tadqiqot o'tkazish"],
+        ["📊 Present findings in report register", "Natijalarni hisobot uslubida taqdim etish"],
+        ["🤝 Review peers' work constructively", "Tengdoshlar ishini quriluvchi ko'rib chiqish"]
+      ],
+      "warmup": [
+        ["🔬 Question sprint", "Write one researchable question about our class ('How many...?', 'How often...?'). / Sinf haqida bitta tadqiqot savoli yozing."],
+        ["📊 Register refresher", "Turn 'Most people like tea' into report register. / Gapni hisobot uslubiga o'tkazing."]
+      ],
+      "vocab": [
+        {"w": "hypothesis", "p": "/hy-POTH-e-sis/", "u": "faraz", "i": "🧪", "x": ["Our hypothesis was wrong — and that's fine.", "Farazimiz xato chiqdi — bu ham yaxshi."]},
+        {"w": "method", "p": "/METH-ed/", "u": "usul (tadqiqotda)", "i": "🛠️", "x": ["The method was simple: five questions, forty people.", "Usul oddiy: besh savol, qirq odam."]},
+        {"w": "dataset", "p": "/DAY-te-set/", "u": "ma'lumotlar to'plami", "i": "🗃️", "x": ["The dataset was cleaned before analysis.", "To'plam tahlildan oldin tozalandi."]},
+        {"w": "limitation", "p": "/lim-e-TAY-shen/", "u": "cheklov", "i": "⚠️", "x": ["One limitation: only our school.", "Bitta cheklov: faqat maktabimiz."]},
+        {"w": "peer review", "p": "/peer ri-VYOO/", "u": "tengdosh tekshiruvi", "i": "👥", "x": ["Peer review improved every report.", "Tekshiruv har hisobotni yaxshiladi."]},
+        {"w": "present (v)", "p": "/pri-ZENT/", "u": "taqdim etmoq", "i": "🎤", "x": ["Findings will be presented in report register.", "Natijalar hisobot uslubida taqdim etiladi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Mini-Study Cycle", "items": [
+          "Teams of three: pick ONE class question. Write the hypothesis and a 3-question survey.",
+          "Collect 15+ real answers in 12 minutes (walk the room!). Clean the data together.",
+          "Write a 6-line report (register: 1 impersonal passive, 1 nominalisation, 1 hedge + limitation) and present in 60 seconds. Peers score: honesty, clarity, register."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Hypothesis", "Faraz"],
+          ["Method", "Usul"],
+          ["Dataset", "Ma'lumotlar to'plami"],
+          ["Limitation", "Cheklov"],
+          ["Peer review", "Tengdosh tekshiruvi"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A wrong hypothesis means: → a) failed study b) a finding c) bad method"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Findings in One Minute", "body": "Present: question → method → finding (with a number) → limitation → one recommendation. Report register throughout. / Bir daqiqada hisobot: savol, usul, natija, cheklov, tavsiya."},
+        {"t": "partner", "title": "Review Desk", "table": [
+          ["Author: present your study", "Peer: 'What is the main limitation?'"],
+          ["Peer: check register ('Where is your passive?')", "Author: point to it and read it"],
+          ["Peer: score 1-5 with one reason", "Author: thank and note the fix"]
+        ]},
+        {"t": "mission", "title": "Findings Wall", "body": "Post your team's report. Read two others and leave one data question each. / Hisobotni devorga iling va savol qoldiring."}
+      ],
+      "quiz": [
+        "State your team's hypothesis in one sentence.",
+        "Give one hedged sentence from your findings.",
+        "Order: was / It / found / that / 70% agree / ."
+      ],
+      "homework": "Polish the written report; the best three are sent to the student council. / Hisobotni to'ldirib keling.",
+      "teacher": [
+        "Answer key — quiz: open answers; check register markers in 2 and the passive in 3.",
+        "The 12-minute collection window is sacred — it forces simple questions and real data.",
+        "Score honesty highest: a small true study beats a big invented one.",
+        "This workshop directly rehearses L178 register and feeds the L197 mock exam."
+      ]
+    }
+  ]
+}

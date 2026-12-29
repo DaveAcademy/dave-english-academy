@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 171,
+      "title": "Collocations with Get, Take, Make",
+      "sub": "171-dars: 'Get, take, make' birikmalari",
+      "icon": "🧩",
+      "accent": "f57c00",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["🧩 Use high-frequency collocations accurately", "Yuqori chastotali birikmalarni aniq ishlatish"],
+        ["⚡ Choose the right verb for the right noun", "To'g'ri fe'l + to'g'ri ot tanlash"],
+        ["🗣️ Sound natural in everyday speech", "Kundalik nutqda tabiiy eshiting"]
+      ],
+      "warmup": [
+        ["🧩 Fix it", "Which is wrong: 'make a photo', 'take a photo', 'do a photo'? / Qaysi biri xato?"],
+        ["⚡ Speed collocations", "I say a noun, you say the verb: 'a decision', 'a risk', 'a bus'. / Men ot aytsam, siz fe'l ayting."]
+      ],
+      "vocab": [
+        {"w": "get a job", "p": "/get e JOB/", "u": "ishga kirmoq", "i": "💼", "x": ["He got a job at the airport.", "U aeroportda ishga kirdi."]},
+        {"w": "get lost", "p": "/get lost/", "u": "yo'qolib qolmoq", "i": "🗺️", "x": ["We got lost in the old town.", "Eski shaharda yo'qoldik."]},
+        {"w": "get better", "p": "/get BET-er/", "u": "yaxshilanmoq", "i": "📈", "x": ["Her English is getting better fast.", "Ingliz tiliga tez yaxshilanyapti."]},
+        {"w": "take a risk", "p": "/tayk e risk/", "u": "xavfga bormoq", "i": "🎲", "x": ["Starting a business takes a risk.", "Biznes boshlash xavfga borish."]},
+        {"w": "take part", "p": "/tayk part/", "u": "qatnashmoq", "i": "🤼", "x": ["Everyone took part in the cleanup.", "Hammа tozalashda qatnashdi."]},
+        {"w": "take place", "p": "/tayk plays/", "u": "bo'lib o'tmoq", "i": "📍", "x": ["The festival takes place in September.", "Festival sentabrda bo'lib o'tadi."]},
+        {"w": "make a decision", "p": "/mayk e di-SIZH-en/", "u": "qaror qilmoq", "i": "🤔", "x": ["We made a decision together.", "Birgalikda qaror qildik."]},
+        {"w": "make progress", "p": "/mayk PROH-gres/", "u": "taraqqiyot qilmoq", "i": "📊", "x": ["You've made real progress this term.", "Bu chorak haqiqiy taraqqiyot qildingiz."]},
+        {"w": "make a mistake", "p": "/mayk e mis-TAYK/", "u": "xato qilmoq", "i": "❌", "x": ["Everyone makes mistakes — the trick is fixing them.", "Hammа xato qiladi — muhimi tuzatish."]},
+        {"w": "do someone a favour", "p": "/doo SUM-won e FAY-ver/", "u": "yordam qilmoq (iltimos bilan)", "i": "🙏", "x": ["Could you do me a favour and check this?", "Iltimos, buni tekshirib bering."]}
+      ],
+      "grammar": {
+        "rule": "**Collocations** are fixed partnerships: **make** a decision/mistake/progress/noise, **take** a risk/part/photo/time, **get** a job/lost/better/angry, **do** a favour/homework/research. You don't choose the logic — you memorise the pair.",
+        "uz": "Kolokatsiyalar — qat'iy juftliklar: 'make a decision', 'take a risk', 'get lost', 'do a favour' — mantig'ni emas, juftlikni yodlaysiz.",
+        "ex": [
+          ["After **making** three **mistakes**, she finally **made** the right **decision**.", "Uch xatodan keyin nihoyat to'g'ri qaror qildi."],
+          ["He **took** a **risk** and **got** a **job** abroad.", "U xavfga bordi va chetda ishga kirdi."],
+          ["Could you **do** me a **favour** and **take** a photo?", "Iltimos, suratga olib bering."]
+        ],
+        "mistake": ["Wrong: *I need to do a decision.*", "Right: *I need to make a decision.*", "'Decision' bilan 'make' juftligi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "make, take, get or do?", "items": [
+          "She ___ a big risk when she changed jobs.",
+          "We ___ progress every week, slowly but surely.",
+          "I ___ lost twice on my first day here!",
+          "Could you ___ me a favour this weekend?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Get a job", "Ishga kirish"],
+          ["Take part", "Qatnashmoq"],
+          ["Make progress", "Taraqqiyot qilmoq"],
+          ["Take place", "Bo'lib o'tmoq"],
+          ["Do a favour", "Yordam qilmoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Correct Pair", "items": [
+          "→ a) make a photo b) take a photo c) do a photo"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "decision / We / made / a / difficult / .",
+          "place / The exam / takes / next Friday / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Week of Small Risks",
+        "passage": "Getting a first job is a series of small risks. On Monday, Dilnoza took the risk of asking our teacher for a reference; on Tuesday, she made a decision to apply to the new bookstore, although twelve people had already applied. Progress was slow: the interview was moved twice, and she got lost on the way — the shop had changed its entrance. When the manager finally asked why the store should take a chance on her, she did herself a favour by staying calm: 'You make mistakes with new staff,' she said, 'and I make fewer of them because I've already made all mine at school.' She got the job on Friday. The festival where she now works takes place every September, and she still takes part in the training of new assistants — passing the small risks on.",
+        "qs": [
+          "What risk did Dilnoza take on Monday?",
+          "Why did she get lost?",
+          "What did she say about mistakes?",
+          "When does the festival take place?"
+        ]
+      },
+      "listening": {
+        "title": "Monday Morning Stand-up",
+        "qs": [
+          "1. What decision was made about the launch?",
+          "2. What progress did the team make?",
+          "3. What favour does the manager ask?",
+          "4. Who got lost last week?",
+          "5. What will take place on Thursday?"
+        ],
+        "script": "Manager: Quick notes! The decision: we launch on Friday. Progress: the app made it through testing. Dilnoza got lost coming here — new entrance, sorry! Two favours: check the banners, and take photos at the event. And the press demo takes place Thursday at noon. Make it happen!"
+      },
+      "writing": {
+        "title": "Collocation Story",
+        "task": "Write 100–120 words about a week of decisions. Use six collocations from today (underline them).",
+        "uz": "100-120 so'z: qarorlar haftasi. Olti kolokatsiyani ishlatib, tagiga chizing."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Collocation Tennis", "table": [
+          ["A: serve a noun ('a decision')", "B: return the verb in a sentence"],
+          ["B: serve a verb ('take')", "A: return a full collocation phrase"],
+          ["Both: build a 3-sentence mini-story", "Every sentence must contain one collocation"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Catch one collocation in a film or song this week ('make up your mind', 'take a break'...). Report the exact line. / Film yoki qo'shiqdan bitta kolokatsiyani topib keling."}
+      ],
+      "quiz": [
+        "She ___ a decision to move to Tashkent.",
+        "The match ___ place despite the rain.",
+        "He ___ a job at the bakery last month.",
+        "Order: risk / took / a / She / big / .",
+        "Correct: 'I have to do a decision soon.'"
+      ],
+      "homework": "Learn the 10 collocations. Write a 6-sentence diary of your week using four of them. / 10 ta birikmani o'rganing. Haftangiz haqida 4 tasi bilan 6 gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 took, 2 make, 3 got, 4 do | circle: b | order: We made a difficult decision. / The exam takes place next Friday.",
+        "Quiz answers: 1 made, 2 takes, 3 got, 4 She took a big risk., 5 I have to make a decision soon.",
+        "Collocations are chunks, not rules — drill by tennis, not by explanation.",
+        "The reading is dense with targets — have students hunt and count the collocations first (there are nine)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 106,
+      "title": "At the Hotel",
+      "sub": "106-dars: Mehmonxonada",
+      "icon": "🏨",
+      "accent": "1e88e5",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["🏨 Check into a hotel politely", "Mehmonxonaga muloyimlik bilan joylashish"],
+        ["📅 Talk about future arrangements with the Present Continuous", "Kelajakdagi rejalarni Present Continuous bilan bildirish"],
+        ["🛎️ Ask about hotel facilities", "Mehmonxona qulayliklari haqida so'rash"]
+      ],
+      "warmup": [
+        ["🛎️ Imagine", "You arrive at a hotel at midnight. What do you say at reception? / Mehmonxonaga yarim tunda keldingiz. Nimа deysiz?"],
+        ["⭐ Facilities", "Which three hotel facilities matter most to you: Wi-Fi, pool, breakfast, gym, parking? / Qaysi uchta qulaylik muhim?"]
+      ],
+      "vocab": [
+        {"w": "reception", "p": "/ri-SEP-shen/", "u": "qabulxona", "i": "🛎️", "x": ["Please leave your key at reception.", "Kalteni qabulxonada qoldiring."]},
+        {"w": "reservation", "p": "/rez-e-VAY-shen/", "u": "oldindan bandlangan joy", "i": "📅", "x": ["I have a reservation for two nights.", "Mening ikki kechalik bandlovim bor."]},
+        {"w": "check in", "p": "/chek IN/", "u": "ro'yxatdan o'tmoq (kelganda)", "i": "✅", "x": ["You can check in from two o'clock.", "Soat ikkidan keyin joylashishingiz mumkin."]},
+        {"w": "check out", "p": "/chek OWT/", "u": "chiqib ketmoq (hisobni yopib)", "i": "🚪", "x": ["We check out at noon on Sunday.", "Yakshanba kuni tushda chiqamiz."]},
+        {"w": "guest", "p": "/gest/", "u": "mehmon", "i": "🧳", "x": ["The hotel has fifty guests tonight.", "Mehmonxonada kechqurun ellik mehmon bor."]},
+        {"w": "luggage", "p": "/LUG-ij/", "u": "bagaj", "i": "🧳", "x": ["Can I leave my luggage here?", "Bagajimni shu yerda qoldirsam bo'ladimi?"]},
+        {"w": "floor", "p": "/flor/", "u": "qavat", "i": "🛗", "x": ["Your room is on the fourth floor.", "Xonangiz to'rtinchi qavatda."]},
+        {"w": "facilities", "p": "/fe-SIL-e-teez/", "u": "qulayliklar", "i": "🏊", "x": ["The hotel has great sports facilities.", "Mehmonxonada zo'r sport qulayliklari bor."]},
+        {"w": "key card", "p": "/kee KARD/", "u": "kalit karta", "i": "🪪", "x": ["This key card opens your room and the pool door.", "Bu kalit karta xona va basseyn eshigini ochadi."]},
+        {"w": "receptionist", "p": "/ri-SEP-she-nist/", "u": "qabulxona xodimi", "i": "💁", "x": ["The receptionist gave us a city map.", "Qabulxona xodimi shahar xaritasini berdi."]}
+      ],
+      "grammar": {
+        "rule": "Use the **Present Continuous** for personal future arrangements: **We are staying** for three nights. **What time are you checking out?** (Compare Lesson 50 'going to' = intention; Present Continuous = the plan is fixed.)",
+        "uz": "Aniq kelishilgan kelajak reja uchun Present Continuous ishlatiladi: 'We are staying three nights'.",
+        "ex": [
+          ["We **are staying** for three nights.", "Biz uch kecha qolamiz."],
+          ["I **am leaving** tomorrow morning.", "Men ertalab jo'nayapman."],
+          ["**What time are** you **checking out** on Sunday?", "Yakshanba kuni soat nechada chiqasiz?"]
+        ],
+        "mistake": ["Wrong: *We stay here tomorrow.*", "Right: *We are staying here tomorrow.*", "Kelajakdagi aniq reja uchun 'am/is/are + -ing' kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Fill in the Gaps", "items": [
+          "We ___ (stay) for two nights — here is my passport.",
+          "I ___ (leave) early tomorrow, so please prepare the bill tonight.",
+          "What time ___ you ___ (check out)?",
+          "They ___ (visit) Samarkand next week, then Bukhara."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Reception", "Qabulxona"],
+          ["Reservation", "Bandlov"],
+          ["Luggage", "Bagaj"],
+          ["Facilities", "Qulayliklar"],
+          ["Key card", "Kalit karta"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You arrive and give your name at the: → a) reception b) floor c) luggage"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "are / We / staying / three nights / for / .",
+          "checking / What time / you / are / out / ?"
+        ]}
+      ],
+      "reading": {
+        "title": "A Busy Weekend in Tashkent",
+        "passage": "The Registan Hotel is full this weekend because a music festival starts on Friday. The Nurullayev family are checking in tonight: father is paying at reception, mother is asking about breakfast times, and the twins are already looking for the pool. They are staying for three nights and are leaving on Monday morning. The receptionist says their room is on the fifth floor with a city view. 'We are visiting the festival on Saturday,' says the father, 'and we are meeting our cousins on Sunday.' The hotel's facilities include a gym, a pool and free Wi-Fi.",
+        "qs": [
+          "Why is the hotel full?",
+          "What are the twins doing?",
+          "How long are they staying?",
+          "What are they doing on Sunday?"
+        ]
+      },
+      "listening": {
+        "title": "Checking In",
+        "qs": [
+          "1. What name is the reservation under?",
+          "2. How many nights are the guests staying?",
+          "3. Which floor is the room on?",
+          "4. What time is breakfast?",
+          "5. What does the guest ask about at the end?"
+        ],
+        "script": "Receptionist: Good evening! Do you have a reservation? Guest: Yes, under Karimov, for two nights. Receptionist: Perfect — a double room on the third floor. Here is your key card. Breakfast is from seven to ten. Guest: Great. We are leaving early on Sunday, so we are checking out at six. Receptionist: No problem, we'll prepare the bill. Guest: One more thing — are you storing luggage after checkout? Receptionist: Of course, free of charge."
+      },
+      "writing": {
+        "title": "Booking Email",
+        "task": "Write 60–80 words: an email to a hotel. Say who you are, that you are staying three nights from Friday, and ask two questions about facilities.",
+        "uz": "60-80 so'z: mehmonxonaga xat yozing. Uch kecha qolishingizni va qulayliklar haqida ikkita savol bering."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Reception Role-Play", "table": [
+          ["Guest: arrive and say you have a reservation", "Receptionist: greet and ask for the name"],
+          ["Guest: ask about breakfast and Wi-Fi", "Receptionist: answer and give the key card"],
+          ["Guest: say when you are leaving ('We are checking out...')", "Receptionist: confirm and offer help with luggage"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find a real hotel online. Tell your partner: its facilities, the price, and what you are doing there next summer. / Haqiqiy mehmonxona topib, qulayliklari, narxi va yozgi rejalaringizni ayting."}
+      ],
+      "quiz": [
+        "We ___ (stay) at the Registan next weekend.",
+        "You leave your ___ at reception when you go out.",
+        "Rooms and a pool are examples of: a) luggage b) facilities c) floors",
+        "Order: are / They / on Saturday / arriving / .",
+        "Make it future arrangement: 'I leave at six tomorrow.' → '___'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about your family's fixed plans for next week using the Present Continuous. / 10 ta so'zni o'rganing. Oilaingizning kelasi haftadagi aniq rejalari haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 are staying, 2 am leaving, 3 are / checking, 4 are visiting | circle: a | order: We are staying for three nights. / What time are you checking out?",
+        "Quiz answers: 1 are staying, 2 key card, 3 b, 4 They are arriving on Saturday., 5 I am leaving at six tomorrow.",
+        "Contrast with 'going to' (L50): same future, different feeling — fixed arrangement vs intention. One quick example pair is enough.",
+        "Set up the reception desk with a notebook and 'key cards' for realism."
+      ]
+    }
+  ]
+}

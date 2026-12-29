@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 176,
+      "title": "Moments in History",
+      "sub": "176-dars: Tarixdagi lah momentlar",
+      "icon": "📜",
+      "accent": "6d4c41",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["📜 Summarise historical events", "Tarixiy voqealarni qisqa aytish"],
+        ["🏛️ Use nominalisation and past passives", "Otlash va o'tmish passivini ishlatish"],
+        ["🎙️ Present one event's legacy", "Bitta voqea merosini taqdim etish"]
+      ],
+      "warmup": [
+        ["📜 Date duel", "Name one year that changed the world. Defend your choice! / Dunyoni o'zgartirgan bitta yil ayting."],
+        ["🏛️ Make it heavy", "Turn 'people invented writing' into 'the invention of writing...'. / Gapni otlash bilan og'irlashtiring."]
+      ],
+      "vocab": [
+        {"w": "invention", "p": "/in-VEN-shen/", "u": "ixtiro", "i": "💡", "x": ["The invention of printing changed everything.", "Matbosha ixtiroti hamma narsani o'zgartirdi."]},
+        {"w": "revolution", "p": "/rev-e-LOO-shen/", "u": "inqilob", "i": "🚩", "x": ["The industrial revolution reshaped cities.", "Sanoat inqilobi shaharlarni qayta shakllantirdi."]},
+        {"w": "discovery", "p": "/dis-KAV-e-ree/", "u": "kashfiyot", "i": "🔭", "x": ["The discovery of penicillin saved millions.", "Pensillin kashfiyoti millionlarni qutqardi."]},
+        {"w": "treaty", "p": "/TREE-tee/", "u": "shartnoma", "i": "✍️", "x": ["The treaty was signed in 1786.", "Shartnoma 1786-yilda imzolangan."]},
+        {"w": "era", "p": "/ER-e/", "u": "davr", "i": "⏳", "x": ["A new era of travel began.", "Sayohatning yangi davri boshlandi."]},
+        {"w": "legacy", "p": "/LEG-e-see/", "u": "meros", "i": "🌠", "x": ["Their legacy survives in our alphabet.", "Ularning merosi alifbomizda saqlangan."]},
+        {"w": "timeline", "p": "/TYM-layn/", "u": "voqealar jadvali", "i": "📅", "x": ["Build a timeline before you write.", "Yozishdan oldin jadval tuzing."]},
+        {"w": "impact", "p": "/IM-pakt/", "u": "ta'sir", "i": "💥", "x": ["The impact was felt for centuries.", "Ta'sir asrlar davomida sezildi."]},
+        {"w": "century", "p": "/SEN-cher-ee/", "u": "asr", "i": "💯", "x": ["The city was founded in the tenth century.", "Shahar o'ninchi asrda tashkil topgan."]},
+        {"w": "chronicle", "p": "/KRON-e-kel/", "u": "yilnoma", "i": "📖", "x": ["Chronicles were copied by hand for centuries.", "Yilnomalar asrlar davomida qo'lda ko'chirilgan."]}
+      ],
+      "grammar": {
+        "rule": "**Nominalisation** packs actions into nouns for a formal, historical register: *people **invented** printing → the **invention** of printing; they **signed** a treaty → the **signing** of the treaty.* Pair it with **past passives**: *The city **was founded**; the treaty **was signed**; walls **were rebuilt**.*",
+        "uz": "Otlash harakatni otga aylantiradi (rasmiy uslub): 'ixtirot', 'imzolash'. O'tmish passiv bilan juftlanadi.",
+        "ex": [
+          ["The **invention** of the telescope **was followed by** new discoveries.", "Teleskop ixtirodidan keyin yangi kashfiyotlar keldi."],
+          ["The treaty **was signed** in a year of famine.", "Shartnoma ocharchilik yilida imzolangan."],
+          ["The **destruction** of the library **was recorded** in chronicles.", "Kutubxona vayron bo'lishi yilnomalarda qayd etilgan."]
+        ],
+        "mistake": ["Wrong: *The discovery was discovered penicillin.*", "Right: *Penicillin was discovered in 1928.*", "Passivda egа o'rinini to'g'ri tanlang."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Nominalise It", "items": [
+          "People invented paper in China. → The ___ of paper ___ in China.",
+          "They discovered the city ruins in 1998. → The ___ of the ruins ___ in 1998.",
+          "Scholars translated many texts. → The ___ of many texts ___ scholars.",
+          "The printing of books became cheap. → Books ___ printed cheaply."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Invention", "Ixtiro"],
+          ["Treaty", "Shartnoma"],
+          ["Legacy", "Meros"],
+          ["Chronicle", "Yilnoma"],
+          ["Impact", "Ta'sir"]
+        ]},
+        {"t": "circle", "title": "Circle the Correct Sentence", "items": [
+          "→ a) The bridge was built in the twelfth century. b) The bridge built in the twelfth century. c) The bridge was build in the twelfth century."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "was / The treaty / signed / in 1786 / .",
+          "of / The / printing / changed / the world / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The House of Wisdom",
+        "passage": "Few institutions shaped our region like the great library-academies of the ninth and tenth centuries. The founding of such centres was driven by a simple idea: knowledge, once collected, must be translated, checked and shared. Manuscripts were gathered from three continents; texts were translated by scholars whose names we still teach; mathematics was advanced by methods that later powered navigation and astronomy. The destruction of the libraries, centuries later, was recorded with grief by chroniclers, but their legacy was never lost: copies had been made and carried along the trade routes. What the chronicles cannot capture is the everyday impact — the paper that was cheaper, the maps that were truer, the medicine that was tested. Institutions, history suggests, can be burned. The habit of translating, checking and sharing was not so easily destroyed.",
+        "qs": [
+          "What idea drove the founding of the centres?",
+          "Who translated the texts?",
+          "How was the legacy preserved after destruction?",
+          "What everyday impacts does the text list?"
+        ]
+      },
+      "listening": {
+        "title": "Museum Audio Guide",
+        "qs": [
+          "1. When was the observatory built?",
+          "2. What was measured there?",
+          "3. What was lost, and when?",
+          "4. What was rediscovered in the twentieth century?",
+          "5. What legacy is shown in the final room?"
+        ],
+        "script": "Guide: Stop three. The observatory was built in the fifteenth century, and the stars were measured with instruments of astonishing size. Much was lost in wars; the site was buried for centuries. Fragments were rediscovered in 1908, and the star tables were compared with modern data — remarkably accurate. The final room shows the legacy: our calendar, our maps, our curiosity."
+      },
+      "writing": {
+        "title": "Museum Plaque",
+        "task": "Write 100–120 words: a museum plaque for one historical event or place. Use two nominalisations and three past passives.",
+        "uz": "100-120 so'z: muzey taxtachasi. Ikkita otlash va uchta o'tmish passivi bilan."
+      },
+      "speaking": [
+        {"t": "partner", "title": "One-Minute History", "table": [
+          ["Presenter: 'The ___ of ___ changed history because...'", "Listener: ask one date question"],
+          ["Listener: 'What was lost — and what survived?'", "Presenter: answer with two passives"],
+          ["Listener: summarise the legacy in one nominalisation", "Swap roles"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Visit (online) one history museum. Write its 'plaque' for one exhibit in three sentences. / Onlayn muzeydan bitta eksponat uchun taxtachа yozing."}
+      ],
+      "quiz": [
+        "The ___ (discover) of fire changed cooking forever. (nominalisation)",
+        "The city ___ (found) in the tenth century.",
+        "A formal agreement between states: a) era b) treaty c) chronicle",
+        "Order: was / Penicillin / discovered / in 1928 / .",
+        "Correct: 'The invention was invented paper in China.'"
+      ],
+      "homework": "Learn the 10 new words. Write 3 sentences about a local historical place using passives. / 10 ta so'zni o'rganing. Mahalliy tarixiy joy haqida 3 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 invention / was made (was invented), 2 discovery / was made, 3 translation / was done by, 4 were | circle: a | order: The treaty was signed in 1786. / The invention of printing changed the world.",
+        "Quiz answers: 1 discovery, 2 was founded, 3 b, 4 Penicillin was discovered in 1928., 5 Paper was invented in China.",
+        "Nominalisation is a register tool, not a grammar trick — model with one heavy vs light pair on the board.",
+        "Links back to L123/124 (past perfect) and forward to L178 (report register)."
+      ]
+    }
+  ]
+}

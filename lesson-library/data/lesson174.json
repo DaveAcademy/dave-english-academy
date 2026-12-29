@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 174,
+      "title": "Speaking Circle: Language and Culture",
+      "sub": "174-dars: Gapirish to'garagi — Til va madaniyat",
+      "icon": "🌍",
+      "accent": "00897b",
+      "band": "b2found",
+      "type": "speaking",
+      "goals": [
+        ["🌍 Discuss how language carries culture", "Til madaniyatni qanday olib yurishini muhokama"],
+        ["🎭 Compare idioms across languages", "Idiomalarni tillar bo'yicha solishtirish"],
+        ["👂 Appreciate multilingual friends", "Ko'p tilli do'stlarni qadrlash"]
+      ],
+      "warmup": [
+        ["🌍 Untranslatable", "Name one Uzbek word you can't translate in one English word. / Bitta o'zbekcha so'zni ayting — bitta inglizcha so'z bilan tarjima qilinmaydi."],
+        ["🎭 Idiom duel", "Uzbek idiom vs English idiom — same meaning, different picture. / Bir xil ma'no, boshqa rasm."]
+      ],
+      "vocab": [
+        {"w": "translate", "p": "/tranz-LAYT/", "u": "tarjima qilmoq", "i": "🔁", "x": ["Some jokes simply can't be translated.", "Ba'zi hazillar umuman tarjima qilinmaydi."]},
+        {"w": "mother tongue", "p": "/MU-ther tung/", "u": "ona tili", "i": "🗣️", "x": ["My mother tongue thinks in proverbs.", "Ona tilim maqollarda o'ylaydi."]},
+        {"w": "multilingual", "p": "/mul-tee-LING-wel/", "u": "ko'p tilli", "i": "🌐", "x": ["Multilingual kids switch easily.", "Ko'p tilli bolalar oson o'tadi."]},
+        {"w": "proverb", "p": "/PROV-erb/", "u": "maqol", "i": "📜", "x": ["Proverbs carry a nation's humour.", "Maqollar xalq hazlini olib yuradi."]},
+        {"w": "accent", "p": "/AK-sent/", "u": "talaffuz ohangi", "i": "🎙️", "x": ["An accent is a biography, not a mistake.", "Talaffuz — xato emas, tarjimai hol."]},
+        {"w": "borrow", "p": "/BOR-oh/", "u": "olmoq (so'zni)", "i": "🤲", "x": ["Languages borrow words happily from each other.", "Tillar bir-biridan so'z olishni yaxshi ko'radi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Culture Cards", "items": [
+          "Card 1: 'A word from your mother tongue with no exact English twin.' Present it and explain the feeling.",
+          "Card 2: 'An idiom you learned in English that changed how you see something.'",
+          "Card 3: 'When you mix languages, what happens?' — tell a true story."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Translate", "Tarjima qilmoq"],
+          ["Mother tongue", "Ona tili"],
+          ["Multilingual", "Ko'p tilli"],
+          ["Proverb", "Maqol"],
+          ["Borrow", "So'z olmoq"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "My Language Story", "body": "Two minutes: how does speaking three languages change you? One story, one idiom, one proverb. / Ikki daqiqa: uch til hayotingizni qanday o'zgartirgan?"},
+        {"t": "partner", "title": "The Panel", "table": [
+          ["A: 'Which language do you dream in?'", "B: answer + one surprise fact"],
+          ["B: 'Teach me one untranslatable word.'", "A: teach, and give the closest English"],
+          ["A: ask about accents ('Are they mistakes?')", "B: respond with your view"]
+        ]},
+        {"t": "mission", "title": "Borrowing Log", "body": "Find three English words already living in Uzbek speech. Report why they were borrowed. / O'zbek nutqidagi uch inglizcha so'zni topib, nega olinganini ayting."}
+      ],
+      "quiz": [
+        "Give one Uzbek idiom and its closest English cousin.",
+        "Defend: 'An accent is a biography, not a mistake.' Agree or not?",
+        "Correct: 'Languages borrow from each other since centuries.'"
+      ],
+      "homework": "Write a 6-line 'language family tree' of your words: Uzbek, English, borrowed words. / 6 qatorli 'til daraxti'ni yozing.",
+      "teacher": [
+        "Answer key — quiz: 1 open; 2 open argument; 3 'Languages have borrowed from each other for centuries.'",
+        "This circle celebrates multilingualism — protect students who feel their English accent is 'wrong'; the reading helps.",
+        "The borrowing log becomes a mini-lexicon — keep it on the wall all year.",
+        "Recycles 171-172 (collocations, idioms) in a reflective frame."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 103,
+      "title": "When Online Shopping Goes Wrong",
+      "sub": "103-dars: Onlayn xaridda muammo",
+      "icon": "⚠️",
+      "accent": "e53935",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["⚠️ Report a problem with an order politely", "Buyurtmadagi muammoni muloyimlik bilan bayon qilish"],
+        ["🧷 Check information with question tags", "Ajratuvchi savollarni ishlatib ma'lumotni tekshirish"],
+        ["🤝 Ask for a refund or exchange", "Pulni qaytarishni yoki almashtirishni so'rash"]
+      ],
+      "warmup": [
+        ["😤 Bad experience", "Have you ever received the wrong product? What did you do? / Xato mahsulot olib ko'rganmisiz? Nima qildingiz?"],
+        ["☎️ First words", "How do you start a complaint politely in your language? / O'z tilingizda shikoyatni qanday boshlaysiz?"]
+      ],
+      "vocab": [
+        {"w": "refund", "p": "/REE-fund/", "u": "pulni qaytarish", "i": "💸", "x": ["I would like a full refund, please.", "To'liq pulni qaytarishingizni so'rayman."]},
+        {"w": "return", "p": "/ri-TURN/", "u": "qaytarmoq", "i": "↩️", "x": ["I want to return this jacket.", "Bu kurtkani qaytarmoqchiman."]},
+        {"w": "receipt", "p": "/ri-SEET/", "u": "chek", "i": "🧾", "x": ["Here is my receipt and order number.", "Bu mening chekim va buyurtma raqami."]},
+        {"w": "fault", "p": "/folt/", "u": "nuqson", "i": "🔧", "x": ["The screen has a fault.", "Ekranda nuqson bor."]},
+        {"w": "customer service", "p": "/KUS-te-mer SER-vis/", "u": "mijozlarga xizmat", "i": "🎧", "x": ["I called customer service twice.", "Mijozlarga xizmatga ikki marta qo'ng'iroq qildim."]},
+        {"w": "parcel", "p": "/PAR-sel/", "u": "posilka", "i": "📦", "x": ["The parcel arrived damaged.", "Posilka shikastlangan holatda keldi."]},
+        {"w": "exchange", "p": "/eks-CHAYNJ/", "u": "almashtirish", "i": "🔁", "x": ["Can I exchange it for a bigger size?", "Uni kattaroq o'lchamga almashtirsam bo'ladimi?"]},
+        {"w": "policy", "p": "/POL-e-see/", "u": "qoidalar", "i": "📜", "x": ["What is your return policy?", "Qaytarish qoidalaringiz qanday?"]},
+        {"w": "damaged", "p": "/DAM-ijd/", "u": "shikastlangan", "i": "💔", "x": ["Two books were damaged in the box.", "Qutidagi ikkita kitob shikastlangan edi."]},
+        {"w": "apologize", "p": "/a-PO-lo-jayz/", "u": "uzr so'ramoq", "i": "🙇", "x": ["The seller apologized and sent a new one.", "Sotuvchi uzr so'radi va yangisini yubordi."]}
+      ],
+      "grammar": {
+        "rule": "Question tags check information: positive sentence → negative tag, negative sentence → positive tag. **You sent it yesterday, didn't you?** / **It isn't working, is it?**",
+        "uz": "Ajratuvchi savol ma'lumotni tekshiradi: ijobiy gapga salbiy 'tag', salbiy gapga ijobiy 'tag' qo'yiladi.",
+        "ex": [
+          ["You sent the blue one, **didn't you**?", "Siz ko'kini yubordingiz, shunday emasmi?"],
+          ["The parcel isn't here yet, **is it**?", "Posilka hali kelgani yo'q, shunday emasmi?"],
+          ["You can exchange it, **can't you**?", "Uni almashtira olasiz, shunday emasmi?"]
+        ],
+        "mistake": ["Wrong: *You are the seller, isn't it?*", "Right: *You are the seller, aren't you?*", "Tag gap egasiga mos keladi ('are' → 'aren't')."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Tag", "items": [
+          "You got my order, ___?",
+          "It isn't the right size, ___?",
+          "You can send a new one, ___?",
+          "The box wasn't damaged, ___?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Refund", "Pulni qaytarish"],
+          ["Fault", "Nuqson"],
+          ["Parcel", "Posilka"],
+          ["Policy", "Qoidalar"],
+          ["Exchange", "Almashtirish"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "You want your money back, not another product. You ask for a: → a) refund b) receipt c) delivery"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "you / didn't / the parcel / send / you / ?",
+          "isn't / it / working / , is it / ?"
+        ]}
+      ],
+      "reading": {
+        "title": "Wrong Colour, Right Result",
+        "passage": "Malika ordered a green school bag for her brother's birthday. The parcel arrived quickly, but inside was a pink bag with a broken zip. She checked the order page — the photo showed green, so the mistake wasn't hers. She took a photo of the damaged bag and wrote to customer service: 'You sent the wrong colour, didn't you? I'd like an exchange.' The seller apologized the same day and sent a new bag in two days, free of charge. Malika left a five-star review because the problem was solved politely and fast.",
+        "qs": [
+          "What was wrong with the parcel?",
+          "How did Malika prove the mistake wasn't hers?",
+          "What did she ask for first?",
+          "Why did she leave a five-star review?"
+        ]
+      },
+      "listening": {
+        "title": "A Phone Call to Customer Service",
+        "qs": [
+          "1. What product is the man calling about?",
+          "2. What is the problem?",
+          "3. What does the agent check first?",
+          "4. Does he get a refund or an exchange?",
+          "5. What must he do with the old one?"
+        ],
+        "script": "Agent: Customer service, how can I help? Man: Hello. My new headphones aren't working — the left side is silent. Agent: I'm sorry. Can I check your order number, please? Man: Sure, it's SU-two-four-eight-one. Agent: Thank you... I see it arrived on Tuesday. We can exchange them. Man: Good. Agent: Please keep the old pair — the courier will collect it on Friday."
+      },
+      "writing": {
+        "title": "A Polite Complaint",
+        "task": "Write 60–80 words: a message to an online store about a problem order. Include one question tag and one polite request.",
+        "uz": "60-80 so'z: onlayn do'konga muammoli buyurtma haqida xabar yozing. Bitta ajratuvchi savol va bitta muloyim so'rov ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Service Desk Role-Play", "table": [
+          ["Customer: describe the problem", "Agent: apologize and check the order number"],
+          ["Customer: ask a question tag ('It arrived late, didn't it?')", "Agent: confirm and offer a solution"],
+          ["Customer: choose refund or exchange", "Agent: explain the next steps"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find a real product online with a bad review. Tell your partner what was wrong, using two question tags. / Sharhida muammo bo'lgan mahsulot topib, ikkita ajratuvchi savol bilan aytib bering."}
+      ],
+      "quiz": [
+        "You sent it yesterday, ___? (tag)",
+        "It isn't the right colour, ___? (tag)",
+        "Money that comes back to you is a: a) policy b) refund c) parcel",
+        "Order: isn't / working / it / ?",
+        "Make it polite: 'Give me my money back!' → '___'"
+      ],
+      "homework": "Learn the 10 new words. Write a 4-line dialogue between a customer and an agent with two tags. / 10 ta so'zni o'rganing. Mijoz va xodim o'rtasida ikkita 'tag'li 4 qatorli dialog yozing.",
+      "teacher": [
+        "Answer key — tags: 1 didn't you, 2 is it, 3 can't you, 4 was it | circle: a | order: You didn't send the parcel, did you? / It isn't working, is it?",
+        "Quiz answers: 1 didn't you, 2 is it, 3 b, 4 It isn't working, is it?, 5 Could I have a refund, please? (or similar).",
+        "Practise the rising intonation of tags before the role-play; pairs swap roles after two minutes.",
+        "Collect two or three complaint messages on the board and upgrade them together (politeness pass)."
+      ]
+    }
+  ]
+}

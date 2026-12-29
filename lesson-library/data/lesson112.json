@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 112,
+      "title": "Making Phone Calls",
+      "sub": "112-dars: Telefon qilish",
+      "icon": "📞",
+      "accent": "5e35b1",
+      "band": "b1cons",
+      "type": "normal",
+      "goals": [
+        ["📞 Make and answer calls politely", "Telefon qo'ng'iroqlarini muloyimlik bilan olib borish"],
+        ["🌀 Ask indirect questions (Could you tell me...?)", "Vositali savollar berish (Could you tell me...?)"],
+        ["📭 Take and leave messages", "Xabar qoldirish va qabul qilish"]
+      ],
+      "warmup": [
+        ["📵 Screen-free role-play", "Back-to-back with your partner: call each other and arrange to meet. / Orqangizni qaratib turib, telefon orqali uchrashuv rejalashtiring."],
+        ["🗺️ Phrases hunt", "How many phone phrases do you know already? List 5. / Nechta telefon iborasi bilasiz? Beshtasini yozing."]
+      ],
+      "vocab": [
+        {"w": "dial", "p": "/DY-el/", "u": "raqamni terimoq", "i": "🔢", "x": ["Dial the number and wait for the tone.", "Raqamni terib, signalni kutib turing."]},
+        {"w": "hang up", "p": "/hang up/", "u": "qo'ng'iroqni uzmoq", "i": "📵", "x": ["Don't hang up — hold on a second!", "Uzilmang — bir soniya kuting!"]},
+        {"w": "hold on", "p": "/hohld on/", "u": "kutib turing", "i": "⏸️", "x": ["Hold on, please, I'll get a pen.", "Kuting, ruchka olaman."]},
+        {"w": "leave a message", "p": "/leev a MES-ij/", "u": "xabar qoldirmoq", "i": "📝", "x": ["Can I leave a message for Mr Karim?", "Janob Karimga xabar qoldirsam bo'ladimi?"]},
+        {"w": "unavailable", "p": "/un-e-VAYL-e-bel/", "u": " mavjud emas, band", "i": "🚫", "x": ["She is unavailable until three o'clock.", "U uch foizgacha band."]},
+        {"w": "ring back", "p": "/ring bak/", "u": "qaytadan qo'ng'iroq qilmoq", "i": "🔁", "x": ["I'll ring you back in ten minutes.", "O'n daqiqadan keyin qo'ng'iroq qilaman."]},
+        {"w": "signal", "p": "/SIG-nel/", "u": "signal", "i": "📶", "x": ["There's no signal in the mountains.", "Tog'larda signal yo'q."]},
+        {"w": "voicemail", "p": "/VOYS-mayl/", "u": "ovozli xabar", "i": "📩", "x": ["She left a voicemail with the details.", "U tafsilotlari bilan ovozli xabar qoldirdi."]},
+        {"w": "put you through", "p": "/poot yoo throo/", "u": "qo'shib bermoq (boshqaga)", "i": "➡️", "x": ["I'll put you through to the manager.", "Meni menejer bilan bog'layman."]},
+        {"w": "take a message", "p": "/tayk a MES-ij/", "u": "xabarni qabul qilmoq", "i": "🖊️", "x": ["He isn't here — can I take a message?", "U bu yerda emas — xabarni qabul qilsammi?"]}
+      ],
+      "grammar": {
+        "rule": "Indirect questions are politer. Direct: *Where is the office?* Indirect: **Could you tell me where the office is?** Word order returns to normal (subject before verb) and no 'do'.",
+        "uz": "Vositali savollar ko'proq muloyim: 'Could you tell me...' dan keyin gap to'g'ri tartibda (ega fe'ldan oldin) keladi, 'do' ishlatilmaydi.",
+        "ex": [
+          ["**Could you tell me where** the meeting room **is**?", "Uchrashuv xonasi qayerda ekanini ayta olasizmi?"],
+          ["Do you know **when the bus leaves**?", "Avtobus qachon ketishini bilasizmi?"],
+          ["**Could I ask who** is calling?", "Kim qo'ng'iroq qilayotganini so'rasam bo'ladimi?"]
+        ],
+        "mistake": ["Wrong: *Could you tell me where is the office?*", "Right: *Could you tell me where the office is?*", "Vositali savolda fe'l egadan keyin keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Make It Indirect", "items": [
+          "Where is the pharmacy? → Could you tell me ___?",
+          "What time does the shop open? → Do you know ___?",
+          "Is Mr Ali in? → Could you tell me ___?",
+          "When will the taxi arrive? → Do you know ___?"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Hold on", "Kutib turing"],
+          ["Hang up", "Qo'ng'iroqni uzmoq"],
+          ["Voicemail", "Ovozli xabar"],
+          ["Ring back", "Qaytadan qo'ng'iroq qilmoq"],
+          ["Take a message", "Xabarni qabul qilmoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The line is bad and you can't hear. You say: → a) Could you speak up, please? b) Hang up now! c) No signal, bye."
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "me / Could / tell / you / when / he / arrives / ?",
+          "message / Can / a / I / leave / ?"
+        ]}
+      ],
+      "reading": {
+        "title": "The Call That Saved Saturday",
+        "passage": "On Friday evening, Kamola needed to change her appointment at the photo studio, but she hates phone calls in English. She prepared first: she wrote her questions in a notebook — 'Could you tell me what time you close?' and 'Could I ask how much a family photo costs?' Then she dialed. The receptionist answered on the second ring. Kamola asked her indirect questions slowly and clearly. The receptionist told her the studio closed at seven and offered a Saturday slot. 'Hold on, please,' Kamola said, checking her diary. 'Yes — Saturday at noon is perfect.' It was the easiest call she had ever made, and her grandmother's birthday photos were safe.",
+        "qs": [
+          "Why did Kamola prepare before calling?",
+          "Which two questions did she write?",
+          "What did the receptionist offer?",
+          "When is the photo session?"
+        ]
+      },
+      "listening": {
+        "title": "Wrong Number, Right Help",
+        "qs": [
+          "1. Who does the caller ask for?",
+          "2. Why is that person unavailable?",
+          "3. What does the receptionist offer?",
+          "4. When will the manager ring back?",
+          "5. What does the caller ask at the end?"
+        ],
+        "script": "Receptionist: Good morning, City Gym. Caller: Hello. Could I speak to the manager, please? Receptionist: I'm afraid he's unavailable — he's teaching until eleven. Caller: Oh. Could you take a message? Receptionist: Of course. Caller: Please ask him to ring me back after eleven. And could you tell me what time the pool opens? Receptionist: At eight, every day. Caller: Thank you very much!"
+      },
+      "writing": {
+        "title": "Voicemail Script",
+        "task": "Write 50–70 words: a voicemail to a company. Say who you are, why you are calling, and ask one indirect question. Finish politely.",
+        "uz": "50-70 so'z: kompaniyaga ovozli xabar yozing. O'zingizni tanishtiring, sababni ayting va bitta vositali savol bering."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Phone Role-Plays", "table": [
+          ["Caller: ask when the office opens (indirect question)", "Receptionist: answer + offer help"],
+          ["Caller: the person you need is unavailable", "Receptionist: take a message"],
+          ["Caller: the signal is bad", "Receptionist: suggest ringing back"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "With your partner back-to-back, call each other's 'companies' and solve one problem in English. / Juftligingiz bilan orqa-to'q qo'ng'iroq o'ynab, bir muammoni hal qiling."}
+      ],
+      "quiz": [
+        "Could you tell me where ___? (the station is / is the station)",
+        "Do you know when ___? (the class starts / does the class start)",
+        "He can't talk now. He is: a) unavailable b) signal c) dial",
+        "Order: you / put / through / I'll / to / her / .",
+        "Make it polite: 'Where is your manager?' → '___'"
+      ],
+      "homework": "Learn the 10 new words. Write a 5-line phone dialogue with two indirect questions. / 10 ta so'zni o'rganing. Ikkita vositali savolli 5 qatorli telefon dialogi yozing.",
+      "teacher": [
+        "Answer key — fill: 1 where the pharmacy is, 2 what time the shop opens, 3 if/whether Mr Ali is in, 4 when the taxi will arrive | circle: a | order: Could you tell me when he arrives? / Can I leave a message?",
+        "Quiz answers: 1 the station is, 2 the class starts, 3 a, 4 I'll put you through to her., 5 Could you tell me where your manager is?",
+        "Back-to-back role-play removes gestures — it's the fastest way to expose missing phrases.",
+        "Note 'Could I ask who is calling?' — inversion stays because it is still a direct question frame."
+      ]
+    }
+  ]
+}

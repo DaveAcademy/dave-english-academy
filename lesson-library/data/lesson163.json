@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 163,
+      "title": "Media Literacy",
+      "sub": "163-dars: Mediasavodxonlik",
+      "icon": "📰",
+      "accent": "455a64",
+      "band": "b2found",
+      "type": "normal",
+      "goals": [
+        ["📰 Spot fake news and clickbait", "Soxta yangiliklarni ajratish"],
+        ["🗣️ Report claims with say / claim / admit / deny", "Da'volarni turli fe'llar bilan yetkazish"],
+        ["🧪 Fact-check like a journalist", "Jurnalistdagidek tekshirish"]
+      ],
+      "warmup": [
+        ["📰 True or fake?", "Two headlines on the board — one real, one fake. Vote and explain! / Ikkala sarlavha: bittasi rost, bittasi soxta. Ovoz bering!"],
+        ["🎣 Clickbait hunt", "Write the most clickbaity headline you can in five words. / Eng qiziqarli 'clickbait' sarlavhani yozing."]
+      ],
+      "vocab": [
+        {"w": "fake news", "p": "/fayk nyooz/", "u": "soxta yangilik", "i": "🚫", "x": ["Fake news spreads faster than facts.", "Soxta yangilik faktlardan tez tarqaladi."]},
+        {"w": "verify", "p": "/VER-e-fy/", "u": "tekshirib aniqlamoq", "i": "✅", "x": ["Verify the source before you share.", "Ulashishdan oldin manbani tekshiring."]},
+        {"w": "bias", "p": "/BY-es/", "u": "qarash, tarafkashlik", "i": "⚖️", "x": ["Every outlet has some bias.", "Har nashrda biroz tarafkashlik bor."]},
+        {"w": "clickbait", "p": "/KLIK-bayt/", "u": "bosishga undovchi sarlavha", "i": "🖱️", "x": ["The headline promised what the article denied.", "Sarlavha maqola inkor etgan narsani va'da qilgan."]},
+        {"w": "source", "p": "/sohrs/", "u": "manba", "i": "🔗", "x": ["Two independent sources confirmed it.", "Ikkala mustaqil manba tasdiqladi."]},
+        {"w": "fact-check", "p": "/FAKT-chek/", "u": "faktni tekshirmoq", "i": "🔍", "x": ["Fact-checkers examined the video frame by frame.", "Tekshiruvchilar videoni kadrlab ko'zdan kechirdi."]},
+        {"w": "spread", "p": "/spred/", "u": "tarqamoq", "i": "📡", "x": ["The rumour spread within hours.", "G'iybat soatlar ichida tarqaldi."]},
+        {"w": "claim", "p": "/klaym/", "u": "da'vo qilmoq", "i": "📢", "x": ["The site claimed that the bridge was closing.", "Sayt ko'prik yopilishini da'vo qildi."]},
+        {"w": "admit", "p": "/ed-MIT/", "u": "iqror bo'lmoq", "i": "😅", "x": ["The channel admitted that the photo was old.", "Kanal surat eski bo'lganini iqror qildi."]},
+        {"w": "deny", "p": "/di-NY/", "u": "inkor etmoq", "i": "🙅", "x": ["Officials denied that any rules had changed.", "Rasmiylar qoidalarning o'zgarganini inkor etishdi."]}
+      ],
+      "grammar": {
+        "rule": "**Reporting verbs** carry attitude: **claim** (unproven), **admit** (reluctantly true), **deny** (says it's false), **explain** (makes clear), + **that**-clause or **-ing**: *He **claimed that** the video was real. / She **admitted making** the mistake. / They **denied that** anything had leaked.*",
+        "uz": "Xabar berish fe'llari munosabat bildiradi: 'claim' — isbotlanmagan, 'admit' — iqror, 'deny' — inkor; 'that' yoki '-ing' bilan.",
+        "ex": [
+          ["The site **claimed that** the medicine cured everything.", "Sayt dori hamma kasalni davolaydi deb da'vo qildi."],
+          ["She **admitted sharing** the photo without checking.", "U tekshirmay ulashgani iqror bo'ldi."],
+          ["They **denied that** the data **had been sold**.", "Ular ma'lumot sotilganini inkor etishdi."]
+        ],
+        "mistake": ["Wrong: *He denied that he has made it.*", "Right: *He denied that he had made it.*", "'Deny that' + o'tmish zamon siljishi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "claim / admit / deny / explain", "items": [
+          "The company ___ ___ (admit) selling user data.",
+          "The post ___ ___ (claim) that a famous singer had died.",
+          "The ministry ___ ___ (deny) that schools would close.",
+          "The expert ___ ___ (explain) how the photo was edited."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Verify", "Tekshirmoq"],
+          ["Bias", "Tarafkashlik"],
+          ["Clickbait", "Bosishga undovchi sarlavha"],
+          ["Spread", "Tarqamoq"],
+          ["Fact-check", "Faktni tekshirmoq"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "'The star admitted faking the video' means: → a) he says it's false b) he agrees it's true c) he never spoke"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "that / claimed / The site / the lake / had frozen / .",
+          "denied / They / that / anything / had leaked / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Flood That Never Was",
+        "passage": "At 7 a.m., a video claimed that a district dam had broken and that families should evacuate immediately. By nine, it had spread to forty school group chats. But the maths teacher, whose hobby is fact-checking, asked one question: where is the original? A five-minute reverse image search found the same footage from a 2019 flood in another country. At noon, the local authorities denied that anything had happened, and the person who first shared the video admitted having received it from an unknown channel. The news site that had repeated the claim published a correction and explained how the hoax worked: an old video, a new caption, and a deadline-free audience. 'Sharing before verifying,' our teacher said, 'is how one lie borrows a thousand voices.'",
+        "qs": [
+          "What did the 7 a.m. video claim?",
+          "How was it exposed?",
+          "Who admitted what?",
+          "What is the teacher's lesson?"
+        ]
+      },
+      "listening": {
+        "title": "Newsroom Correction",
+        "qs": [
+          "1. What had the channel claimed earlier?",
+          "2. What did the editor admit?",
+          "3. What did the government deny?",
+          "4. What is being explained to viewers?",
+          "5. What will be verified before the next bulletin?"
+        ],
+        "script": "Editor: A correction. Yesterday we claimed that the bridge repairs would take six months. The engineer admitted giving us the wrong figure; it's six weeks. The ministry denies that any budget was cut. We're explaining how the error happened: a misread report. Every figure in tonight's bulletin will be verified against two sources before we broadcast."
+      },
+      "writing": {
+        "title": "The Correction Notice",
+        "task": "Write 100–120 words: a newsroom correction about a false story. Use claim, admit, deny and explain once each.",
+        "uz": "100-120 so'z: soxta xabar uchun tuzatish. To'rtta xabar fe'lini ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Fact-Check Desk", "table": [
+          ["Editor: 'This story claims that... Check it.'", "Checker: verify with two questions (source? date?)"],
+          ["Checker: report findings ('The page admitted... / denies...')", "Editor: decide — publish, correct or reject"],
+          ["Both: write the one-line correction", "Swap roles with a new story"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one suspicious post online this week. Report what it claimed and how you verified (or failed to verify) it. / Shubhali post topib, tekshirish jarayonini ayting."}
+      ],
+      "quiz": [
+        "The official ___ that the video was old. (admitted/denied)",
+        "Nobody ___ that the story was true. (claimed/explained)",
+        "Checking before sharing is called: a) fact-checking b) clickbait c) bias",
+        "Order: that / admitted / She / the photo / was edited / .",
+        "Correct: 'They denied that they have leaked it.'"
+      ],
+      "homework": "Learn the 10 new words. Write 4 sentences about a real or invented rumour using all four reporting verbs. / 10 ta so'zni o'rganing. G'iybat haqida 4 ta gap yozing.",
+      "teacher": [
+        "Answer key — fill: 1 admitted, 2 claimed, 3 denied, 4 explained | circle: b | order: The site claimed that the lake had frozen. / They denied that anything had leaked.",
+        "Quiz answers: 1 admitted, 2 claimed, 3 a, 4 She admitted that the photo had been edited. (or admitted editing), 5 They denied that they had leaked it.",
+        "Reporting verbs + attitude is the target; backshift is assumed from L129-130 — quick-check it, don't reteach it.",
+        "The reverse-image-search demo takes 3 minutes and lands the whole lesson."
+      ]
+    }
+  ]
+}

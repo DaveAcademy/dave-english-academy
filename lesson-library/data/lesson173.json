@@ -1,0 +1,68 @@
+{
+  "lessons": [
+    {
+      "n": 173,
+      "title": "Comedy Sketch Workshop",
+      "sub": "173-dars: Komediya syujeti ustaxonasi",
+      "icon": "😂",
+      "accent": "fdd835",
+      "band": "b2found",
+      "type": "workshop",
+      "goals": [
+        ["😂 Write and perform a comic sketch", "Komik syujetni yozish va ijro etish"],
+        ["🎭 Reuse idioms and informal register", "Idioma va erkin uslubni qayta ishlatish"],
+        ["⏱️ Land the joke with timing", "Hazilni to'g'ri vaqtda yetkazish"]
+      ],
+      "warmup": [
+        ["😂 Joke anatomy", "Every sketch = normal situation + one wrong thing + reaction. Match the parts! / Har syujet: oddiy vaziyat + bitta noto'g'ri narsa + reaksiya."],
+        ["🎭 Freeze punchline", "Groups act 'a misunderstanding at a café' — freeze at the punchline! / Kafedagi tushunmovchilik sahnasini ijro eting."]
+      ],
+      "vocab": [
+        {"w": "punchline", "p": "/PUNCH-layn/", "u": "hazolining yakuniy so'zi", "i": "🎯", "x": ["Save the punchline for the last second.", "Punchlineni oxirgi soniyaga qoldiring."]},
+        {"w": "misunderstanding", "p": "/mis-un-der-STAN-ding/", "u": "tushunmovchilik", "i": "🤯", "x": ["The whole sketch hangs on one misunderstanding.", "Syujet bitta tushunmovchilikka tayanadi."]},
+        {"w": "deadpan", "p": "/DED-pan/", "u": "jiddiy yuz bilan (hazil)", "i": "😐", "x": ["Deadpan delivery makes it funnier.", "Jiddiy yuz bilan aytilsa yanada hazil bo'ladi."]},
+        {"w": "prop", "p": "/prop/", "u": "sahna buyumi", "i": "🎩", "x": ["One prop is enough — keep it simple.", "Bitta buyum yetadi — soddalik muhim."]},
+        {"w": "punchy", "p": "/PUN-chee/", "u": "qisqa va zarbali", "i": "⚡", "x": ["Keep lines punchy: five words, maximum.", "Satrlar zarbali bo'lsin: ko'pi bilan besh so'z."]},
+        {"w": "applause", "p": "/e-PLOZ/", "u": "olqish", "i": "👏", "x": ["Earn your applause with timing, not volume.", "Olqish vaqtni to'g'ri tanlashdan keladi."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Sketch Machine", "items": [
+          "Teams of three: two actors + one director. Situation cards: 'the phone call', 'the translation disaster', 'the exam morning', 'the lost tourist'.",
+          "Write a 90-second sketch (10-14 punchy lines) with at least three idioms and one misunderstanding.",
+          "Rehearse twice, then perform. Class awards: Best Punchline, Best Deadpan, Best English."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Punchline", "Yakuniy hazil"],
+          ["Misunderstanding", "Tushunmovchilik"],
+          ["Deadpan", "Jiddiy yuz bilan"],
+          ["Prop", "Sahna buyumi"],
+          ["Punchy", "Qisqa va zarbali"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "The last, funniest line of a sketch is the: → a) prop b) punchline c) applause"
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "Setup and Punchline", "body": "One-liner round: 'School would be better if...' — the funnier and cleaner, the better. Deadpan encouraged! / Bir gaplik hazillar raundi."},
+        {"t": "partner", "title": "The Directors", "table": [
+          ["Director: 'Say it again — slower, deadpan.'", "Actor: adapt the delivery"],
+          ["Director: 'Cut two words from the punchline.'", "Actor: feel the difference"],
+          ["All: final performance", "Class votes with applause meter"]
+        ]},
+        {"t": "mission", "title": "Laugh Wall", "body": "Post the best sketch lines on the class wall. Read them in a week — do they still work? / Eng yaxshi satrlarni devorga iling va bir haftadan keyin o'qing."}
+      ],
+      "quiz": [
+        "Give one idiom that could be a punchline.",
+        "What makes a line 'punchy'? One sentence.",
+        "Order: beans / spilled / Who / the / ?"
+      ],
+      "homework": "Polish your sketch script for the class archive. / Syujet matnini yakunlang.",
+      "teacher": [
+        "Answer key — quiz: 1 e.g. 'It cost an arm and a leg!'; 2 e.g. 'Short, rhythmic, ending on the strongest word.'; 3 Who spilled the beans?",
+        "Comedy is high-risk, high-reward: forbid mocking real people — target situations, not classmates.",
+        "The idiom requirement (3+) is what keeps this a LANGUAGE workshop, not a drama club.",
+        "Timing beats volume: rehearse the pause before the punchline explicitly."
+      ]
+    }
+  ]
+}

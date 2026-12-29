@@ -1,0 +1,115 @@
+{
+  "lessons": [
+    {
+      "n": 124,
+      "title": "Space Exploration",
+      "sub": "124-dars: Kosmik tadqiqotlar",
+      "icon": "🚀",
+      "accent": "283593",
+      "band": "b1strong",
+      "type": "normal",
+      "goals": [
+        ["🚀 Tell the story of a space mission", "Kosmik missiya hikoyasini aytish"],
+        ["⏪ Mix Past Perfect and Past Simple in narrative", "Hikoyada ikki o'tmish zamonini aralashtirish"],
+        ["🌌 Discuss why humans explore space", "Nega odam kosmosni o'rganishini muhokama qilish"]
+      ],
+      "warmup": [
+        ["🚀 First word", "First word you think of about space. Go around the class! / Kosmos haqidagi birinchi so'zingiz."],
+        ["🌌 Would you go?", "If a safe flight to Mars existed, would you go? Why? / Marsga xavfsiz parvoz bo'lsa, bormas edingizmi?"]
+      ],
+      "vocab": [
+        {"w": "launch", "p": "/lonch/", "u": "uchirish (raketani)", "i": "🚀", "x": ["The rocket launched at dawn.", "Raketa tongda uchirildi."]},
+        {"w": "orbit", "p": "/OR-bit/", "u": "orbita", "i": "🛰️", "x": ["The station orbits Earth every 90 minutes.", "Stansiya har 90 daqiqada Yerni aylanadi."]},
+        {"w": "astronaut", "p": "/AS-tro-nort/", "u": "astronavt", "i": "👨‍🚀", "x": ["Astronauts train for years.", "Astronavtlar yillar davomida tayyorgarlik ko'radi."]},
+        {"w": "satellite", "p": "/SAT-e-lyt/", "u": "sun'iy yo'ldosh", "i": "🛰️", "x": ["Weather satellites watch the clouds.", "Ob-havo yo'ldoshlari bulutlarni kuzatadi."]},
+        {"w": "spacecraft", "p": "/SPAYS-kraft/", "u": "kosmik kema", "i": "🛸", "x": ["The spacecraft sent photos back home.", "Kosmik kema uyga suratlar yubordi."]},
+        {"w": "landing", "p": "/LAN-ding/", "u": "qo'nish", "i": "🌕", "x": ["The Moon landing changed history.", "Oyga qo'nish tarixni o'zgartirdi."]},
+        {"w": "mission", "p": "/MISH-en/", "u": "missiya", "i": "🎯", "x": ["The mission lasted six months.", "Missiya olti oy davom etdi."]},
+        {"w": "float", "p": "/floht/", "u": "suzmoq (havoda)", "i": "🎈", "x": ["In space, everything floats.", "Kosmida hamma narsa suzadi."]},
+        {"w": "telescope", "p": "/TEL-e-skohp/", "u": "teleskop", "i": "🔭", "x": ["The telescope found a new planet.", "Teleskop yangi sayyora topdi."]},
+        {"w": "countdown", "p": "/KOWNT-dOwn/", "u": "hisob teskari", "i": "🔟", "x": ["The countdown stopped at T-minus ten.", "Teskari hisob o'n qoldi."]
+        }
+      ],
+      "grammar": {
+        "rule": "Narrative mix: **Past Perfect** for background before the key event, **Past Simple** for the events in order. *The crew **had trained** for five years. On 20 July, they **landed**. Everyone **cheered**.*",
+        "uz": "Hikoyada: Past Perfect — asosiy voqeadan oldingi tayyorgarlik/voqealar; Past Simple — asosiy voqealar tartibi.",
+        "ex": [
+          ["The astronauts **had trained** for years before the launch **happened**.", "Uchirish bo'lmishidan oldin astronavtlar yillab tayyorlanishgan edi."],
+          ["The spacecraft **had travelled** for months when it finally **reached** Mars.", "Marsga yetganda kema oylab uchgan edi."],
+          ["They **had finished** all tests, so the mission **began** on time.", "Barcha sinovlar tugagani uchun missiya o'z vaqtida boshlandi."]
+        ],
+        "mistake": ["Wrong: *Before they landed, they trained for years.* (loses 'earlier')", "Right: *Before they landed, they had trained for years.*", "Oldingi harakatga 'had' kerak."]
+      },
+      "practice": [
+        {"t": "fill", "title": "Complete the Narrative", "items": [
+          "Before the launch, the engineers ___ (check) everything twice.",
+          "The spacecraft ___ (orbit) Earth when the alarm ___ (ring).",
+          "By 1969, humans ___ (walk) on the Moon.",
+          "The astronauts ___ (float) out of the spacecraft and ___ (collect) samples."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Launch", "Uchirish"],
+          ["Orbit", "Orbita"],
+          ["Landing", "Qo'nish"],
+          ["Mission", "Missiya"],
+          ["Telescope", "Teleskop"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "A person who travels to space: → a) viewer b) astronaut c) reporter"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "had / trained / The crew / for years / .",
+          "launched / The rocket / at dawn / ."
+        ]}
+      ],
+      "reading": {
+        "title": "Mission Sunrise",
+        "passage": "Mission Sunrise began long before its launch. By 2031, the engineering team had spent seven years building the spacecraft, and the two astronauts had trained in three different countries. They had practised every emergency until the answers became automatic. The rocket launched in March, and for two weeks the crew floated above the Earth, checking equipment and taking photos of melting glaciers. When they finally landed in the desert, helicopters had already been waiting for an hour. What had the mission achieved? Better maps of the ice, new tests of solar sails — and, most importantly, proof that two people from Uzbekistan's partner programme could live and work safely in orbit for fourteen days.",
+        "qs": [
+          "How long had the team built the spacecraft?",
+          "What had the astronauts practised until it was automatic?",
+          "What was the crew doing for two weeks?",
+          "What proof did the mission give?"
+        ]
+      },
+      "listening": {
+        "title": "Control Room Recording",
+        "qs": [
+          "1. What had the engineers finished before dawn?",
+          "2. What happened at T-minus zero?",
+          "3. What had the spacecraft reached by May?",
+          "4. How long had it been sending data?",
+          "5. What will happen next year?"
+        ],
+        "script": "Control: All checks complete — the engineers had finished by midnight. Countdown: ten, nine... zero. Launch! Commentator: The rocket has lifted off beautifully. By May, the spacecraft had reached the orbit of Mars. It had been sending data for six months when the signal strengthened. Next year, the team will launch Mission Sunrise 2."
+      },
+      "writing": {
+        "title": "Mission Report",
+        "task": "Write 80–100 words: report on a real or imaginary space mission. Use Past Perfect twice and Past Simple for the main events.",
+        "uz": "80-100 so'z: haqiqiy yoki tasavvuriy missiya hisoboti. Past Perfect ikki marta, Past Simple asosiy voqealar uchun."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Mission Timeline", "table": [
+          ["A: give the first event ('The rocket launched...')", "B: add earlier background ('Before that, they had...')"],
+          ["A: give the next event", "B: add earlier background again"],
+          ["Together: finish with the mission's result", "Use 'had achieved' in the final sentence"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Ask three classmates: 'Would you travel to space?' Report the class result with numbers ('Four of five said...'). / Uch sinfdoshdan so'rang va natijani raqamlar bilan aytib bering."}
+      ],
+      "quiz": [
+        "Before the landing, the crew ___ (sleep) very little.",
+        "The station goes around Earth — it is in: a) orbit b) countdown c) mission",
+        "By last night, the telescope ___ (find) three new comets.",
+        "Order: had / months / The spacecraft / for / travelled / .",
+        "Choose the earlier action: 'They ate dinner. They had landed.' → ___"
+      ],
+      "homework": "Learn the 10 new words. Write a 6-sentence mission story mixing Past Perfect and Past Simple. / 10 ta so'zni o'rganing. 6 gaplik missiya hikoyasi yozing.",
+      "teacher": [
+        "Answer key — fill: 1 had checked, 2 was orbiting / rang, 3 had walked, 4 floated / collected | circle: b | order: The crew had trained for years. / The rocket launched at dawn.",
+        "Quiz answers: 1 had slept, 2 a, 3 had found, 4 The spacecraft had travelled for months., 5 They had landed (earlier).",
+        "Keep the rule simple: Past Perfect = 'the earlier past'. Everything else stays Past Simple.",
+        "Link back to L123 before the writing task — same tense, new topic."
+      ]
+    }
+  ]
+}

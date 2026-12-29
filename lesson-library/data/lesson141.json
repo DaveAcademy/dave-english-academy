@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "n": 141,
+      "title": "Advertising and Brands",
+      "sub": "141-dars: Reklama va brendlar",
+      "icon": "📢",
+      "accent": "f57c00",
+      "band": "b2bridge",
+      "type": "normal",
+      "goals": [
+        ["📢 Analyse how adverts persuade us", "Reklama bizni qanday ishontirishini tahlil qilish"],
+        ["🎯 Use persuade / convince + object + to", "'persuade/convince + obyekt + to' tuzilmasi"],
+        ["🧠 Create a mini advertising campaign", "Mini reklama kampaniyasini yaratish"]
+      ],
+      "warmup": [
+        ["📺 Ad recall", "Name an advert you remember. Why did it stick? / Yodda qolgan reklamani ayting. Nima uchun qoldi?"],
+        ["🏷️ Brand power", "Would you pay more for a famous brand? Why (not)? / Mashhur brendga ko'proq to'lasizmi?"]
+      ],
+      "vocab": [
+        {"w": "advert", "p": "/AD-vet/", "u": "reklama", "i": "📺", "x": ["The advert persuaded me to try it.", "Reklama meni sinab ko'rishga ishontirdi."]},
+        {"w": "slogan", "p": "/SLOH-gen/", "u": "shior", "i": "💬", "x": ["A good slogan is easy to remember.", "Yaxshi shior eslab qolish oson."]},
+        {"w": "brand", "p": "/brand/", "u": "brend", "i": "🏷️", "x": ["The brand targets young drivers.", "Brend yosh haydovchilarga qaratilgan."]},
+        {"w": "campaign", "p": "/kam-PAYN/", "u": "kampaniya", "i": "📣", "x": ["The campaign convinced thousands to recycle.", "Kampaniya minglarni qayta ishlashga ishontirdi."]},
+        {"w": "target audience", "p": "/TAR-git OR-dee-ens/", "u": "maqsadli auditoriya", "i": "🎯", "x": ["The target audience is teenagers.", "Maqsadli auditoriya — o'smirlar."]},
+        {"w": "influence", "p": "/IN-floo-ens/", "u": "ta'sir qilmoq", "i": "🧲", "x": ["Adverts influence what we buy.", "Reklamalar xaridlarimizga ta'sir qiladi."]},
+        {"w": "logo", "p": "/LOH-goh/", "u": "logo", "i": "🔤", "x": ["The logo appears in every advert.", "Logo har reklamada ko'rinadi."]},
+        {"w": "billboard", "p": "/BIL-bord/", "u": "reklama taxtasi", "i": "🛣️", "x": ["The billboard persuaded nobody — it was boring.", "Reklama taxtasi hech kimni ishontirmadi."]},
+        {"w": "slogan writer", "p": "/SLOH-gen RY-ter/", "u": "shior muallifi", "i": "✍️", "x": ["A slogan writer needs three words, maximum.", "Shior muallifiga ko'pi bilan uch so'z kerak."]},
+        {"w": "consumer", "p": "/kon-SYOO-mer/", "u": "iste'molchi", "i": "🛍️", "x": ["Smart consumers question every claim.", "Aqlli iste'molchilar har da'voni so'raydi."]}
+      ],
+      "grammar": {
+        "rule": "**persuade + object + to + verb** (they succeeded) and **convince + object + that / to** (they agreed in mind): *The advert **persuaded me to buy** it.* *The review **convinced me that** it was worth it.*",
+        "uz": "'persuade + obyekt + to + fe'l' (ko'ndirishga erishildi), 'convince + obyekt + that/to' (aqlan ishontirildi).",
+        "ex": [
+          ["The poster **persuaded** students **to visit** the gallery.", "Poster o'quvchilarni galereyaga borishga ko'ndirdi."],
+          ["Her argument **convinced** me **that** the brand is overpriced.", "Uning dalili meni brend qimmat deb ishontirdi."],
+          ["They **persuaded** the council **to change** the design.", "Ular kengashni dizaynni o'zgartirishga ko'ndirishdi."]
+        ],
+        "mistake": ["Wrong: *They persuaded me buying it.*", "Right: *They persuaded me to buy it.*", "'Persuade'dan keyin 'to + fe'l' keladi."]
+      },
+      "practice": [
+        {"t": "fill", "title": "persuade or convince?", "items": [
+          "The trailer persuaded us ___ (watch) the film.",
+          "The data convinced the manager ___ the plan was safe.",
+          "She persuaded her brother ___ (lend) her the bike.",
+          "Nothing can convince me ___ (change) my team!"
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Slogan", "Shior"],
+          ["Campaign", "Kampaniya"],
+          ["Billboard", "Reklama taxtasi"],
+          ["Target audience", "Maqsadli auditoriya"],
+          ["Consumer", "Iste'molchi"]
+        ]},
+        {"t": "circle", "title": "Circle the Answer", "items": [
+          "Adverts aim to change what we buy. They: → a) influence us b) ignore us c) interview us"
+        ]},
+        {"t": "order", "title": "Build the Sentence", "items": [
+          "to / persuaded / The advert / me / try / it / .",
+          "that / convinced / Her words / me / the price was fair / were / ."
+        ]}
+      ],
+      "reading": {
+        "title": "The Three-Second Rule",
+        "passage": "Marketing experts say a billboard has three seconds to persuade a driver to look again. The team whose campaign won last year's advertising prize understood this perfectly. Their poster, which showed only a red umbrella and two words — 'Rain? Later.' — convinced 60% of viewers that the weather app was worth downloading. Nothing else: no logo parade, no discount shouting. The creative director, whose career began in Tashkent, says the industry persuades best when it respects the audience. 'We never convince people that they need something,' she explains. 'We persuade them to notice something they already need.' Her next campaign targets parents, and its first sketch already made her own mother laugh.",
+        "qs": [
+          "How long does a billboard have to work?",
+          "What did the winning poster show?",
+          "What did it convince viewers of?",
+          "What does the director say about persuasion?"
+        ]
+      },
+      "listening": {
+        "title": "The Pitch Meeting",
+        "qs": [
+          "1. What product is the campaign for?",
+          "2. What slogan did the writer present?",
+          "3. What did the manager say about the target audience?",
+          "4. What persuaded the manager to approve it?",
+          "5. When will the campaign start?"
+        ],
+        "script": "Manager: Show me the concept. Writer: One image, three words: 'Breathe. Walk. Live.' — for the new sneakers. Manager: Our target audience is walkers over forty. Will this convince them? Writer: The photo of the mountain path will persuade them that walking is freedom, not exercise. Manager: ...Approved. We start on Monday."
+      },
+      "writing": {
+        "title": "Sell It!",
+        "task": "Write 80–100 words: an advert text for a product you choose. Include a slogan, a claim, and one 'persuade/convince' sentence.",
+        "uz": "80-100 so'z: mahsulot uchun reklama matni. Shior, da'vo va bitta 'persuade/convince' gapini ishlating."
+      },
+      "speaking": [
+        {"t": "partner", "title": "Ad Agency", "table": [
+          ["Client: describe your boring product", "Agency: pitch a slogan and a poster idea"],
+          ["Client: 'Will this persuade teenagers?'", "Agency: convince the client with one argument"],
+          ["Client: approve or refuse", "Agency: respond professionally"]
+        ]},
+        {"t": "mission", "title": "Real-Life Mission", "body": "Find one advert this week (anywhere). Report: its target audience and the technique it used. / Bu hafta bitta reklama topib, auditoriyasi va usulini ayting."}
+      ],
+      "quiz": [
+        "The advert persuaded me ___ (buy) the phone.",
+        "She convinced me ___ the plan was risky. (that/to)",
+        "A short memorable phrase is a: a) logo b) slogan c) billboard",
+        "Order: to / The trailer / persuaded / us / book tickets / .",
+        "Correct: 'They persuaded me that buying it.'"
+      ],
+      "homework": "Learn the 10 new words. Write a 3-line advert for something in your bag. / 10 ta so'zni o'rganing. Sumkadagi narsa uchun 3 qatorli reklama yozing.",
+      "teacher": [
+        "Answer key — fill: 1 to watch, 2 that, 3 to lend, 4 to change | circle: a | order: The advert persuaded me to try it. / Her words convinced me that the price was fair.",
+        "Quiz answers: 1 to buy, 2 that, 3 b, 4 The trailer persuaded us to book tickets., 5 They persuaded me to buy it. / They convinced me to buy it.",
+        "persuade vs convince: both can take 'object + to', but 'convince that...' is belief, 'persuade to...' is action — the fill drill targets exactly this.",
+        "This lesson opens LEVEL D — announce the band shift and what it means (longer texts, register, B2 path)."
+      ]
+    }
+  ]
+}

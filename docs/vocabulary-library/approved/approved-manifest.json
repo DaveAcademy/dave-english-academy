@@ -1,0 +1,42 @@
+﻿{
+    "content_version":  "APPROVED-R2-2026-11-26",
+    "status":  "APPROVED (O8 closed)",
+    "approved_at":  "2026-11-26",
+    "approval_basis":  "Owner Phase 1.17 explicit decisions: Q1 yes (14 editorial recommendations), Q2 yes (five batches), Q3 fotixa toʻy, Q4 choychaqa with note, Q5 final approval + O8 closure, Batch 6 approved",
+    "total_entries":  565,
+    "by_topic":  [
+                     "city-places: 37",
+                     "culture-traditions: 1",
+                     "daily-life: 78",
+                     "education-school: 46",
+                     "emotions-opinions: 28",
+                     "family-relationships: 43",
+                     "food-drink: 73",
+                     "health-body: 46",
+                     "home-furniture: 68",
+                     "media-arts: 1",
+                     "people-appearance: 50",
+                     "shopping-money: 39",
+                     "thinking-learning: 26",
+                     "time-dates: 29"
+                 ],
+    "by_cefr":  [
+                    "A1: 330",
+                    "A2: 123",
+                    "B1: 74",
+                    "B2: 38"
+                ],
+    "by_source":  ": 565",
+    "needs_review_remaining":  0,
+    "dataset_sha256":  "80431C38791F30C94A44FE749F3DD1803B5BD46242A7280FE0B49CE37AD0B829",
+    "dataset_file":  "docs/vocabulary-library/approved/approved-dataset.csv",
+    "input_hashes":  {
+                         "B4":  "0A6526AF1071E3E5",
+                         "B2":  "F59FDFB6117B21AD",
+                         "B6":  "BDF6B95371F37D56",
+                         "B1":  "4B6B41B24670628A",
+                         "B5":  "1D5A1A678AECD33C",
+                         "B3":  "200B70D030D2D42C"
+                     },
+    "o8":  "CLOSED — all prerequisites passed (decisions recorded, hashes verified, corrections applied deterministically, Batch 6 integrated, 565 accounted for, 0 duplicates, content checks passed, manifest generated, rollback documented)"
+}

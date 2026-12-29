@@ -1,0 +1,65 @@
+{
+  "lessons": [
+    {
+      "n": 108,
+      "title": "Speaking Circle: Money and Me",
+      "sub": "108-dars: Gapirish to'garagi — Pul va men",
+      "icon": "🗣️",
+      "accent": "6d4c41",
+      "band": "b1cons",
+      "type": "speaking",
+      "goals": [
+        ["💬 Discuss money habits fluently", "Pul odatlari haqida ravon gapirish"],
+        ["🎯 Give reasons for your choices", "Tanlovingizga sabab keltirish"],
+        ["👂 Listen actively and ask follow-ups", "Diqqat bilan tinglab, davomiy savol berish"]
+      ],
+      "warmup": [
+        ["🔁 Speed round", "Stand in a circle. Answer fast: 'Something I saved for...', 'Something I never buy...'. / Doirada turib tez javob bering."],
+        ["🧠 Word warm-up", "Review: save, spend, afford, budget, bargain. Use each in one sentence about yourself. / Har so'z bilan o'zingiz haqida bitta gap ayting."]
+      ],
+      "vocab": [
+        {"w": "habit", "p": "/HAB-it/", "u": "odat", "i": "🔁", "x": ["Saving every week is a good habit.", "Har hafta tejash — yaxshi odat."]},
+        {"w": "pocket money", "p": "/PO-kit MUN-ee/", "u": "cho'pga pul", "i": "👛", "x": ["I got pocket money when I was seven.", "Yetti yoshimda cho'pga pul olardim."]},
+        {"w": "waste", "p": "/wayst/", "u": "isrof qilmoq", "i": "🗑️", "x": ["Don't waste money on things you never use.", "Hech qachon ishlatmaydigan narsaga pul isrof qilmang."]},
+        {"w": "decision", "p": "/di-SIZH-en/", "u": "qaror", "i": "🤔", "x": ["Buying a bike was my best decision.", "Velosiped olish — eng yaxshi qarorim edi."]},
+        {"w": "useful", "p": "/YOOS-ful/", "u": "foydali", "i": "🧰", "x": ["A dictionary is a useful purchase.", "Lug'at — foydali xarid."]},
+        {"w": "future", "p": "/FYOO-cher/", "u": "kelajak", "i": "🌅", "x": ["I'm saving for the future.", "Men kelajak uchun tejamoqdaman."]}
+      ],
+      "practice": [
+        {"t": "task", "title": "Money Question Cards", "items": [
+          "Pick a card: 'What was your best purchase ever?' Answer with a reason.",
+          "Next card: 'What do you waste money on?' Answer honestly!",
+          "Listener must ask one follow-up question before the next speaker."
+        ]},
+        {"t": "match", "title": "Match the Pairs", "pairs": [
+          ["Habit", "Odat"],
+          ["Waste", "Isrof"],
+          ["Decision", "Qaror"],
+          ["Useful", "Foydali"],
+          ["Future", "Kelajak"]
+        ]}
+      ],
+      "speaking": [
+        {"t": "talk", "title": "My Money Story", "body": "Speak for one minute: how do you get money, how do you use it, what are you saving for? Use for/since twice. / Bir daqiqa gapiring: pul qayerdan keladi, qanday ishlatasiz, nimaga tejaysiz? 'for/since' bilan ikki marta."},
+        {"t": "partner", "title": "The Interview", "table": [
+          ["Interviewer: 'How long have you had your phone?'", "Answer with for/since + one detail"],
+          ["Interviewer: 'What is the most useful thing you bought?'", "Answer and explain why"],
+          ["Interviewer: 'What would you never waste money on?'", "Answer and give an example"]
+        ]},
+        {"t": "mission", "title": "Active Listening", "body": "While your partner speaks, note one interesting fact and report it to the circle afterwards. / Suhbatdoshingizdan bitta qiziq faktni eslab, doiraga aytib bering."}
+      ],
+      "quiz": [
+        "Use it in a sentence: 'afford'",
+        "Use it in a sentence: 'waste'",
+        "Correct the sentence: 'I am knowing how to save money.'"
+      ],
+      "homework": "Ask three family members: 'What do you never waste money on?' Write their answers in English. / Uchta oila a'zosidan so'rang va javoblarini inglizcha yozing.",
+      "teacher": [
+        "Answer key — quiz: 1–2 any correct sentence; 3 'I know how to save money.' (state verb, no continuous).",
+        "Speaking circle = fluency, no correction during speech; note errors privately and reteach one point at the end.",
+        "Enforce the follow-up-question rule — it doubles talking time.",
+        "Shy students answer the speed round in pairs first, then to the circle."
+      ]
+    }
+  ]
+}
