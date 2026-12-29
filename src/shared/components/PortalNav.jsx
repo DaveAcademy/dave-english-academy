@@ -160,20 +160,20 @@ export function PortalBottomNav() {
 
   return (
     <>
-      <nav className="fixed bottom-0 left-0 right-0 z-20 flex border-t border-ink/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-20 flex overflow-x-auto border-t border-ink/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {PRIMARY_BOTTOM_ITEMS.map(({ to, shortLabel, Icon, end }) => (
           <NavLink
             key={to}
             to={to}
             end={end}
             className={({ isActive }) =>
-              `relative flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium ${
+              `relative flex min-w-[56px] flex-1 flex-col items-center gap-0.5 px-0.5 py-3 text-[11px] font-medium leading-tight ${
                 isActive ? 'text-brand-600' : 'text-ink/40'
               }`
             }
           >
-            <Icon size={19} />
-            {t(shortLabel)}
+            <Icon size={19} className="shrink-0" />
+            <span className="w-full truncate text-center">{t(shortLabel)}</span>
           </NavLink>
         ))}
         <button
@@ -182,14 +182,14 @@ export function PortalBottomNav() {
           aria-expanded={moreOpen}
           aria-haspopup="dialog"
           aria-label={t('more')}
-          className={`relative flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium ${moreActive || moreOpen ? 'text-brand-600' : 'text-ink/40'}`}
+          className={`relative flex min-w-[56px] flex-1 flex-col items-center gap-0.5 px-0.5 py-3 text-[11px] font-medium leading-tight ${moreActive || moreOpen ? 'text-brand-600' : 'text-ink/40'}`}
         >
-          <span className="relative flex h-[19px] w-[19px] items-center justify-center">
+          <span className="relative flex h-[19px] w-[19px] shrink-0 items-center justify-center">
             <span className={`absolute h-1 w-1 rounded-full bg-current transition-all ${moreOpen ? 'translate-y-0' : '-translate-y-1.5'}`} />
             <span className="absolute h-1 w-1 rounded-full bg-current" />
             <span className={`absolute h-1 w-1 rounded-full bg-current transition-all ${moreOpen ? 'translate-y-0' : 'translate-y-1.5'}`} />
           </span>
-          {t('more', { defaultValue: 'More' })}
+          <span className="w-full truncate text-center">{t('more', { defaultValue: 'More' })}</span>
           {unread > 0 && !moreOpen && <span className="absolute right-3 top-1.5 h-2 w-2 rounded-full bg-inactive" aria-hidden="true" />}
         </button>
       </nav>
