@@ -547,6 +547,8 @@ body,
 [data-theme="dark"] .demo-badge { color: #fbbf24; }
 @media (prefers-reduced-motion: reduce) {
   .pub-animate { animation: none !important; transition: none !important; }
+}
+
 /* === Design System Utility Classes (opt-in, additive) === */
 
 /* Touch Targets */
