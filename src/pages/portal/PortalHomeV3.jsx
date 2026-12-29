@@ -765,14 +765,20 @@ export default function PortalHomeV3() {
                       <p className="text-xs text-ink/50">{t('v3PaymentMonthlyFee')}</p>
                       <p className="font-semibold text-ink">{formatUZS(paymentStatus.monthly_fee)}</p>
                     </div>
-                    {/* Recurring monthly deadline (current_period_end) - the
-                        calendar period "today" falls inside, unaffected by
-                        when/whether it's been paid. Deliberately not
-                        next_due_date, which is payment-gated. */}
-                    {paymentStatus.current_period_end && (
+                    {/* Explicitly separate the two RPC fields: paid_through_date
+                        is coverage already paid for; next_due_date is the next
+                        deadline (normally one period later). Never format one
+                        as the other - that is the admin/student mismatch. */}
+                    {paymentStatus.paid_through_date && (
+                      <div>
+                        <p className="text-xs text-ink/50">{t('v3PaymentPaidThrough')}</p>
+                        <p className="font-semibold text-ink">{formatDateOnly(paymentStatus.paid_through_date, dateLocale)}</p>
+                      </div>
+                    )}
+                    {paymentStatus.next_due_date && (
                       <div>
                         <p className="text-xs text-ink/50">{t('v3PaymentNextDue')}</p>
-                        <p className="font-semibold text-ink">{formatDateOnly(paymentStatus.current_period_end, dateLocale)}</p>
+                        <p className="font-semibold text-ink">{formatDateOnly(paymentStatus.next_due_date, dateLocale)}</p>
                       </div>
                     )}
                     {kind !== 'paid' && (

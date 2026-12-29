@@ -58,7 +58,14 @@ function nextBillingDateJS(fromISO, billingDay) {
 function classifyPayment(st, monthlyFee, t, locale) {
   const fmt = (iso) => formatDateOnly(iso, locale);
   if (!st) return { kind: 'loading', deadlineLine: null, statusLine: t('payments:statusLoading'), tone: 'neutral' };
-  const deadlineLine = st.current_period_end ? t('payments:deadlinePrefix', { date: fmt(st.current_period_end) }) : null;
+  // Same authoritative fields as the student portal: paid_through_date is
+  // coverage already paid for; next_due_date is the next deadline. Never
+  // substitute current_period_end here for the deadline display.
+  const deadlineLine = st.next_due_date
+    ? t('payments:deadlinePrefix', { date: fmt(st.next_due_date) })
+    : st.current_period_end
+      ? t('payments:deadlinePrefix', { date: fmt(st.current_period_end) })
+      : null;
   if (st.status === 'overdue') {
     return { kind: 'overdue', deadlineLine, statusLine: t('payments:statusOverdue', { date: fmt(st.next_due_date), amount: formatUZS(st.outstanding) }), tone: 'bad' };
   }
@@ -1061,10 +1068,16 @@ export default function Payments() {
                     <p className="text-xs text-ink/50">{t('payments:monthlyFeeLabel')}</p>
                     <p className="font-semibold text-ink">{formatUZS(modalStudent.monthly_fee)}</p>
                   </div>
-                  {st?.current_period_end && (
+                  {st?.paid_through_date && (
+                    <div>
+                      <p className="text-xs text-ink/50">{t('payments:paidThroughLabel')}</p>
+                      <p className="font-semibold text-ink">{formatDueDate(st.paid_through_date)}</p>
+                    </div>
+                  )}
+                  {st?.next_due_date && (
                     <div>
                       <p className="text-xs text-ink/50">{t('payments:paymentDeadlineLabel')}</p>
-                      <p className="font-semibold text-ink">{formatDueDate(st.current_period_end)}</p>
+                      <p className="font-semibold text-ink">{formatDueDate(st.next_due_date)}</p>
                     </div>
                   )}
                 </div>
