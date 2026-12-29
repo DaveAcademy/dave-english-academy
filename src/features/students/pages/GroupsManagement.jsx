@@ -81,7 +81,10 @@ function ConfirmDialogLocal({ title, message, confirmLabel, busy, tone = 'danger
 
 export default function GroupsManagement() {
   const { t } = useTranslation(['groups', 'common']);
-  const { groups, groupsError, retryGroups, students, lessons, addGroup, editGroup, removeGroup, assignStudentsToGroup, levelLabels, renameLevelLabel, error, setError } = useAcademy();
+  const { groups, groupsError, retryGroups, students: allStudents, lessons, addGroup, editGroup, removeGroup, assignStudentsToGroup, levelLabels, renameLevelLabel, error, setError } = useAcademy();
+  // Groups section counts/shows Active students only; inactive records
+  // and historical memberships stay untouched in the database.
+  const students = useMemo(() => (allStudents || []).filter((s) => s.status === 'Active'), [allStudents]);
   const { role } = useAuth();
   const isAdmin = role === 'administrator';
 
@@ -352,8 +355,8 @@ export default function GroupsManagement() {
 
       <section className="ap-stats-grid mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Group summary">
         {[
-          { label: t('stats.levels'), value: summary.levelsTotal, Icon: Layers3 },
-          { label: t('stats.activeLevels'), value: summary.levelsActive, Icon: CheckCircle2 },
+          { label: t('stats.total'), value: summary.total, Icon: Layers3 },
+          { label: t('stats.active'), value: summary.active, Icon: CheckCircle2 },
           { label: t('stats.assigned'), value: summary.assigned, Icon: UserCheck },
           { label: t('stats.ungrouped'), value: summary.ungrouped, Icon: UserMinus },
         ].map(({ label, value, Icon }) => (

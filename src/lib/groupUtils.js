@@ -69,31 +69,32 @@ export function groupStudentCount(students, groupId) {
 }
 
 export function summarizeGroups(groups, students) {
-  // Academy Levels are students.level cohorts; custom groups are rows in
-  // the groups table. The two dimensions are independent (a student can
-  // have both), so they are counted separately and never summed together.
+  // Only Active-status students are counted. Academy Levels are
+  // students.level cohorts (distinct levels among active students);
+  // custom groups are rows in the groups table. Total/Active headline
+  // counts combine both kinds of group, while assigned counts each
+  // student once (level OR custom group) to avoid double-counting.
+  const actives = students.filter((s) => s.status === 'Active');
   const levels = new Set();
-  const activeLevels = new Set();
   let assigned = 0;
-  for (const s of students) {
+  for (const s of actives) {
     const lvl = s.level == null || s.level === '' ? null : String(s.level);
     const hasGroup = s.group_id != null && s.group_id !== '';
-    if (lvl) {
-      levels.add(lvl);
-      if (s.status === 'Active') activeLevels.add(lvl);
-    }
+    if (lvl) levels.add(lvl);
     if (lvl || hasGroup) assigned += 1;
   }
+  const customTotal = groups.length;
+  const customActive = groups.filter((g) => g.active).length;
   return {
-    total: levels.size,
-    active: activeLevels.size,
-    inactive: levels.size - activeLevels.size,
+    total: levels.size + customTotal,
+    active: levels.size + customActive,
+    inactive: customTotal - customActive,
     levelsTotal: levels.size,
-    levelsActive: activeLevels.size,
-    customTotal: groups.length,
-    customActive: groups.filter((g) => g.active).length,
+    levelsActive: levels.size,
+    customTotal,
+    customActive,
     assigned,
-    ungrouped: students.length - assigned,
+    ungrouped: actives.length - assigned,
   };
 }
 
