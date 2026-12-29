@@ -40,7 +40,7 @@ export function tashkentDateISO(timestamp) {
 // CEFR -> academy group level (A / A1 / B / C), mirroring
 // placement_recommended_academy_level(). A recommendation only - group
 // changes remain an explicit admin/teacher action.
-export const ACADEMY_LEVEL_MAP = { 1: 'A', 2: 'A1', 3: 'B', 4: 'B', 5: 'C', 6: 'C' };
+export const ACADEMY_LEVEL_MAP = { 1: 'A', 2: 'D', 3: 'B', 4: 'B', 5: 'C', 6: 'C' };
 
 export function recommendedAcademyLevel(level) {
   return ACADEMY_LEVEL_MAP[level] || null;

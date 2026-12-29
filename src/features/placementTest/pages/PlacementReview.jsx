@@ -105,7 +105,7 @@ export default function PlacementReview() {
                 className="rounded-xl border border-ink/10 px-3 py-2 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-200"
               >
                 <option value="">{t('placement:filterGroup')}</option>
-                {['A', 'A1', 'B', 'C'].map((l) => (
+                {['A', 'B', 'C', 'D'].map((l) => (
                   <option key={l} value={l}>{l}</option>
                 ))}
               </select>

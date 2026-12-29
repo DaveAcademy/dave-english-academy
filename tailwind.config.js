@@ -23,6 +23,7 @@ export default {
         inactive: '#E1584B',
         levelA: '#4F6EF7',
         levelA1: '#2C9E8F',
+        levelD: '#2C9E8F',
         levelB: '#D4B77A',
         levelC: '#8B7CF6',
       },

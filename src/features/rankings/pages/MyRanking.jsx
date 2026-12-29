@@ -33,7 +33,7 @@ const PERIOD_POINTS_KEY = {
   all_time: 'lifetime_points',
 };
 
-const LEVEL_COLORS = { A: 'bg-levelA', A1: 'bg-levelA1', B: 'bg-levelB', C: 'bg-levelC' };
+const LEVEL_COLORS = { A: 'bg-levelA', A1: 'bg-levelA1', B: 'bg-levelB', C: 'bg-levelC', D: 'bg-levelD' };
 
 
 const AWARD_TYPE_INFO = {
