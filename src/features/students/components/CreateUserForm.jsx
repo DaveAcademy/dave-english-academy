@@ -89,6 +89,9 @@ export default function CreateUserForm() {
           {created.levelsWarning && (
             <p className="mt-2 text-xs font-semibold text-amber-700">{created.levelsWarning}</p>
           )}
+          {created.roleWarning && (
+            <p className="mt-2 text-xs font-semibold text-amber-700">{created.roleWarning}</p>
+          )}
           {created.role === 'teacher' && Array.isArray(created.levels) && (
             <p className="mt-2 text-xs text-brand-700/90">
               Assigned levels: {created.levels.length > 0 ? created.levels.join(', ') : 'none'}

@@ -135,8 +135,8 @@
     }
    ],
    "grammar": {
-    "rule": "Describe a person: **was born in / became / won / is famous for + -ing or noun**",
-    "uz": "Shaxsni tasvirlash: 'was born, became, is famous for'",
+    "rule": "**Past Simple** for finished life events: *He **was born** in 1954, he **became** a writer, he **won** a medal.* · **Present Perfect (has/have + V3)** when the result matters now: *She **has won** three gold medals.* Contrast: *won in 2021* (past + time) vs *has won 3 medals* (result now).",
+    "uz": "Shaxsni tasvirlash: 'was born, became, is famous for'. Tugallangan voqea — Past Simple; natijasi hozir muhim bo'lsa — Present Perfect (has/have + III shakl).",
     "ex": [
      [
       "He **was born in** 1954 and **became** a writer.",
@@ -149,12 +149,22 @@
      [
       "I **admire her because** she helps children.",
       "U bolalarga yordam bergani uchun qoyil qolaman."
+     ],
+     [
+      "She **has won** three gold medals.",
+      "U uch marta oltin medal yutgan."
+     ],
+     [
+      "He **has helped** thousands of farmers with his invention.",
+      "U ixtirosi bilan minglab dehqonlarga yordam bergan."
      ]
     ],
     "mistake": [
      "Wrong: *She famous for her work.*",
      "Right: *She is famous for her work.*",
-     "'is' sharti kerak."
+     "'is' sharti kerak.",
+     "Wrong: *She has won a medal in 2021.* → Right: *She won a medal in 2021.*",
+     "aniq o'tgan vaqt bilan Present Perfect ishlatilmaydi."
     ]
    },
    "practice": [
@@ -165,7 +175,9 @@
       "He ___ born in 1980. (was/is)",
       "She is ___ for her films. (famous/fame)",
       "I ___ her hard work. (admire/admiring)",
-      "He ___ a gold medal. (won/wins)"
+      "He ___ a gold medal. (won/wins)",
+      "She ___ three gold medals. (has won/wins)",
+      "He ___ a cheap water pump in 2010. (invented/has invented)"
      ]
     },
     {
@@ -263,14 +275,17 @@
     "Fill: 'He ___ born in 1980.' (was/is)",
     "Fill: 'She is ___ for her films.' (famous/fame)",
     "Translate: 'Uning hikoyasi meni ilhomlantiradi.' → ______",
-    "What makes someone a legend?"
+    "What makes someone a legend?",
+    "Correct: 'She has won a medal in 2021.'",
+    "Fill: 'He ___ (help) thousands of farmers.' (has helped)"
    ],
-   "homework": "Vocabulary: 10 famous-people words 3× · Grammar: 6 sentences about a famous person · Reading: re-read 'The Legend of Our School' · Speaking: describe your hero to your family.",
+   "homework": "Vocabulary: 10 famous-people words 3× · Grammar: 6 sentences about a famous person (3 Past Simple, 3 has/have + V3) · Reading: re-read 'The Legend of Our School' · Speaking: describe your hero to your family.",
    "teacher": [
     "Let students choose heroes they know — local pride.",
     "Drill 'was born / is famous for'.",
     "Watch for missing 'is'.",
-    "This feeds L93 (documentary) and L100 (presentations)."
+    "This feeds L93 (documentary) and L100 (presentations).",
+    "Grammar revision: contrast Past Simple events with Present Perfect results (has/have + V3). No for/since — that belongs to L101."
    ]
   },
   {
@@ -823,13 +838,63 @@
      ]
     },
     {
-     "w": "laugh",
-     "p": "/laf/",
-     "u": "Kulmoq",
-     "i": "😂",
+     "w": "at first",
+     "p": "/at FERST/",
+     "u": "Avvaliga",
+     "i": "🕐",
      "x": [
-      "Everyone started to laugh.",
-      "Hamma kula boshladi."
+      "At first, I didn't hear anything strange.",
+      "Avvaliga hech qanday g'alati tovush eshitmadim."
+     ]
+    },
+    {
+     "w": "in the middle of",
+     "p": "/in the MID-l of/",
+     "u": "O'rtasida (paytida)",
+     "i": "⏸",
+     "x": [
+      "In the middle of dinner, the lights went out.",
+      "Kechlik o'rtasida chiroqlar o'chdi."
+     ]
+    },
+    {
+     "w": "luckily",
+     "p": "/LUK-i-li/",
+     "u": "Yaxshiki",
+     "i": "🍀",
+     "x": [
+      "Luckily, my brother was at home.",
+      "Yaxshiki, akam uyda edi."
+     ]
+    },
+    {
+     "w": "unfortunately",
+     "p": "/un-FOR-che-ne-li/",
+     "u": "Afsuski",
+     "i": "😟",
+     "x": [
+      "Unfortunately, the bus had already left.",
+      "Afsuski, avtobus ketib bo'lgan edi."
+     ]
+    },
+    {
+     "w": "guess what",
+     "p": "/ges WOT/",
+     "u": "Tasavvur qiling",
+     "i": "😮",
+     "x": [
+      "Guess what happened at the market!",
+      "Tasavvur qiling, bozorda nima bo'ldi!"
+     ]
+    },
+    {
+     "w": "What happened next?",
+     "p": "/wot HA-pend nekst/",
+     "u": "Keyin nima bo'ldi?",
+     "i": "❓",
+     "x": [
+      "'What happened next?' asked my sister.",
+      "'Keyin nima bo'ldi?' — deb so'radi singlim."
      ]
     }
    ],
@@ -842,7 +907,9 @@
       "Last summer, we were visiting... / O'tgan yoz biz...",
       "Guess what happened on my way home! / Tasavvur qiling...",
       "It was a quiet evening when... / Tinch oqshom edi...",
-      "The funniest thing that ever happened to me... / Eng kulgili voqea..."
+      "The funniest thing that ever happened to me... / Eng kulgili voqea...",
+      "At first it was a quiet morning, but... / Avvaliga tinch ertalab edi, lekin...",
+      "Guess what happened at the bazaar! / Tasavvur qiling — bozorda nima bo'ldi!"
      ]
     },
     {
@@ -850,24 +917,24 @@
      "title": "Match the Pairs",
      "pairs": [
       [
-       "Suddenly",
-       "To'satdan"
+       "At first",
+       "Avvaliga"
       ],
       [
-       "In the end",
-       "Oxir-oqibat"
+       "Luckily",
+       "Yaxshiki"
+      ],
+      [
+       "Unfortunately",
+       "Afsuski"
       ],
       [
        "Memory",
        "Xotira"
       ],
       [
-       "Surprise",
-       "Ajablanarli"
-      ],
-      [
-       "Laugh",
-       "Kulish"
+       "Guess what",
+       "Tasavvur qiling"
       ]
      ]
     }
@@ -876,7 +943,7 @@
     {
      "t": "talk",
      "title": "My Story",
-     "body": "Tell a true story (2 minutes): start, what happened, the surprise, the end. / Haqiqiy hikoyangizni ayting."
+     "body": "Tell a true story (2 minutes). Use at least three: at first, suddenly, luckily, unfortunately, guess what. / Haqiqiy hikoya ayting, kamida uchta yangi ibora ishlating."
     },
     {
      "t": "partner",
@@ -891,11 +958,12 @@
    ],
    "quiz": [
     "Translate: 'To'satdan yomg'ir boshlandi.' → ______",
-    "Translate: 'Oxir-oqibat hamma kuldi.' → ______",
+    "Fill: '___ the middle of dinner, the lights went out.' (In/At)",
     "Fill: 'I was ___ when it happened.' (walking/walk)",
-    "What makes a story interesting?"
+    "Your friend starts with 'Guess what!' — you ask: → a) What happened next? b) How much? c) Goodbye",
+    "Translate: 'Yaxshiki, akam uyda edi.' → ______"
    ],
-   "homework": "Write your best story (10-12 sentences) and practice telling it without reading. / Hikoyangizni yozing va aytib mashq qiling.",
+   "homework": "Write your best story (10-12 sentences) using at least 5 story words. Practice telling it without reading. / Hikoyangizni kamida 5 ta yangi so'z bilan yozing va aytib mashq qiling.",
    "teacher": [
     "Speaking circle: storytelling is the key B1 skill.",
     "Model a story first, then students tell theirs.",
@@ -1826,16 +1894,6 @@
      ]
     },
     {
-     "w": "advice",
-     "p": "/ad-VAYS/",
-     "u": "Maslahat",
-     "i": "💬",
-     "x": [
-      "My advice is to relax.",
-      "Maslahatim — dam olish."
-     ]
-    },
-    {
      "w": "succeed",
      "p": "/sak-SIID/",
      "u": "Muvaffaqiyat qozonmoq",
@@ -1864,10 +1922,40 @@
       "Every problem is an opportunity.",
       "Har muammo — imkoniyat."
      ]
+    },
+    {
+     "w": "complaint",
+     "p": "/kom-PLAYNT/",
+     "u": "Shikoyat",
+     "i": "📢",
+     "x": [
+      "I want to make a complaint about the noise.",
+      "Shovqin haqida shikoyat qilmoqchiman."
+     ]
+    },
+    {
+     "w": "refund",
+     "p": "/RI-fund/",
+     "u": "Pulni qaytarish",
+     "i": "💸",
+     "x": [
+      "The shop gave me a refund.",
+      "Do'kon pulimni qaytardi."
+     ]
+    },
+    {
+     "w": "Could you..., please?",
+     "p": "/kud yu pliz/",
+     "u": "...ila mumkinmi?",
+     "i": "🙏",
+     "x": [
+      "Could you help me, please?",
+      "Yordam bera olasizmi?"
+     ]
     }
    ],
    "grammar": {
-    "rule": "Problems → solutions: **The problem is... / The best solution is to... / You should... / If I were you...**",
+    "rule": "Problems → solutions: **The problem is... / The best solution is to... / You should... / If I were you...** · Polite complaints: **I'm afraid there's a problem with... / Could you..., please?**",
     "uz": "Muammo → yechim iboralari",
     "ex": [
      [
@@ -1881,6 +1969,14 @@
      [
       "**If I were you, I would** ask for help.",
       "Sizning o'rningizda bo'lsam, yordam so'rardim."
+     ],
+     [
+      "**I'm afraid there's a problem with** my order — it hasn't arrived.",
+      "Afsuski, buyurtmamda muammo bor — u hali kelmadi."
+     ],
+     [
+      "**Could you help** me, **please**? I'd like a refund.",
+      "Yordam bera olasizmi? Pulimni qaytarishingizni istayman."
      ]
     ],
     "mistake": [
@@ -1897,7 +1993,9 @@
       "The ___ is the noise. (problem/solution)",
       "The best solution is ___ plan. (to make/making)",
       "How do you ___ with stress? (deal/dealing)",
-      "You should ask for ___. (help/helping)"
+      "You should ask for ___. (help/helping)",
+      "I'm ___ there's a problem with my order. (afraid/happy)",
+      "___ you help me, please? (Could/Should)"
      ]
     },
     {
@@ -1917,8 +2015,12 @@
        "Tuzatish"
       ],
       [
-       "Improve",
-       "Yaxshilash"
+       "Complaint",
+       "Shikoyat"
+      ],
+      [
+       "Refund",
+       "Pulni qaytarish"
       ],
       [
        "Succeed",
@@ -1930,7 +2032,8 @@
      "t": "circle",
      "title": "Circle the Answer",
      "items": [
-      "A friend is tired all day. Best solution: → a) sleep more b) drink cola c) watch TV all night"
+      "A friend is tired all day. Best solution: → a) sleep more b) drink cola c) watch TV all night",
+      "Your soup is cold. Politely: → a) I'm afraid my soup is cold b) You are a bad cook c) Good night"
      ]
     },
     {
@@ -1938,7 +2041,8 @@
      "title": "Build the Sentence",
      "items": [
       "problem / is / The / time / no / I / have / .",
-      "solution / is / to / plan / best / a / make / The / ."
+      "solution / is / to / plan / best / a / make / The / .",
+      "afraid / there's / I'm / a / problem / with / my / order / ."
      ]
     }
    ],
@@ -1963,7 +2067,7 @@
    },
    "writing": {
     "title": "A Problem and Its Solution",
-    "task": "Write a paragraph (6-8 sentences): describe a problem you had and how you solved it.",
+    "task": "Write a paragraph (6-8 sentences): describe a problem you had and how you solved it. Include one polite complaint or request (I'm afraid... / Could you..., please?).",
     "uz": "Muammo va yechimingiz haqida yozing."
    },
    "speaking": [
@@ -1980,29 +2084,32 @@
        "Make a weekly plan."
       ],
       [
-       "Have you ever solved a big problem?",
-       "Yes, I found my lost dog!"
+       "The shop sent the wrong shoes.",
+       "I'm afraid there's a problem — could I change them, please?"
       ]
      ]
     },
     {
      "t": "mission",
      "title": "Real-life Mission",
-     "body": "Ask your family about a problem they solved. Report. / Oilangizdan so'rang."
+     "body": "Role-play a polite complaint at home (late bus, wrong food). Use 'I'm afraid' and 'Could you..., please?' / Uyda xushmuomala shikoyat rollini o'ynang."
     }
    ],
    "quiz": [
     "Fill: 'The best solution is ___ a plan.' (to make/making)",
     "Fill: 'How do you ___ with stress?' (deal/dealing)",
     "Translate: 'Har muammo — imkoniyat.' → ______",
-    "What is a practical solution?"
+    "What is a practical solution?",
+    "Fill: 'I'm ___ there's a problem with my order.' (afraid/glad)",
+    "Make it polite: 'Give me a refund.'"
    ],
-   "homework": "Vocabulary: 10 problem/solution words 3× · Grammar: 6 problem-solution sentences · Reading: re-read 'The Crowded Bus Problem' · Speaking: discuss a problem with your family.",
+   "homework": "Vocabulary: 12 problem/solution words 3× · Grammar: 6 problem-solution sentences (include 2 polite complaints) · Reading: re-read 'The Crowded Bus Problem' · Speaking: role-play a polite complaint with your family.",
    "teacher": [
     "Practical life skills — students love solving real problems.",
     "Teach the problem→solution chunks.",
     "Watch for missing 'to'.",
-    "This prepares L99 final project."
+    "This prepares L99 final project.",
+    "Drill 'I'm afraid...' as the polite softener — this pre-teaches L103 (consumer complaints) and L107 (travel problems)."
    ]
   },
   {

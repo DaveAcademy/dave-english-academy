@@ -28,6 +28,7 @@ import { attendanceRate, currentStreak } from '../../utils/attendance';
 import { SkeletonList } from '../../components/Skeleton';
 import SectionLabel from '../../components/SectionLabel';
 import StatusPill from '../../components/StatusPill';
+import ProgressJumpNav from '../../components/ProgressJumpNav';
 
 const STATUS_ICON = { Present: CheckCircle2, Late: Clock, Absent: XCircle };
 const STATUS_COLOR = { Present: 'text-active', Late: 'text-levelB', Absent: 'text-inactive' };
@@ -307,6 +308,23 @@ export default function MyProgress() {
   // growth trends — only real deltas, never invented
   const hasGrowth = examTrend || streakAttendance > 0 || lessonStreakVal > 0 || (homeworkStats.rate != null);
 
+  // Active section for jump nav (updated via IntersectionObserver)
+  const [activeSection, setActiveSection] = useState('overall');
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -60% 0px', threshold: 0.1 }
+    );
+    document.querySelectorAll('section[id]').forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   if (!me) {
     return (
       <div className="rounded-xl border border-ink/[0.06] bg-white p-10 text-center shadow-card">
@@ -320,9 +338,12 @@ export default function MyProgress() {
       {/* ── compact style for stagger + focus ─────────────────────────── */}
       <style>{`@media(prefers-reduced-motion:no-preference){.mp-stagger{animation:slideUp .45s ease-out both}}`}</style>
 
+      {/* Sticky section navigation */}
+      <ProgressJumpNav activeSection={activeSection} />
+
       {/* ── OVERALL PROGRESS hero ────────────────────────────────────── */}
-      <div className="mp-stagger overflow-hidden rounded-[28px] border border-ink/[0.06] bg-white/82 shadow-[0_12px_36px_rgba(27,36,48,0.07)] backdrop-blur-sm" style={{ animationDelay: '0ms' }}>
-        <div className="h-[3px] w-full bg-gradient-to-r from-brand-500 via-brand-400 to-sky-300" aria-hidden="true" />
+      <section id="overall" className="mp-stagger overflow-hidden rounded-[20px] border border-ink/[0.06] bg-white shadow-[0_2px_8px_rgba(27,36,48,0.04),0_8px_24px_rgba(27,36,48,0.06)]" style={{ animationDelay: '0ms' }}>
+        <div className="h-[3px] w-full bg-brand-500" aria-hidden="true" />
         <div className="px-5 pb-5 pt-5 sm:px-6 sm:pt-6">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
@@ -343,7 +364,7 @@ export default function MyProgress() {
 
           {/* hero KPI grid — 2 col on mobile, 3 on desktop */}
           <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-            <div className="rounded-2xl border border-ink/[0.06] bg-white/75 px-4 py-4 shadow-sm">
+            <div className="rounded-2xl border border-ink/[0.06] bg-paper px-3.5 py-3.5">
               <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-ink/40"><Target size={11} aria-hidden="true" /> {t('portal:mpLessons')}</p>
               <p className="mt-1 font-display text-xl font-bold leading-none text-ink">{lessonBlock ? `${lessonBlock.completed}/${lessonBlock.total}` : '—'}</p>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/[0.06]">
@@ -351,7 +372,7 @@ export default function MyProgress() {
               </div>
               <p className="mt-1.5 text-[11px] font-semibold text-ink/45">{t('portal:mpPercentComplete', { percent: lessonPct })}{lessonBlock?.inProgress ? ` · ${t('portal:mpInProgress', { count: lessonBlock.inProgress })}` : ''}</p>
             </div>
-            <div className="rounded-2xl border border-ink/[0.06] bg-white/75 px-4 py-4 shadow-sm">
+            <div className="rounded-2xl border border-ink/[0.06] bg-paper px-3.5 py-3.5">
               <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-ink/40"><Languages size={11} aria-hidden="true" /> {t('portal:mpVocabulary')}</p>
               {vocabLoading ? (
                 <div className="mt-1 h-6 w-20 animate-pulse rounded bg-ink/5" />
@@ -368,7 +389,7 @@ export default function MyProgress() {
                 <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${lessonStreakVal > 0 ? 'bg-active/10 text-active' : 'bg-ink/[0.06] text-ink/30'}`}><Flame size={16} aria-hidden="true" /></span>
                 <div className="min-w-0">
                   <p className="text-[11px] font-bold uppercase tracking-wide text-ink/40">{t('portal:mpStreakTitle')}</p>
-                  <p className="font-display text-base font-bold text-ink">{lessonStreakVal === 1 ? t('portal:mpDay', { count: lessonStreakVal }) : t('portal:mpDays', { count: lessonStreakVal })}</p>
+                  <p className="font-display text-sm font-bold text-ink">{lessonStreakVal === 1 ? t('portal:mpDay', { count: lessonStreakVal }) : t('portal:mpDays', { count: lessonStreakVal })}</p>
                 </div>
               </div>
               <div className="flex flex-1 items-center gap-2.5 rounded-2xl border border-ink/[0.06] bg-white px-3.5 py-3 shadow-sm sm:py-3.5">
@@ -382,19 +403,19 @@ export default function MyProgress() {
           </div>
 
           {/* compact attendance strip (not dominating) */}
-          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-ink/[0.06] bg-white/75 px-4 py-3 text-xs shadow-sm">
+          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-ink/[0.06] bg-white px-3 py-2.5 text-xs shadow-sm">
             <span className="inline-flex items-center gap-1.5 font-semibold text-ink"><CalendarCheck size={13} className="text-ink/40" aria-hidden="true" /> {attendancePct == null ? '—' : t('portal:mpAttendanceStrip', { rate: attendancePct, present: attendedCount, total: attendanceRows.length })}</span>
             <span className="hidden text-ink/15 sm:inline">·</span>
             <span className="text-ink/45">{streakAttendance > 0 ? t('portal:mpStreakAttendance', { count: streakAttendance }) : t('portal:mpKeepAttending')}</span>
             {nextLesson && (
-              <Link to={`/my-lessons/${nextLesson.id}`} className="ml-auto inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-ink/90">{t('portal:mpOpenLesson')} <ArrowRight size={12} aria-hidden="true" /></Link>
+              <Link to={`/my-lessons/${nextLesson.id}`} className="ml-auto inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white hover:bg-ink/90">{t('portal:mpOpenLesson')} <ArrowRight size={12} aria-hidden="true" /></Link>
             )}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* ── VOCABULARY journey ───────────────────────────────────────── */}
-      <div className="mp-stagger mt-6" style={{ animationDelay: '60ms' }}>
+      <section id="vocabulary" className="mp-stagger mt-6" style={{ animationDelay: '60ms' }}>
         <SectionLabel>{t('portal:mpVocabMasteryTitle')}</SectionLabel>
         <div className="overflow-hidden rounded-2xl border border-ink/[0.06] bg-white shadow-card">
           {vocabLoading ? (
@@ -404,7 +425,7 @@ export default function MyProgress() {
               <Languages className="mx-auto mb-2 text-ink/15" size={28} aria-hidden="true" />
               <p className="text-sm font-semibold text-ink">{t('portal:mpNoVocabYet')}</p>
               <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-ink/50">{t('portal:mpNoVocabHint')}</p>
-              {nextLesson && <Link to={`/my-lessons/${nextLesson.id}`} className="mt-3 inline-flex rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">{t('portal:mpGoToLessons')}</Link>}
+              {nextLesson && <Link to={`/my-lessons/${nextLesson.id}`} className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-700">{t('portal:mpGoToLessons')}</Link>}
             </div>
           ) : (
             <>
@@ -424,9 +445,9 @@ export default function MyProgress() {
                 </div>
               </div>
 
-              {/* journey visual: 5 stages */}
-              <div className="px-4 py-5 sm:px-5">
-                <div className="flex items-center justify-between gap-1">
+              {/* journey visual: 5 stages — responsive flex, wraps on narrow phones */}
+              <div className="px-4 py-5 sm:px-5 scroll-shadow-x">
+                <div className="flex flex-wrap items-center justify-center gap-2">
                   {[
                     { key: 'mpStageTranslation', count: vocabJourney.translation, icon: Languages, color: 'bg-sky-500' },
                     { key: 'mpStageTyping', count: vocabJourney.typing, icon: PenLine, color: 'bg-violet-500' },
@@ -436,12 +457,9 @@ export default function MyProgress() {
                   ].map((stage, i) => {
                     const pct = vocabJourney.total > 0 ? Math.round((stage.count / vocabJourney.total) * 100) : 0;
                     return (
-                      <div key={stage.key} className="flex flex-1 flex-col items-center">
-                        <div className="relative">
-                          <div className={`flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm sm:h-10 sm:w-10 ${stage.color}`} aria-hidden="true">
-                            <stage.icon size={14} />
-                          </div>
-                          {i < 4 && <div className="absolute left-[36px] top-1/2 hidden h-0.5 w-6 -translate-y-1/2 bg-ink/[0.08] sm:block lg:w-10" aria-hidden="true" />}
+                      <div key={stage.key} className="flex flex-col items-center flex-1 min-w-[56px]">
+                        <div className={`flex h-9 w-9 items-center justify-center rounded-full text-white shadow-sm sm:h-10 sm:w-10 ${stage.color}`} aria-hidden="true">
+                          <stage.icon size={14} />
                         </div>
                         <p className="mt-1.5 text-center text-[11px] font-bold leading-none text-ink sm:text-xs">{t(`portal:${stage.key}`)}</p>
                         <p className="text-[11px] font-semibold text-ink/45">{stage.count} · {pct}%</p>
@@ -470,10 +488,10 @@ export default function MyProgress() {
             </>
           )}
         </div>
-      </div>
+      </section>
 
       {/* ── GAME PERFORMANCE (all 10) ────────────────────────────────── */}
-      <div className="mp-stagger mt-6" style={{ animationDelay: '120ms' }}>
+      <section id="games" className="mp-stagger mt-6" style={{ animationDelay: '120ms' }}>
         <div className="mb-2 flex items-center justify-between gap-2">
           <h2 className="text-xs font-bold uppercase tracking-wide text-ink/40">{t('portal:mpGamePerformanceTitle')}</h2>
           <Link to="/games" className="inline-flex min-h-[44px] items-center text-xs font-semibold text-brand-600 hover:underline">{t('portal:mpOpenPractice')}</Link>
@@ -486,7 +504,7 @@ export default function MyProgress() {
             <Gamepad2 className="mx-auto mb-2 text-ink/15" size={28} aria-hidden="true" />
             <p className="text-sm font-semibold text-ink">{t('portal:mpNoGamesYet')}</p>
             <p className="mx-auto mt-1 max-w-sm text-xs text-ink/50">{t('portal:mpNoGamesHint')}</p>
-            <Link to="/games" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-bold text-white hover:bg-ink/90"><Gamepad2 size={12} aria-hidden="true" /> {t('portal:mpStartPlaying')}</Link>
+            <Link to="/games" className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-xs font-bold text-white hover:bg-ink/90"><Gamepad2 size={12} aria-hidden="true" /> {t('portal:mpStartPlaying')}</Link>
           </div>
         ) : (
           <>
@@ -507,14 +525,16 @@ export default function MyProgress() {
             </div>
 
             {/* per-game grid — 1 col on 320px, 2 on sm */}
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {GAME_META.map((g) => {
+            <div className="space-y-2.5">
+              {GAME_META.map((g, idx) => {
                 const s = gameStats.byGame[g.key];
+                const showByDefault = idx < 4;
                 return (
                   <Link
                     key={g.key}
                     to={g.to}
-                    className="group flex items-center gap-3 rounded-xl border border-ink/[0.06] bg-white px-3.5 py-3 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-brand-100"
+                    data-game-hidden={!showByDefault ? 'true' : 'false'}
+                    className={`group flex items-center gap-3 rounded-xl border border-ink/[0.06] bg-white px-3.5 py-3 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-brand-100 touch-target-comfortable ${showByDefault ? '' : 'hidden sm:block'}`}
                   >
                     <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-paper text-lg" aria-hidden="true">{g.icon}</span>
                     <span className="min-w-0 flex-1">
@@ -539,6 +559,15 @@ export default function MyProgress() {
                   </Link>
                 );
               })}
+              {GAME_META.length > 4 && (
+                <button
+                  type="button"
+                  className="w-full text-center text-sm font-semibold text-brand-600 py-2 hover:underline touch-target-comfortable"
+                  onClick={() => document.querySelectorAll('[data-game-hidden="true"]').forEach(el => el.classList.remove('hidden'))}
+                >
+                  {t('portal:mpShowAllGames', { defaultValue: 'Show all {{count}} games', count: GAME_META.length })}
+                </button>
+              )}
             </div>
 
             {/* strengths / weak areas — only when real accuracy exists */}
@@ -570,11 +599,11 @@ export default function MyProgress() {
             )}
           </>
         )}
-      </div>
+      </section>
 
       {/* ── LEARNING GROWTH (only real deltas) ───────────────────────── */}
       {hasGrowth && (
-        <div className="mp-stagger mt-6" style={{ animationDelay: '180ms' }}>
+        <section id="growth" className="mp-stagger mt-6" style={{ animationDelay: '180ms' }}>
           <SectionLabel>{t('portal:mpLearningGrowth')}</SectionLabel>
           <div className="grid gap-2.5 sm:grid-cols-3">
             {examTrend && (
@@ -621,11 +650,11 @@ export default function MyProgress() {
           {!examTrend && examRows.length < 2 && (
             <p className="mt-2 text-xs text-ink/40">{t('portal:mpMoreTrends')}</p>
           )}
-        </div>
+        </section>
       )}
 
       {/* ── EXAMS — two most recent only ─────────────────────────────── */}
-      <div className="mp-stagger mt-6" style={{ animationDelay: '240ms' }}>
+      <section id="exams" className="mp-stagger mt-6" style={{ animationDelay: '240ms' }}>
         <SectionLabel>{t('portal:mpExamsAssessments')}</SectionLabel>
         {loading ? (
           <SkeletonList count={2} />
@@ -664,10 +693,10 @@ export default function MyProgress() {
             })}
           </div>
         )}
-      </div>
+      </section>
 
       {/* ── HOMEWORK ─────────────────────────────────────────────────── */}
-      <div className="mp-stagger mt-6" style={{ animationDelay: '300ms' }}>
+      <section id="homework" className="mp-stagger mt-6" style={{ animationDelay: '300ms' }}>
         <SectionLabel>{t('portal:mpHomeworkTitle')}</SectionLabel>
         <div className="overflow-hidden rounded-2xl border border-ink/[0.06] bg-white shadow-card">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/[0.06] bg-paper/50 px-4 py-3">
@@ -716,16 +745,16 @@ export default function MyProgress() {
             </div>
           )}
         </div>
-      </div>
+      </section>
 
       {/* ── ATTENDANCE (compact, not dominating) ─────────────────────── */}
-      <div className="mp-stagger mt-6 rounded-xl border border-ink/[0.06] bg-white px-4 py-3 shadow-card" style={{ animationDelay: '480ms' }}>
+      <section id="attendance" className="mp-stagger mt-6 rounded-xl border border-ink/[0.06] bg-white px-4 py-3 shadow-card" style={{ animationDelay: '480ms' }}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-ink/40"><CalendarCheck size={12} aria-hidden="true" /> {t('portal:mpAttendanceSection')}</h2>
           <span className="text-xs font-semibold text-ink">{attendancePct == null ? '—' : t('portal:mpAttendanceStrip', { rate: attendancePct, present: attendedCount, total: attendanceRows.length })}</span>
         </div>
         {attendanceRows.length > 0 && (
-          <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+          <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1 scroll-shadow-x">
             {attendanceRows.slice(0, 14).map((a) => {
               const Icon = STATUS_ICON[a.status];
               return (
@@ -738,7 +767,7 @@ export default function MyProgress() {
           </div>
         )}
         {attendanceRows.length === 0 && <p className="mt-2 text-xs text-ink/40">{t('portal:mpNoAttendance')}</p>}
-      </div>
+      </section>
 
       <p className="mt-6 text-center text-[11px] font-medium text-ink/25">{t('portal:mpProgressFooter')}</p>
     </div>
