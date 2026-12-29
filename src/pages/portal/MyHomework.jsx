@@ -87,15 +87,15 @@ export default function MyHomework() {
                   {h.file_url && (
                     <button
                       onClick={() => handleOpenFile(h.file_url)}
-                      className="flex items-center gap-1.5 rounded-lg border border-brand-500 px-3 py-1.5 text-xs font-semibold text-brand-500 hover:bg-brand-50"
+                      className="flex min-w-0 max-w-full items-center gap-1.5 rounded-lg border border-brand-500 px-3 py-2 text-xs font-semibold text-brand-500 hover:bg-brand-50"
                     >
-                      <Download size={13} /> {h.file_name || t('homeworkFileDefault')}
+                      <Download size={13} className="shrink-0" /> <span className="truncate">{h.file_name || t('homeworkFileDefault')}</span>
                     </button>
                   )}
                   {!graded && (
-                    <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5">
-                      <Upload size={13} />
-                      {submittingId === h.id ? t('uploading') : status.answer_file_name ? t('replaceMySubmission') : t('submitMyWork')}
+                    <label className="flex min-w-0 cursor-pointer items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-xs font-semibold text-ink/60 hover:bg-ink/5">
+                      <Upload size={13} className="shrink-0" />
+                      <span className="truncate">{submittingId === h.id ? t('uploading') : status.answer_file_name ? t('replaceMySubmission') : t('submitMyWork')}</span>
                       <input
                         type="file"
                         accept=".pdf,.doc,.docx,image/*"
@@ -106,15 +106,15 @@ export default function MyHomework() {
                     </label>
                   )}
                   {status.answer_file_url && (
-                    <button onClick={() => handleOpenFile(status.answer_file_url)} className="text-xs text-ink/50 hover:underline">
+                    <button onClick={() => handleOpenFile(status.answer_file_url)} className="max-w-full truncate text-xs text-ink/50 underline-offset-2 hover:underline">
                       {t('viewMySubmission')}
                     </button>
                   )}
                   <Link
                     to={`/chat?type=homework&id=${h.id}`}
-                    className="ml-auto flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5"
+                    className="ml-auto flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-xs font-semibold text-ink/60 hover:bg-ink/5"
                   >
-                    <MessageSquare size={13} /> {t('discuss')}
+                    <MessageSquare size={13} className="shrink-0" /> {t('discuss')}
                   </Link>
                 </div>
               </div>

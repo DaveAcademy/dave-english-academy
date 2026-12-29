@@ -14,7 +14,7 @@ export default function QuickActions({ actions }) {
         <Link
           key={to + label}
           to={to}
-          className="flex flex-shrink-0 items-center gap-2 rounded-xl border border-ink/[0.08] bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-card transition-colors hover:border-brand-400 hover:bg-brand-50 hover:text-brand-600 active:bg-brand-100"
+          className="flex min-h-[44px] flex-shrink-0 items-center gap-2 rounded-xl border border-ink/[0.08] bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-card transition-colors hover:border-brand-400 hover:bg-brand-50 hover:text-brand-600 active:bg-brand-100"
         >
           <Icon size={16} className="flex-shrink-0 text-brand-500" aria-hidden="true" />
           {label}

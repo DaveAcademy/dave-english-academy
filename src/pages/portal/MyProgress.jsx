@@ -56,12 +56,12 @@ export default function MyProgress() {
           {attendanceRows.map((a) => {
             const Icon = STATUS_ICON[a.status];
             return (
-              <div key={a.id} className="flex items-center justify-between rounded-xl bg-white p-3 shadow-card">
-                <div>
-                  <p className="font-semibold text-ink">{a.lesson.topic}</p>
+              <div key={a.id} className="flex items-center justify-between gap-3 rounded-xl bg-white p-3 shadow-card">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-semibold text-ink">{a.lesson.topic}</p>
                   <p className="text-xs text-ink/50">{new Date(a.lesson.scheduled_at).toLocaleDateString()}</p>
                 </div>
-                <span className={`flex items-center gap-1 text-sm font-semibold ${STATUS_COLOR[a.status]}`}>
+                <span className={`flex shrink-0 items-center gap-1 text-sm font-semibold ${STATUS_COLOR[a.status]}`}>
                   <Icon size={16} /> {t(`attendance:${a.status.toLowerCase()}`)}
                 </span>
               </div>
@@ -76,12 +76,12 @@ export default function MyProgress() {
       ) : (
         <div className="space-y-2">
           {examRows.map((s) => (
-            <div key={s.id} className="flex items-center justify-between rounded-xl bg-white p-3 shadow-card">
-              <div>
-                <p className="font-semibold text-ink">{s.exam.title}</p>
-                <p className="text-xs text-ink/50">{s.exam.exam_date}</p>
+            <div key={s.id} className="flex items-center justify-between gap-3 rounded-xl bg-white p-3 shadow-card">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold text-ink">{s.exam.title}</p>
+                <p className="truncate text-xs text-ink/50">{s.exam.exam_date}</p>
               </div>
-              <p className="text-sm font-bold text-brand-500">
+              <p className="shrink-0 text-sm font-bold text-brand-500">
                 {s.score} / {s.exam.max_score}
               </p>
             </div>

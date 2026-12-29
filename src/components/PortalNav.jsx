@@ -93,20 +93,20 @@ export function PortalBottomNav() {
   const { t } = useTranslation('nav');
   const unread = useUnreadCount();
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-20 flex border-t border-ink/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 z-20 flex overflow-x-auto border-t border-ink/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {PORTAL_NAV_ITEMS.map(({ to, shortLabel, Icon, end }) => (
         <NavLink
           key={to}
           to={to}
           end={end}
           className={({ isActive }) =>
-            `relative flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium ${
+            `relative flex min-w-[44px] flex-1 flex-col items-center gap-0.5 px-0.5 py-3 text-[10px] font-medium leading-tight ${
               isActive ? 'text-brand-500' : 'text-ink/40'
             }`
           }
         >
-          <Icon size={19} />
-          {t(shortLabel)}
+          <Icon size={18} className="shrink-0" />
+          <span className="w-full truncate text-center">{t(shortLabel)}</span>
           {to === '/chat' && <UnreadBadge count={unread} floating />}
         </NavLink>
       ))}

@@ -242,10 +242,10 @@ export default function Chat() {
           placeholder={t('chat:writeMessage')}
           className="input resize-none"
         />
-        <div className="flex items-center justify-between gap-2">
-          <label className="flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-ink/50 hover:text-ink">
-            <Paperclip size={14} />
-            {file ? file.name : t('chat:attachImageOrPdf')}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label className="flex min-w-0 max-w-full cursor-pointer items-center gap-1.5 text-xs font-semibold text-ink/50 hover:text-ink">
+            <Paperclip size={14} className="shrink-0" />
+            <span className="truncate">{file ? file.name : t('chat:attachImageOrPdf')}</span>
             <input
               type="file"
               accept="image/*,application/pdf"
@@ -256,7 +256,7 @@ export default function Chat() {
           <button
             type="submit"
             disabled={sending || (!body.trim() && !file) || (!isContextView && scope === 'direct' && !recipientId)}
-            className="flex items-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-50"
           >
             <Send size={15} /> {sending ? t('chat:sendingMessage') : t('chat:send')}
           </button>
@@ -273,18 +273,18 @@ export default function Chat() {
             const mine = m.sender_id === profile.id;
             return (
               <div key={m.id} className={`rounded-xl p-3 shadow-card ${mine ? 'bg-brand-50' : 'bg-white'}`}>
-                <div className="mb-1 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs text-ink/50">
+                <div className="mb-1 flex items-start justify-between gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-ink/50">
                     <span className="font-semibold text-ink">{m.sender_name || t('chat:unknownSender')}</span>
                     <span>·</span>
-                    <span>{scopeLabel(m)}</span>
+                    <span className="min-w-0 break-words">{scopeLabel(m)}</span>
                     <span>·</span>
-                    <span>{new Date(m.created_at).toLocaleString()}</span>
+                    <span className="break-words">{new Date(m.created_at).toLocaleString()}</span>
                   </div>
                   {isAdmin && (
                     <button
                       onClick={() => removeMessage(m.id)}
-                      className="rounded-md p-1 text-inactive hover:bg-inactive/10"
+                      className="shrink-0 rounded-md p-2 text-inactive hover:bg-inactive/10"
                       aria-label={t('chat:deleteMessageAria')}
                     >
                       <Trash2 size={14} />

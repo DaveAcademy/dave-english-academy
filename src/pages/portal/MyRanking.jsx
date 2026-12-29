@@ -137,18 +137,18 @@ export default function MyRanking() {
 
       <section className="mb-6">
         <h2 className="mb-2 font-display text-base font-bold text-ink">{t('portal:myPointsSummaryTitle')}</h2>
-        <div className="grid grid-cols-3 gap-2">
-          <div className="rounded-xl bg-white p-3 text-center shadow-card">
-            <p className="text-xs text-ink/50">{t('portal:period_week')}</p>
-            <p className="mt-1 font-display text-xl font-bold text-ink">{summary ? summary.week_points : '…'}</p>
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+          <div className="min-w-0 rounded-xl bg-white p-2 text-center shadow-card sm:p-3">
+            <p className="truncate text-[11px] text-ink/50 sm:text-xs">{t('portal:period_week')}</p>
+            <p className="mt-1 font-display text-lg font-bold text-ink sm:text-xl">{summary ? summary.week_points : '…'}</p>
           </div>
-          <div className="rounded-xl bg-white p-3 text-center shadow-card">
-            <p className="text-xs text-ink/50">{t('portal:period_month')}</p>
-            <p className="mt-1 font-display text-xl font-bold text-ink">{summary ? summary.month_points : '…'}</p>
+          <div className="min-w-0 rounded-xl bg-white p-2 text-center shadow-card sm:p-3">
+            <p className="truncate text-[11px] text-ink/50 sm:text-xs">{t('portal:period_month')}</p>
+            <p className="mt-1 font-display text-lg font-bold text-ink sm:text-xl">{summary ? summary.month_points : '…'}</p>
           </div>
-          <div className="rounded-xl bg-brand-500 p-3 text-center shadow-card">
-            <p className="text-xs text-white/70">{t('portal:totalPointsLabel')}</p>
-            <p className="mt-1 font-display text-xl font-bold text-white">{summary ? summary.lifetime_points : '…'}</p>
+          <div className="min-w-0 rounded-xl bg-brand-500 p-2 text-center shadow-card sm:p-3">
+            <p className="truncate text-[11px] text-white/70 sm:text-xs">{t('portal:totalPointsLabel')}</p>
+            <p className="mt-1 font-display text-lg font-bold text-white sm:text-xl">{summary ? summary.lifetime_points : '…'}</p>
           </div>
         </div>
       </section>

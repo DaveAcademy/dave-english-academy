@@ -202,13 +202,13 @@ export default function PortalHome() {
 
       <Link
         to={nextStep.to}
-        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-brand-600 px-4 py-3.5 text-white shadow-card transition-colors hover:bg-brand-700 active:bg-brand-700/90"
+        className="mb-6 flex flex-col items-start gap-2 rounded-xl border border-white/10 bg-brand-600 px-4 py-3.5 text-white shadow-card transition-colors hover:bg-brand-700 active:bg-brand-700/90 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
       >
-        <div className="min-w-0">
+        <div className="min-w-0 w-full">
           <p className="text-xs font-semibold uppercase tracking-wide text-white/60">{t('nextStepLabel')}</p>
-          <p className="mt-0.5 truncate text-sm font-medium sm:text-base">{nextStep.text}</p>
+          <p className="mt-0.5 text-sm font-medium sm:truncate sm:text-base">{nextStep.text}</p>
         </div>
-        <span className="flex flex-shrink-0 items-center gap-1 text-sm font-semibold">
+        <span className="flex shrink-0 items-center gap-1 self-end text-sm font-semibold sm:self-auto">
           {nextStep.cta} <ArrowRight size={16} aria-hidden="true" />
         </span>
       </Link>

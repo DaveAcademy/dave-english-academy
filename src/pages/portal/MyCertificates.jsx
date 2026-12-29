@@ -67,25 +67,25 @@ export default function MyCertificates() {
                 <p className="font-semibold text-ink">{c.title}</p>
                 <p className="text-xs text-ink/50">{t('issuedOn', { date: c.issued_date })}</p>
               </div>
-              <div className="flex flex-shrink-0 items-center gap-1.5">
+              <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:flex-shrink-0">
                 <button
                   onClick={() => handleDownload(c)}
-                  className="flex items-center gap-1.5 rounded-lg border border-brand-500 px-3 py-1.5 text-xs font-semibold text-brand-500 hover:bg-brand-50"
+                  className="flex items-center gap-1.5 rounded-lg border border-brand-500 px-3 py-2 text-xs font-semibold text-brand-500 hover:bg-brand-50"
                 >
                   <Download size={14} /> PDF
                 </button>
                 <button
                   onClick={() => handlePrint(c)}
-                  className="flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/60 hover:bg-ink/5"
+                  className="flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-xs font-semibold text-ink/60 hover:bg-ink/5"
                 >
                   <Printer size={14} /> {t('print')}
                 </button>
                 <Link
                   to={`/chat?type=certificate&id=${c.id}`}
-                  className="rounded-md p-1.5 text-ink/40 hover:bg-ink/5"
+                  className="rounded-md p-2 text-ink/40 hover:bg-ink/5"
                   aria-label={t('discussCertificateAria')}
                 >
-                  <MessageSquare size={15} />
+                  <MessageSquare size={16} />
                 </Link>
               </div>
             </div>
