@@ -10,10 +10,9 @@
   position: fixed;
   inset: 0;
   z-index: 5;
-  /* Keep falling flakes in the outer margins, clear of page copy. */
-  --snow-margin: clamp(12px, 50vw - 640px, 12vw);
-  mask-image: linear-gradient(to right, black, transparent var(--snow-margin),
-    transparent calc(100% - var(--snow-margin)), black);
+  /* Flakes fall across the full viewport, including over central
+     content. Per-flake opacity (generated inline styles) keeps the
+     effect subtle; no horizontal masking is applied. */
   width: 100%;
   height: 100%;
   overflow: hidden;
