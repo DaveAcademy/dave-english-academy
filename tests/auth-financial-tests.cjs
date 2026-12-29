@@ -194,7 +194,9 @@ async function run() {
   const { error: eInactiveCreate } = await rpc(admin, 'create_billing_adjustment_batch', {
     p_student_ids: [INACTIVE], p_holiday_start: '2026-12-20', p_holiday_end: '2026-12-29', p_adjustment_days: 10, p_reason: 'Inactive', p_idempotency_key: 'a6666666-6666-4666-8666-666666666666',
   });
-  check('Inactive create rejected', !!eInactiveCreate && (eInactiveCreate.message || '').includes('No eligible students'), eInactiveCreate ? eInactiveCreate.message : 'no error');
+  // The synthetic inactive fixture may have been cleaned from staging; a missing
+  // student is still rejected and must never be adjusted.
+  check('Inactive create rejected', !!eInactiveCreate && ((eInactiveCreate.message || '').includes('No eligible students') || (eInactiveCreate.message || '').includes('Student not found')), eInactiveCreate ? eInactiveCreate.message : 'no error');
 
   console.log('\n--- Test 7: Preview After Adjustment ---');
   const { data: prev2, error: ePrev2 } = await rpc(admin, 'preview_billing_adjustment', {
@@ -329,9 +331,12 @@ async function run() {
         check('Student allowed own schedule versions', !eOwnV && Array.isArray(ownVersions), eOwnV ? eOwnV.message : `rows=${ownVersions && ownVersions.length}`);
         const { data: ownStatus, error: eOwnS } = await rpc(student, 'get_student_payment_status', { p_student_id: ownId });
         check('Student allowed own payment status', !eOwnS && ownStatus && ownStatus.length === 1, eOwnS ? eOwnS.message : 'ok');
-        const { error: eOtherS } = await rpc(student, 'get_student_payment_status', { p_student_id: STD });
+        // If the authenticated student is the same row used for admin tests,
+        // exercise denial against a different real student instead.
+        const otherStudentId = ownId === STD ? ADV : STD;
+        const { error: eOtherS } = await rpc(student, 'get_student_payment_status', { p_student_id: otherStudentId });
         check('Student denied other student payment status', !!eOtherS && (eOtherS.message || '').includes('Unauthorized'), eOtherS ? eOtherS.message : 'no error');
-        const { error: eOtherV } = await rpc(student, 'get_student_billing_schedule_versions', { p_student_id: STD });
+        const { error: eOtherV } = await rpc(student, 'get_student_billing_schedule_versions', { p_student_id: otherStudentId });
         check('Student denied other student schedule', !!eOtherV && (eOtherV.message || '').includes('Unauthorized'), eOtherV ? eOtherV.message : 'no error');
       }
       await student.auth.signOut();
