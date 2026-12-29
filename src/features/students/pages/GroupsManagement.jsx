@@ -7,6 +7,7 @@ import { useAcademy } from '../../../lib/AcademyDataContext';
 import { useAuth } from '../../../lib/AuthContext';
 import { LEVELS, levelDisplayName } from '../../../lib/levels';
 import { studentDisplayName, rosterFor, searchRoster, studentsWithoutGroup, planTransfer, planBulkAssignment, friendlyGroupError, summarizeGroups, filterGroups, sortGroups } from '../../../lib/groupUtils';
+import GroupAnalytics from '../../groupAnalytics/GroupAnalytics';
 
 function getFocusable(root) {
   if (!root) return [];
@@ -112,6 +113,7 @@ export default function GroupsManagement() {
   const [groupQuery, setGroupQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [sortBy, setSortBy] = useState('name_asc');
+  const [gaTab, setGaTab] = useState('overview');
   const [pendingCloseForm, setPendingCloseForm] = useState(false);
   const [bulkMoveTarget, setBulkMoveTarget] = useState('');
   const nameInputRef = useRef(null);
@@ -355,6 +357,14 @@ export default function GroupsManagement() {
         </button>
       </header>
 
+      {isAdmin && (
+        <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label={t('analytics.tabOverview')}>
+          {[['overview', t('analytics.tabOverview')], ['performance', t('analytics.tabPerformance')], ['comparison', t('analytics.tabComparison')], ['trends', t('analytics.tabTrends')]].map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={gaTab === k} onClick={() => setGaTab(k)} className={`ap-btn ap-btn-sm rounded-lg px-3 py-2 text-xs font-semibold ${gaTab === k ? 'bg-brand-600 text-white' : 'bg-ink/[0.05] text-ink/70 hover:bg-ink/[0.09]'}`}>{label}</button>
+          ))}
+        </div>
+      )}
+
       {error && <div className="ap-alert ap-alert-danger mb-4 rounded-lg border border-inactive/30 bg-inactive/5 px-4 py-3 text-sm text-inactive">{error}</div>}
       {groupsError && (
         <div className="ap-alert ap-alert-danger mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -363,6 +373,7 @@ export default function GroupsManagement() {
         </div>
       )}
 
+      {gaTab === 'overview' ? (<>
       <section className="ap-stats-grid mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Group summary">
         {[
           { label: t('stats.total'), value: summary.total, Icon: Layers3 },
@@ -515,6 +526,7 @@ export default function GroupsManagement() {
           </div>
         </div>
       )}
+      </>) : (<GroupAnalytics tab={gaTab} />)}
       <Dialog open={formOpen} title={editingGroup ? t('editGroup') : t('createGroup')} titleId="group-form-title" onClose={requestCloseForm} panelClass="ap-modal-group max-w-md" initialFocusRef={nameInputRef} busy={saving}>
         <div className="ap-modal-head flex flex-shrink-0 items-center justify-between border-b border-ink/10 px-5 py-4">
           <h2 id="group-form-title" className="font-display text-lg font-bold text-ink">{editingGroup ? t('editGroup') : t('createGroup')}</h2>

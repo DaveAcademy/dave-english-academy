@@ -2584,3 +2584,16 @@ export async function awardHomeworkPointsBulk(homeworkId, awards, reason, awarde
   });
   return { success, failed };
 }
+
+// Group Analytics (admin-only server aggregates; RPCs enforce the role).
+export async function getGroupAnalytics(from, to) {
+  const { data, error } = await supabase.rpc('get_group_analytics', { p_from: from, p_to: to });
+  if (error) throw new Error(error.message);
+  return data || { cohorts: [], weekly: {} };
+}
+
+export async function getGroupAttention(from, to) {
+  const { data, error } = await supabase.rpc('get_group_attention', { p_from: from, p_to: to });
+  if (error) throw new Error(error.message);
+  return data || [];
+}
