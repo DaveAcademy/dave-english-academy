@@ -88,6 +88,8 @@
   "stats": {
     "total": "Jami guruhlar",
     "active": "Faol guruhlar",
+    "levels": "Akademiya darajalari",
+    "activeLevels": "Faol darajalar",
     "assigned": "Biriktirilgan o'quvchilar",
     "ungrouped": "Guruhsiz o'quvchilar"
   },
@@ -144,6 +146,7 @@
   "groupOverviewMeta": "{{students}} ta o'quvchi • {{lessons}} ta dars • Yaratilgan: {{date}}",
   "assignedChip": "{{count}} ta biriktirilgan",
   "ungroupedChip": "{{count}} ta guruhsiz",
+  "noCustomGroupChip": "{{count}} ta maxsus guruhsiz",
   "editDetails": "Tafsilotlarni tahrirlash",
   "noActiveDestination": "Boshqa faol guruh yo'q.",
   "deleteBlocked": "O'chirib bo'lmaydi: avval o'quvchilar/darslarni olib tashlang yoki guruhni faolsizlantiring."

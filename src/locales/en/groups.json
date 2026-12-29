@@ -88,6 +88,8 @@
   "stats": {
     "total": "Total groups",
     "active": "Active groups",
+    "levels": "Academy levels",
+    "activeLevels": "Active levels",
     "assigned": "Assigned students",
     "ungrouped": "Ungrouped students"
   },
@@ -144,6 +146,7 @@
   "groupOverviewMeta": "{{students}} students • {{lessons}} lessons • Created {{date}}",
   "assignedChip": "{{count}} assigned",
   "ungroupedChip": "{{count}} ungrouped",
+  "noCustomGroupChip": "{{count}} without custom group",
   "editDetails": "Edit details",
   "noActiveDestination": "No other active group is available as a destination.",
   "deleteBlocked": "Cannot delete: remove students/lessons first or deactivate the group."

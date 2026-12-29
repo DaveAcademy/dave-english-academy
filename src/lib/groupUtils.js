@@ -69,12 +69,32 @@ export function groupStudentCount(students, groupId) {
 }
 
 export function summarizeGroups(groups, students) {
-  const total = groups.length;
-  const active = groups.filter((g) => g.active).length;
-  const inactive = total - active;
-  const assigned = students.filter((s) => s.group_id != null && s.group_id !== '').length;
-  const ungrouped = students.length - assigned;
-  return { total, active, inactive, assigned, ungrouped };
+  // Academy Levels are students.level cohorts; custom groups are rows in
+  // the groups table. The two dimensions are independent (a student can
+  // have both), so they are counted separately and never summed together.
+  const levels = new Set();
+  const activeLevels = new Set();
+  let assigned = 0;
+  for (const s of students) {
+    const lvl = s.level == null || s.level === '' ? null : String(s.level);
+    const hasGroup = s.group_id != null && s.group_id !== '';
+    if (lvl) {
+      levels.add(lvl);
+      if (s.status === 'Active') activeLevels.add(lvl);
+    }
+    if (lvl || hasGroup) assigned += 1;
+  }
+  return {
+    total: levels.size,
+    active: activeLevels.size,
+    inactive: levels.size - activeLevels.size,
+    levelsTotal: levels.size,
+    levelsActive: activeLevels.size,
+    customTotal: groups.length,
+    customActive: groups.filter((g) => g.active).length,
+    assigned,
+    ungrouped: students.length - assigned,
+  };
 }
 
 export function filterGroups(groups, { query = '', status = 'all' } = {}) {
