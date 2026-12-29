@@ -126,9 +126,14 @@ export default function HolidayAdjustment({ students, t, currentUserId }) {
     setError('');
     try {
       const idempotencyKey = crypto.randomUUID();
-      await reverseBillingAdjustmentBatch({ batchId, idempotencyKey });
-      setSuccess(t('payments:holidayReversed'));
+      const result = await reverseBillingAdjustmentBatch({ batchId, idempotencyKey });
+      const row = Array.isArray(result) ? result[0] : result;
       setReversingBatch(null);
+      if (row && row.reversed) {
+        setSuccess(t('payments:holidayReversed'));
+      } else {
+        setError(t('payments:holidayReverseBlocked'));
+      }
       await loadBatches();
     } catch (e) {
       setReversingBatch(null);

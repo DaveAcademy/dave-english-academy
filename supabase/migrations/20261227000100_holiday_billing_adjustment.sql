@@ -137,7 +137,7 @@ begin
   -- non-reversed schedule version drives the recurring cadence. A consumed
   -- version still drives future deadlines (a payment posted against it) but
   -- cannot be reversed automatically.
-  select new_first_due_date, new_recurring_day
+  select ssv.new_first_due_date, ssv.new_recurring_day
     into v_sv_first_due, v_sv_recurring_day
     from public.student_billing_schedule_versions ssv
    where ssv.student_id = p_student_id
@@ -279,7 +279,7 @@ begin
   end if;
 
   -- Effective schedule lookup.
-  select true, new_first_due_date, new_recurring_day
+  select true, ssv.new_first_due_date, ssv.new_recurring_day
     into v_schedule_found, v_sv_first_due, v_sv_recurring_day
     from public.student_billing_schedule_versions ssv
    where ssv.student_id = p_student_id
@@ -391,6 +391,7 @@ declare
   v_id bigint;
   st record;
   v_join_date date;
+  v_student_status text;
   v_cursor date;
   v_i integer;
   v_dates date[];
@@ -405,8 +406,9 @@ begin
 
   foreach v_id in array p_student_ids
   loop
-    select s.id, s.real_name, s.join_date
-      into v_id, real_name, v_join_date
+    student_id := v_id;
+    select s.real_name, s.join_date, s.status
+      into real_name, v_join_date, v_student_status
       from public.students s
      where s.id = v_id;
 
@@ -426,8 +428,12 @@ begin
 
     current_next_due := st.next_due_date;
 
-    -- Joining after or during the closure is not eligible for compensation.
-    if v_join_date >= p_holiday_start and v_join_date <= p_holiday_end then
+    -- Inactive students and students joining during/after the closure are not
+    -- eligible for compensation.
+    if v_student_status <> 'Active' then
+      eligible := false;
+      exclusion_reason := 'Student not active';
+    elsif v_join_date >= p_holiday_start and v_join_date <= p_holiday_end then
       eligible := false;
       exclusion_reason := 'Joined during the holiday closure';
     elsif v_join_date > p_holiday_end then
@@ -509,8 +515,8 @@ begin
            b.reversed_at
       from public.billing_adjustment_batches b
       left join lateral (
-        select count(*) filter (where sv2.status in ('active','consumed')) as applied,
-               count(*) filter (where sv2.status = 'reversed') as excluded
+        select cast(count(*) filter (where sv2.status in ('active','consumed')) as integer) as applied,
+               cast(count(*) filter (where sv2.status = 'reversed') as integer) as excluded
           from public.student_billing_schedule_versions sv2
          where sv2.batch_id = b.id
       ) sv on true
@@ -603,6 +609,7 @@ declare
   v_sv_first_due date;
   v_sv_recurring_day integer;
   v_next_version integer;
+  v_prev_version_id bigint;
   v_existing_batch public.billing_adjustment_batches%rowtype;
   v_overlap boolean;
   v_rec record;
@@ -642,7 +649,8 @@ begin
       end if;
       return query
         select v_existing_batch.id, sv.student_id, true, null,
-               sv.snapshot_paid_through_date, sv.new_first_due_date, sv.new_recurring_day
+               sv.new_first_due_date - v_existing_batch.adjustment_days,
+               sv.new_first_due_date, sv.new_recurring_day
           from public.student_billing_schedule_versions sv
          where sv.batch_id = v_existing_batch.id
          order by sv.student_id;
@@ -662,7 +670,7 @@ begin
     select false, null, null into v_sv_found, v_sv_first_due, v_sv_recurring_day
     where false;
 
-    select true, new_first_due_date, new_recurring_day
+    select true, ssv.new_first_due_date, ssv.new_recurring_day
       into v_sv_found, v_sv_first_due, v_sv_recurring_day
       from public.student_billing_schedule_versions ssv
      where ssv.student_id = v_rec.id
@@ -705,6 +713,7 @@ begin
       new_first_due_date := null;
       new_recurring_day := null;
       return next;
+      continue;
     end if;
 
     -- Duplicate compensation guard: same student must not already have an
@@ -713,6 +722,7 @@ begin
       select 1 from public.billing_adjustment_batches b
       join public.student_billing_schedule_versions sv on sv.batch_id = b.id
       where sv.student_id = v_rec.id
+        and b.status = 'active'
         and b.holiday_start <= p_holiday_end
         and b.holiday_end >= p_holiday_start
     ) into v_overlap;
@@ -725,6 +735,7 @@ begin
       new_first_due_date := null;
       new_recurring_day := null;
       return next;
+      continue;
     end if;
 
     -- Defer batch insert until we know at least one student applies.
@@ -742,18 +753,27 @@ begin
     v_new_first_due := v_cur_next_due + p_adjustment_days;
     v_new_day := extract(day from v_new_first_due)::integer;
 
+    -- Lineage points at the version this one supersedes (the active version if
+    -- any), so reversing this batch restores that version rather than a dead
+    -- reversed/superseded row.
+    select ssv.id into v_prev_version_id
+      from public.student_billing_schedule_versions ssv
+     where ssv.student_id = v_rec.id
+     order by (ssv.status = 'active') desc, ssv.version desc
+     limit 1;
+
     -- Supersede any existing unconsumed active version for this student.
     -- A consumed version (payment already posted) keeps driving the cadence
     -- and remains historical; the new version becomes active.
-    update public.student_billing_schedule_versions
+    update public.student_billing_schedule_versions ssv
        set status = 'superseded'
-     where student_id = v_rec.id
-       and status = 'active';
+     where ssv.student_id = v_rec.id
+       and ssv.status = 'active';
 
-    select coalesce(max(version), 0) + 1
+    select coalesce(max(ssv.version), 0) + 1
       into v_next_version
-      from public.student_billing_schedule_versions
-     where student_id = v_rec.id;
+      from public.student_billing_schedule_versions ssv
+     where ssv.student_id = v_rec.id;
 
     insert into public.student_billing_schedule_versions (
       student_id, batch_id, version, previous_version_id, status,
@@ -762,8 +782,7 @@ begin
       snapshot_semester_start_date, snapshot_join_date
     ) values (
       v_rec.id, v_batch_id, v_next_version,
-      (select id from public.student_billing_schedule_versions
-        where student_id = v_rec.id order by version desc limit 1),
+      v_prev_version_id,
       'active',
       v_new_first_due, v_new_day,
       v_rec.paid_through_date, v_rec.payment_deadline, v_rec.semester_start_date, v_rec.join_date
@@ -846,27 +865,38 @@ begin
     reversed := false;
     reversed_count := 0;
     select count(*) into blocked_count
-      from public.student_billing_schedule_versions
-     where batch_id = p_batch_id and consumed_at is not null;
+      from public.student_billing_schedule_versions sv
+     where sv.batch_id = p_batch_id and sv.consumed_at is not null;
     block_reason := 'Schedule consumed by a legitimate payment; reversal blocked';
     return next;
     return;
   end if;
 
-  update public.student_billing_schedule_versions
+  update public.student_billing_schedule_versions sv
      set status = 'reversed'
-   where batch_id = p_batch_id
-     and status = 'active';
+   where sv.batch_id = p_batch_id
+     and sv.status = 'active';
 
-  update public.billing_adjustment_batches
+  -- Restore the schedule version this batch superseded, if it is still
+  -- superseded (not itself replaced later or consumed). This runs after the
+  -- active version is reversed so the one-active-per-student index holds.
+  update public.student_billing_schedule_versions prev
+     set status = 'active'
+    from public.student_billing_schedule_versions cur
+   where cur.batch_id = p_batch_id
+     and cur.status = 'reversed'
+     and prev.id = cur.previous_version_id
+     and prev.status = 'superseded';
+
+  update public.billing_adjustment_batches b
      set status = 'reversed',
          reversed_at = now(),
          reversed_by = auth.uid()
-   where id = p_batch_id;
+   where b.id = p_batch_id;
 
   select count(*) into reversed_count
-    from public.student_billing_schedule_versions
-   where batch_id = p_batch_id and status = 'reversed';
+    from public.student_billing_schedule_versions sv
+   where sv.batch_id = p_batch_id and sv.status = 'reversed';
 
   batch_id := p_batch_id;
   reversed := true;

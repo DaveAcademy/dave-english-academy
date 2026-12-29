@@ -31,3 +31,7 @@ lesson-library/backups/
 public/build-info.json
 src/generated/
 .env.preview.local
+
+# Playwright artifacts
+test-results/
+playwright-report/

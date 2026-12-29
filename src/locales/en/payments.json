@@ -142,6 +142,8 @@
   "holidayCreated": "Adjustment applied to {{count}} student(s).",
   "holidayReversed": "Adjustment reversed.",
   "holidayReverseConfirm": "Reverse this holiday adjustment? This only works if no payment has posted against the shifted schedule.",
+  "holidayReverse": "Reverse",
+  "holidayReverseBlocked": "Reversal blocked: a payment has already posted against the shifted schedule.",
   "holidayReversing": "Reversing...",
   "holidayNotReversible": "Not reversible",
   "holidayAlreadyReversed": "Already reversed",

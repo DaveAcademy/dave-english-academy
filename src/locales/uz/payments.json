@@ -142,6 +142,8 @@
   "holidayCreated": "O'zgartirish {{count}} ta o'quvchiga qo'llandi.",
   "holidayReversed": "O'zgartirish bekor qilindi.",
   "holidayReverseConfirm": "Bu tatil to'lov o'zgartirishini bekor qilmoqchimisiz? Bu faqat Shiftlangan jadvalga to'lov qo'yilmasa ishlaydi.",
+  "holidayReverse": "Bekor qilish",
+  "holidayReverseBlocked": "Bekor qilish bloklandi: o'zgartirilgan jadvalga to'lov allaqachon qo'yilgan.",
   "holidayReversing": "Bekor qilmoqda...",
   "holidayNotReversible": "Bekor qilib bo'lmaydi",
   "holidayAlreadyReversed": "Artiq bekor qilindi",
