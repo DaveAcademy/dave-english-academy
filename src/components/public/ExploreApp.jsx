@@ -73,7 +73,7 @@ function DashboardView({ t, go }) {
       <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
         <Panel title="Next step" icon={Target} action={<StatusPill tone="good">On track</StatusPill>}>
           <p className="font-display text-lg font-semibold text-ink">Keep your momentum going</p>
-          <p className="mt-1 text-sm text-ink/60">Youâ€™re doing well. Complete todayâ€™s vocabulary practice and review one grammar lesson.</p>
+          <p className="mt-1 text-sm text-ink/60">You’re doing well. Complete today’s vocabulary practice and review one grammar lesson.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button onClick={() => go('vocab')} className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#202D50]">Practice vocabulary <ChevronRight className="h-4 w-4" /></button>
             <button onClick={() => go('lessons')} className="inline-flex items-center gap-2 rounded-lg border border-ink/10 px-4 py-2.5 text-sm font-medium text-ink/70 hover:bg-ink/[0.03]">View lessons</button>
@@ -83,8 +83,8 @@ function DashboardView({ t, go }) {
         <Panel title="Upcoming lesson" icon={CalendarClock} action={<StatusPill tone="neutral">Today</StatusPill>}>
           <div className="rounded-xl border border-ink/[0.06] bg-paper/60 p-4">
             <p className="text-sm font-semibold text-ink">{demoLessons[0].title}</p>
-            <p className="mt-1 text-xs text-ink/50">{demoLessons[0].date} Â· {demoLessons[0].time} Â· {demoLessons[0].topic}</p>
-            <button onClick={() => go('lessons')} className="mt-3 text-sm font-medium text-[#3D5CE6] hover:text-[#2948D2]">Open lessons â†’</button>
+            <p className="mt-1 text-xs text-ink/50">{demoLessons[0].date} · {demoLessons[0].time} · {demoLessons[0].topic}</p>
+            <button onClick={() => go('lessons')} className="mt-3 text-sm font-medium text-[#3D5CE6] hover:text-[#2948D2]">Open lessons →</button>
           </div>
         </Panel>
       </div>
@@ -133,7 +133,7 @@ function LessonsView() {
         <div className="mt-4 space-y-3">
           {demoLessons.map((l) => (
             <button key={l.id} onClick={() => setSel(l)} className={`w-full rounded-xl border p-4 text-left ${sel.id===l.id ? 'border-brand-500/40 bg-brand-500/10' : 'border-ink/[0.08] bg-paper/50'}`}>
-              <div className="flex items-start justify-between gap-2"><div><p className="text-sm font-medium text-ink">{l.title}</p><p className="text-xs text-ink/55">{l.topic} Â· {l.date} Â· {l.time}</p></div><span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${l.status === 'completed' ? 'bg-emerald-500/10 text-emerald-700' : 'bg-brand-500/10 text-[#3D5CE6]'}`}>{l.status}</span></div>
+              <div className="flex items-start justify-between gap-2"><div><p className="text-sm font-medium text-ink">{l.title}</p><p className="text-xs text-ink/55">{l.topic} · {l.date} · {l.time}</p></div><span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${l.status === 'completed' ? 'bg-emerald-500/10 text-emerald-700' : 'bg-brand-500/10 text-[#3D5CE6]'}`}>{l.status}</span></div>
             </button>
           ))}
         </div>
@@ -141,7 +141,7 @@ function LessonsView() {
       <Card>
         <p className="text-xs font-semibold uppercase tracking-wide text-[#3D5CE6]">Lesson preview</p>
         <h3 className="mt-2 font-display text-lg font-semibold text-ink">{sel.title}</h3>
-        <p className="mt-1 text-sm text-ink/55">{sel.topic} Â· {sel.date} Â· {sel.time}</p>
+        <p className="mt-1 text-sm text-ink/55">{sel.topic} · {sel.date} · {sel.time}</p>
         <div className="mt-4 space-y-2">
           {['Warm-up discussion', 'Key vocabulary & examples', 'Guided practice', 'Mini speaking task'].map((item, i) => (
             <div key={item} className="flex items-center gap-3 rounded-lg border border-ink/[0.08] bg-paper/50 px-3 py-2 text-sm text-ink/55"><span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-500/10 text-[10px] font-semibold text-[#3D5CE6]">{i+1}</span>{item}</div>
@@ -172,7 +172,7 @@ function HomeworkView() {
         <div className="mt-4 space-y-3">
           {items.map((h) => (
             <button key={h.id} onClick={() => { setSelected(h); setDraft(h.draft || ''); setMsg(''); }} className={`w-full rounded-xl border p-4 text-left ${selected.id===h.id ? 'border-brand-500/40 bg-brand-500/10' : 'border-ink/[0.08] bg-paper/50'}`}>
-              <div className="flex items-start justify-between gap-2"><div><p className="text-sm font-medium text-ink">{h.title}</p><p className="text-xs text-ink/55">{h.subject} Â· Due {h.due}</p></div><span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${badge(h.status)}`}>{h.status}{h.score ? ` Â· ${h.score}` : ''}</span></div>
+              <div className="flex items-start justify-between gap-2"><div><p className="text-sm font-medium text-ink">{h.title}</p><p className="text-xs text-ink/55">{h.subject} · Due {h.due}</p></div><span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${badge(h.status)}`}>{h.status}{h.score ? ` · ${h.score}` : ''}</span></div>
             </button>
           ))}
         </div>
@@ -180,10 +180,10 @@ function HomeworkView() {
       <Card>
         <p className="text-xs font-semibold uppercase tracking-wide text-[#3D5CE6]">Homework preview</p>
         <h3 className="mt-2 font-display text-lg font-semibold text-ink">{selected.title}</h3>
-        <p className="mt-1 text-sm text-ink/55">{selected.subject} Â· Due {selected.due}</p>
+        <p className="mt-1 text-sm text-ink/55">{selected.subject} · Due {selected.due}</p>
         <div className="mt-4 rounded-xl border border-ink/[0.08] bg-paper/50 p-4 text-sm text-ink/55">
-          {selected.id === 1 && 'Complete workbook exercises on page 42â€“43. Focus on present perfect forms.'}
-          {selected.id === 2 && 'Write 5â€“7 sentences about your city. Use at least 3 new vocabulary words.'}
+          {selected.id === 1 && 'Complete the exercises on pages 42–43 of your workbook. Focus on the present perfect.'}
+          {selected.id === 2 && 'Write 5–7 sentences about your city. Use at least 3 new vocabulary words.'}
           {selected.id === 3 && 'Learn 10 new words and use each one in a sentence.'}
         </div>
         {selected.status === 'pending' ? (
@@ -216,7 +216,7 @@ function VocabView() {
           {show ? (
             <>
               <p className="mt-3 text-sm text-ink/55">{card.meaning}</p>
-              <p className="mt-2 text-xs italic text-ink/55">â€œ{card.example}â€</p>
+              <p className="mt-2 text-xs italic text-ink/55">“{card.example}”</p>
             </>
           ) : <p className="mt-3 text-sm text-ink/55">Try to recall the meaning, then reveal it.</p>}
         </div>
@@ -225,7 +225,7 @@ function VocabView() {
           <button onClick={() => mark(true)} className="rounded-lg bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-700">I knew it</button>
           <button onClick={() => mark(false)} className="rounded-lg bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-700">Study again</button>
         </div>
-        <Notice>Demo flashcards â€” progress is local only and not saved to any account.</Notice>
+        <Notice>Demo flashcards — progress is local only and not saved to any account.</Notice>
       </Card>
       <Card>
         <h3 className="font-display text-base font-semibold text-ink">Word list</h3>
@@ -258,7 +258,7 @@ function DictView() {
           <div key={d.word} className="rounded-xl border border-ink/[0.08] bg-paper/50 p-4">
             <div className="flex items-baseline gap-2"><p className="font-display text-sm font-semibold text-ink">{d.word}</p><span className="text-xs text-[#3D5CE6]">{d.pos}</span></div>
             <p className="mt-1 text-sm text-ink/55">{d.meaning}</p>
-            <p className="mt-1 text-xs italic text-ink/55">â€œ{d.example}â€</p>
+            <p className="mt-1 text-xs italic text-ink/55">“{d.example}”</p>
           </div>
         ))}
         {list.length === 0 && <p className="text-sm text-ink/55">No demo result. This preview searches only sample words.</p>}
@@ -269,7 +269,7 @@ function DictView() {
 
 const quizQuestions = [
   { q: 'Choose the correct sentence.', options: ['She go to school every day.', 'She goes to school every day.', 'She going to school every day.'], a: 1 },
-  { q: 'â€œAchieveâ€ meansâ€¦', options: ['to forget something', 'to succeed in doing something', 'to buy something'], a: 1 },
+  { q: '“Achieve” means…', options: ['to forget something', 'to succeed in doing something', 'to buy something'], a: 1 },
   { q: 'I have ___ this movie before.', options: ['see', 'saw', 'seen'], a: 2 },
 ];
 
@@ -285,7 +285,7 @@ function GamesView() {
     if (!pick) return;
     const pair = pairs.find((p) => p.word === pick);
     if (pair && pair.meaning === m) { setMatched((x) => [...x, pick]); setScore((s) => s + 10); setMsg('Correct!'); }
-    else setMsg('Not quite â€” try again.');
+    else setMsg('Not quite — try again.');
     setPick(null);
   };
   const reset = () => { setPick(null); setMatched([]); setScore(0); setMsg(''); };
@@ -350,7 +350,7 @@ function TestsView() {
         <h3 className="font-display text-base font-semibold text-ink">Online Tests</h3>
         <div className="mt-4 space-y-3">{demoTests.map((test) => (
           <div key={test.title} className="flex flex-col gap-2 rounded-xl border border-ink/[0.08] bg-paper/50 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div><p className="text-sm font-medium text-ink">{test.title}</p><p className="text-xs text-ink/55">{test.questions} questions Â· {test.duration}</p></div>
+            <div><p className="text-sm font-medium text-ink">{test.title}</p><p className="text-xs text-ink/55">{test.questions} questions · {test.duration}</p></div>
             {test.score ? <span className="text-sm font-semibold text-emerald-600">{test.score}</span> : <span className="rounded-full bg-brand-500/10 px-2.5 py-1 text-[10px] font-semibold text-[#3D5CE6]">Available in platform</span>}
           </div>
         ))}</div>
@@ -391,7 +391,7 @@ function AchievementsView() {
         <div className="mt-4 text-4xl">{selected.icon}</div>
         <h3 className="mt-3 font-display text-xl font-semibold text-ink">{selected.title}</h3>
         <p className="mt-2 text-sm text-ink/55">{selected.desc}</p>
-        <p className="mt-4 text-sm font-medium text-ink">{selected.earned ? 'Status: earned in this demo profile.' : 'Status: locked in this demo profile â€” a goal to work toward.'}</p>
+        <p className="mt-4 text-sm font-medium text-ink">{selected.earned ? 'Status: earned in this demo profile.' : 'Status: locked in this demo profile — a goal to work toward.'}</p>
         <Notice>Fictional achievements for demonstration only.</Notice>
       </Card>
     </div>
@@ -403,7 +403,7 @@ function RankingView() {
   const rows = view === 'top' ? demoRanking.slice(0,3) : demoRanking;
   return (
     <Card>
-      <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-display text-base font-semibold text-ink">My Ranking</h3><p className="mt-1 text-xs text-ink/55">Sample leaderboard â€” fictional data.</p></div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-display text-base font-semibold text-ink">My Ranking</h3><p className="mt-1 text-xs text-ink/55">Sample leaderboard — fictional data.</p></div>
         <div className="flex gap-2"><button onClick={() => setView('all')} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${view==='all'?'bg-brand-500/12 text-[#3D5CE6]':'border border-ink/[0.08] text-ink/55'}`}>All</button><button onClick={() => setView('top')} className={`rounded-lg px-3 py-1.5 text-xs font-medium ${view==='top'?'bg-brand-500/12 text-[#3D5CE6]':'border border-ink/[0.08] text-ink/55'}`}>Top 3</button></div>
       </div>
       <div className="mt-4 space-y-2">{rows.map((r) => (
@@ -495,7 +495,7 @@ export default function ExploreApp() {
           <div className="mt-auto p-4">
             <div className="mb-3 rounded-xl bg-white/10 p-3 ring-1 ring-white/10">
               <p className="text-xs font-medium text-white/90">{demoStudent.name}</p>
-              <p className="text-[11px] text-white/55">{demoStudent.group} Â· Demo</p>
+              <p className="text-[11px] text-white/55">{demoStudent.group} · Demo</p>
             </div>
             <Link to="/login" className="flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-white/90">{t('nav_login')} <ChevronRight className="h-4 w-4" /></Link>
           </div>
@@ -529,9 +529,9 @@ export default function ExploreApp() {
               <DemoBadge t={t} />
               <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-sm font-medium text-ink/55">{demoStudent.group} Â· Demo student</p>
+                  <p className="text-sm font-medium text-ink/55">{demoStudent.group} · Demo student</p>
                   <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t(activeItem.key)}</h1>
-                  <p className="mt-1.5 text-sm text-ink/55">{demoStudent.name} Â· <span className="text-[#3D5CE6]">{t('demo_fictional')}</span></p>
+                  <p className="mt-1.5 text-sm text-ink/55">{demoStudent.name} · <span className="text-[#3D5CE6]">{t('demo_fictional')}</span></p>
                 </div>
                 <div className="flex items-center gap-2 rounded-2xl border border-ink/[0.08] bg-white px-4 py-3 shadow-sm">
                   <div><p className="text-[10px] uppercase tracking-wide text-ink/55">Demo points</p><p className="font-display text-lg font-bold text-ink">{demoStudent.points.toLocaleString()}</p></div>

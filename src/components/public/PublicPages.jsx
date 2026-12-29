@@ -32,7 +32,7 @@ export function FeaturesPage() {
   ];
   return (
     <PublicLayout>
-      <PageHero eyebrow="Platform" title={t('features_title')} sub={t('features_sub')} />
+      <PageHero eyebrow={t('nav_features')} title={t('features_title')} sub={t('features_sub')} />
       <section className="px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
@@ -90,7 +90,7 @@ export function ContactPage() {
   const { t } = usePublicLang();
   return (
     <PublicLayout>
-      <PageHero eyebrow="Contact" title={t('contact_title')} sub={t('contact_sub')} />
+      <PageHero eyebrow={t('nav_contact')} title={t('contact_title')} sub={t('contact_sub')} />
       <section className="px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
@@ -100,29 +100,28 @@ export function ContactPage() {
               <div className="flex items-start gap-3 rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/50 p-4">
                 <Mail className="mt-0.5 h-5 w-5 text-brand-500" />
                 <div>
-                  <p className="text-sm font-medium text-[color:var(--pub-text)]">Enrollment & information</p>
-                  <p className="text-sm text-[color:var(--pub-muted)]">Please contact Dave English Academy through its official academy channels for class schedules and enrollment details.</p>
+                  <p className="text-sm font-medium text-[color:var(--pub-text)]">{t('enrollment')}</p>
+                  <p className="text-sm text-[color:var(--pub-muted)]">{t('schedule')}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 rounded-xl border border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/50 p-4">
                 <MapPin className="mt-0.5 h-5 w-5 text-brand-500" />
                 <div>
                   <p className="text-sm font-medium text-[color:var(--pub-text)]">Dave English Academy</p>
-                  <p className="text-sm text-[color:var(--pub-muted)]">English language education with a modern learning platform.</p>
+                  <p className="text-sm text-[color:var(--pub-muted)]">{t('format')}</p>
                 </div>
               </div>
             </div>
-            <p className="mt-6 text-xs text-[color:var(--pub-muted)]">Contact details shown here are limited to verified public information available in this project.</p>
           </div>
           <div className="rounded-2xl border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.04)]">
-            <h2 className="font-display text-xl font-semibold text-[color:var(--pub-text)]">Already a student?</h2>
-            <p className="mt-3 text-sm leading-6 text-[color:var(--pub-muted)]">Enrolled students, teachers, and administrators can sign in to access the full platform.</p>
+            <h2 className="font-display text-xl font-semibold text-[color:var(--pub-text)]">{t('student_prompt')}</h2>
+            <p className="mt-3 text-sm leading-6 text-[color:var(--pub-muted)]">{t('sign_in_note')}</p>
             <Link to="/login" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white hover:bg-[#202D50]">
               {t('nav_login')} <ArrowRight className="h-4 w-4" />
             </Link>
             <div className="mt-8 border-t border-[color:var(--pub-border)] pt-6">
-              <p className="text-sm font-medium text-[color:var(--pub-text)]">Want to see the platform first?</p>
-              <p className="mt-2 text-sm text-[color:var(--pub-muted)]">Explore an interactive demo with fictional data.</p>
+              <p className="text-sm font-medium text-[color:var(--pub-text)]">{t('demo_prompt')}</p>
+              <p className="mt-2 text-sm text-[color:var(--pub-muted)]">{t('demo_intro')}</p>
               <Link to="/explore" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#3D5CE6] hover:text-[#2948D2]">
                 {t('nav_explore')} <ArrowRight className="h-4 w-4" />
               </Link>

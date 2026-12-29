@@ -1,4 +1,4 @@
-// Pure helpers for group management: rosters, transfers, bulk assignment,
+﻿// Pure helpers for group management: rosters, transfers, bulk assignment,
 // and friendly error mapping. Level and group are independent dimensions -
 // these helpers only ever read/plan group_id changes and never touch
 // students.level, payments, attendance, exams, or points.
@@ -60,4 +60,72 @@ export function friendlyGroupError(err) {
   if (code === '23505' || /duplicate key|unique constraint/i.test(msg)) return 'duplicate';
   if (code === '42501' || /permission|row-level security/i.test(msg)) return 'permission';
   return 'unknown';
+}
+
+export function groupStudentCount(students, groupId) {
+  let n = 0;
+  for (const s of students) if (String(s.group_id ?? '') === String(groupId)) n += 1;
+  return n;
+}
+
+export function summarizeGroups(groups, students) {
+  // Only Active-status students are counted. Academy Levels are
+  // students.level cohorts (distinct levels among active students);
+  // custom groups are rows in the groups table. Total/Active headline
+  // counts combine both kinds of group, while assigned counts each
+  // student once (level OR custom group) to avoid double-counting.
+  const actives = students.filter((s) => s.status === 'Active');
+  const levels = new Set();
+  let assigned = 0;
+  for (const s of actives) {
+    const lvl = s.level == null || s.level === '' ? null : String(s.level);
+    const hasGroup = s.group_id != null && s.group_id !== '';
+    if (lvl) levels.add(lvl);
+    if (lvl || hasGroup) assigned += 1;
+  }
+  const customTotal = groups.length;
+  const customActive = groups.filter((g) => g.active).length;
+  return {
+    total: levels.size + customTotal,
+    active: levels.size + customActive,
+    inactive: customTotal - customActive,
+    levelsTotal: levels.size,
+    levelsActive: levels.size,
+    customTotal,
+    customActive,
+    assigned,
+    ungrouped: actives.length - assigned,
+  };
+}
+
+export function filterGroups(groups, { query = '', status = 'all' } = {}) {
+  const q = query.trim().toLowerCase();
+  return groups.filter((g) => {
+    if (status === 'active' && !g.active) return false;
+    if (status === 'inactive' && g.active) return false;
+    if (q && !String(g.name || '').toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+export function sortGroups(groups, sortBy, groupStats) {
+  const items = [...groups];
+  const byName = (a, b) => String(a.name || '').localeCompare(String(b.name || ''));
+  const count = (id) => (groupStats && groupStats[id] && groupStats[id].students) || 0;
+  const created = (g) => (g.created_at ? new Date(g.created_at).getTime() : 0);
+  switch (sortBy) {
+    case 'name_desc': items.sort((a, b) => byName(b, a)); break;
+    case 'students_desc': items.sort((a, b) => count(b.id) - count(a.id) || byName(a, b)); break;
+    case 'students_asc': items.sort((a, b) => count(a.id) - count(b.id) || byName(a, b)); break;
+    case 'created_desc': items.sort((a, b) => created(b) - created(a) || byName(a, b)); break;
+    case 'created_asc': items.sort((a, b) => created(a) - created(b) || byName(a, b)); break;
+    case 'name_asc':
+    default: items.sort(byName); break;
+  }
+  return items;
+}
+
+export function pickRosterIds(roster, selectedIds) {
+  const set = new Set((selectedIds || []).map(String));
+  return roster.filter((s) => set.has(String(s.id))).map((s) => s.id);
 }

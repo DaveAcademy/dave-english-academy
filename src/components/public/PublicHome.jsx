@@ -46,7 +46,7 @@ function PreviewMock() {
     <div className="overflow-hidden rounded-[28px] border border-[color:var(--pub-border)] bg-[color:var(--pub-surface-solid)] shadow-[0_20px_60px_rgba(15,23,42,0.12)]" aria-hidden="true">
       <div className="flex items-center gap-2 border-b border-[color:var(--pub-border)] bg-[color:var(--pub-bg)]/70 px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-rose-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-        <span className="ml-3 text-[11px] text-[color:var(--pub-muted)]">Dave English Academy â€” Student Platform</span>
+        <span className="ml-3 text-[11px] text-[color:var(--pub-muted)]">Dave English Academy — Student Platform</span>
       </div>
       <div className="grid grid-cols-[88px_1fr]">
         <div className="hidden sm:block bg-[#202D50] p-3 text-white/70">
@@ -80,7 +80,7 @@ function PreviewMock() {
             </div>
             <div className="space-y-3">
               <div className="rounded-xl border border-[color:var(--pub-border)] bg-white p-3"><p className="text-[10px] text-[color:var(--pub-muted)]">Next lesson</p><p className="mt-1 text-xs font-semibold text-[color:var(--pub-text)]">Speaking Practice</p><p className="mt-1 text-[10px] text-[#3D5CE6]">Today, 17:00</p></div>
-              <div className="rounded-xl border border-[color:var(--pub-border)] bg-white p-3"><p className="text-[10px] text-[color:var(--pub-muted)]">Achievement</p><p className="mt-1 text-xs font-semibold text-[color:var(--pub-text)]">7-day streak ðŸ”¥</p><p className="mt-1 text-[10px] text-amber-600">Keep it going</p></div>
+              <div className="rounded-xl border border-[color:var(--pub-border)] bg-white p-3"><p className="text-[10px] text-[color:var(--pub-muted)]">Achievement</p><p className="mt-1 text-xs font-semibold text-[color:var(--pub-text)]">7-day streak 🔥</p><p className="mt-1 text-[10px] text-amber-600">Keep it going</p></div>
             </div>
           </div>
         </div>

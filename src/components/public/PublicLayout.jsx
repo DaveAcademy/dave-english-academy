@@ -36,7 +36,7 @@ export default function PublicLayout({ children }) {
       <header className="sticky top-0 z-40 border-b border-[color:var(--pub-border)]/80 bg-[color:var(--pub-bg)]/82 backdrop-blur-xl">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <BrandMark />
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 whitespace-nowrap xl:flex" aria-label="Primary">
             {navItems.map((n) => (
               <NavLink
                 key={n.to}
@@ -60,13 +60,13 @@ export default function PublicLayout({ children }) {
             <Link to="/login" className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-[#202D50] transition-colors">
               {t('nav_login')} <ArrowRight className="h-4 w-4" />
             </Link>
-            <button onClick={() => setOpen((v) => !v)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--pub-border)] text-[color:var(--pub-muted)] md:hidden" aria-label="Menu" aria-expanded={open}>
+            <button onClick={() => setOpen((v) => !v)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--pub-border)] text-[color:var(--pub-muted)] xl:hidden" aria-label="Menu" aria-expanded={open}>
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
         {open && (
-          <div className="border-t border-[color:var(--pub-border)] bg-[color:var(--pub-bg)] px-4 py-3 md:hidden">
+          <div className="border-t border-[color:var(--pub-border)] bg-[color:var(--pub-bg)] px-4 py-3 xl:hidden">
             <nav className="flex flex-col gap-1" aria-label="Mobile">
               {navItems.map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.end} onClick={() => setOpen(false)}

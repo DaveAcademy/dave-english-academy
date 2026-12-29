@@ -824,7 +824,7 @@ export default function Payments() {
                   className={`rounded-xl border p-2 text-left shadow-card transition-colors hover:bg-ink/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:p-3 ${isActive ? 'border-brand-200 bg-brand-50/40 ring-1 ring-brand-500/15' : 'border-ink/[0.06] bg-white'}`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold leading-none ${g.level === 'A' ? 'bg-levelA/10 text-levelA border-levelA/20' : g.level === 'A1' ? 'bg-levelA1/10 text-levelA1 border-levelA1/20' : g.level === 'B' ? 'bg-levelB/10 text-levelB border-levelB/20' : 'bg-levelC/10 text-levelC border-levelC/20'}`}>
+                    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold leading-none ${g.level === 'A' ? 'bg-levelA/10 text-levelA border-levelA/20' : g.level === 'D' ? 'bg-levelD/10 text-levelD border-levelD/20' : g.level === 'B' ? 'bg-levelB/10 text-levelB border-levelB/20' : 'bg-levelC/10 text-levelC border-levelC/20'}`}>
                       Level {levelToken(g.level)}
                     </span>
                     <span className={`text-[11px] font-semibold ${pct === 100 ? 'text-active' : pct >= 50 ? 'text-ink/60' : 'text-inactive'}`}>{pct}%</span>
@@ -836,7 +836,7 @@ export default function Payments() {
                   </p>
                   <div className="mt-1.5 sm:mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-ink/[0.06]">
                     <div
-                      className={`h-full rounded-full transition-all ${g.level === 'A' ? 'bg-levelA' : g.level === 'A1' ? 'bg-levelA1' : g.level === 'B' ? 'bg-levelB' : 'bg-levelC'}`}
+                      className={`h-full rounded-full transition-all ${g.level === 'A' ? 'bg-levelA' : g.level === 'D' ? 'bg-levelD' : g.level === 'B' ? 'bg-levelB' : 'bg-levelC'}`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>

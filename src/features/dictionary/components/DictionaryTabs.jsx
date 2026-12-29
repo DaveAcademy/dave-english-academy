@@ -221,7 +221,7 @@ function StatBox({ label, value, tone }) {
 }
 
 // ===================== LEADERBOARD =====================
-const LEVELS = ['A', 'A1', 'B', 'C'];
+const LEVELS = ['A', 'B', 'C', 'D'];
 
 export function LeaderboardTab({ me, t }) {
   const [level, setLevel] = useState(null);

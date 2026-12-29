@@ -11,6 +11,7 @@ import { studentDedupeKey } from '../utils/roster';
 import { useAuth } from './AuthContext';
 import { isChatNotificationsEnabled } from './notificationPrefs';
 import { withRetry } from './retry';
+import { normalizeAcademyLevel } from './levels';
 
 // Chat Phase 3.2: browser notifications, built entirely on top of the
 // realtime subscription below - no second subscription, no DB change, no
@@ -171,12 +172,12 @@ export function useAcademyData() {
 
   const applyCoreResult = useCallback((key, value) => {
     switch (key) {
-      case 'students': setStudents(value); break;
+      case 'students': setStudents((value || []).map((s) => ({ ...s, level: normalizeAcademyLevel(s.level) }))); break;
       case 'payments': setPayments(value); break;
       case 'attendance': setAttendance(value); break;
       case 'lessons': setLessons(value); break;
       case 'lessonAttendance': setLessonAttendanceState(value); break;
-      case 'exams': setExams(value); break;
+      case 'exams': setExams((value || []).map((e) => ({ ...e, level: normalizeAcademyLevel(e.level) }))); break;
       case 'examScores': setExamScoresState(value); break;
       case 'homework': setHomework(value); break;
       case 'homeworkStatus': setHomeworkStatusState(value); break;
@@ -333,7 +334,7 @@ export function useAcademyData() {
       // been applied, and that must not disturb anything above.
       try {
         const rows = await db.listLevelLabels();
-        setLevelLabels(Object.fromEntries((rows || []).map((r) => [r.level, r.label])));
+        setLevelLabels(Object.fromEntries((rows || []).map((r) => [normalizeAcademyLevel(r.level), r.label])));
       } catch {
         // leave the {} default - every display falls back to Level X
       }
@@ -1078,7 +1079,7 @@ export function useAcademyData() {
     if (!clean) throw new Error('Name cannot be empty.');
     try {
       const record = await db.saveLevelLabel(level, clean);
-      setLevelLabels((prev) => ({ ...prev, [record.level]: record.label }));
+      setLevelLabels((prev) => ({ ...prev, [normalizeAcademyLevel(record.level)]: record.label }));
       return record;
     } catch (e) {
       setError('Could not rename this level. Please try again.');

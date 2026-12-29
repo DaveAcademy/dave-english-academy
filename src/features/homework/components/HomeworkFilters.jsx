@@ -37,7 +37,7 @@ export default function HomeworkFilters({
     { value: 'teacher', labelKey: 'teacherHomeworkTitle' }
   ];
 
-  const LEVEL_OPTIONS = ['A', 'A1', 'B', 'C'];
+  const LEVEL_OPTIONS = ['A', 'B', 'C', 'D'];
 
   const SORT_OPTIONS = [
     { value: 'dueDate', labelKey: 'sortByDueDate' },

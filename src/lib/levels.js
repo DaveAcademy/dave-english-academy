@@ -12,9 +12,15 @@ export function levelDisplayName(level, labels, t) {
 }
 
 // Short display token for a level key inside generic templates and literals
-// (e.g. "Level {{level}}"). A1 is display-renamed to D; the underlying key
-// stays A1 in the DB, APIs, filters, and logic.
+// (e.g. "Level {{level}}"). The legacy internal identifier A1 is the
+// academy's D level; it stays mapped to D for display and for reads during
+// the transition window.
 const LEVEL_TOKENS = { A1: 'D' };
 export function levelToken(level) {
   return LEVEL_TOKENS[level] ?? level;
+}
+
+// Canonical Academy level key: legacy A1 rows (pre-migration) read as D.
+export function normalizeAcademyLevel(level) {
+  return level === 'A1' ? 'D' : level;
 }

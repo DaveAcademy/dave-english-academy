@@ -17,7 +17,7 @@ import {
 import { STATE_META } from '../components/shared';
 import { levelToken } from '../../../lib/levels';
 
-const LEVELS = ['A', 'A1', 'B', 'C'];
+const LEVELS = ['A', 'B', 'C', 'D'];
 
 // A student "needs attention" when any of these hold:
 //  - started but accuracy < 60% across at least 5 attempts

@@ -10,6 +10,9 @@
   position: fixed;
   inset: 0;
   z-index: 5;
+  /* Flakes fall across the full viewport, including over central
+     content. Per-flake opacity (generated inline styles) keeps the
+     effect subtle; no horizontal masking is applied. */
   width: 100%;
   height: 100%;
   overflow: hidden;
