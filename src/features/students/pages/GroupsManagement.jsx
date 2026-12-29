@@ -146,6 +146,16 @@ export default function GroupsManagement() {
     return stats;
   }, [groups, students, lessons]);
 
+  // Deletion protection considers ALL memberships (including inactive
+  // students, who are not displayed/counted above) so historical
+  // memberships can never be orphaned by deleting their group.
+  const membershipCounts = useMemo(() => {
+    const counts = {};
+    groups.forEach((g) => { counts[g.id] = 0; });
+    (allStudents || []).forEach((s) => { if (s.group_id && counts[s.group_id] != null) counts[s.group_id] += 1; });
+    return counts;
+  }, [groups, allStudents]);
+
   const summary = useMemo(() => summarizeGroups(groups, students), [groups, students]);
   const visibleGroups = useMemo(() => sortGroups(filterGroups(groups, { query: groupQuery, status: statusFilter }), sortBy, groupStats), [groups, groupQuery, statusFilter, sortBy, groupStats]);
   const selectedRosterIds = useMemo(() => new Set(rosterSelected.map(String)), [rosterSelected]);
@@ -470,7 +480,7 @@ export default function GroupsManagement() {
               <tbody>
                 {visibleGroups.map((g) => {
                   const stats = groupStats[g.id] || { students: 0, lessons: 0 };
-                  const hasDependencies = stats.students > 0 || stats.lessons > 0;
+                  const hasDependencies = (membershipCounts[g.id] || 0) > 0 || stats.lessons > 0;
                   return (
                     <tr key={g.id} className="border-b border-ink/5 last:border-0 hover:bg-ink/[0.015]">
                       <td data-label={t('columns.name')} className="px-4 py-3 font-medium text-ink">
