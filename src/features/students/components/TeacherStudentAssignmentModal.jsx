@@ -37,13 +37,13 @@ export default function TeacherStudentAssignmentModal({ student, onClose }) {
 
   return (
     <div className="ap-overlay fixed inset-0 z-30 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose?.(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="teacher-access-title" tabIndex={-1} className="ap-modal w-full max-w-lg rounded-t-2xl bg-white shadow-xl outline-none sm:rounded-2xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="teacher-access-title" tabIndex={-1} className="ap-modal w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white shadow-xl outline-none sm:rounded-2xl">
         <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
           <div>
             <h2 id="teacher-access-title" className="font-display text-lg font-bold text-ink">{t('teacherAccessTitle', { defaultValue: 'Teacher access' })}</h2>
             <p className="text-xs text-ink/55">{student.real_name} · {t('teacherAccessHint', { defaultValue: 'For students with no academic level, grant access explicitly per teacher.' })}</p>
           </div>
-          <button onClick={onClose} aria-label={t('common:close', { defaultValue: 'Close' })} className="rounded-md p-1 text-ink/40 hover:bg-ink/5"><X className="h-5 w-5" /></button>
+          <button type="button" onClick={onClose} aria-label={t('common:close', { defaultValue: 'Close' })} className="ap-modal-close rounded-md p-1 text-ink/40 hover:bg-ink/5"><X className="h-5 w-5" /></button>
         </div>
         <div className="space-y-4 px-5 py-4">
           {err && <div className="rounded-lg border border-inactive/30 bg-inactive/5 px-3 py-2 text-sm text-inactive">{err}</div>}
