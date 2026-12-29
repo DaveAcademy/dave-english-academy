@@ -21,7 +21,7 @@ import { LEVELS } from '../../../lib/levels';
 import HomeworkGradingRoster from '../components/HomeworkGradingRoster';
 import HomeworkAnswerReview from '../components/HomeworkAnswerReview';
 
-const EMPTY_FORM = { title: '', level: 'A', description: '', due_date: new Date().toISOString().slice(0, 10), lesson_id: '' };
+const EMPTY_FORM = { title: '', level: '', description: '', due_date: new Date().toISOString().slice(0, 10), lesson_id: '' };
 const STATUS_OPTIONS = ['Assigned', 'Submitted', 'Graded'];
 
 export default function Homework() {
@@ -260,7 +260,7 @@ const {
     setEditingId(hw.id);
     setForm({
       title: hw.title,
-      level: hw.level || 'A',
+      level: hw.level || '',
       description: hw.description || '',
       due_date: hw.due_date,
       lesson_id: hw.lesson_id || '',
@@ -322,6 +322,7 @@ const {
             className="input sm:col-span-2"
           />
           <select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })} className="input">
+            <option value="">{t('globalHomework', 'Global (independent students)')}</option>
             {LEVELS.map((lvl) => (
               <option key={lvl} value={lvl}>{t(`common:level${lvl}`)}</option>
             ))}

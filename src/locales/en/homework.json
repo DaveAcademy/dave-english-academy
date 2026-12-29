@@ -208,5 +208,6 @@
   "autoGraded": "Homework submitted & graded automatically.",
   "gradeFinalPoints": "{{correct}}/{{max}} points - grade is final",
   "gradeFinal": "grade is final",
-  "awaitingReviewCount": "{{count}} awaiting teacher review"
+  "awaitingReviewCount": "{{count}} awaiting teacher review",
+  "globalHomework": "Global (independent students)"
 }

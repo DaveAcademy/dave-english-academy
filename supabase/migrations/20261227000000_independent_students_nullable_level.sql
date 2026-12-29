@@ -8,8 +8,9 @@ BEGIN;
 -- 1) Allow students.level to be NULL (same four academic levels as prod: A/B/C/D)
 ALTER TABLE public.students ALTER COLUMN level DROP NOT NULL;
 ALTER TABLE public.students DROP CONSTRAINT IF EXISTS students_level_check;
+-- NOT VALID: fresh replays hit this migration before the A1->D rename (20261229000100); phase B's constraint rebuild validates existing rows.
 ALTER TABLE public.students ADD CONSTRAINT students_level_check
-  CHECK (level IS NULL OR level = ANY (ARRAY['A'::text,'B'::text,'C'::text,'D'::text]));
+  CHECK (level IS NULL OR level = ANY (ARRAY['A'::text,'B'::text,'C'::text,'D'::text])) NOT VALID;
 
 -- 2) Explicit per-student teacher assignment (for independent/level-less students; also usable generally)
 CREATE TABLE IF NOT EXISTS public.teacher_student_assignments (
