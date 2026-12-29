@@ -208,5 +208,6 @@
   "autoGraded": "Uy vazifasi yuborildi va avtomatik baholandi.",
   "gradeFinalPoints": "{{correct}}/{{max}} ball - baho yakunlandi",
   "gradeFinal": "baho yakunlandi",
-  "awaitingReviewCount": "{{count}} ta javob o‘qituvchi tekshiruvini kutmoqda"
+  "awaitingReviewCount": "{{count}} ta javob o‘qituvchi tekshiruvini kutmoqda",
+  "globalHomework": "Global (mustaqil o'quvchilar)"
 }
