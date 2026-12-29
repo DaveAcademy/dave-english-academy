@@ -22,7 +22,7 @@ test.describe('Holiday Billing Adjustment - Staging E2E', () => {
     await expect(page.locator('body')).toContainText('Payments', { timeout: 20000 });
 
     await page.getByRole('button', { name: 'Holiday Billing Adjustment' }).first().click();
-    await expect(page.getByRole('heading', { name: 'Holiday Billing Adjustment' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Holiday Billing Adjustment' }).first()).toBeVisible();
 
     await page.getByLabel('Holiday start date').fill('2026-12-20');
     await page.getByLabel('Holiday end date').fill('2026-12-29');

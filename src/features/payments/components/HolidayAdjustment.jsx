@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { Calendar, Clock, History, ShieldAlert, RefreshCw, Users, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import {
   previewBillingAdjustment,
@@ -150,6 +150,10 @@ export default function HolidayAdjustment({ students, t, currentUserId }) {
     }
   }, []);
 
+  useEffect(() => {
+    loadBatches();
+  }, [loadBatches]);
+
   const loadSchedule = useCallback(async (studentId) => {
     try {
       const data = await getStudentBillingScheduleVersions(studentId);
@@ -176,9 +180,20 @@ export default function HolidayAdjustment({ students, t, currentUserId }) {
 
   return (
     <div className="space-y-4">
-      <header className="ap-pagehead mb-2 sm:mb-3">
-        <h1 className="font-display text-lg font-bold text-ink sm:text-xl">{t('payments:holidayTitle')}</h1>
-        <p className="mt-1 text-sm text-ink/50">{t('payments:holidaySubtitle')}</p>
+      <header className="ap-pagehead mb-2 sm:mb-3 flex items-start justify-between gap-3">
+        <div>
+          <h1 className="font-display text-lg font-bold text-ink sm:text-xl">{t('payments:holidayTitle')}</h1>
+          <p className="mt-1 text-sm text-ink/50">{t('payments:holidaySubtitle')}</p>
+        </div>
+        {mode === 'preview' && (
+          <button
+            onClick={() => { setMode('history'); loadBatches(); }}
+            className="shrink-0 text-xs text-ink/40 hover:text-ink flex items-center gap-1"
+            aria-label={t('payments:holidayHistory')}
+          >
+            <History size={14} /> {t('payments:holidayHistory')}
+          </button>
+        )}
       </header>
 
       {error && <div className="rounded-lg border border-inactive/30 bg-inactive/5 px-4 py-3 text-sm text-inactive" role="alert">{error}</div>}
@@ -290,13 +305,6 @@ export default function HolidayAdjustment({ students, t, currentUserId }) {
                     {t('payments:holidayPreviewStats', { total: preview.length, eligible: appliedCount, excluded: excludedCount })}
                   </p>
                 </div>
-                <button
-                  onClick={() => setMode('history')}
-                  className="text-xs text-ink/40 hover:text-ink flex items-center gap-1"
-                  aria-label={t('payments:holidayHistory')}
-                >
-                  <History size={14} /> {t('payments:holidayHistory')}
-                </button>
               </div>
               <div className="rounded-xl border border-ink/10 bg-white overflow-hidden max-h-[400px] overflow-y-auto">
                 <table className="w-full text-left text-sm">
