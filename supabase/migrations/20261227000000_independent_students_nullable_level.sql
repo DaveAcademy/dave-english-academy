@@ -1,11 +1,15 @@
 ﻿-- Staging-only: independent students / nullable academic level + explicit per-student teacher assignment
+-- Integration note (prod 7451400, feat/level-a1-to-d): prod's migration 20261229000101
+-- renamed legacy 'A1' -> 'D' and phase B tightened students_level_check to
+-- ('A','B','C','D'). The nullable CHECK below mirrors that prod set (D included,
+-- A1 no longer valid), and level phase A/B treat it as already widened/settled.
 BEGIN;
 
--- 1) Allow students.level to be NULL (keep existing A/A1/B/C)
+-- 1) Allow students.level to be NULL (same four academic levels as prod: A/B/C/D)
 ALTER TABLE public.students ALTER COLUMN level DROP NOT NULL;
 ALTER TABLE public.students DROP CONSTRAINT IF EXISTS students_level_check;
 ALTER TABLE public.students ADD CONSTRAINT students_level_check
-  CHECK (level IS NULL OR level = ANY (ARRAY['A'::text,'A1'::text,'B'::text,'C'::text]));
+  CHECK (level IS NULL OR level = ANY (ARRAY['A'::text,'B'::text,'C'::text,'D'::text]));
 
 -- 2) Explicit per-student teacher assignment (for independent/level-less students; also usable generally)
 CREATE TABLE IF NOT EXISTS public.teacher_student_assignments (
@@ -66,8 +70,10 @@ CREATE POLICY students_teacher_read ON public.students
     )
   );
 
--- 5) students_view: same protection
-CREATE OR REPLACE VIEW public.students_view AS
+-- 5) students_view: same protection. Kept self-enforcing exactly as prod's
+--    20261217000000 rebuild (security_invoker=false, own row scope, monthly_fee
+--    masked for non-admins); only the teacher row scope changes here.
+CREATE OR REPLACE VIEW public.students_view WITH (security_invoker = false) AS
  SELECT id,
     profile_id,
     real_name,
@@ -91,6 +97,9 @@ CREATE OR REPLACE VIEW public.students_view AS
     paid_through_date
    FROM students
   WHERE is_admin() OR is_teacher() AND (level IS NOT NULL OR EXISTS (SELECT 1 FROM public.teacher_student_assignments tsa WHERE tsa.teacher_id = auth.uid() AND tsa.student_id = students.id)) OR profile_id = auth.uid();
+
+GRANT SELECT ON public.students_view TO authenticated;
+REVOKE SELECT ON public.students_view FROM anon;
 
 -- 6) validate_point_transaction_level: allow null level when student level is null
 CREATE OR REPLACE FUNCTION public.validate_point_transaction_level()

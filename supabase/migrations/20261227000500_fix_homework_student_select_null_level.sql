@@ -10,6 +10,11 @@ AS $function$
   select exists (select 1 from public.students s where s.profile_id = auth.uid() and s.status = 'Active');
 $function$;
 
+-- House pattern (20261225000200 revoked EXECUTE-by-default on new public functions):
+-- grant explicitly so the RLS policy can call the helper as authenticated.
+REVOKE EXECUTE ON FUNCTION public.is_active_student() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.is_active_student() TO authenticated;
+
 DROP POLICY IF EXISTS homework_student_select ON public.homework;
 CREATE POLICY homework_student_select ON public.homework
 FOR SELECT
