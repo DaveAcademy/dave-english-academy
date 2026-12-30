@@ -107,13 +107,10 @@ begin
       -- exams (level cohorts by stored exam level; custom by current membership)
       (select count(*) from public.exam_scores es join public.exams e on e.id = es.exam_id join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = es.student_id
         where ((c.kind = 'level' and e.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
-          and coalesce(es.submitted_at::date, e.exam_date) between p_from and p_to) as exam_n,
-      (select count(*) from public.exam_scores es join public.exams e on e.id = es.exam_id join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = es.student_id
-        where ((c.kind = 'level' and e.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
-          and es.submitted_at is null and e.exam_date between p_from and p_to) as exam_undated_n,
+          and es.submitted_at::date between p_from and p_to) as exam_n,
       (select avg(100.0 * es.score / nullif(e.max_score, 0)) from public.exam_scores es join public.exams e on e.id = es.exam_id join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = es.student_id
         where ((c.kind = 'level' and e.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
-          and coalesce(es.submitted_at::date, e.exam_date) between p_from and p_to and e.max_score > 0) as exam_avg_pct,
+          and es.submitted_at::date between p_from and p_to and e.max_score > 0) as exam_avg_pct,
       -- online tests
       (select count(*) from public.online_test_attempts ota join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = ota.student_id
         where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
@@ -199,18 +196,18 @@ begin
 
   select coalesce(jsonb_agg(row_to_json(w)), '[]'::jsonb) into v_weekly_exam
   from (
-    select 'level:' || e.level as cohort, date_trunc('week', coalesce(es.submitted_at, e.exam_date::timestamp))::date as week,
+    select 'level:' || e.level as cohort, date_trunc('week', es.submitted_at)::date as week,
            count(*) as n, round(avg(100.0 * es.score / nullif(e.max_score, 0))::numeric, 1) as avg_pct
     from public.exam_scores es join public.exams e on e.id = es.exam_id
     join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = es.student_id
-    where e.max_score > 0 and coalesce(es.submitted_at::date, e.exam_date) between p_from and p_to
+    where e.max_score > 0 and es.submitted_at::date between p_from and p_to
     group by 1, 2
     union all
-    select 'custom:' || s.group_id, date_trunc('week', coalesce(es.submitted_at, e.exam_date::timestamp))::date,
+    select 'custom:' || s.group_id, date_trunc('week', es.submitted_at)::date,
            count(*), round(avg(100.0 * es.score / nullif(e.max_score, 0))::numeric, 1)
     from public.exam_scores es join public.exams e on e.id = es.exam_id
     join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = es.student_id
-    where s.group_id is not null and e.max_score > 0 and coalesce(es.submitted_at::date, e.exam_date) between p_from and p_to
+    where s.group_id is not null and e.max_score > 0 and es.submitted_at::date between p_from and p_to
     group by 1, 2
   ) w;
 
@@ -276,7 +273,7 @@ begin
            and coalesce(hw.due_date, hw.created_at::date) between p_from and p_to) as stage_n,
       (select round(avg(100.0 * es.score / nullif(e.max_score, 0))::numeric, 1)
          from public.exam_scores es join public.exams e on e.id = es.exam_id
-        where es.student_id = s.id and e.max_score > 0 and coalesce(es.submitted_at::date, e.exam_date) between p_from and p_to) as exam_avg_pct,
+        where es.student_id = s.id and e.max_score > 0 and es.submitted_at::date between p_from and p_to) as exam_avg_pct,
       (select round(avg(ota.percentage)::numeric, 1)
          from public.online_test_attempts ota
         where ota.student_id = s.id and ota.status = 'submitted'
