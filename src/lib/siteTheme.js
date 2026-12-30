@@ -9,7 +9,6 @@
 // a flash of the wrong theme before the saved values load.
 
 import { supabase } from './supabaseClient';
-import { isNightTime, msUntilNextBoundary } from './themeTime';
 
 export const THEMES = ['light', 'dark', 'system'];
 export const DEFAULT_THEME = 'light';
@@ -148,32 +147,12 @@ export async function setPersonalTheme(userId, name) {
   return safe;
 }
 
-// Personal resolution: an explicit personal 'system' follows the device
-// LOCAL CLOCK (themeTime rule); anything else falls back to the normal
-// site-default path (where 'system' still means the OS preference).
-// A single timeout repaints at the next 06:00/18:00 boundary - no polling.
-function scheduleBoundaryTick() {
-  boundaryTimer = setTimeout(() => {
-    boundaryTimer = null;
-    paintDark(isNightTime(new Date()));
-    scheduleBoundaryTick();
-  }, msUntilNextBoundary(new Date()));
-}
-
+// Personal resolution: personal choice wins over site default; 'system'
+// follows OS preference (matchMedia) consistently with boot + site default.
 export function applyPersonalTheme(personalTheme, siteDefault = cachedSiteDefault) {
   const personal = THEMES.includes(personalTheme) ? personalTheme : null;
-  clearFollowUps();
-  if (personal === 'system') {
-    paintDark(isNightTime(new Date()));
-    try {
-      localStorage.setItem(HINT_KEY, 'system');
-    } catch {
-      /* private mode: boot default applies */
-    }
-    scheduleBoundaryTick();
-    return 'system';
-  }
-  return applySiteTheme(personal ?? siteDefault);
+  const effective = personal ?? (THEMES.includes(siteDefault) ? siteDefault : DEFAULT_THEME);
+  return applySiteTheme(effective);
 }
 
 // Re-resolve whenever the signed-in user (or their profile) changes, so one
