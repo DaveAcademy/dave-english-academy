@@ -25,6 +25,20 @@ function fmtDelta(v) {
   const r = Math.round(v);
   return `${r > 0 ? '+' : ''}${r}%`;
 }
+function isNoData(c, m) {
+  return (m.n(c) || 0) === 0 || m.value(c) == null;
+}
+function isLimited(c, m) {
+  return !isNoData(c, m) && ((c.students_n || 0) < 5 || (m.n(c) || 0) < m.minEvents);
+}
+function sampleLabel(c, m, t) {
+  const n = m.n(c) || 0;
+  if (isNoData(c, m)) return t('analytics.noDataAvailable');
+  if (isLimited(c, m)) return t('analytics.limitedData', { count: n });
+  return `n=${n}`;
+}
+const PANEL = 'ap-panel rounded-2xl border border-white/60 dark:border-white/10 bg-white/85 dark:bg-slate-900/70 backdrop-blur-md shadow-[0_8px_28px_rgba(15,23,42,0.08)]';
+const PANEL_SOFT = 'ap-panel rounded-2xl border border-white/50 dark:border-white/10 bg-white/75 dark:bg-slate-900/60 backdrop-blur-sm shadow-[0_6px_20px_rgba(15,23,42,0.06)]';
 function iso(d) {
   return d.toISOString().slice(0, 10);
 }
@@ -95,18 +109,18 @@ export default function GroupAnalytics({ tab }) {
 
   // Metric definitions: value(c) -> number|null, n(c) -> denominator/events.
   const METRICS = [
-    { key: 'attended', label: t('analytics.mAttended'), value: (c) => pct((c.att_present || 0) + (c.att_late || 0), c.att_n), n: (c) => c.att_n, minEvents: 20 },
-    { key: 'hwCompletion', label: t('analytics.mHwCompletion'), value: (c) => pct(c.hw_completed || 0, c.hw_instances), n: (c) => c.hw_instances, minEvents: 10 },
-    { key: 'hwAccuracy', label: t('analytics.mHwAccuracy'), value: (c) => pct(c.hw_answers_correct || 0, c.hw_answers_n), n: (c) => c.hw_answers_n, minEvents: 20 },
-    { key: 'hwOnTime', label: t('analytics.mHwOnTime'), value: (c) => pct(c.hw_ontime || 0, c.hw_completed), n: (c) => c.hw_completed, minEvents: 10 },
-    { key: 'examAvg', label: t('analytics.mExam'), value: (c) => c.exam_avg_pct, n: (c) => c.exam_n, minEvents: 5 },
-    { key: 'onlineAvg', label: t('analytics.mOnline'), value: (c) => c.online_avg_pct, n: (c) => c.online_n, minEvents: 5 },
-    { key: 'curriculum', label: t('analytics.mCurriculum'), value: (c) => c.curr_overall_pct, n: (c) => c.students_n, minEvents: 5 },
-    { key: 'games', label: t('analytics.mGames'), value: (c) => pct(c.game_words_correct || 0, c.game_words_total), n: (c) => c.game_sessions, minEvents: 20 },
-    { key: 'pointsPerStudent', label: t('analytics.mPoints'), value: (c) => (c.students_n > 0 ? (c.points_net || 0) / c.students_n : null), n: (c) => c.students_n, minEvents: 5, fmt: 'num' },
+    { key: 'attended', label: t('analytics.mAttended'), tip: t('analytics.tipAttended'), value: (c) => pct((c.att_present || 0) + (c.att_late || 0), c.att_n), n: (c) => c.att_n, minEvents: 20 },
+    { key: 'hwCompletion', label: t('analytics.mHwCompletion'), tip: t('analytics.tipHwCompletion'), value: (c) => pct(c.hw_completed || 0, c.hw_instances), n: (c) => c.hw_instances, minEvents: 10 },
+    { key: 'hwAccuracy', label: t('analytics.mHwAccuracy'), tip: t('analytics.tipHwAccuracy'), value: (c) => pct(c.hw_answers_correct || 0, c.hw_answers_n), n: (c) => c.hw_answers_n, minEvents: 20 },
+    { key: 'hwOnTime', label: t('analytics.mHwOnTime'), tip: t('analytics.tipHwOnTime'), value: (c) => pct(c.hw_ontime || 0, c.hw_completed), n: (c) => c.hw_completed, minEvents: 10 },
+    { key: 'examAvg', label: t('analytics.mExam'), tip: t('analytics.tipExam'), value: (c) => c.exam_avg_pct, n: (c) => c.exam_n, minEvents: 5 },
+    { key: 'onlineAvg', label: t('analytics.mOnline'), tip: t('analytics.tipOnline'), value: (c) => c.online_avg_pct, n: (c) => c.online_n, minEvents: 5 },
+    { key: 'curriculum', label: t('analytics.mCurriculum'), tip: t('analytics.tipCurriculum'), value: (c) => c.curr_overall_pct, n: (c) => c.students_n, minEvents: 5 },
+    { key: 'games', label: t('analytics.mGames'), tip: t('analytics.tipGames'), value: (c) => pct(c.game_words_correct || 0, c.game_words_total), n: (c) => c.game_sessions, minEvents: 20 },
+    { key: 'pointsPerStudent', label: t('analytics.mPoints'), tip: t('analytics.tipPoints'), value: (c) => (c.students_n > 0 ? (c.points_net || 0) / c.students_n : null), n: (c) => c.students_n, minEvents: 5, fmt: 'num' },
   ];
   const metricByKey = Object.fromEntries(METRICS.map((m) => [m.key, m]));
-  const isSmall = (c, m) => (c.students_n || 0) < 5 || (m.n(c) || 0) < m.minEvents || m.value(c) == null;
+  const isSmall = (c, m) => isLimited(c, m);
   const fmtVal = (m, v) => (m.fmt === 'num' ? (v == null ? '—' : String(Math.round(v))) : fmtPct(v));
 
   const highlights = useMemo(() => {
@@ -156,14 +170,33 @@ export default function GroupAnalytics({ tab }) {
     return map;
   }, [data]);
 
-  const Bar = ({ c, value, max }) => (
-    <span className="inline-flex h-2 w-24 items-center overflow-hidden rounded-full bg-ink/[0.07] align-middle">
-      <span className={`block h-full rounded-full ${barClass(c)}`} style={{ width: `${max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0}%` }} />
+  const Bar = ({ c, value, max, muted }) => (
+    <span className="inline-flex h-2.5 w-24 shrink-0 items-center overflow-hidden rounded-full bg-ink/[0.08] dark:bg-white/[0.1] align-middle" aria-hidden="true">
+      <span className={`block h-full rounded-full transition-[width] ${muted ? 'bg-ink/20' : barClass(c)}`} style={{ width: `${max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0}%` }} />
     </span>
   );
 
+  const MetricLabel = ({ m }) => (
+    <span className="w-40 shrink-0 text-ink/65 dark:text-slate-300/70" title={m.tip}>
+      <span className="inline-flex items-center gap-1">
+        <span className="truncate">{m.label}</span>
+        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] text-[9px] font-bold text-ink/45 dark:bg-white/[0.08] dark:text-slate-300/60" aria-label={m.tip}>i</span>
+      </span>
+    </span>
+  );
+
+  const Sample = ({ c, m }) => {
+    const nodata = isNoData(c, m);
+    const limited = isLimited(c, m);
+    return (
+      <span className={`w-28 shrink-0 text-right text-[11px] ${nodata ? 'font-medium text-ink/35 dark:text-slate-400/50' : limited ? 'font-medium text-amber-700/80 dark:text-amber-300/80' : 'text-ink/45 dark:text-slate-400/70'}`}>
+        {sampleLabel(c, m, t)}
+      </span>
+    );
+  };
+
   const filterBar = (
-    <div className="ap-panel mb-4 flex flex-wrap items-end gap-3 rounded-xl bg-white p-4 shadow-card">
+    <div className={`${PANEL} mb-4 flex flex-wrap items-end gap-3 p-4`}>
       {[['7d', t('analytics.preset7')], ['30d', t('analytics.preset30')], ['90d', t('analytics.preset90')], ['all', t('analytics.presetAll')]].map(([k, label]) => (
         <button key={k} onClick={() => applyPreset(k)} className={`ap-btn ap-btn-sm rounded-lg px-3 py-2 text-xs font-semibold ${preset === k ? 'bg-brand-600 text-white' : 'bg-ink/[0.05] text-ink/70 hover:bg-ink/[0.09]'}`}>{label}</button>
       ))}
@@ -180,17 +213,17 @@ export default function GroupAnalytics({ tab }) {
   if (error) {
     return (<>
       {filterBar}
-      <div className="ap-alert ap-alert-danger rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+      <div className="ap-alert ap-alert-danger rounded-2xl border border-red-200/80 bg-red-50/90 px-4 py-3 text-sm text-red-700 backdrop-blur-sm dark:border-red-500/20 dark:bg-red-950/30 dark:text-red-300">{error}</div>
     </>);
   }
   if (loading && !data) {
-    return (<>{filterBar}<div className="ap-panel rounded-xl bg-white p-8 text-center text-sm text-ink/50 shadow-card">{t('analytics.loading')}</div></>);
+    return (<>{filterBar}<div className={`${PANEL} p-8 text-center text-sm text-ink/50 dark:text-slate-400`}>{t('analytics.loading')}</div></>);
   }
 
   const highlightCards = highlights.length > 0 && (
     <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {highlights.slice(0, 3).map((h, i) => (
-        <div key={i} className="ap-panel flex items-start gap-3 rounded-xl bg-white p-4 shadow-card">
+        <div key={i} className={`${PANEL_SOFT} flex items-start gap-3 p-4`}>
           {h.kind === 'perfect'
             ? <CalendarCheck2 size={18} className="mt-0.5 shrink-0 text-brand-600" />
             : <TrendingUp size={18} className="mt-0.5 shrink-0 text-brand-600" />}
@@ -211,40 +244,44 @@ export default function GroupAnalytics({ tab }) {
       <>
         <div className="grid gap-4 lg:grid-cols-2">
           {cohorts.map((c) => (
-            <div key={c.key} className="ap-panel rounded-xl bg-white p-4 shadow-card">
+            <div key={c.key} className={`${PANEL} p-4`}>
               <div className="mb-3 flex items-baseline justify-between gap-2">
-                <h3 className="font-display text-sm font-bold text-ink">{cohortLabel(c)}</h3>
-                <span className="text-xs text-ink/50">{t('analytics.students')}: {c.students_n}</span>
+                <h3 className="font-display text-sm font-bold tracking-tight text-ink dark:text-slate-100">{cohortLabel(c)}</h3>
+                <span className="rounded-full bg-ink/[0.05] px-2 py-0.5 text-[11px] font-medium text-ink/55 dark:bg-white/[0.06] dark:text-slate-300/70">{t('analytics.students')}: {c.students_n}</span>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {METRICS.map((m) => {
-                  const v = m.value(c); const small = isSmall(c, m);
+                  const v = m.value(c);
+                  const nodata = isNoData(c, m);
+                  const limited = isLimited(c, m);
                   return (
-                    <div key={m.key} className="flex items-center justify-between gap-2 text-xs">
-                      <span className="w-36 shrink-0 text-ink/60">{m.label}</span>
-                      <Bar c={c} value={m.fmt === 'num' ? Math.min(v ?? 0, 200) : (v ?? 0)} max={m.fmt === 'num' ? 200 : 100} />
-                      <span className={`w-14 text-right font-semibold ${small ? 'text-ink/35' : 'text-ink'}`}>{fmtVal(m, v)}</span>
-                      <span className="w-16 text-right text-ink/40">n={m.n(c) || 0}{small ? ` · ${t('analytics.smallSample')}` : ''}</span>
+                    <div key={m.key} className={`grid grid-cols-[10rem_6rem_3.5rem_7rem] items-center gap-2 text-xs ${nodata ? 'opacity-60' : limited ? 'opacity-80' : ''}`}>
+                      <MetricLabel m={m} />
+                      <Bar c={c} value={m.fmt === 'num' ? Math.min(v ?? 0, 200) : (v ?? 0)} max={m.fmt === 'num' ? 200 : 100} muted={nodata} />
+                      <span className={`text-right font-semibold tabular-nums ${nodata ? 'text-ink/35 dark:text-slate-400/50' : 'text-ink dark:text-slate-100'}`}>{fmtVal(m, v)}</span>
+                      <Sample c={c} m={m} />
                     </div>
                   );
                 })}
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="w-36 shrink-0 text-ink/60">{t('analytics.mAwards')}</span>
-                  <span className="font-semibold text-ink">{c.awards_n || 0}</span>
+                <div className="grid grid-cols-[10rem_6rem_3.5rem_7rem] items-center gap-2 border-t border-ink/[0.06] pt-2 text-xs dark:border-white/[0.08]">
+                  <span className="text-ink/65 dark:text-slate-300/70">{t('analytics.mAwards')}</span>
+                  <span />
+                  <span className="text-right font-semibold tabular-nums text-ink dark:text-slate-100">{c.awards_n || 0}</span>
+                  <span className="w-28 text-right text-[11px] text-ink/45 dark:text-slate-400/70">n={c.students_n || 0}</span>
                 </div>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="w-36 shrink-0 text-ink/60">{t('analytics.mVocab')}</span>
-                  <span className="text-right text-ink/70">
-                    {t('analytics.vocabAdopted')}: {c.vocab_adopted || 0}/{c.students_n || 0} · {t('analytics.vocabMastered')}: {c.vocab_mastered_users || 0}
+                <div className="grid grid-cols-[10rem_1fr] items-start gap-2 text-xs">
+                  <span className="text-ink/65 dark:text-slate-300/70" title={t('analytics.vocabNote')}>{t('analytics.mVocab')}</span>
+                  <span className="text-right text-ink/70 dark:text-slate-300/80">
+                    {t('analytics.vocabAdopted')}: <span className="font-semibold tabular-nums text-ink/85 dark:text-slate-100">{c.vocab_adopted || 0}</span>/{c.students_n || 0} · {t('analytics.vocabMastered')}: <span className="font-semibold tabular-nums text-ink/85 dark:text-slate-100">{c.vocab_mastered_users || 0}</span>
                   </span>
                 </div>
               </div>
             </div>
           ))}
         </div>
-        <div className="ap-panel mt-4 rounded-xl bg-white p-4 shadow-card">
+        <div className={`${PANEL} mt-4 p-4`}>
           <h3 className="mb-1 flex items-center gap-2 font-display text-sm font-bold text-ink">
-            <AlertTriangle size={16} className="text-ink/50" /> {t('analytics.attentionTitle')}
+            <AlertTriangle size={16} className="text-amber-600/80 dark:text-amber-400/80" /> {t('analytics.attentionTitle')}
             <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-xs font-semibold text-ink/70">{attentionList.length}</span>
           </h3>
           {attentionList.length === 0 ? (
@@ -280,18 +317,20 @@ export default function GroupAnalytics({ tab }) {
     });
     const maxV = Math.max(0, ...cohorts.map((c) => m.value(c) ?? 0), m.fmt === 'num' ? 200 : 100);
     const panel = (title, list) => (
-      <div className="ap-panel rounded-xl bg-white p-4 shadow-card">
-        <h3 className="mb-3 font-display text-sm font-bold text-ink">{title}</h3>
-        {list.length === 0 ? <p className="text-sm text-ink/50">{t('analytics.noData')}</p> : (
-          <div className="space-y-2">
+      <div className={`${PANEL} p-4`}>
+        <h3 className="mb-3 font-display text-sm font-bold tracking-tight text-ink dark:text-slate-100">{title}</h3>
+        {list.length === 0 ? <p className="text-sm text-ink/50 dark:text-slate-400">{t('analytics.noData')}</p> : (
+          <div className="space-y-2.5">
             {rank(list).map((c) => {
-              const v = m.value(c); const small = isSmall(c, m);
+              const v = m.value(c);
+              const nodata = isNoData(c, m);
+              const limited = isLimited(c, m);
               return (
-                <div key={c.key} className={`flex items-center gap-2 text-sm ${small ? 'opacity-50' : ''}`}>
-                  <span className="w-32 shrink-0 truncate font-medium text-ink">{cohortLabel(c)}</span>
-                  <Bar c={c} value={v ?? 0} max={maxV} />
-                  <span className="w-16 font-semibold text-ink">{fmtVal(m, v)}</span>
-                  <span className="text-xs text-ink/40">n={m.n(c) || 0}{small ? ` · ${t('analytics.smallSample')}` : ''}</span>
+                <div key={c.key} className={`grid grid-cols-[8rem_6rem_3.5rem_7rem] items-center gap-2 text-sm ${nodata ? 'opacity-55' : limited ? 'opacity-80' : ''}`}>
+                  <span className="truncate font-medium text-ink dark:text-slate-100" title={cohortLabel(c)}>{cohortLabel(c)}</span>
+                  <Bar c={c} value={v ?? 0} max={maxV} muted={nodata} />
+                  <span className="text-right font-semibold tabular-nums text-ink dark:text-slate-100">{fmtVal(m, v)}</span>
+                  <Sample c={c} m={m} />
                 </div>
               );
             })}
@@ -301,7 +340,7 @@ export default function GroupAnalytics({ tab }) {
     );
     body = (
       <>
-        <div className="ap-panel mb-4 flex flex-wrap items-center gap-3 rounded-xl bg-white p-4 shadow-card">
+        <div className={`${PANEL} mb-4 flex flex-wrap items-center gap-3 p-4`}>
           <label className="text-xs font-semibold text-ink/60">{t('analytics.compareBy')}
             <select value={cmpMetric} onChange={(e) => setCmpMetric(e.target.value)} className="ap-select input ml-2 rounded-lg border border-ink/15 px-2 py-1.5 text-sm">
               {METRICS.map((mm) => <option key={mm.key} value={mm.key}>{mm.label}</option>)}
@@ -324,7 +363,7 @@ export default function GroupAnalytics({ tab }) {
     };
     body = (
       <>
-        <div className="ap-panel mb-4 flex flex-wrap items-center gap-3 rounded-xl bg-white p-4 shadow-card">
+        <div className={`${PANEL} mb-4 flex flex-wrap items-center gap-3 p-4`}>
           <label className="text-xs font-semibold text-ink/60">{t('analytics.trendMetric')}
             <select value={trendMetric} onChange={(e) => setTrendMetric(e.target.value)} className="ap-select input ml-2 rounded-lg border border-ink/15 px-2 py-1.5 text-sm">
               <option value="att">{t('analytics.mAttended')}</option>
@@ -341,9 +380,9 @@ export default function GroupAnalytics({ tab }) {
             const keys = Object.keys(weeks).sort();
             const maxV = Math.max(1, ...keys.map((k) => (valOf(weeks[k]) ?? (trendMetric === 'hw' ? weeks[k].hw?.completed || 0 : 0))));
             return (
-              <div key={c.key} className="ap-panel rounded-xl bg-white p-4 shadow-card">
-                <h3 className="mb-3 font-display text-sm font-bold text-ink">{cohortLabel(c)}</h3>
-                {keys.length === 0 ? <p className="text-sm text-ink/50">{t('analytics.noData')}</p> : (
+              <div key={c.key} className={`${PANEL} p-4`}>
+                <h3 className="mb-3 font-display text-sm font-bold tracking-tight text-ink dark:text-slate-100">{cohortLabel(c)}</h3>
+                {keys.length === 0 ? <p className="text-sm text-ink/50 dark:text-slate-400">{t('analytics.noData')}</p> : (
                   <div className="flex h-28 items-end gap-1">
                     {keys.map((k) => {
                       const v = trendMetric === 'hw' ? (weeks[k].hw?.completed || 0) : (valOf(weeks[k]) ?? 0);
@@ -371,8 +410,8 @@ export default function GroupAnalytics({ tab }) {
       {highlightCards}
       {loading && <div className="ap-panel mb-4 rounded-xl bg-white p-4 text-center text-sm text-ink/50 shadow-card">{t('analytics.loading')}</div>}
       {body}
-      <p className="mt-3 flex items-center gap-1 text-[11px] text-ink/40">
-        <Award size={12} /> {t('analytics.vocabNote')}
+      <p className="mt-3 flex items-center gap-1.5 text-[11px] text-ink/45 dark:text-slate-400/70">
+        <Award size={12} className="shrink-0" /> {t('analytics.vocabNote')}
       </p>
     </>
   );
