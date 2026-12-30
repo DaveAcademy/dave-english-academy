@@ -143,7 +143,7 @@
     "tipHwCompletion": "Share of homework stages completed out of stages started in the selected period.",
     "tipHwAccuracy": "Share of correct homework answers out of all graded answers in the selected period.",
     "tipHwOnTime": "Share of completed homework stages finished on or before the due date.",
-    "tipExam": "Average exam score as a percentage of maximum score.",
+    "tipExam": "Average exam score percentage in selected period. All-time includes undated historical scores using the exam date (undated submission timestamp).",
     "tipOnline": "Average submitted online test score percentage.",
     "tipCurriculum": "Average curriculum completion percentage per active student (completed lessons vs level cap).",
     "tipGames": "Share of correct game words out of total game words in the selected period.",

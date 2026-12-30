@@ -139,8 +139,12 @@ export default function GroupAnalytics({ tab }) {
       const p = prevByKey[c.key];
       if (!p) return;
       tracked.forEach((m) => {
-        if (isSmall(c, m) || isSmall(p, m)) return;
-        const d = m.value(c) - m.value(p);
+        // valid comparison only: both periods must have real data and sufficient sample; never treat missing as zero
+        if (isNoData(c, m) || isNoData(p, m) || isSmall(c, m) || isSmall(p, m)) return;
+        const cur = m.value(c);
+        const prev = m.value(p);
+        if (cur == null || prev == null) return;
+        const d = cur - prev; // percentage points
         if (d >= 5 && (!best || d > best.delta)) best = { c, m, delta: d };
       });
       const attM = metricByKey.attended;
