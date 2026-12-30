@@ -149,6 +149,7 @@ const {
   // definition LessonWorkReviewRoster.jsx uses).
   const levelGroups = useMemo(() => {
     const groups = {};
+    groups.GLOBAL = [];
     for (const lvl of LEVELS) groups[lvl] = [];
     for (const s of students) {
       const hwItems = homework
@@ -202,8 +203,7 @@ const {
       const items = [...hwItems, ...workItems];
       if (items.length === 0) continue;
       items.sort((a, b) => new Date(b.date) - new Date(a.date));
-      const lvl = s.level && groups[s.level] ? s.level : null;
-      if (!lvl) continue;
+      const lvl = s.level && groups[s.level] ? s.level : 'GLOBAL';
       groups[lvl].push({ student: s, submissionCount: items.length, items });
     }
     for (const lvl of Object.keys(groups)) {
@@ -481,14 +481,18 @@ const {
           {t('swAllSubmissionsDesc')}
         </p>
         {workLoading && <p className="mb-2 text-xs text-ink/40">{t('swLoadingSubmissions')}</p>}
-        {LEVELS.every((lvl) => levelGroups[lvl].length === 0) ? (
+        {[...LEVELS, 'GLOBAL'].every((lvl) => (levelGroups[lvl] || []).length === 0) ? (
           <div className="rounded-xl bg-white p-6 text-center text-sm text-ink/50 shadow-card">{t('swNoSubmissionsYet')}</div>
         ) : (
           <div className="space-y-4">
-            {LEVELS.filter((lvl) => levelGroups[lvl].length > 0).map((lvl) => (
+            {[...LEVELS, 'GLOBAL'].filter((lvl) => (levelGroups[lvl] || []).length > 0).map((lvl) => (
               <div key={lvl}>
                 <div className="mb-1.5 flex items-center gap-2">
-                  <LevelBadge level={lvl} />
+                  {lvl === 'GLOBAL' ? (
+                    <span className="inline-flex items-center rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/60">{t('globalHomework', 'Global (independent students)')}</span>
+                  ) : (
+                    <LevelBadge level={lvl} />
+                  )}
                   <span className="text-xs font-semibold text-ink/40">{t('swStudentCount', { count: levelGroups[lvl].length })}</span>
                 </div>
                 <div className="space-y-1.5">
