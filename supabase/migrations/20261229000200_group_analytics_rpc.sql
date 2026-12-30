@@ -82,6 +82,12 @@ begin
           and hsp.status = 'completed'
           and coalesce(hw.due_date, hw.created_at::date) between p_from and p_to
           and hsp.completed_at is not null and hsp.completed_at::date <= hw.due_date) as hw_ontime,
+      -- homework activity: actual completions in selected period (independent of due-date window)
+      (select count(*) from public.homework_stage_progress hsp
+        join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
+        where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
+          and hsp.status = 'completed' and hsp.completed_at is not null
+          and hsp.completed_at::date between p_from and p_to) as hw_activity_completed,
       -- homework question answers (accuracy, separate from completion)
       (select count(*) from public.homework_answers ha join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = ha.student_id
         where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
