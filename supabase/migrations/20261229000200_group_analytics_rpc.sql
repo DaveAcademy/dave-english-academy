@@ -49,24 +49,39 @@ begin
       (select count(*) from public.attendance a join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = a.student_id
         where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
           and a.date between p_from and p_to and a.status = 'Late') as att_late,
-      -- homework stages (instances started in range)
-      (select count(*) from public.homework_stage_progress hsp join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
-        where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
-          and hsp.started_at::date between p_from and p_to) as hw_instances,
-      (select count(*) from public.homework_stage_progress hsp join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
-        where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
-          and hsp.started_at::date between p_from and p_to and hsp.status = 'completed') as hw_completed,
-      (select sum(hsp.points_earned) from public.homework_stage_progress hsp join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
-        where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
-          and hsp.started_at::date between p_from and p_to and hsp.total_points > 0) as hw_points_earned,
-      (select sum(hsp.total_points) from public.homework_stage_progress hsp join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
-        where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
-          and hsp.started_at::date between p_from and p_to and hsp.total_points > 0) as hw_points_total,
+      -- homework stages (eligible = non-locked; period anchored to homework due date,
+      -- fallback created_at; started_at is NULL on prod so it is not used as window)
       (select count(*) from public.homework_stage_progress hsp
-        join public.homework hw on hw.id = hsp.homework_id join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
+        join public.homework hw on hw.id = hsp.homework_id
+        join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
         where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
-          and hsp.started_at::date between p_from and p_to and hsp.status = 'completed'
-          and hsp.completed_at::date <= hw.due_date) as hw_ontime,
+          and hsp.status <> 'locked'
+          and coalesce(hw.due_date, hw.created_at::date) between p_from and p_to) as hw_instances,
+      (select count(*) from public.homework_stage_progress hsp
+        join public.homework hw on hw.id = hsp.homework_id
+        join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
+        where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
+          and hsp.status = 'completed'
+          and coalesce(hw.due_date, hw.created_at::date) between p_from and p_to) as hw_completed,
+      (select sum(hsp.points_earned) from public.homework_stage_progress hsp
+        join public.homework hw on hw.id = hsp.homework_id
+        join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
+        where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
+          and hsp.status <> 'locked' and hsp.total_points > 0
+          and coalesce(hw.due_date, hw.created_at::date) between p_from and p_to) as hw_points_earned,
+      (select sum(hsp.total_points) from public.homework_stage_progress hsp
+        join public.homework hw on hw.id = hsp.homework_id
+        join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
+        where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
+          and hsp.status <> 'locked' and hsp.total_points > 0
+          and coalesce(hw.due_date, hw.created_at::date) between p_from and p_to) as hw_points_total,
+      (select count(*) from public.homework_stage_progress hsp
+        join public.homework hw on hw.id = hsp.homework_id
+        join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = hsp.student_id
+        where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
+          and hsp.status = 'completed'
+          and coalesce(hw.due_date, hw.created_at::date) between p_from and p_to
+          and hsp.completed_at is not null and hsp.completed_at::date <= hw.due_date) as hw_ontime,
       -- homework question answers (accuracy, separate from completion)
       (select count(*) from public.homework_answers ha join (select id, level, group_id, profile_id from public.students where status = 'Active') s on s.id = ha.student_id
         where ((c.kind = 'level' and s.level = c.code) or (c.kind = 'custom' and s.group_id = c.gid))
@@ -235,10 +250,12 @@ begin
          from public.attendance a where a.student_id = s.id and a.date between p_from and p_to) as att_pct,
       (select count(*) from public.attendance a where a.student_id = s.id and a.date between p_from and p_to) as att_n,
       (select round(100.0 * count(*) filter (where hsp.status = 'completed') / nullif(count(*), 0), 1)
-         from public.homework_stage_progress hsp
-         where hsp.student_id = s.id and hsp.started_at::date between p_from and p_to) as stage_pct,
-      (select count(*) from public.homework_stage_progress hsp
-         where hsp.student_id = s.id and hsp.started_at::date between p_from and p_to) as stage_n,
+         from public.homework_stage_progress hsp join public.homework hw on hw.id = hsp.homework_id
+         where hsp.student_id = s.id and hsp.status <> 'locked'
+           and coalesce(hw.due_date, hw.created_at::date) between p_from and p_to) as stage_pct,
+      (select count(*) from public.homework_stage_progress hsp join public.homework hw on hw.id = hsp.homework_id
+         where hsp.student_id = s.id and hsp.status <> 'locked'
+           and coalesce(hw.due_date, hw.created_at::date) between p_from and p_to) as stage_n,
       (select round(avg(100.0 * es.score / nullif(e.max_score, 0))::numeric, 1)
          from public.exam_scores es join public.exams e on e.id = es.exam_id
         where es.student_id = s.id and e.max_score > 0 and es.submitted_at::date between p_from and p_to) as exam_avg_pct,
