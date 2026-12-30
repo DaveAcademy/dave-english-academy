@@ -139,6 +139,13 @@
   transform: scale(0.94);
 }
 
+@media (max-width: 767px) {
+  .seasonal-snow-toggle {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    z-index: 19;
+  }
+}
+
 .seasonal-snow-toggle:focus-visible {
   outline: 2px solid #7ea1ff;
   outline-offset: 2px;
