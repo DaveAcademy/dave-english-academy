@@ -65,7 +65,7 @@ export default function GroupAnalytics({ tab }) {
 
   const applyPreset = (p) => {
     setPreset(p);
-    if (p === 'all') { setFrom('2000-01-01'); setTo(today); }
+    if (p === 'all') { setFrom(data?.meta?.earliest_date || '2026-07-01'); setTo(today); }
     else { const n = { '7d': 7, '30d': 30, '90d': 90 }[p] || 30; setFrom(addDays(today, -(n - 1))); setTo(today); }
   };
 
