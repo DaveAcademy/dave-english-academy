@@ -182,6 +182,7 @@
     bottom: calc(4.75rem + env(safe-area-inset-bottom));
     width: 2.5rem;
     height: 2.5rem;
+    z-index: 19;
   }
 }
 
@@ -195,3 +196,4 @@
     animation: none !important;
   }
 }
+
