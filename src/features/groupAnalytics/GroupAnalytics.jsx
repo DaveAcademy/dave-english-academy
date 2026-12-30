@@ -33,7 +33,7 @@ function isLimited(c, m) {
 }
 function sampleLabel(c, m, t) {
   const n = m.n(c) || 0;
-  if (isNoData(c, m)) return t('analytics.noDataAvailable');
+  if (isNoData(c, m)) return t(m.noDataKey || 'analytics.noDataAvailable');
   if (isLimited(c, m)) return t('analytics.limitedData', { count: n });
   return `n=${n}`;
 }
@@ -112,7 +112,7 @@ export default function GroupAnalytics({ tab }) {
     { key: 'attended', label: t('analytics.mAttended'), tip: t('analytics.tipAttended'), value: (c) => pct((c.att_present || 0) + (c.att_late || 0), c.att_n), n: (c) => c.att_n, minEvents: 20 },
     { key: 'hwCompletion', label: t('analytics.mHwCompletion'), tip: t('analytics.tipHwCompletion'), value: (c) => pct(c.hw_completed || 0, c.hw_instances), n: (c) => c.hw_instances, minEvents: 10 },
     { key: 'hwAccuracy', label: t('analytics.mHwAccuracy'), tip: t('analytics.tipHwAccuracy'), value: (c) => pct(c.hw_answers_correct || 0, c.hw_answers_n), n: (c) => c.hw_answers_n, minEvents: 20 },
-    { key: 'hwOnTime', label: t('analytics.mHwOnTime'), tip: t('analytics.tipHwOnTime'), value: (c) => pct(c.hw_ontime || 0, c.hw_completed), n: (c) => c.hw_completed, minEvents: 10 },
+    { key: 'hwOnTime', label: t('analytics.mHwOnTime'), tip: t('analytics.tipHwOnTime'), value: (c) => ((c.hw_ontime_eligible || 0) > 0 ? pct(c.hw_ontime || 0, c.hw_ontime_eligible) : null), n: (c) => c.hw_ontime_eligible, minEvents: 1, noDataKey: 'analytics.insufficientDeadline' },
     { key: 'hwActivity', label: t('analytics.mHwActivity'), tip: t('analytics.tipHwActivity'), value: (c) => numOrNull(c.hw_activity_completed), n: () => null, minEvents: 1, fmt: 'num' },
     { key: 'examAvg', label: t('analytics.mExam'), tip: t('analytics.tipExam'), value: (c) => c.exam_avg_pct, n: (c) => c.exam_n, minEvents: 5 },
     { key: 'onlineAvg', label: t('analytics.mOnline'), tip: t('analytics.tipOnline'), value: (c) => c.online_avg_pct, n: (c) => c.online_n, minEvents: 5 },

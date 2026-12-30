@@ -208,6 +208,7 @@
   "deleteBlocked": "O'chirib bo'lmaydi: avval o'quvchilar/darslarni olib tashlang yoki guruhni faolsizlantiring.",
   "mHwActivity": "Uy vazifasi faolligi",
   "tipHwCompletion": "Tanlangan davrda muddati tushgan uy vazifalarining mavjud (qulflanmagan) bosqichlari ichida bajarilgan ulushi. Bajarilmagan, lekin mavjud bosqichlar ham hisobga olinadi.",
-  "tipHwOnTime": "Tanlangan davrda muddati tushgan va bajarilgan bosqichlarning muddatigacha topshirilgan ulushi. Muddat ma'lumoti yo'q yoki ishonchsiz bo'lsa, kechikish deb hisoblanmaydi.",
-  "tipHwActivity": "Tanlangan sana oralig'ida bajarilgan uy vazifasi bosqichlari soni (muddatdan qat'i nazar, haqiqiy faoliyat)."
+  "tipHwOnTime": "Tanlangan davrda muddati tushgan va bajarilgan topshiriqlarning muddatigacha bajarilgan ulushi. Noto'g'ri/ishonchsiz eski muddatlar va muddati yo'q topshiriqlar hisoblanmaydi; ishonchli muddat qolmasa, ma'lumot yetarli emas ko'rsatiladi.",
+  "tipHwActivity": "Tanlangan sana oralig'ida bajarilgan uy vazifasi bosqichlari soni (muddatdan qat'i nazar, haqiqiy faoliyat).",
+  "insufficientDeadline": "Ishonchli muddat ma'lumoti yetarli emas"
 }

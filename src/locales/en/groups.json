@@ -208,6 +208,7 @@
   "deleteBlocked": "Cannot delete: remove students/lessons first or deactivate the group.",
   "mHwActivity": "Homework Activity",
   "tipHwCompletion": "Share of available (non-locked) homework stages completed, for homework due in the selected period. Incomplete but available stages count in the denominator.",
-  "tipHwOnTime": "Share of completed homework stages (due in selected period) finished on or before due date. Only shown when due-date data exists; missing/unreliable deadlines are not treated as lateness.",
-  "tipHwActivity": "Number of homework stages completed within the selected date range (actual completion activity, independent of due date)."
+  "tipHwOnTime": "Share of completed homework (due in selected period) finished on or before due date. Excludes missing/unreliable legacy deadlines; shows insufficient data when none remain.",
+  "tipHwActivity": "Number of homework stages completed within the selected date range (actual completion activity, independent of due date).",
+  "insufficientDeadline": "Insufficient reliable deadline data"
 }
