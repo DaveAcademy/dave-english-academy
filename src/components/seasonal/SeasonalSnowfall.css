@@ -9,7 +9,7 @@
   --snow-color: #6aa9df;
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 1;
   /* Flakes fall across the full viewport, including over central
      content. Per-flake opacity (generated inline styles) keeps the
      effect subtle; no horizontal masking is applied. */

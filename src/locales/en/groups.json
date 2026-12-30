@@ -110,7 +110,7 @@
     "students": "Students",
     "mAttended": "Attendance",
     "mHwCompletion": "Homework Completion Rate",
-    "mHwAccuracy": "Homework accuracy",
+    "mHwAccuracy": "Homework Accuracy",
     "mHwOnTime": "On-Time Homework Submission",
     "mExam": "Average Exam Score",
     "mOnline": "Average Online Test Score",
@@ -138,7 +138,7 @@
     "customPanel": "Custom groups",
     "separateNote": "Levels and custom groups are compared separately; students in both are counted once per view.",
     "noDataAvailable": "No Data Available",
-    "limitedData": "Limited Data ({{count}})",
+    "limitedData": "Limited Data",
     "tipAttended": "Share of attendance records marked Present or Late in the selected period.",
     "tipHwCompletion": "Share of homework stages completed out of stages started in the selected period.",
     "tipHwAccuracy": "Share of correct homework answers out of all graded answers in the selected period.",
@@ -154,7 +154,9 @@
     "viewDetails": "View detailed statistics",
     "hideDetails": "Hide detailed statistics",
     "showAttention": "Show",
-    "hideAttention": "Hide"
+    "hideAttention": "Hide",
+    "limitedN": "Limited data ({{count}})",
+    "dateRange": ""
   },
   "filters": {
     "search": "Search groups…",

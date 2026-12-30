@@ -217,7 +217,7 @@ export default function GroupAnalytics({ tab }) {
   };
 
   const filterBar = (
-    <div className={`${PANEL} mb-4 flex flex-wrap items-end gap-3 p-4`}>
+    <div className={`${PANEL} mb-3 flex flex-wrap items-end gap-3 p-3.5`}>
       {[['7d', t('analytics.preset7')], ['30d', t('analytics.preset30')], ['90d', t('analytics.preset90')], ['all', t('analytics.presetAll')]].map(([k, label]) => (
         <button key={k} onClick={() => applyPreset(k)} className={`ap-btn ap-btn-sm rounded-lg px-3 py-2 text-xs font-semibold ${preset === k ? 'bg-brand-600 text-white' : 'bg-ink/[0.05] text-ink/70 hover:bg-ink/[0.09]'}`}>{label}</button>
       ))}
@@ -227,7 +227,7 @@ export default function GroupAnalytics({ tab }) {
       <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">{t('analytics.dateTo')}
         <input type="date" value={to} onChange={(e) => { setPreset('custom'); setTo(e.target.value || to); }} className="ap-input input ml-2 rounded-lg border border-ink/15 px-2 py-1.5 text-sm" />
       </label>
-      <span className="text-xs text-ink/45">{loading ? t('analytics.loading') : `${from} → ${to}`}</span>
+      {loading && <span className="text-xs text-ink/45">{t('analytics.loading')}</span>}
     </div>
   );
 
@@ -279,12 +279,12 @@ export default function GroupAnalytics({ tab }) {
           {cohorts.map((c) => {
             const open = !!expanded[c.key];
             return (
-              <div key={c.key} className={`${PANEL} p-4`}>
-                <div className="mb-3 flex items-baseline justify-between gap-2">
+              <div key={c.key} className={`${PANEL} p-3.5`}>
+                <div className="mb-2 flex items-baseline justify-between gap-2">
                   <h3 className="font-display text-sm font-bold tracking-tight text-ink dark:text-slate-100">{cohortLabel(c)}</h3>
                   <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{t('analytics.students')}: {c.students_n}</span>
                 </div>
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   {primaryMetrics.map((m) => <MetricRow key={m.key} c={c} m={m} showN={false} />)}
                 </div>
                 <button
@@ -295,7 +295,7 @@ export default function GroupAnalytics({ tab }) {
                   {open ? t('analytics.hideDetails') : t('analytics.viewDetails')}
                 </button>
                 {open && (
-                  <div className="mt-3 space-y-2.5 border-t border-slate-200/80 pt-3 dark:border-white/[0.08]">
+                  <div className="mt-2.5 space-y-2 border-t border-slate-200/80 pt-2.5 dark:border-white/[0.08]">
                     {detailMetrics.map((m) => <MetricRow key={m.key} c={c} m={m} showN={true} />)}
                     <div className="grid grid-cols-[minmax(0,9.5rem)_minmax(3rem,1fr)_3.2rem_minmax(0,5.5rem)] items-center gap-2 border-t border-slate-200/80 pt-2 text-xs dark:border-white/[0.08]">
                       <span className="font-medium text-slate-700 dark:text-slate-200">{t('analytics.mAwards')}</span>
@@ -315,7 +315,7 @@ export default function GroupAnalytics({ tab }) {
             );
           })}
         </div>
-        <div className={`${PANEL} mt-4 p-4`}>
+        <div className={`${PANEL} mt-3 p-3.5`}>
           <div className="flex items-center justify-between gap-3">
             <h3 className="mb-0 flex items-center gap-2 font-display text-sm font-bold text-ink">
               <AlertTriangle size={16} className="text-amber-600/80 dark:text-amber-400/80" /> {t('analytics.attentionTitle')}
@@ -446,14 +446,11 @@ export default function GroupAnalytics({ tab }) {
   }
 
   return (
-    <>
+    <div className="relative z-[2]">
       {filterBar}
       {highlightCards}
       {loading && <div className="ap-panel mb-4 rounded-xl bg-white p-4 text-center text-sm text-ink/50 shadow-card">{t('analytics.loading')}</div>}
       {body}
-      <p className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-400">
-        <Award size={12} className="shrink-0" /> {t('analytics.vocabNote')}
-      </p>
-    </>
+    </div>
   );
 }

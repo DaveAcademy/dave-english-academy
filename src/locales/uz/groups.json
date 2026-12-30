@@ -138,7 +138,7 @@
     "customPanel": "Maxsus guruhlar",
     "separateNote": "Darajalar va maxsus guruhlar alohida taqqoslanadi; ikkalasida ham bo'lgan o'quvchi har ko'rinishda bir marta hisoblanadi.",
     "noDataAvailable": "Ma'lumot mavjud emas",
-    "limitedData": "Cheklangan ma'lumot ({{count}})",
+    "limitedData": "Cheklangan ma'lumot",
     "tipAttended": "Tanlangan davrda Bor yoki Kechikdi deb belgilangan davomat ulushi.",
     "tipHwCompletion": "Tanlangan davrda boshlangan uy vazifasi bosqichlaridan bajarilganlari ulushi.",
     "tipHwAccuracy": "Tanlangan davrda baholangan barcha javoblardan toʻgʻri javoblar ulushi.",
@@ -154,7 +154,8 @@
     "viewDetails": "Batafsil statistikani ko'rish",
     "hideDetails": "Batafsil statistikani yashirish",
     "showAttention": "Ko'rsatish",
-    "hideAttention": "Yashirish"
+    "hideAttention": "Yashirish",
+    "limitedN": "Cheklangan ma'lumot ({{count}})"
   },
   "filters": {
     "search": "Guruhlarni qidirish…",
