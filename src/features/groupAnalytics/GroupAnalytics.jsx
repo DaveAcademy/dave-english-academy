@@ -128,6 +128,12 @@ export default function GroupAnalytics({ tab }) {
     { key: 'pointsPerStudent', label: t('analytics.mPoints'), tip: t('analytics.tipPoints'), value: (c) => (c.students_n > 0 ? (c.points_net || 0) / c.students_n : null), n: (c) => c.students_n, minEvents: 5, fmt: 'num' },
   ];
   const metricByKey = Object.fromEntries(METRICS.map((m) => [m.key, m]));
+  const PRIMARY_KEYS = new Set(['attended', 'hwCompletion', 'hwAccuracy', 'examAvg', 'onlineAvg']);
+  const primaryMetrics = METRICS.filter((m) => PRIMARY_KEYS.has(m.key));
+  const detailMetrics = METRICS.filter((m) => !PRIMARY_KEYS.has(m.key));
+  const [expanded, setExpanded] = useState({});
+  const [showAttention, setShowAttention] = useState(false);
+  const toggleExpanded = (key) => setExpanded((x) => ({ ...x, [key]: !x[key] }));
   const isSmall = (c, m) => isLimited(c, m);
   const fmtVal = (m, v) => (m.fmt === 'num' ? (v == null ? '—' : String(Math.round(v))) : fmtPct(v));
 
@@ -190,18 +196,23 @@ export default function GroupAnalytics({ tab }) {
 
   const MetricLabel = ({ m }) => (
     <span className="min-w-0 text-slate-700 dark:text-slate-200" title={m.tip}>
-      <span className="flex min-w-0 items-center gap-1.5">
-        <span className="truncate font-medium">{m.label}</span>
-        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[9px] font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-200" aria-label={m.tip} title={m.tip}>i</span>
+      <span className="flex min-w-0 items-start gap-1.5">
+        <span className="font-medium leading-snug break-words">{m.label}</span>
+        <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[9px] font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-200" aria-label={m.tip} title={m.tip}>i</span>
       </span>
     </span>
   );
 
-  const Sample = ({ c, m }) => {
+  const Sample = ({ c, m, showN = true }) => {
     const nodata = isNoData(c, m);
     const limited = isLimited(c, m);
     if (nodata) return <span className="min-w-0 text-right text-[11px] font-medium leading-tight text-slate-500 dark:text-slate-400 break-words">{sampleLabel(c, m, t)}</span>;
-    if (limited) return <span className="min-w-0 text-right"><span className="inline-flex max-w-full rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold leading-tight text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300 break-words">{sampleLabel(c, m, t)}</span></span>;
+    if (limited) {
+      const label = sampleLabel(c, m, t);
+      const text = showN ? label : t('analytics.limitedData');
+      return <span className="min-w-0 text-right"><span className="inline-flex max-w-full rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold leading-tight text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300 break-words" title={label}>{text}</span></span>;
+    }
+    if (!showN) return <span className="min-w-0" />;
     return <span className="min-w-0 text-right text-[11px] font-medium leading-tight text-slate-500 dark:text-slate-400 break-words">{sampleLabel(c, m, t)}</span>;
   };
 
@@ -250,54 +261,74 @@ export default function GroupAnalytics({ tab }) {
 
   let body = null;
   if (tab === 'performance') {
+    const MetricRow = ({ c, m, showN }) => {
+      const v = m.value(c);
+      const nodata = isNoData(c, m);
+      return (
+        <div key={m.key} className="grid grid-cols-[minmax(0,9.5rem)_minmax(3rem,1fr)_3.2rem_minmax(0,5.5rem)] items-center gap-2 text-xs">
+          <MetricLabel m={m} />
+          <Bar c={c} value={v ?? 0} max={m.fmt === 'num' ? Math.max(1, ...cohorts.map((x) => m.value(x) ?? 0)) : 100} muted={nodata} />
+          <span className={`text-right font-semibold tabular-nums ${nodata ? 'text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>{fmtVal(m, v)}</span>
+          <Sample c={c} m={m} showN={showN} />
+        </div>
+      );
+    };
     body = (
       <>
         <div className="grid gap-4 lg:grid-cols-2">
-          {cohorts.map((c) => (
-            <div key={c.key} className={`${PANEL} p-4`}>
-              <div className="mb-3 flex items-baseline justify-between gap-2">
-                <h3 className="font-display text-sm font-bold tracking-tight text-ink dark:text-slate-100">{cohortLabel(c)}</h3>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{t('analytics.students')}: {c.students_n}</span>
-              </div>
-              <div className="space-y-2.5">
-                {METRICS.map((m) => {
-                  const v = m.value(c);
-                  const nodata = isNoData(c, m);
-                  const limited = isLimited(c, m);
-                  return (
-                    <div key={m.key} className="grid grid-cols-[minmax(0,9.5rem)_minmax(3rem,1fr)_3rem_minmax(0,7rem)] items-center gap-2 text-xs">
-                      <MetricLabel m={m} />
-                      <Bar c={c} value={v ?? 0} max={m.fmt === 'num' ? Math.max(1, ...cohorts.map((x) => m.value(x) ?? 0)) : 100} muted={nodata} />
-                      <span className={`text-right font-semibold tabular-nums ${nodata ? 'text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>{fmtVal(m, v)}</span>
-                      <Sample c={c} m={m} />
+          {cohorts.map((c) => {
+            const open = !!expanded[c.key];
+            return (
+              <div key={c.key} className={`${PANEL} p-4`}>
+                <div className="mb-3 flex items-baseline justify-between gap-2">
+                  <h3 className="font-display text-sm font-bold tracking-tight text-ink dark:text-slate-100">{cohortLabel(c)}</h3>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{t('analytics.students')}: {c.students_n}</span>
+                </div>
+                <div className="space-y-2.5">
+                  {primaryMetrics.map((m) => <MetricRow key={m.key} c={c} m={m} showN={false} />)}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => toggleExpanded(c.key)}
+                  className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200"
+                >
+                  {open ? t('analytics.hideDetails') : t('analytics.viewDetails')}
+                </button>
+                {open && (
+                  <div className="mt-3 space-y-2.5 border-t border-slate-200/80 pt-3 dark:border-white/[0.08]">
+                    {detailMetrics.map((m) => <MetricRow key={m.key} c={c} m={m} showN={true} />)}
+                    <div className="grid grid-cols-[minmax(0,9.5rem)_minmax(3rem,1fr)_3.2rem_minmax(0,5.5rem)] items-center gap-2 border-t border-slate-200/80 pt-2 text-xs dark:border-white/[0.08]">
+                      <span className="font-medium text-slate-700 dark:text-slate-200">{t('analytics.mAwards')}</span>
+                      <span />
+                      <span className="text-right font-semibold tabular-nums text-slate-900 dark:text-slate-100">{c.awards_n || 0}</span>
+                      <span className="min-w-0 text-right text-[11px] font-medium text-slate-500 dark:text-slate-400">n={c.students_n || 0}</span>
                     </div>
-                  );
-                })}
-                <div className="grid grid-cols-[minmax(0,9.5rem)_minmax(3rem,1fr)_3rem_minmax(0,7rem)] items-center gap-2 border-t border-slate-200/80 pt-2 text-xs dark:border-white/[0.08]">
-                  <span className="font-medium text-slate-700 dark:text-slate-200">{t('analytics.mAwards')}</span>
-                  <span />
-                  <span className="text-right font-semibold tabular-nums text-slate-900 dark:text-slate-100">{c.awards_n || 0}</span>
-                  <span className="w-28 text-right text-[11px] font-medium text-slate-500 dark:text-slate-400">n={c.students_n || 0}</span>
-                </div>
-                <div className="grid grid-cols-[10rem_1fr] items-start gap-2 text-xs">
-                  <span className="font-medium text-slate-700 dark:text-slate-200" title={t('analytics.vocabNote')}>{t('analytics.mVocab')}</span>
-                  <span className="text-right text-slate-600 dark:text-slate-300">
-                    {t('analytics.vocabAdopted')}: <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{c.vocab_adopted || 0}</span>/{c.students_n || 0} · {t('analytics.vocabMastered')}: <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{c.vocab_mastered_users || 0}</span>
-                  </span>
-                </div>
+                    <div className="grid grid-cols-[minmax(0,9.5rem)_1fr] items-start gap-2 text-xs">
+                      <span className="font-medium text-slate-700 dark:text-slate-200" title={t('analytics.vocabNote')}>{t('analytics.mVocab')}</span>
+                      <span className="text-right text-slate-600 dark:text-slate-300">
+                        {t('analytics.vocabAdopted')}: <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{c.vocab_adopted || 0}</span>/{c.students_n || 0} · {t('analytics.vocabMastered')}: <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{c.vocab_mastered_users || 0}</span>
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <div className={`${PANEL} mt-4 p-4`}>
-          <h3 className="mb-1 flex items-center gap-2 font-display text-sm font-bold text-ink">
-            <AlertTriangle size={16} className="text-amber-600/80 dark:text-amber-400/80" /> {t('analytics.attentionTitle')}
-            <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-xs font-semibold text-ink/70">{attentionList.length}</span>
-          </h3>
-          {attentionList.length === 0 ? (
-            <p className="text-sm text-slate-600 dark:text-slate-300">{t('analytics.attentionEmpty')}</p>
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="mb-0 flex items-center gap-2 font-display text-sm font-bold text-ink">
+              <AlertTriangle size={16} className="text-amber-600/80 dark:text-amber-400/80" /> {t('analytics.attentionTitle')}
+              <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-xs font-semibold text-ink/70">{attentionList.length}</span>
+            </h3>
+            <button type="button" onClick={() => setShowAttention((v) => !v)} className="text-[11px] font-semibold text-brand-700 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200">
+              {showAttention ? t('analytics.hideAttention') : t('analytics.showAttention')}
+            </button>
+          </div>
+          {showAttention && (attentionList.length === 0 ? (
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t('analytics.attentionEmpty')}</p>
           ) : (
-            <div className="space-y-2">
+            <div className="mt-2 space-y-2">
               {attentionList.slice(0, 15).map((a) => {
                 const st = studentsById[String(a.student_id)];
                 return (
@@ -314,7 +345,7 @@ export default function GroupAnalytics({ tab }) {
                 );
               })}
             </div>
-          )}
+          ))}
         </div>
       </>
     );
@@ -340,7 +371,7 @@ export default function GroupAnalytics({ tab }) {
                   <span className="truncate font-medium text-ink dark:text-slate-100" title={cohortLabel(c)}>{cohortLabel(c)}</span>
                   <Bar c={c} value={v ?? 0} max={maxV} muted={nodata} />
                   <span className="text-right font-semibold tabular-nums text-ink dark:text-slate-100">{fmtVal(m, v)}</span>
-                  <Sample c={c} m={m} />
+                  <Sample c={c} m={m} showN={false} />
                 </div>
               );
             })}

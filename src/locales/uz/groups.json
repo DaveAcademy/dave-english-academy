@@ -150,7 +150,11 @@
     "tipPoints": "Tanlangan davrda har bir faol o‘quvchiga to‘g‘ri keladigan sof rag‘bat ballari (bekor qilinganlar hisobga olingan).",
     "mHwActivity": "Uy vazifasi faolligi",
     "tipHwActivity": "Tanlangan sana oralig'ida bajarilgan uy vazifasi bosqichlari soni (muddatdan qat'i nazar, haqiqiy faoliyat).",
-    "insufficientDeadline": "Ishonchli muddat ma'lumoti yetarli emas"
+    "insufficientDeadline": "Ishonchli muddat ma'lumoti yetarli emas",
+    "viewDetails": "Batafsil statistikani ko'rish",
+    "hideDetails": "Batafsil statistikani yashirish",
+    "showAttention": "Ko'rsatish",
+    "hideAttention": "Yashirish"
   },
   "filters": {
     "search": "Guruhlarni qidirish…",

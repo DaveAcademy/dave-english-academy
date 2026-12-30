@@ -150,7 +150,11 @@
     "tipPoints": "Net recognition points per active student in the selected period (reversals netted).",
     "mHwActivity": "Homework Activity",
     "tipHwActivity": "Number of homework stages completed within the selected date range (actual completion activity, independent of due date).",
-    "insufficientDeadline": "Insufficient reliable deadline data"
+    "insufficientDeadline": "Insufficient reliable deadline data",
+    "viewDetails": "View detailed statistics",
+    "hideDetails": "Hide detailed statistics",
+    "showAttention": "Show",
+    "hideAttention": "Hide"
   },
   "filters": {
     "search": "Search groups…",
