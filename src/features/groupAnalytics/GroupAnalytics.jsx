@@ -113,7 +113,7 @@ export default function GroupAnalytics({ tab }) {
     { key: 'hwCompletion', label: t('analytics.mHwCompletion'), tip: t('analytics.tipHwCompletion'), value: (c) => pct(c.hw_completed || 0, c.hw_instances), n: (c) => c.hw_instances, minEvents: 10 },
     { key: 'hwAccuracy', label: t('analytics.mHwAccuracy'), tip: t('analytics.tipHwAccuracy'), value: (c) => pct(c.hw_answers_correct || 0, c.hw_answers_n), n: (c) => c.hw_answers_n, minEvents: 20 },
     { key: 'hwOnTime', label: t('analytics.mHwOnTime'), tip: t('analytics.tipHwOnTime'), value: (c) => ((c.hw_ontime_eligible || 0) > 0 ? pct(c.hw_ontime || 0, c.hw_ontime_eligible) : null), n: (c) => c.hw_ontime_eligible, minEvents: 1, noDataKey: 'analytics.insufficientDeadline' },
-    { key: 'hwActivity', label: t('analytics.mHwActivity'), tip: t('analytics.tipHwActivity'), value: (c) => numOrNull(c.hw_activity_completed), n: () => null, minEvents: 1, fmt: 'num' },
+    { key: 'hwActivity', label: t('analytics.mHwActivity'), tip: t('analytics.tipHwActivity'), value: (c) => (c.hw_activity_completed == null ? null : Number(c.hw_activity_completed)), n: () => null, minEvents: 1, fmt: 'num' },
     { key: 'examAvg', label: t('analytics.mExam'), tip: t('analytics.tipExam'), value: (c) => c.exam_avg_pct, n: (c) => c.exam_n, minEvents: 5 },
     { key: 'onlineAvg', label: t('analytics.mOnline'), tip: t('analytics.tipOnline'), value: (c) => c.online_avg_pct, n: (c) => c.online_n, minEvents: 5 },
     { key: 'curriculum', label: t('analytics.mCurriculum'), tip: t('analytics.tipCurriculum'), value: (c) => c.curr_overall_pct, n: (c) => c.students_n, minEvents: 5 },
