@@ -93,7 +93,14 @@ export default function GroupAnalytics({ tab }) {
     return () => { cancelled = true; };
   }, [from, to]);
 
-  const cohorts = useMemo(() => (data?.cohorts || []), [data]);
+  const cohorts = useMemo(() => {
+    const LEVEL_ORDER = { A: 0, B: 1, C: 2, D: 3 };
+    return [...(data?.cohorts || [])].sort((a, b) => {
+      if (a.kind !== b.kind) return a.kind === 'level' ? -1 : 1;
+      if (a.kind === 'level') return (LEVEL_ORDER[a.code] ?? 99) - (LEVEL_ORDER[b.code] ?? 99);
+      return String(a.label || a.key || '').localeCompare(String(b.label || b.key || ''));
+    });
+  }, [data]);
   const prevByKey = useMemo(() => {
     const m = {};
     (prev?.cohorts || []).forEach((c) => { m[c.key] = c; });
@@ -113,7 +120,7 @@ export default function GroupAnalytics({ tab }) {
     { key: 'hwCompletion', label: t('analytics.mHwCompletion'), tip: t('analytics.tipHwCompletion'), value: (c) => pct(c.hw_completed || 0, c.hw_instances), n: (c) => c.hw_instances, minEvents: 10 },
     { key: 'hwAccuracy', label: t('analytics.mHwAccuracy'), tip: t('analytics.tipHwAccuracy'), value: (c) => pct(c.hw_answers_correct || 0, c.hw_answers_n), n: (c) => c.hw_answers_n, minEvents: 20 },
     { key: 'hwOnTime', label: t('analytics.mHwOnTime'), tip: t('analytics.tipHwOnTime'), value: (c) => ((c.hw_ontime_eligible || 0) > 0 ? pct(c.hw_ontime || 0, c.hw_ontime_eligible) : null), n: (c) => c.hw_ontime_eligible, minEvents: 1, noDataKey: 'analytics.insufficientDeadline' },
-    { key: 'hwActivity', label: t('analytics.mHwActivity'), tip: t('analytics.tipHwActivity'), value: (c) => (c.hw_activity_completed == null ? null : Number(c.hw_activity_completed)), n: () => null, minEvents: 1, fmt: 'num' },
+    { key: 'hwActivity', label: t('analytics.mHwActivity'), tip: t('analytics.tipHwActivity'), value: (c) => (c.hw_activity_completed == null ? null : Number(c.hw_activity_completed)), n: (c) => c.hw_activity_completed ?? 0, minEvents: 0, fmt: 'num' },
     { key: 'examAvg', label: t('analytics.mExam'), tip: t('analytics.tipExam'), value: (c) => c.exam_avg_pct, n: (c) => c.exam_n, minEvents: 5 },
     { key: 'onlineAvg', label: t('analytics.mOnline'), tip: t('analytics.tipOnline'), value: (c) => c.online_avg_pct, n: (c) => c.online_n, minEvents: 5 },
     { key: 'curriculum', label: t('analytics.mCurriculum'), tip: t('analytics.tipCurriculum'), value: (c) => c.curr_overall_pct, n: (c) => c.students_n, minEvents: 5 },
@@ -178,8 +185,8 @@ export default function GroupAnalytics({ tab }) {
   );
 
   const MetricLabel = ({ m }) => (
-    <span className="w-40 shrink-0 text-slate-700 dark:text-slate-200" title={m.tip}>
-      <span className="inline-flex items-center gap-1.5">
+    <span className="min-w-0 text-slate-700 dark:text-slate-200" title={m.tip}>
+      <span className="flex min-w-0 items-center gap-1.5">
         <span className="truncate font-medium">{m.label}</span>
         <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[9px] font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-200" aria-label={m.tip} title={m.tip}>i</span>
       </span>
@@ -189,9 +196,9 @@ export default function GroupAnalytics({ tab }) {
   const Sample = ({ c, m }) => {
     const nodata = isNoData(c, m);
     const limited = isLimited(c, m);
-    if (nodata) return <span className="w-28 shrink-0 text-right text-[11px] font-medium text-slate-500 dark:text-slate-400">{sampleLabel(c, m, t)}</span>;
-    if (limited) return <span className="w-28 shrink-0 text-right"><span className="inline-flex rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">{sampleLabel(c, m, t)}</span></span>;
-    return <span className="w-28 shrink-0 text-right text-[11px] font-medium text-slate-500 dark:text-slate-400">{sampleLabel(c, m, t)}</span>;
+    if (nodata) return <span className="min-w-0 text-right text-[11px] font-medium leading-tight text-slate-500 dark:text-slate-400 break-words">{sampleLabel(c, m, t)}</span>;
+    if (limited) return <span className="min-w-0 text-right"><span className="inline-flex max-w-full rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold leading-tight text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300 break-words">{sampleLabel(c, m, t)}</span></span>;
+    return <span className="min-w-0 text-right text-[11px] font-medium leading-tight text-slate-500 dark:text-slate-400 break-words">{sampleLabel(c, m, t)}</span>;
   };
 
   const filterBar = (
@@ -254,15 +261,15 @@ export default function GroupAnalytics({ tab }) {
                   const nodata = isNoData(c, m);
                   const limited = isLimited(c, m);
                   return (
-                    <div key={m.key} className="grid grid-cols-[10rem_6rem_3.5rem_7rem] items-center gap-2 text-xs">
+                    <div key={m.key} className="grid grid-cols-[minmax(0,9.5rem)_minmax(3rem,1fr)_3rem_minmax(0,7rem)] items-center gap-2 text-xs">
                       <MetricLabel m={m} />
-                      <Bar c={c} value={m.fmt === 'num' ? Math.min(v ?? 0, 200) : (v ?? 0)} max={m.fmt === 'num' ? 200 : 100} muted={nodata} />
+                      <Bar c={c} value={v ?? 0} max={m.fmt === 'num' ? Math.max(1, ...cohorts.map((x) => m.value(x) ?? 0)) : 100} muted={nodata} />
                       <span className={`text-right font-semibold tabular-nums ${nodata ? 'text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>{fmtVal(m, v)}</span>
                       <Sample c={c} m={m} />
                     </div>
                   );
                 })}
-                <div className="grid grid-cols-[10rem_6rem_3.5rem_7rem] items-center gap-2 border-t border-slate-200/80 pt-2 text-xs dark:border-white/[0.08]">
+                <div className="grid grid-cols-[minmax(0,9.5rem)_minmax(3rem,1fr)_3rem_minmax(0,7rem)] items-center gap-2 border-t border-slate-200/80 pt-2 text-xs dark:border-white/[0.08]">
                   <span className="font-medium text-slate-700 dark:text-slate-200">{t('analytics.mAwards')}</span>
                   <span />
                   <span className="text-right font-semibold tabular-nums text-slate-900 dark:text-slate-100">{c.awards_n || 0}</span>

@@ -147,7 +147,10 @@
     "tipOnline": "Average submitted online test score percentage.",
     "tipCurriculum": "Average curriculum completion percentage per active student (completed lessons vs level cap).",
     "tipGames": "Share of correct game words out of total game words in the selected period.",
-    "tipPoints": "Net recognition points per active student in the selected period (reversals netted)."
+    "tipPoints": "Net recognition points per active student in the selected period (reversals netted).",
+    "mHwActivity": "Homework Activity",
+    "tipHwActivity": "Number of homework stages completed within the selected date range (actual completion activity, independent of due date).",
+    "insufficientDeadline": "Insufficient reliable deadline data"
   },
   "filters": {
     "search": "Search groups…",
@@ -205,10 +208,5 @@
   "noCustomGroupChip": "{{count}} without custom group",
   "editDetails": "Edit details",
   "noActiveDestination": "No other active group is available as a destination.",
-  "deleteBlocked": "Cannot delete: remove students/lessons first or deactivate the group.",
-  "mHwActivity": "Homework Activity",
-  "tipHwCompletion": "Share of available (non-locked) homework stages completed, for homework due in the selected period. Incomplete but available stages count in the denominator.",
-  "tipHwOnTime": "Share of completed homework (due in selected period) finished on or before due date. Excludes missing/unreliable legacy deadlines; shows insufficient data when none remain.",
-  "tipHwActivity": "Number of homework stages completed within the selected date range (actual completion activity, independent of due date).",
-  "insufficientDeadline": "Insufficient reliable deadline data"
+  "deleteBlocked": "Cannot delete: remove students/lessons first or deactivate the group."
 }
