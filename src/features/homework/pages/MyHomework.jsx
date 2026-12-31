@@ -748,33 +748,44 @@ export default function MyHomework() {
           </div>
           <div className="space-y-3">
             {filteredItems.filter(item => item.type === 'teacher').map((h, idx) => (
-              <HomeworkCard
-                key={h.id}
-                type="teacher"
-                title={h.title}
-                deadline={h.deadline}
-                homeworkId={h.id}
-                lessonId={h.lesson?.id}
-                lesson={h.lesson}
-                level={h.level}
-                teacherJourney={h.journey}
-                teacherSubmissionFiles={h.submittedFiles}
-                teacherGraded={h.graded}
-                teacherScore={h.status?.score}
-                teacherFeedback={h.status?.feedback}
-                assignmentFileUrl={h.file_url}
-                assignmentFileName={h.file_name}
-                onOpenFlow={(id) => {
-                  const open = teacherFlowHwId !== id;
-                  setTeacherFlowHwId(open ? id : null);
-                  if (open) ensureTeacherSummary(id);
-                }}
-                onOpenDetails={(id) => {
-                  const open = teacherDetailsHwId !== id;
-                  setTeacherDetailsHwId(open ? id : null);
-                  if (open) ensureTeacherSummary(id);
-                }}
-              />
+              <div key={h.id} className="space-y-0">
+                <HomeworkCard
+                  type="teacher"
+                  title={h.title}
+                  deadline={h.deadline}
+                  homeworkId={h.id}
+                  lessonId={h.lesson?.id}
+                  lesson={h.lesson}
+                  level={h.level}
+                  teacherJourney={h.journey}
+                  teacherSubmissionFiles={h.submittedFiles}
+                  teacherGraded={h.graded}
+                  teacherScore={h.status?.score}
+                  teacherFeedback={h.status?.feedback}
+                  assignmentFileUrl={h.file_url}
+                  assignmentFileName={h.file_name}
+                  onOpenFlow={(id) => {
+                    const open = teacherFlowHwId !== id;
+                    setTeacherFlowHwId(open ? id : null);
+                    if (open) ensureTeacherSummary(id);
+                  }}
+                  onOpenDetails={(id) => {
+                    const open = teacherDetailsHwId !== id;
+                    setTeacherDetailsHwId(open ? id : null);
+                    if (open) ensureTeacherSummary(id);
+                  }}
+                />
+                {teacherFlowHwId === h.id && (
+                  <div className="mt-3 border-t border-ink/5 pt-3 px-1">
+                    <HomeworkStages
+                      homeworkId={h.id}
+                      studentId={me?.id}
+                      onFinalized={() => { refreshHomeworkStatus?.(); }}
+                      contextTitle={h.title}
+                    />
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </>
