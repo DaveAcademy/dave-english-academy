@@ -31,7 +31,7 @@
   "deleteStudentMessage": "This will permanently remove {{name}} and their payment/attendance history. This can't be undone.",
   "realNameLabel": "Real name",
   "englishNameLabel": "English name",
-  "levelLabel": "Level",
+  "levelLabel": "Academic level (optional)",
   "groupOptionalLabel": "Group (optional)",
   "groupPlaceholder": "e.g. Morning D",
   "groupNone": "No group",
@@ -79,5 +79,11 @@
   "impAddedRest": ". New students default to Active with fee 0 — set each fee in Edit.",
   "impError": "Couldn't find any valid rows. Check the format and try again.",
   "impImporting": "Importing...",
-  "impImport": "Import"
+  "impImport": "Import",
+  "noAcademicLevel": "No academic level",
+  "teacherAccessBtn": "Teacher access",
+  "teacherAccessTitle": "Teacher access",
+  "teacherAccessHint": "For students with no academic level, grant access explicitly per teacher.",
+  "selectTeacher": "Select teacher",
+  "noTeacherAssignments": "No teacher assigned yet."
 }

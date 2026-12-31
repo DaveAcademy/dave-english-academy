@@ -42,5 +42,6 @@
   "update": "Update",
   "openNavMenu": "Open navigation menu",
   "studentPortal": "Student portal",
-  "routeError": "Something went wrong loading this page."
+  "routeError": "Something went wrong loading this page.",
+  "noLevel": "No level"
 }

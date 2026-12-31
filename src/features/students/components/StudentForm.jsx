@@ -1,6 +1,6 @@
 // StudentForm.jsx
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId, cloneElement, isValidElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { LEVELS, levelToken } from '../../../lib/levels';
@@ -8,7 +8,7 @@ import { LEVELS, levelToken } from '../../../lib/levels';
 const EMPTY_FORM = {
   real_name: '',
   english_name: '',
-  level: 'A',
+  level: '',
   group_id: '',
   phone: '',
   parent_phone: '',
@@ -27,6 +27,14 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
   const [saving, setSaving] = useState(false);
   const isEditing = Boolean(student);
 
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); onClose?.(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   const activeGroups = groups.filter((g) => g.active).sort((a, b) => a.name.localeCompare(b.name));
 
   useEffect(() => {
@@ -35,7 +43,7 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
         ? {
             real_name: student.real_name || '',
             english_name: student.english_name || '',
-            level: student.level || 'A',
+            level: student.level || '',
             group_id: student.group_id || '',
             phone: student.phone || '',
             parent_phone: student.parent_phone || '',
@@ -66,7 +74,7 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
     setError('');
     setSaving(true);
     try {
-      await onSave({ ...form, group_id: form.group_id || null, payment_deadline: deadline, monthly_fee: fee, telegram_chat_id: form.telegram_chat_id.trim() || null });
+      await onSave({ ...form, level: form.level || null, group_id: form.group_id || null, payment_deadline: deadline, monthly_fee: fee, telegram_chat_id: form.telegram_chat_id.trim() || null });
     } catch (err) {
       setError(err.message || t('genericError'));
     } finally {
@@ -75,11 +83,11 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
   };
 
   return (
-    <div className="ap-overlay fixed inset-0 z-30 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4">
-      <div className="ap-modal ap-modal-form flex max-h-[92vh] w-full flex-col rounded-t-2xl bg-white shadow-xl sm:max-w-lg sm:rounded-2xl">
+    <div className="ap-overlay fixed inset-0 z-30 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget && !saving) onClose?.(); }}>
+      <div role="dialog" aria-modal="true" aria-labelledby="student-form-title" tabIndex={-1} className="ap-modal ap-modal-form flex max-h-[92vh] w-full flex-col rounded-t-2xl bg-white shadow-xl outline-none sm:max-w-lg sm:rounded-2xl">
         <div className="ap-modal-head flex flex-shrink-0 items-center justify-between border-b border-ink/10 px-5 py-4">
-          <h2 className="font-display text-lg font-bold text-ink">{isEditing ? t('editStudent') : t('addStudent')}</h2>
-          <button onClick={onClose} aria-label={t('common:close', { defaultValue: 'Close' })} className="ap-modal-close rounded-md p-1 text-ink/40 hover:bg-ink/5 hover:text-ink">
+          <h2 id="student-form-title" className="font-display text-lg font-bold text-ink">{isEditing ? t('editStudent') : t('addStudent')}</h2>
+          <button type="button" onClick={onClose} aria-label={t('common:close', { defaultValue: 'Close' })} className="ap-modal-close rounded-md p-1 text-ink/40 hover:bg-ink/5 hover:text-ink">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -90,15 +98,16 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
 
             <div className="ap-form-grid grid grid-cols-2 gap-4">
               <Field label={t('realNameLabel')} required span={2}>
-                <input required value={form.real_name} onChange={(e) => update({ real_name: e.target.value })} className="input" />
+                <input required aria-label={t('realNameLabel')} value={form.real_name} onChange={(e) => update({ real_name: e.target.value })} className="input" />
               </Field>
 
               <Field label={t('englishNameLabel')} span={2}>
-                <input value={form.english_name} onChange={(e) => update({ english_name: e.target.value })} className="input" />
+                <input aria-label={t('englishNameLabel')} value={form.english_name} onChange={(e) => update({ english_name: e.target.value })} className="input" />
               </Field>
 
-              <Field label={t('levelLabel')} required>
-                <select value={form.level} onChange={(e) => update({ level: e.target.value })} className="input">
+              <Field label={t('levelLabel')}>
+                <select aria-label={t('levelLabel')} value={form.level} onChange={(e) => update({ level: e.target.value })} className="input">
+                  <option value="">{t('noAcademicLevel')}</option>
                   {LEVELS.map((lv) => (
                     <option key={lv} value={lv}>{levelToken(lv)}</option>
                   ))}
@@ -106,7 +115,7 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
               </Field>
 
               <Field label={t('groupOptionalLabel')}>
-                <select value={form.group_id} onChange={(e) => update({ group_id: e.target.value })} className="input">
+                <select aria-label={t('groupOptionalLabel')} value={form.group_id} onChange={(e) => update({ group_id: e.target.value })} className="input">
                   <option value="">{t('groupNone')}</option>
                   {activeGroups.map((g) => (
                     <option key={g.id} value={g.id}>
@@ -117,7 +126,7 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
               </Field>
 
               <Field label={t('statusLabel')}>
-                <select value={form.status} onChange={(e) => update({ status: e.target.value })} className="input">
+                <select aria-label={t('statusLabel')} value={form.status} onChange={(e) => update({ status: e.target.value })} className="input">
                   <option value="Active">{t('common:active')}</option>
                   <option value="Inactive">{t('common:inactive')}</option>
                 </select>
@@ -189,12 +198,14 @@ export default function StudentForm({ student, onClose, onSave, groups = [] }) {
 }
 
 function Field({ label, required, span = 1, children }) {
+  const id = useId();
+  const child = isValidElement(children) ? cloneElement(children, { id }) : children;
   return (
     <div className={`ap-form-field ${span === 2 ? 'ap-span-2 col-span-2' : 'col-span-2 sm:col-span-1'}`}>
-      <label className="mb-1 block text-xs font-semibold text-ink/60">
+      <label htmlFor={id} className="mb-1 block text-xs font-semibold text-ink/60">
         {label} {required && <span className="text-inactive">*</span>}
       </label>
-      {children}
+      {child}
     </div>
   );
 }
