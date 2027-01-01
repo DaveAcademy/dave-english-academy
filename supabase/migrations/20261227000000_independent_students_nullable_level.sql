@@ -33,32 +33,7 @@ DROP POLICY IF EXISTS tsa_teacher_read_own ON public.teacher_student_assignments
 CREATE POLICY tsa_teacher_read_own ON public.teacher_student_assignments
   FOR SELECT USING (teacher_id = auth.uid() AND public.is_teacher());
 
--- 3) Helper: teacher can access student?
--- Standard leveled students: preserve existing level-based access (teacher assigned to that level) OR any-teacher legacy? 
--- To preserve existing legitimate teacher access for standard students AND protect independent students:
--- - leveled student: accessible to admin/own/any teacher (legacy broad) BUT prefer level assignment; we keep broad teacher read for leveled students to avoid breaking existing flows.
--- - level-less student: accessible only to admin/own/explicitly assigned teacher.
-CREATE OR REPLACE FUNCTION public.teacher_can_access_student(p_teacher_id uuid, p_student_id bigint)
-RETURNS boolean
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path TO 'public'
-AS $fn$
-  select exists (
-    select 1 from public.students s
-    where s.id = p_student_id
-      and (
-        s.level is not null
-        or exists (
-          select 1 from public.teacher_student_assignments tsa
-          where tsa.teacher_id = p_teacher_id and tsa.student_id = s.id
-        )
-      )
-  );
-$fn$;
-
--- 4) Students RLS: protect independent (null-level) students from unassigned teachers
+-- 3) Students RLS: protect independent (null-level) students from unassigned teachers
 DROP POLICY IF EXISTS students_teacher_read ON public.students;
 CREATE POLICY students_teacher_read ON public.students
   FOR SELECT USING (
