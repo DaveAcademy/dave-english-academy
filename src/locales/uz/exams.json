@@ -132,5 +132,9 @@
   "lockRosterDesc": "Bu ishtirokchilar ro'yxatini hozir muzlatadi. O'tkazish/ro'yxatdan o'tish uni o'zgartirmaydi. Yakunlashdan oldin baholanmaganlarni sabab bilan qo'shish/olib tashlash mumkin.",
   "rosterChangeTitle": "Ro'yxatni yangilash",
   "rosterChangeDesc": "Bu qulflangan ro'yxatni o'zgartiradi. Mavjud balli ishtirokchini olib tashlab bo'lmaydi.",
-  "reasonRequired": "Sabab (majburiy)"
+  "reasonRequired": "Sabab (majburiy)",
+  "confirm": "Tasdiqlash",
+  "saving": "Saqlanmoqda...",
+  "cancel": "Bekor qilish",
+  "errorGeneric": "Xatolik yuz berdi. Qayta urinib ko'ring."
 }

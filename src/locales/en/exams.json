@@ -132,5 +132,9 @@
   "lockRosterDesc": "This freezes the participant list now. Transfers/registrations won't change it. You can still add/remove ungraded participants with reason before finalization.",
   "rosterChangeTitle": "Update roster",
   "rosterChangeDesc": "This changes the locked roster. Participants with existing scores cannot be removed.",
-  "reasonRequired": "Reason (required)"
+  "reasonRequired": "Reason (required)",
+  "confirm": "Confirm",
+  "saving": "Saving...",
+  "cancel": "Cancel",
+  "errorGeneric": "Something went wrong. Please try again."
 }

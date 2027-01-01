@@ -933,21 +933,41 @@ export default function Exams() {
       )}
 
       {rosterAction && (
-        <ConfirmDialog
-          open={!!rosterAction}
-          title={rosterAction.mode==='lock' ? t('lockRosterTitle') : t('rosterChangeTitle')}
-          description={rosterAction.mode==='lock' ? t('lockRosterDesc') : t('rosterChangeDesc')}
-          confirmLabel={rosterBusy ? t('saving') : t('confirm')}
-          cancelLabel={t('cancel')}
-          busy={rosterBusy}
-          onCancel={() => { if(!rosterBusy){ setRosterAction(null); setRosterReason(''); } }}
-          onConfirm={handleRosterConfirm}
-        >
-          <div className="mt-3">
-            <label className="mb-1 block text-xs font-semibold text-ink/60">{t('reasonRequired')}</label>
-            <input className="ap-input w-full rounded-lg border border-ink/10 px-3 py-2 text-sm" value={rosterReason} onChange={e=>setRosterReason(e.target.value)} />
+        <div className="ap-overlay ap-overlay-center fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4">
+          <div className="ap-modal ap-modal-sm w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+            <h2 className="font-display text-lg font-bold text-ink">
+              {rosterAction.mode==='lock' ? t('lockRosterTitle') : t('rosterChangeTitle')}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink/60">
+              {rosterAction.mode==='lock' ? t('lockRosterDesc') : t('rosterChangeDesc')}
+            </p>
+            <div className="mt-3">
+              <label className="mb-1 block text-xs font-semibold text-ink/60">{t('reasonRequired')}</label>
+              <input
+                className="ap-input w-full rounded-lg border border-ink/10 px-3 py-2 text-sm"
+                value={rosterReason}
+                onChange={e=>setRosterReason(e.target.value)}
+                autoFocus
+              />
+            </div>
+            <div className="ap-modal-foot ap-foot-flush mt-6 flex justify-end gap-2 border-t-0 bg-transparent px-0 py-0">
+              <button
+                onClick={() => { if(!rosterBusy){ setRosterAction(null); setRosterReason(''); } }}
+                disabled={rosterBusy}
+                className="ap-btn ap-btn-ghost rounded-lg px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-ink/5 disabled:opacity-60"
+              >
+                {t('cancel')}
+              </button>
+              <button
+                onClick={handleRosterConfirm}
+                disabled={rosterBusy || !rosterReason.trim()}
+                className="ap-btn ap-btn-primary rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-card hover:bg-brand-700 disabled:opacity-60"
+              >
+                {rosterBusy ? t('saving') : t('confirm')}
+              </button>
+            </div>
           </div>
-        </ConfirmDialog>
+        </div>
       )}
       {finalizeTarget && (
         <ConfirmDialog
