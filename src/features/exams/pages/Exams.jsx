@@ -359,11 +359,11 @@ export default function Exams() {
       } else {
         await updateExamRosterFor(selectedExam.id, rosterAction.studentId, rosterAction.mode, reason, true);
       }
-      toast.show(t('rosterUpdated'));
       setRosterAction(null);
       setRosterReason('');
-    } catch {
-      toast.show(t('errorGeneric'));
+      setNotice({ tone: 'ok', text: t('rosterUpdated') });
+    } catch (e) {
+      setNotice({ tone: 'error', text: e?.message || t('errorGeneric') });
     } finally {
       setRosterBusy(false);
     }
