@@ -99,14 +99,23 @@ $$;
 revoke all on function public.internal_lock_exam_roster (bigint, uuid, text, text) from public;
 
 -- Auto-lock before first score/submission row is written.
+-- Historical safety: only auto-lock when this is the first score row for the exam.
+-- Existing partially graded historical exams remain unlocked and require reviewed recovery.
 create or replace function public.exam_scores_auto_lock_roster ()
 returns trigger
 language plpgsql
 security definer
 set search_path = public
 as $$
+declare
+  v_existing int;
 begin
-  perform public.internal_lock_exam_roster (new.exam_id, auth.uid (), 'auto-lock before first score/submission', 'lock_auto');
+  select count(*) into v_existing
+  from public.exam_scores
+  where exam_id = new.exam_id and id <> new.id;
+  if v_existing = 0 then
+    perform public.internal_lock_exam_roster (new.exam_id, auth.uid (), 'auto-lock before first score/submission', 'lock_auto');
+  end if;
   return new;
 end;
 $$;
@@ -241,6 +250,41 @@ $$;
 
 revoke all on function public.admin_update_exam_roster (bigint, bigint, text, text, boolean) from public;
 grant execute on function public.admin_update_exam_roster (bigint, bigint, text, text, boolean) to authenticated;
+
+
+-- Extend finalized-score guard to also reject submissions outside locked roster.
+create or replace function public.enforce_exam_scores_finalized_guard ()
+returns trigger
+language plpgsql
+as $$
+declare
+  v_finalized timestamptz;
+  v_locked timestamptz;
+begin
+  if current_user = 'postgres' then
+    return coalesce (new, old);
+  end if;
+
+  select finalized_at, roster_locked_at into v_finalized, v_locked
+  from public.exams
+  where id = coalesce (new.exam_id, old.exam_id);
+
+  if v_finalized is not null then
+    raise exception 'Exam is finalized; scores are immutable. Use the administrator Edit Scores flow.';
+  end if;
+
+  if v_locked is not null and tg_op in ('INSERT', 'UPDATE') then
+    if not exists (
+      select 1 from public.exam_participants ep
+      where ep.exam_id = new.exam_id and ep.student_id = new.student_id
+    ) then
+      raise exception 'Student is not in the locked exam roster.';
+    end if;
+  end if;
+
+  return coalesce (new, old);
+end;
+$$;
 
 -- finalize_exam: respects locked roster (does not recompute when locked).
 create or replace function public.finalize_exam (p_exam_id bigint)

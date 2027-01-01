@@ -121,5 +121,16 @@
   "editScoreConfirm": "Save {{count}} correction(s)? The exam stays finalized and every change is recorded.",
   "editScoreSuccess": "Score correction saved.",
   "saveFailed": "Could not save the changes. Please try again.",
-  "noParticipants": "No participants were recorded for this exam."
+  "noParticipants": "No participants were recorded for this exam.",
+  "lockRoster": "Lock roster",
+  "rosterLockedBadge": "Roster locked",
+  "rosterManageHint": "Roster is locked. Add/remove participants before finalization (reason required).",
+  "selectStudentToAdd": "Select student to add",
+  "addParticipant": "Add",
+  "rosterUpdated": "Roster updated.",
+  "lockRosterTitle": "Lock exam roster",
+  "lockRosterDesc": "This freezes the participant list now. Transfers/registrations won't change it. You can still add/remove ungraded participants with reason before finalization.",
+  "rosterChangeTitle": "Update roster",
+  "rosterChangeDesc": "This changes the locked roster. Participants with existing scores cannot be removed.",
+  "reasonRequired": "Reason (required)"
 }

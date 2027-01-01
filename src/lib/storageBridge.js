@@ -1073,6 +1073,37 @@ export async function listExamScoreAudit(examId) {
   return data;
 }
 
+export async function lockExamRoster(examId, reason = null) {
+  const { data, error } = await supabase.rpc('lock_exam_roster', {
+    p_exam_id: examId,
+    p_reason: reason,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function updateExamRoster(examId, studentId, action, reason, confirm = false) {
+  const { data, error } = await supabase.rpc('admin_update_exam_roster', {
+    p_exam_id: examId,
+    p_student_id: studentId,
+    p_action: action,
+    p_reason: reason,
+    p_confirm: confirm,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function listExamRosterAudit(examId) {
+  const { data, error } = await supabase
+    .from('exam_roster_audit')
+    .select('*')
+    .eq('exam_id', examId)
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return data;
+}
+
 // ---------- Homework ----------
 
 export async function listHomework() {

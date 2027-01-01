@@ -39,7 +39,7 @@ export default function Exams() {
   const isAdmin = role === 'administrator';
   const {
     students, exams, examScores, examParticipants, lessons,
-    addExam, editExam, removeExam, setExamScoreForStudent, finalizeExamFor, editFinalizedScoreFor, error,
+    addExam, editExam, removeExam, setExamScoreForStudent, finalizeExamFor, editFinalizedScoreFor, lockExamRosterFor, updateExamRosterFor, error,
   } = useAcademy();
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -52,6 +52,9 @@ export default function Exams() {
   const [notice, setNotice] = useState(null);
   const [finalizeTarget, setFinalizeTarget] = useState(null);
   const [finalizeBusy, setFinalizeBusy] = useState(false);
+  const [rosterAction, setRosterAction] = useState(null); // {mode:'add'|'remove'|'lock', studentId?}
+  const [rosterReason, setRosterReason] = useState('');
+  const [rosterBusy, setRosterBusy] = useState(false);
   // Finalized-exam score correction modal (administrator only). Drafts are
   // keyed by student id and hold raw input strings until Save validates them.
   const [scoresExamId, setScoresExamId] = useState(null);
@@ -68,6 +71,8 @@ export default function Exams() {
   const dateLocale = i18n.language === 'uz' ? 'uz' : 'en-US';
   const studentsById = useMemo(() => new Map(students.map((s) => [s.id, s])), [students]);
   const isFinalized = (exam) => exam?.finalized_at != null;
+  const isLocked = (exam) => exam?.roster_locked_at != null;
+  const isRosterFrozen = (exam) => isLocked(exam) || isFinalized(exam);
 
   const sortedExams = useMemo(() => [...exams].sort((a, b) => new Date(b.exam_date) - new Date(a.exam_date)), [exams]);
   const selectedExam = sortedExams.find((e) => e.id === selectedExamId) || sortedExams[0] || null;
@@ -157,11 +162,13 @@ export default function Exams() {
   const selectedExamClosed = selectedExam ? isExamClosed(selectedExam) : false;
   const selectedExamUpcoming = selectedExam ? isUpcoming(selectedExam) : false;
   const examIsFinalized = selectedExam ? isFinalized(selectedExam) : false;
+  const examIsLocked = selectedExam ? isLocked(selectedExam) : false;
+  const examIsRosterFrozen = selectedExam ? isRosterFrozen(selectedExam) : false;
 
-  // Frozen roster of a finalized exam. LEFT-JOIN semantics: a participant
+  // Frozen roster for locked/finalized exam. LEFT-JOIN semantics: a participant
   // whose student row is missing still renders (as "Former student" with
   // the stored level_at_exam), never dropped.
-  const finalizedRosterFor = useCallback((exam) => {
+  const frozenRosterFor = useCallback((exam) => {
     return examParticipants
       .filter((p) => p.exam_id === exam.id)
       .map((p) => {
@@ -237,7 +244,7 @@ export default function Exams() {
   // where the student is listed.
   const closedExamStudentsBase = useMemo(() => {
     if (!selectedExam) return activeStudents;
-    if (isFinalized(selectedExam)) return finalizedRosterFor(selectedExam);
+    if (isRosterFrozen(selectedExam)) return frozenRosterFor(selectedExam);
     if (isExamClosed(selectedExam)) {
       return eligibleStudentsFor(selectedExam).filter((s) => s.status === 'Active');
     }
@@ -251,7 +258,7 @@ export default function Exams() {
       if (s.status === 'Active' && scoredIds.has(s.id) && !merged.has(s.id)) merged.set(s.id, s);
     }
     return [...merged.values()].sort((a, b) => a.real_name.localeCompare(b.real_name));
-  }, [selectedExam, activeStudents, students, examScores, finalizedRosterFor]);
+  }, [selectedExam, activeStudents, students, examScores, frozenRosterFor]);
 
   const filteredStudents = useMemo(
     () =>
@@ -340,6 +347,27 @@ export default function Exams() {
     const graded = eligible.filter((s) => isExamGraded(finalizeTarget, s)).length;
     return { graded, ungraded: eligible.length - graded };
   }, [finalizeTarget, students, examScores]);
+
+  const handleRosterConfirm = async () => {
+    if (!rosterAction || !selectedExam) return;
+    const reason = rosterReason.trim();
+    if (!reason) return;
+    setRosterBusy(true);
+    try {
+      if (rosterAction.mode === 'lock') {
+        await lockExamRosterFor(selectedExam.id, reason);
+      } else {
+        await updateExamRosterFor(selectedExam.id, rosterAction.studentId, rosterAction.mode, reason, true);
+      }
+      toast.show(t('rosterUpdated'));
+      setRosterAction(null);
+      setRosterReason('');
+    } catch {
+      toast.show(t('errorGeneric'));
+    } finally {
+      setRosterBusy(false);
+    }
+  };
 
   const handleFinalizeConfirm = async () => {
     if (!finalizeTarget) return;
@@ -757,6 +785,14 @@ export default function Exams() {
                   <Pencil size={15} /> {t('editGrades')}
                 </button>
               )}
+              {isAdmin && !selectedExamUpcoming && !examIsRosterFrozen && (
+                <button
+                  onClick={() => { setRosterReason(''); setRosterAction({ mode: 'lock' }); }}
+                  className="ap-btn ap-btn-secondary flex items-center gap-1.5 rounded-lg border border-ink/10 px-4 py-2 text-sm font-semibold text-ink/70 hover:bg-ink/5"
+                >
+                  <Lock size={15} /> {t('lockRoster')}
+                </button>
+              )}
               {isAdmin && !selectedExamUpcoming && !examIsFinalized && (
                 <button
                   onClick={() => setFinalizeTarget(selectedExam)}
@@ -775,11 +811,48 @@ export default function Exams() {
               )}
             </div>
           </div>
-          {examIsFinalized && (
+          {(examIsLocked || examIsFinalized) && (
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/60">
-                <Lock size={11} /> {t('finalizedBadge')}
-              </span>
+              {examIsLocked && !examIsFinalized && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+                  <Lock size={11} /> {t('rosterLockedBadge')}
+                </span>
+              )}
+              {examIsFinalized && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/60">
+                  <Lock size={11} /> {t('finalizedBadge')}
+                </span>
+              )}
+            </div>
+          )}
+          {isAdmin && examIsLocked && !examIsFinalized && (
+            <div className="mb-3 rounded-xl border border-ink/10 bg-white p-3 shadow-card">
+              <p className="mb-2 text-xs font-semibold text-ink/60">{t('rosterManageHint')}</p>
+              <div className="mb-2 flex flex-wrap gap-2">
+                <select id="roster-add-select" className="ap-input rounded-lg border border-ink/10 px-2 py-1.5 text-xs" defaultValue="">
+                  <option value="">{t('selectStudentToAdd')}</option>
+                  {students.filter(s => s.status === 'Active' && !examParticipants.some(p => p.exam_id===selectedExam.id && p.student_id===s.id)).map(s => (
+                    <option key={s.id} value={s.id}>{s.real_name}</option>
+                  ))}
+                </select>
+                <button type="button" className="ap-btn ap-btn-secondary rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-semibold"
+                  onClick={() => { const v=document.getElementById('roster-add-select')?.value; if(v){ setRosterReason(''); setRosterAction({mode:'add', studentId:Number(v)}); } }}>
+                  {t('addParticipant')}
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {frozenRosterFor(selectedExam).map(p => {
+                  const hasScore = examScores.some(sc => sc.exam_id===selectedExam.id && sc.student_id===p.id && sc.score != null);
+                  return (
+                    <span key={p.id} className="inline-flex items-center gap-1 rounded-full bg-ink/5 px-2 py-1 text-[10px] font-semibold text-ink/70">
+                      {p.real_name}{hasScore ? ' (scored)' : ''}
+                      {!hasScore && (
+                        <button type="button" className="ml-1 text-red-500 hover:text-red-700" onClick={() => { setRosterReason(''); setRosterAction({mode:'remove', studentId:p.id}); }}>x</button>
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
             </div>
           )}
           {examIsFinalized ? (
@@ -859,6 +932,23 @@ export default function Exams() {
         />
       )}
 
+      {rosterAction && (
+        <ConfirmDialog
+          open={!!rosterAction}
+          title={rosterAction.mode==='lock' ? t('lockRosterTitle') : t('rosterChangeTitle')}
+          description={rosterAction.mode==='lock' ? t('lockRosterDesc') : t('rosterChangeDesc')}
+          confirmLabel={rosterBusy ? t('saving') : t('confirm')}
+          cancelLabel={t('cancel')}
+          busy={rosterBusy}
+          onCancel={() => { if(!rosterBusy){ setRosterAction(null); setRosterReason(''); } }}
+          onConfirm={handleRosterConfirm}
+        >
+          <div className="mt-3">
+            <label className="mb-1 block text-xs font-semibold text-ink/60">{t('reasonRequired')}</label>
+            <input className="ap-input w-full rounded-lg border border-ink/10 px-3 py-2 text-sm" value={rosterReason} onChange={e=>setRosterReason(e.target.value)} />
+          </div>
+        </ConfirmDialog>
+      )}
       {finalizeTarget && (
         <ConfirmDialog
           title={t('finalizeExamTitle')}

@@ -742,6 +742,38 @@ export function useAcademyData() {
     }
   }, []);
 
+  const lockExamRosterFor = useCallback(async (examId, reason = null) => {
+    try {
+      const result = await db.lockExamRoster(examId, reason);
+      const [refreshedExams, refreshedParticipants] = await Promise.all([
+        db.listExams(),
+        db.listExamParticipants(),
+      ]);
+      setExams((refreshedExams || []).map((e) => ({ ...e, level: normalizeAcademyLevel(e.level) })));
+      setExamParticipants(refreshedParticipants || []);
+      return result;
+    } catch (e) {
+      setError('Could not lock exam roster. Please try again.');
+      throw e;
+    }
+  }, []);
+
+  const updateExamRosterFor = useCallback(async (examId, studentId, action, reason, confirm = false) => {
+    try {
+      const result = await db.updateExamRoster(examId, studentId, action, reason, confirm);
+      const [refreshedParticipants, refreshedExams] = await Promise.all([
+        db.listExamParticipants(),
+        db.listExams(),
+      ]);
+      setExamParticipants(refreshedParticipants || []);
+      setExams((refreshedExams || []).map((e) => ({ ...e, level: normalizeAcademyLevel(e.level) })));
+      return result;
+    } catch (e) {
+      setError('Could not update exam roster. Please try again.');
+      throw e;
+    }
+  }, []);
+
   const addHomework = useCallback(async (data) => {
     try {
       const record = await db.createHomework(data);
@@ -1286,6 +1318,8 @@ export function useAcademyData() {
     setExamScoreForStudent,
     finalizeExamFor,
     editFinalizedScoreFor,
+    lockExamRosterFor,
+    updateExamRosterFor,
     addHomework,
     editHomework,
     removeHomework,

@@ -80,7 +80,7 @@ export default function MyExams() {
     return [...exams]
       .filter((e) => {
         if (examScores.some((s) => s.exam_id === e.id && s.student_id === me.id)) return true;
-        if (e.finalized_at != null) {
+        if (e.finalized_at != null || e.roster_locked_at != null) {
           return examParticipants.some((p) => p.exam_id === e.id && p.student_id === me.id);
         }
         return !e.level || e.level === me.level;
