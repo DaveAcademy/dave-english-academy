@@ -96,6 +96,26 @@ export default function Exams() {
     return examDay > todayLocal;
   };
 
+  // Frozen roster for locked/finalized exam. LEFT-JOIN semantics: a participant
+  // whose student row is missing still renders (as "Former student" with
+  // the stored level_at_exam), never dropped.
+  const frozenRosterFor = useCallback((exam) => {
+    return examParticipants
+      .filter((p) => p.exam_id === exam.id)
+      .map((p) => {
+        const student = studentsById.get(p.student_id);
+        return {
+          id: p.student_id,
+          real_name: student?.real_name || t('formerStudent'),
+          level: p.level_at_exam || student?.level || null,
+          status: p.was_active ? 'Active' : 'Inactive',
+          isFormer: !student,
+          absent: p.absent === true,
+        };
+      })
+      .sort((a, b) => a.real_name.localeCompare(b.real_name));
+  }, [examParticipants, studentsById, t]);
+
   // "Eligible for this exam" used to mean "currently active student in the
   // exam's level" - but that includes students who joined the level long
   // after the exam happened and never actually took it, which permanently
@@ -115,6 +135,8 @@ export default function Exams() {
   // still gates whether that student *can act* on the exam now (RLS), just
   // not whether they counted as a historical participant.
   const eligibleStudentsFor = (exam) => {
+    // Locked/finalized exams count only the frozen participant roster.
+    if (isRosterFrozen(exam)) return frozenRosterFor(exam);
     const examDay = toLocalDay(exam.exam_date);
     return students.filter((s) => {
       if (examScores.some((sc) => sc.exam_id === exam.id && sc.student_id === s.id)) return true;
@@ -164,26 +186,6 @@ export default function Exams() {
   const examIsFinalized = selectedExam ? isFinalized(selectedExam) : false;
   const examIsLocked = selectedExam ? isLocked(selectedExam) : false;
   const examIsRosterFrozen = selectedExam ? isRosterFrozen(selectedExam) : false;
-
-  // Frozen roster for locked/finalized exam. LEFT-JOIN semantics: a participant
-  // whose student row is missing still renders (as "Former student" with
-  // the stored level_at_exam), never dropped.
-  const frozenRosterFor = useCallback((exam) => {
-    return examParticipants
-      .filter((p) => p.exam_id === exam.id)
-      .map((p) => {
-        const student = studentsById.get(p.student_id);
-        return {
-          id: p.student_id,
-          real_name: student?.real_name || t('formerStudent'),
-          level: p.level_at_exam || student?.level || null,
-          status: p.was_active ? 'Active' : 'Inactive',
-          isFormer: !student,
-          absent: p.absent === true,
-        };
-      })
-      .sort((a, b) => a.real_name.localeCompare(b.real_name));
-  }, [examParticipants, studentsById, t]);
 
   const sortedLessons = useMemo(
     () =>
@@ -346,7 +348,7 @@ export default function Exams() {
     const eligible = eligibleStudentsFor(finalizeTarget);
     const graded = eligible.filter((s) => isExamGraded(finalizeTarget, s)).length;
     return { graded, ungraded: eligible.length - graded };
-  }, [finalizeTarget, students, examScores]);
+  }, [finalizeTarget, students, examScores, examParticipants]);
 
   const handleRosterConfirm = async () => {
     if (!rosterAction || !selectedExam) return;
