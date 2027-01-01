@@ -191,7 +191,7 @@ as $$
 declare
   v_is_student_self boolean;
 begin
-  if current_user = 'postgres' then
+  if current_setting('app.exam_score_audit_skip', true) = 'on' then
     return new;
   end if;
 
@@ -349,6 +349,8 @@ begin
     set absent = p_absent
     where exam_id = p_exam_id and student_id = p_student_id;
   end if;
+
+  perform set_config('app.exam_score_audit_skip', 'on', true);
 
   if v_had_row then
     update public.exam_scores
