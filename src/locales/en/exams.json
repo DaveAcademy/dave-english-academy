@@ -95,5 +95,31 @@
   "cdStarting": "Exam is starting",
   "cdNoUpcoming": "No upcoming exams",
   "cdWritingExam": "Writing Exam",
-  "cdSpeakingExam": "Speaking Exam"
+  "cdSpeakingExam": "Speaking Exam",
+  "finalizeExam": "Finalize",
+  "finalizeExamTitle": "Finalize exam?",
+  "finalizeExamMessage": "This permanently locks \"{{title}}\" and freezes its participant roster. Graded: {{graded}}, ungraded: {{ungraded}}. Later score changes are possible only through Edit scores and are recorded in the correction history.",
+  "finalizeExamConfirm": "Finalize exam",
+  "finalizeSuccess": "Exam finalized: {{graded}} graded, {{ungraded}} ungraded.",
+  "finalizedBadge": "Finalized",
+  "editScores": "Edit scores",
+  "editScoresTitle": "Edit finalized scores",
+  "correctionHistory": "Correction history",
+  "auditEmpty": "No corrections recorded yet.",
+  "auditLoadFailed": "Could not load correction history.",
+  "auditSource": {
+    "initial_entry": "Initial entry",
+    "student_submit": "Student submission",
+    "admin_edit": "Administrator edit"
+  },
+  "absent": "Absent",
+  "absentChip": "Absent",
+  "gradingPending": "Grading pending",
+  "formerStudent": "Former student",
+  "previousScore": "Previous",
+  "newScore": "New",
+  "editScoreConfirm": "Save {{count}} correction(s)? The exam stays finalized and every change is recorded.",
+  "editScoreSuccess": "Score correction saved.",
+  "saveFailed": "Could not save the changes. Please try again.",
+  "noParticipants": "No participants were recorded for this exam."
 }

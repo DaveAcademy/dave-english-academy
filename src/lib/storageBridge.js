@@ -1032,6 +1032,47 @@ export async function setExamScore(examId, studentId, score, feedback = null) {
   return listExamScores();
 }
 
+// ---------- Exam finalization (migration 20270102000000) ----------
+// Once finalized, direct client writes to exam_scores are rejected by the
+// database - these are the only paths left: finalize once (freezes the
+// participant roster), then correct individual scores via the audited RPC.
+
+export async function finalizeExam(examId) {
+  const { data, error } = await supabase.rpc('finalize_exam', { p_exam_id: examId });
+  if (error) throw error;
+  return data;
+}
+
+export async function editFinalizedScore(examId, studentId, { score, feedback, absent } = {}) {
+  const { data, error } = await supabase.rpc('edit_finalized_score', {
+    p_exam_id: examId,
+    p_student_id: studentId,
+    p_score: score,
+    p_feedback: feedback,
+    p_absent: absent,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function listExamParticipants() {
+  const { data, error } = await supabase
+    .from('exam_participants')
+    .select('exam_id,student_id,level_at_exam,was_active,absent');
+  if (error) throw error;
+  return data;
+}
+
+export async function listExamScoreAudit(examId) {
+  const { data, error } = await supabase
+    .from('exam_score_audit')
+    .select('*')
+    .eq('exam_id', examId)
+    .order('changed_at', { ascending: false });
+  if (error) throw error;
+  return data;
+}
+
 // ---------- Homework ----------
 
 export async function listHomework() {

@@ -95,5 +95,31 @@
   "cdStarting": "Imtihon boshlanmoqda",
   "cdNoUpcoming": "Yaqinlashayotgan imtihonlar yo'q",
   "cdWritingExam": "Yozma imtihon",
-  "cdSpeakingExam": "Og'zaki imtihon"
+  "cdSpeakingExam": "Og'zaki imtihon",
+  "finalizeExam": "Yakunlash",
+  "finalizeExamTitle": "Imtihonni yakunlaysizmi?",
+  "finalizeExamMessage": "Bu \"{{title}}\" imtihonini butunlay qulflaydi va ishtirokchilar ro'yxatini muzlatadi. Baholangan: {{graded}}, baholanmagan: {{ungraded}}. Keyingi o'zgarishlar faqat \"Ballarni tahrirlash\" orqali amalga oshiriladi va tuzatishlar tarixida qayd etiladi.",
+  "finalizeExamConfirm": "Imtihonni yakunlash",
+  "finalizeSuccess": "Imtihon yakunlandi: {{graded}} baholangan, {{ungraded}} baholanmagan.",
+  "finalizedBadge": "Qulflangan",
+  "editScores": "Ballarni tahrirlash",
+  "editScoresTitle": "Yakunlangan imtihon ballarini tahrirlash",
+  "correctionHistory": "Tuzatishlar tarixi",
+  "auditEmpty": "Hali tuzatishlar qayd etilmagan.",
+  "auditLoadFailed": "Tuzatishlar tarixini yuklab bo'lmadi.",
+  "auditSource": {
+    "initial_entry": "Birinchi kiritish",
+    "student_submit": "O'quvchi topshirig'i",
+    "admin_edit": "Administrator tahriri"
+  },
+  "absent": "Kelmagan",
+  "absentChip": "Kelmagan",
+  "gradingPending": "Baholash kutilmoqda",
+  "formerStudent": "Sobiq o'quvchi",
+  "previousScore": "Avvalgi",
+  "newScore": "Yangi",
+  "editScoreConfirm": "{{count}} ta tuzatishni saqlaysizmi? Imtihon qulflangan holda qoladi va har bir o'zgarish qayd etiladi.",
+  "editScoreSuccess": "Ball tuzatishi saqlandi.",
+  "saveFailed": "O'zgarishlarni saqlab bo'lmadi. Qaytadan urinib ko'ring.",
+  "noParticipants": "Bu imtihon uchun ishtirokchilar qayd etilmagan."
 }

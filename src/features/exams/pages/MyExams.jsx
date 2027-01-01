@@ -19,7 +19,7 @@ import ErrorBanner from '../../../components/ErrorBanner';
 import ExamCountdown, { isExamUpcoming, formatTashkentTime } from '../components/ExamCountdown';
 import { SkeletonList } from '../../../components/Skeleton';
 
-const STATUS_TONE = { graded: 'brand', upcoming: 'info', expired: 'neutral', resultPending: 'neutral', notSubmitted: 'neutral' };
+const STATUS_TONE = { graded: 'brand', upcoming: 'info', expired: 'neutral', resultPending: 'neutral', notSubmitted: 'neutral', gradingPending: 'info', absent: 'neutral' };
 
 // Exam file extension for the type chip (e.g. "PDF"). Never invented:
 // empty when the file name carries no usable extension.
@@ -69,24 +69,47 @@ function countdownLabel(targetDateStr, t) {
 export default function MyExams() {
   const { t, i18n } = useTranslation(['exams', 'common', 'portal', 'dashboard']);
   const dateLocale = i18n.language === 'uz' ? 'uz' : 'en-US';
-  const { me, students, exams, examScores, loading, error } = useAcademy();
+  const { me, students, exams, examScores, examParticipants, loading, error } = useAcademy();
   const [actionError, setActionError] = useState(null);
 
+  // Finalized exams show only to students who are on the frozen roster
+  // (or who already have their own score row) - current level no longer
+  // decides visibility. Unfinalized exams keep the original level rule.
   const myExams = useMemo(() => {
     if (!me) return [];
     return [...exams]
-      .filter((e) => !e.level || e.level === me.level || examScores.some((s) => s.exam_id === e.id && s.student_id === me.id))
+      .filter((e) => {
+        if (examScores.some((s) => s.exam_id === e.id && s.student_id === me.id)) return true;
+        if (e.finalized_at != null) {
+          return examParticipants.some((p) => p.exam_id === e.id && p.student_id === me.id);
+        }
+        return !e.level || e.level === me.level;
+      })
       .sort((a, b) => new Date(b.exam_date) - new Date(a.exam_date));
-  }, [exams, me, examScores]);
+  }, [exams, me, examScores, examParticipants]);
 
   const scoreFor = (examId) => examScores.find((s) => s.exam_id === examId && s.student_id === me?.id);
+  const participantFor = (examId) => examParticipants.find((p) => p.exam_id === examId && p.student_id === me?.id);
 
-  const statusOf = (result, overdue, upcoming, isOral) => {
+  // A finalized exam is closed forever: no score yet means either the
+  // student was marked absent or grading is still pending - both are
+  // informational states, never "Not submitted" and never actionable.
+  const statusOf = (result, overdue, upcoming, isOral, exam, participant) => {
     if (result?.score != null) return 'graded';
+    if (exam?.finalized_at != null && participant) {
+      return participant.absent === true ? 'absent' : 'gradingPending';
+    }
     if (upcoming) return 'upcoming';
     if (isOral) return 'resultPending';
     if (overdue) return 'expired';
     return 'notSubmitted';
+  };
+
+  const statusLabel = (status) => {
+    if (status === 'expired') return t('awaitingTeacher');
+    if (status === 'gradingPending') return t('gradingPending');
+    if (status === 'absent') return t('absent');
+    return t(status);
   };
 
   // Exact timestamp when scheduled (starts_at), otherwise the legacy local
@@ -233,7 +256,7 @@ export default function MyExams() {
                   const isOral = e.exam_type === 'Oral';
                   const overdue = isOverdue(e);
                   const upcoming = true;
-                  const status = statusOf(result, overdue, upcoming, isOral);
+                  const status = statusOf(result, overdue, upcoming, isOral, e, participantFor(e.id));
                   const countdown = countdownLabel(e.exam_date, t);
                   return (
                     <div
@@ -253,7 +276,7 @@ export default function MyExams() {
                               {(e.exam_type === 'Written' || e.exam_type === 'Oral') && (
                                 <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white ${e.exam_type === 'Oral' ? 'bg-levelC' : 'bg-brand-600'}`}>{t(`examType.${e.exam_type}`)}</span>
                               )}
-                              <StatusPill tone={STATUS_TONE[status]}>{status === 'expired' ? t('awaitingTeacher') : t(status)}</StatusPill>
+                              <StatusPill tone={STATUS_TONE[status]}>{statusLabel(status)}</StatusPill>
                             </div>
                             <div className="mt-1.5 flex flex-wrap items-center gap-2">
                               <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700 ring-1 ring-brand-100">
@@ -318,8 +341,9 @@ export default function MyExams() {
                   const isOral = e.exam_type === 'Oral';
                   const overdue = isOverdue(e);
                   const upcoming = false;
-                  const status = statusOf(result, overdue, upcoming, isOral);
+                  const status = statusOf(result, overdue, upcoming, isOral, e, participantFor(e.id));
                   const expired = status === 'expired';
+                  const finalizedPending = status === 'gradingPending' || status === 'absent';
                   const pct = graded ? Math.round((result.score / (e.max_score || 100)) * 100) : null;
                   return (
                     <div
@@ -337,7 +361,7 @@ export default function MyExams() {
                             {(e.exam_type === 'Written' || e.exam_type === 'Oral') && (
                               <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1 ${e.exam_type === 'Oral' ? 'bg-levelC/10 text-levelC ring-levelC/20' : 'bg-brand-50 text-brand-700 ring-brand-100'}`}>{t(`examType.${e.exam_type}`)}</span>
                             )}
-                            <StatusPill tone={STATUS_TONE[status]}>{status === 'expired' ? t('awaitingTeacher') : t(status)}</StatusPill>
+                            <StatusPill tone={STATUS_TONE[status]}>{statusLabel(status)}</StatusPill>
                            </div>
                           <p className="mt-1 flex flex-wrap items-center gap-1 text-xs text-ink/50">
                             <Clock size={11} className="text-ink/30" /> {formatDateOnly(e.exam_date, dateLocale)} · {t('outOfScore', { max: e.max_score })}
@@ -362,7 +386,7 @@ export default function MyExams() {
                             </div>
                           )}
                           {expired && <p className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-inactive"><AlertTriangle size={12} /> {t('deadlinePassedWarning')}</p>}
-                          {!graded && !expired && (
+                          {!graded && !expired && !finalizedPending && (
                             <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-ink/55">
                               <FileCheck2 size={12} className="mt-0.5 shrink-0 text-ink/35" aria-hidden /> {t('inClassNote')}
                             </p>

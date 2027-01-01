@@ -5,10 +5,12 @@
 // not a filtered version of this page - same structural split the rest of
 // the app already uses between admin/teacher pages and the student portal).
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, FileCheck2, Pencil, Trash2, Download, CheckCircle2 } from 'lucide-react';
+import { Plus, FileCheck2, Pencil, Trash2, Download, CheckCircle2, Lock, History, X } from 'lucide-react';
 import { useAcademy } from '../../../lib/AcademyDataContext';
+import { useAuth } from '../../../lib/AuthContext';
+import { listExamScoreAudit } from '../../../lib/storageBridge';
 import { LevelBadge } from '../../../components/Badge';
 import ConfirmDialog from '../../../components/ConfirmDialog';
 import { getAttachmentUrl } from '../../../lib/db';
@@ -32,8 +34,13 @@ const EMPTY_FORM = {
 };
 
 export default function Exams() {
-  const { t } = useTranslation(['exams', 'common']);
-  const { students, exams, examScores, lessons, addExam, editExam, removeExam, setExamScoreForStudent, error } = useAcademy();
+  const { t, i18n } = useTranslation(['exams', 'common']);
+  const { role } = useAuth();
+  const isAdmin = role === 'administrator';
+  const {
+    students, exams, examScores, examParticipants, lessons,
+    addExam, editExam, removeExam, setExamScoreForStudent, finalizeExamFor, editFinalizedScoreFor, error,
+  } = useAcademy();
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
@@ -42,6 +49,25 @@ export default function Exams() {
   const [deletingExam, setDeletingExam] = useState(null);
   const [statusFilter, setStatusFilter] = useState('all');
   const [editingGrades, setEditingGrades] = useState(false);
+  const [notice, setNotice] = useState(null);
+  const [finalizeTarget, setFinalizeTarget] = useState(null);
+  const [finalizeBusy, setFinalizeBusy] = useState(false);
+  // Finalized-exam score correction modal (administrator only). Drafts are
+  // keyed by student id and hold raw input strings until Save validates them.
+  const [scoresExamId, setScoresExamId] = useState(null);
+  const [scoreDrafts, setScoreDrafts] = useState({});
+  const [scoreModalError, setScoreModalError] = useState('');
+  const [pendingCorrections, setPendingCorrections] = useState(null);
+  const [scoreSaveBusy, setScoreSaveBusy] = useState(false);
+  const [auditOpen, setAuditOpen] = useState(false);
+  const [auditRows, setAuditRows] = useState(null);
+  const [auditLoading, setAuditLoading] = useState(false);
+  const [auditError, setAuditError] = useState('');
+  const [auditExamId, setAuditExamId] = useState(null);
+
+  const dateLocale = i18n.language === 'uz' ? 'uz' : 'en-US';
+  const studentsById = useMemo(() => new Map(students.map((s) => [s.id, s])), [students]);
+  const isFinalized = (exam) => exam?.finalized_at != null;
 
   const sortedExams = useMemo(() => [...exams].sort((a, b) => new Date(b.exam_date) - new Date(a.exam_date)), [exams]);
   const selectedExam = sortedExams.find((e) => e.id === selectedExamId) || sortedExams[0] || null;
@@ -112,6 +138,8 @@ export default function Exams() {
   const isExamGraded = (exam, s) => examScores.some((sc) => sc.exam_id === exam.id && sc.student_id === s.id && sc.score != null);
 
   const isExamClosed = (exam) => {
+    // A finalized exam is permanently closed regardless of roster or scores.
+    if (isFinalized(exam)) return true;
     const eligible = eligibleStudentsFor(exam);
     if (eligible.length === 0) return false;
     return eligible.every((s) => s.status !== 'Active' || isExamGraded(exam, s));
@@ -128,6 +156,27 @@ export default function Exams() {
   const closedExams = useMemo(() => sortedExams.filter((e) => !isUpcoming(e) && isExamClosed(e)), [sortedExams, students, examScores]);
   const selectedExamClosed = selectedExam ? isExamClosed(selectedExam) : false;
   const selectedExamUpcoming = selectedExam ? isUpcoming(selectedExam) : false;
+  const examIsFinalized = selectedExam ? isFinalized(selectedExam) : false;
+
+  // Frozen roster of a finalized exam. LEFT-JOIN semantics: a participant
+  // whose student row is missing still renders (as "Former student" with
+  // the stored level_at_exam), never dropped.
+  const finalizedRosterFor = useCallback((exam) => {
+    return examParticipants
+      .filter((p) => p.exam_id === exam.id)
+      .map((p) => {
+        const student = studentsById.get(p.student_id);
+        return {
+          id: p.student_id,
+          real_name: student?.real_name || t('formerStudent'),
+          level: p.level_at_exam || student?.level || null,
+          status: p.was_active ? 'Active' : 'Inactive',
+          isFormer: !student,
+          absent: p.absent === true,
+        };
+      })
+      .sort((a, b) => a.real_name.localeCompare(b.real_name));
+  }, [examParticipants, studentsById, t]);
 
   const sortedLessons = useMemo(
     () =>
@@ -188,6 +237,7 @@ export default function Exams() {
   // where the student is listed.
   const closedExamStudentsBase = useMemo(() => {
     if (!selectedExam) return activeStudents;
+    if (isFinalized(selectedExam)) return finalizedRosterFor(selectedExam);
     if (isExamClosed(selectedExam)) {
       return eligibleStudentsFor(selectedExam).filter((s) => s.status === 'Active');
     }
@@ -201,7 +251,7 @@ export default function Exams() {
       if (s.status === 'Active' && scoredIds.has(s.id) && !merged.has(s.id)) merged.set(s.id, s);
     }
     return [...merged.values()].sort((a, b) => a.real_name.localeCompare(b.real_name));
-  }, [selectedExam, activeStudents, students, examScores]);
+  }, [selectedExam, activeStudents, students, examScores, finalizedRosterFor]);
 
   const filteredStudents = useMemo(
     () =>
@@ -282,6 +332,177 @@ export default function Exams() {
     if (url) window.open(url, '_blank', 'noopener');
   };
 
+  // ----- Finalization (administrator only) -----
+
+  const finalizeCounts = useMemo(() => {
+    if (!finalizeTarget) return { graded: 0, ungraded: 0 };
+    const eligible = eligibleStudentsFor(finalizeTarget);
+    const graded = eligible.filter((s) => isExamGraded(finalizeTarget, s)).length;
+    return { graded, ungraded: eligible.length - graded };
+  }, [finalizeTarget, students, examScores]);
+
+  const handleFinalizeConfirm = async () => {
+    if (!finalizeTarget) return;
+    const target = finalizeTarget;
+    setFinalizeBusy(true);
+    try {
+      const result = await finalizeExamFor(target.id);
+      setFinalizeTarget(null);
+      setEditingGrades(false);
+      setNotice({
+        tone: 'ok',
+        text: t('finalizeSuccess', { graded: result?.graded ?? 0, ungraded: result?.ungraded ?? 0 }),
+      });
+    } catch (e) {
+      setFinalizeTarget(null);
+      setNotice({ tone: 'error', text: e?.message || t('saveFailed') });
+    } finally {
+      setFinalizeBusy(false);
+    }
+  };
+
+  // ----- Finalized score correction modal (administrator only) -----
+
+  const scoresExam = scoresExamId != null ? exams.find((e) => e.id === scoresExamId) || null : null;
+
+  const modalRoster = useMemo(() => {
+    if (!scoresExam) return [];
+    return examParticipants
+      .filter((p) => p.exam_id === scoresExam.id)
+      .map((p) => {
+        const student = studentsById.get(p.student_id);
+        return {
+          id: p.student_id,
+          real_name: student?.real_name || t('formerStudent'),
+          level: p.level_at_exam || student?.level || null,
+          isFormer: !student,
+          absent: p.absent === true,
+        };
+      })
+      .sort((a, b) => a.real_name.localeCompare(b.real_name));
+  }, [scoresExam, examParticipants, studentsById, t]);
+
+  const resetScoresModal = () => {
+    setScoresExamId(null);
+    setScoreDrafts({});
+    setScoreModalError('');
+    setPendingCorrections(null);
+    setAuditOpen(false);
+    setAuditRows(null);
+    setAuditError('');
+    setAuditExamId(null);
+  };
+
+  const closeEditScores = () => {
+    if (scoreSaveBusy) return;
+    resetScoresModal();
+  };
+
+  const openEditScores = (exam) => {
+    const drafts = {};
+    for (const p of examParticipants.filter((x) => x.exam_id === exam.id)) {
+      const sc = examScores.find((s) => s.exam_id === exam.id && s.student_id === p.student_id) || {};
+      drafts[p.student_id] = {
+        score: sc.score != null ? String(sc.score) : '',
+        feedback: sc.feedback || '',
+        absent: p.absent === true,
+      };
+    }
+    setScoresExamId(exam.id);
+    setScoreDrafts(drafts);
+    setScoreModalError('');
+    setPendingCorrections(null);
+    setAuditOpen(false);
+    setAuditRows(null);
+    setAuditError('');
+    setAuditExamId(null);
+  };
+
+  const patchDraft = (studentId, patch) => {
+    setScoreDrafts((prev) => ({ ...prev, [studentId]: { ...prev[studentId], ...patch } }));
+    setScoreModalError('');
+  };
+
+  const buildCorrections = () => {
+    if (!scoresExam) return { corrections: [], error: '', hasChanges: false };
+    const max = Number(scoresExam.max_score) || 100;
+    const corrections = [];
+    let hasChanges = false;
+    for (const p of modalRoster) {
+      const draft = scoreDrafts[p.id];
+      if (!draft) continue;
+      const sc = examScores.find((s) => s.exam_id === scoresExam.id && s.student_id === p.id) || {};
+      const origScore = sc.score != null ? Number(sc.score) : null;
+      const origFeedback = sc.feedback || null;
+      const origAbsent = p.absent === true;
+      const rawScore = String(draft.score ?? '').trim();
+      const newScore = rawScore === '' ? null : Number(rawScore);
+      const newFeedback = draft.feedback === '' ? null : draft.feedback;
+      const newAbsent = !!draft.absent;
+      if (rawScore !== (origScore != null ? String(origScore) : '')) hasChanges = true;
+      if ((newFeedback ?? '') !== (origFeedback ?? '')) hasChanges = true;
+      if (newAbsent !== origAbsent) hasChanges = true;
+      if (newScore != null && (!Number.isFinite(newScore) || newScore < 0 || newScore > max)) {
+        return { corrections: [], error: t('scoreOutOfRange', { max }), hasChanges: true };
+      }
+      if ((newScore ?? null) !== origScore || (newFeedback ?? null) !== origFeedback || newAbsent !== origAbsent) {
+        // Absent never implies a zero score - an empty score stays null.
+        corrections.push({ studentId: p.id, patch: { score: newScore, feedback: newFeedback, absent: newAbsent } });
+      }
+    }
+    return { corrections, error: '', hasChanges };
+  };
+
+  const draftCheck = scoresExam ? buildCorrections() : { corrections: [], error: '', hasChanges: false };
+
+  const requestSaveCorrections = () => {
+    const { corrections, error: validationError } = buildCorrections();
+    if (validationError) {
+      setScoreModalError(validationError);
+      return;
+    }
+    if (corrections.length === 0) return;
+    setScoreModalError('');
+    setPendingCorrections(corrections);
+  };
+
+  const confirmSaveCorrections = async () => {
+    if (!scoresExam || !pendingCorrections || pendingCorrections.length === 0) return;
+    setScoreSaveBusy(true);
+    try {
+      for (const c of pendingCorrections) {
+        await editFinalizedScoreFor(scoresExam.id, c.studentId, c.patch);
+      }
+      resetScoresModal();
+      setNotice({ tone: 'ok', text: t('editScoreSuccess') });
+    } catch (e) {
+      setPendingCorrections(null);
+      setScoreModalError(e?.message || t('saveFailed'));
+    } finally {
+      setScoreSaveBusy(false);
+    }
+  };
+
+  const toggleAudit = async () => {
+    if (auditOpen) {
+      setAuditOpen(false);
+      return;
+    }
+    setAuditOpen(true);
+    if (!scoresExam || auditExamId === scoresExam.id) return;
+    setAuditLoading(true);
+    setAuditError('');
+    try {
+      const rows = await listExamScoreAudit(scoresExam.id);
+      setAuditRows(rows || []);
+      setAuditExamId(scoresExam.id);
+    } catch (e) {
+      setAuditError(e?.message || t('auditLoadFailed'));
+    } finally {
+      setAuditLoading(false);
+    }
+  };
+
   // Same row markup for all three sections - only the exam list and the
   // trailing status column differ (Upcoming shows nothing extra, Active
   // shows a live graded/total progress count, Completed shows the
@@ -304,6 +525,7 @@ export default function Exams() {
                       {e.level && <LevelBadge level={e.level} />}
                       {section === 'upcoming' && <span className="inline-flex items-center rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">{t('upcomingBadge')}</span>}
                       {section === 'completed' && <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600"><CheckCircle2 size={11} /> {t('completedBadge')}</span>}
+                      {isFinalized(e) && <span className="inline-flex items-center gap-1 rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/60"><Lock size={11} /> {t('finalizedBadge')}</span>}
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-ink/65">
                       <p><span className="text-ink/40">{t('colType')}:</span> {t(`examType.${e.exam_type || 'Written'}`)}</p>
@@ -347,6 +569,7 @@ export default function Exams() {
                       {e.level && <LevelBadge level={e.level} />}
                       {section === 'upcoming' && <span className="flex items-center gap-1 rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">{t('upcomingBadge')}</span>}
                       {section === 'completed' && <span className="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600"><CheckCircle2 size={11} /> {t('completedBadge')}</span>}
+                      {isFinalized(e) && <span className="flex items-center gap-1 rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/60"><Lock size={11} /> {t('finalizedBadge')}</span>}
                     </div>
                   </td>
                   <td className="px-3 py-2 text-ink/70">{t(`examType.${e.exam_type || 'Written'}`)}</td>
@@ -385,6 +608,19 @@ export default function Exams() {
       </header>
 
       {error && <div className="mb-4 rounded-lg border border-inactive/30 bg-inactive/5 px-4 py-3 text-sm text-inactive">{error}</div>}
+
+      {notice && (
+        <div
+          role="status"
+          className={`mb-4 rounded-lg border px-4 py-3 text-sm ${
+            notice.tone === 'error'
+              ? 'border-inactive/30 bg-inactive/5 text-inactive'
+              : 'border-brand-200 bg-brand-50 text-brand-700'
+          }`}
+        >
+          {notice.text}
+        </div>
+      )}
 
       {formOpen && (
         <form onSubmit={handleCreate} className="mb-4 grid gap-3 rounded-xl bg-white p-4 shadow-card sm:grid-cols-2">
@@ -513,7 +749,7 @@ export default function Exams() {
                   <Download size={13} /> {selectedExam.file_name || t('examFileDefault')}
                 </button>
               )}
-              {selectedExamClosed && !editingGrades && (
+              {selectedExamClosed && !editingGrades && !examIsFinalized && (
                 <button
                   onClick={() => setEditingGrades(true)}
                   className="ap-btn ap-btn-primary flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-card hover:bg-brand-700"
@@ -521,9 +757,71 @@ export default function Exams() {
                   <Pencil size={15} /> {t('editGrades')}
                 </button>
               )}
+              {isAdmin && !selectedExamUpcoming && !examIsFinalized && (
+                <button
+                  onClick={() => setFinalizeTarget(selectedExam)}
+                  className="ap-btn ap-btn-secondary flex items-center gap-1.5 rounded-lg border border-ink/10 px-4 py-2 text-sm font-semibold text-ink/70 hover:bg-ink/5"
+                >
+                  <Lock size={15} /> {t('finalizeExam')}
+                </button>
+              )}
+              {isAdmin && examIsFinalized && (
+                <button
+                  onClick={() => openEditScores(selectedExam)}
+                  className="ap-btn ap-btn-primary flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-card hover:bg-brand-700"
+                >
+                  <Pencil size={15} /> {t('editScores')}
+                </button>
+              )}
             </div>
           </div>
-          {selectedExamClosed && !editingGrades ? (
+          {examIsFinalized && (
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/60">
+                <Lock size={11} /> {t('finalizedBadge')}
+              </span>
+            </div>
+          )}
+          {examIsFinalized ? (
+            filteredStudents.length === 0 ? (
+              <div className="rounded-xl bg-white p-8 text-center shadow-card">
+                <p className="text-sm font-semibold text-ink/60">
+                  {closedExamStudentsBase.length === 0 ? t('noParticipants') : t('noOutstandingStudents')}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {filteredStudents.map((s) => {
+                  const answer = answerOf(s.id);
+                  const graded = answer.score != null;
+                  const absent = !!s.absent;
+                  return (
+                    <div key={s.id} className="rounded-xl bg-white p-3 shadow-card">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <p className="font-semibold text-ink break-words">{s.real_name}</p>
+                            {s.level && <LevelBadge level={s.level} />}
+                            {absent ? (
+                              <span className="rounded-full bg-inactive/10 px-2 py-0.5 text-[10px] font-bold text-inactive">{t('absentChip')}</span>
+                            ) : !graded ? (
+                              <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink/40">{t('notGraded')}</span>
+                            ) : (
+                              <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600">{t('graded')}</span>
+                            )}
+                          </div>
+                          {answer.feedback && <p className="mt-1 text-xs text-ink/60">{answer.feedback}</p>}
+                        </div>
+                        <p className="flex-shrink-0 text-sm font-bold text-brand-600">
+                          {graded ? t('scoreOutOfMax', { score: answer.score, max: selectedExam.max_score }) : absent ? t('absentChip') : t('notGraded')}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )
+          ) : selectedExamClosed && !editingGrades ? (
             <ExamResultsView
               examMaxScore={selectedExam.max_score}
               students={filteredStudents}
@@ -558,6 +856,182 @@ export default function Exams() {
           confirmLabel={t('common:delete')}
           onConfirm={handleDelete}
           onCancel={() => setDeletingExam(null)}
+        />
+      )}
+
+      {finalizeTarget && (
+        <ConfirmDialog
+          title={t('finalizeExamTitle')}
+          message={t('finalizeExamMessage', {
+            title: finalizeTarget.title,
+            graded: finalizeCounts.graded,
+            ungraded: finalizeCounts.ungraded,
+          })}
+          confirmLabel={t('finalizeExamConfirm')}
+          busy={finalizeBusy}
+          onConfirm={handleFinalizeConfirm}
+          onCancel={() => { if (!finalizeBusy) setFinalizeTarget(null); }}
+        />
+      )}
+
+      {scoresExam && (
+        <div
+          className="ap-overlay ap-overlay-center fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="edit-finalized-scores-title"
+        >
+          <div className="ap-modal ap-modal-detail flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
+            <div className="ap-modal-head flex items-center justify-between gap-3 border-b border-ink/10 px-4 py-3">
+              <div className="min-w-0">
+                <h2 id="edit-finalized-scores-title" className="font-display text-lg font-bold text-ink">{t('editScoresTitle')}</h2>
+                <p className="ap-modal-sub truncate text-xs text-ink/50">{scoresExam.title}</p>
+              </div>
+              <button
+                type="button"
+                onClick={closeEditScores}
+                disabled={scoreSaveBusy}
+                className="ap-modal-close inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink/50 hover:bg-ink/5 disabled:opacity-60"
+                aria-label={t('common:close')}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="ap-modal-body-scroll min-h-0 flex-1 space-y-2 overflow-y-auto px-4 py-3">
+              {scoreModalError && (
+                <p role="alert" className="rounded-lg border border-inactive/30 bg-inactive/5 px-3 py-2 text-xs font-semibold text-inactive">{scoreModalError}</p>
+              )}
+              {modalRoster.length === 0 ? (
+                <p className="rounded-xl bg-white p-6 text-center text-sm font-semibold text-ink/60 shadow-card">{t('noParticipants')}</p>
+              ) : (
+                modalRoster.map((p) => {
+                  const draft = scoreDrafts[p.id] || { score: '', feedback: '', absent: false };
+                  const max = Number(scoresExam.max_score) || 100;
+                  return (
+                    <div key={p.id} className="rounded-xl border border-ink/[0.06] bg-white p-3 shadow-card">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="font-semibold text-ink break-words">{p.real_name}</p>
+                        {p.level && <LevelBadge level={p.level} />}
+                      </div>
+                      <div className="mt-2 grid gap-2 sm:grid-cols-[8rem_1fr]">
+                        <div>
+                          <label htmlFor={`final-score-${p.id}`} className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-ink/40">
+                            {t('scorePlaceholder')}
+                          </label>
+                          <input
+                            id={`final-score-${p.id}`}
+                            type="number"
+                            min="0"
+                            max={max}
+                            value={draft.score}
+                            onChange={(ev) => patchDraft(p.id, { score: ev.target.value })}
+                            placeholder={t('scorePlaceholder')}
+                            className="ap-input w-full rounded-lg border border-ink/10 px-3 py-2 text-sm"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor={`final-feedback-${p.id}`} className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-ink/40">
+                            {t('feedbackPlaceholder')}
+                          </label>
+                          <input
+                            id={`final-feedback-${p.id}`}
+                            type="text"
+                            value={draft.feedback}
+                            onChange={(ev) => patchDraft(p.id, { feedback: ev.target.value })}
+                            placeholder={t('feedbackPlaceholder')}
+                            className="ap-input w-full rounded-lg border border-ink/10 px-3 py-2 text-sm"
+                          />
+                        </div>
+                      </div>
+                      <label className="mt-2 inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-xs font-semibold text-ink/70">
+                        <input
+                          type="checkbox"
+                          checked={!!draft.absent}
+                          onChange={(ev) => patchDraft(p.id, { absent: ev.target.checked })}
+                          className="h-4 w-4 rounded border-ink/20"
+                        />
+                        {t('absent')}
+                      </label>
+                    </div>
+                  );
+                })
+              )}
+
+              {auditOpen && (
+                <div className="mt-3 rounded-xl border border-ink/[0.06] bg-paper/60 p-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wide text-ink/50">{t('correctionHistory')}</h3>
+                  {auditLoading ? (
+                    <p className="mt-2 text-xs text-ink/50">{t('common:loading')}</p>
+                  ) : auditError ? (
+                    <p role="alert" className="mt-2 text-xs font-semibold text-inactive">{auditError}</p>
+                  ) : !auditRows || auditRows.length === 0 ? (
+                    <p className="mt-2 text-xs text-ink/50">{t('auditEmpty')}</p>
+                  ) : (
+                    <ul className="mt-2 space-y-2">
+                      {auditRows.map((row, idx) => (
+                        <li key={idx} className="rounded-lg bg-white px-3 py-2 text-xs text-ink/70 shadow-card">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-semibold text-ink">
+                              {t('previousScore')}: {row.previous_score ?? '—'} → {t('newScore')}: {row.new_score ?? '—'}
+                            </span>
+                            <span className="text-[11px] text-ink/45">
+                              {row.changed_at ? new Date(row.changed_at).toLocaleString(dateLocale) : '—'}
+                            </span>
+                          </div>
+                          <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-ink/50">
+                            <span>{t(`auditSource.${row.source}`, { defaultValue: row.source })}</span>
+                            <span>·</span>
+                            <span>{t('common:administrator')}</span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="ap-modal-foot flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 px-4 py-3">
+              <button
+                type="button"
+                onClick={toggleAudit}
+                aria-pressed={auditOpen}
+                className="ap-btn ap-btn-secondary inline-flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-xs font-semibold text-ink/70 hover:bg-ink/5"
+              >
+                <History size={15} /> {t('correctionHistory')}
+              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={closeEditScores}
+                  disabled={scoreSaveBusy}
+                  className="ap-btn ap-btn-ghost rounded-lg px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-ink/5 disabled:opacity-60"
+                >
+                  {t('common:cancel')}
+                </button>
+                <button
+                  type="button"
+                  onClick={requestSaveCorrections}
+                  disabled={scoreSaveBusy || !draftCheck.hasChanges}
+                  className="ap-btn ap-btn-primary inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+                >
+                  {t('common:saveChanges')}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {pendingCorrections && (
+        <ConfirmDialog
+          title={t('editScoresTitle')}
+          message={t('editScoreConfirm', { count: pendingCorrections.length })}
+          confirmLabel={t('common:save')}
+          busy={scoreSaveBusy}
+          onConfirm={confirmSaveCorrections}
+          onCancel={() => { if (!scoreSaveBusy) setPendingCorrections(null); }}
         />
       )}
     </div>

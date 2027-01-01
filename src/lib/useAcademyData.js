@@ -92,6 +92,7 @@ export function useAcademyData() {
   const [lessonAttendance, setLessonAttendanceState] = useState([]);
   const [exams, setExams] = useState([]);
   const [examScores, setExamScoresState] = useState([]);
+  const [examParticipants, setExamParticipants] = useState([]);
   const [homework, setHomework] = useState([]);
   const [homeworkStatus, setHomeworkStatusState] = useState([]);
   const [homeworkSubmissionFiles, setHomeworkSubmissionFilesState] = useState([]);
@@ -159,6 +160,7 @@ export function useAcademyData() {
     lessonAttendance: db.listLessonAttendance,
     exams: db.listExams,
     examScores: db.listExamScores,
+    examParticipants: db.listExamParticipants,
     homework: db.listHomework,
     homeworkStatus: db.listHomeworkStatus,
     certificates: db.listCertificates,
@@ -179,6 +181,7 @@ export function useAcademyData() {
       case 'lessonAttendance': setLessonAttendanceState(value); break;
       case 'exams': setExams((value || []).map((e) => ({ ...e, level: normalizeAcademyLevel(e.level) }))); break;
       case 'examScores': setExamScoresState(value); break;
+      case 'examParticipants': setExamParticipants(value || []); break;
       case 'homework': setHomework(value); break;
       case 'homeworkStatus': setHomeworkStatusState(value); break;
       case 'certificates': setCertificates(value); break;
@@ -707,6 +710,38 @@ export function useAcademyData() {
     }
   }, []);
 
+  const finalizeExamFor = useCallback(async (examId) => {
+    try {
+      const result = await db.finalizeExam(examId);
+      const [refreshedExams, refreshedParticipants] = await Promise.all([
+        db.listExams(),
+        db.listExamParticipants(),
+      ]);
+      setExams((refreshedExams || []).map((e) => ({ ...e, level: normalizeAcademyLevel(e.level) })));
+      setExamParticipants(refreshedParticipants || []);
+      return result;
+    } catch (e) {
+      setError('Could not finalize exam. Please try again.');
+      throw e;
+    }
+  }, []);
+
+  const editFinalizedScoreFor = useCallback(async (examId, studentId, patch) => {
+    try {
+      const result = await db.editFinalizedScore(examId, studentId, patch);
+      const [refreshedScores, refreshedParticipants] = await Promise.all([
+        db.listExamScores(),
+        db.listExamParticipants(),
+      ]);
+      setExamScoresState(refreshedScores || []);
+      setExamParticipants(refreshedParticipants || []);
+      return result;
+    } catch (e) {
+      setError('Could not save exam score. Please try again.');
+      throw e;
+    }
+  }, []);
+
   const addHomework = useCallback(async (data) => {
     try {
       const record = await db.createHomework(data);
@@ -1138,7 +1173,7 @@ export function useAcademyData() {
   }, []);
 
   const reloadAll = useCallback(async () => {
-    const [s, p, a, le, la, ex, es, hw, hs, cert] = await Promise.all([
+    const [s, p, a, le, la, ex, es, ep, hw, hs, cert] = await Promise.all([
       db.listStudents(),
       db.listLegacyPaymentsForBackup(),
       db.listAttendance(),
@@ -1146,6 +1181,7 @@ export function useAcademyData() {
       db.listLessonAttendance(),
       db.listExams(),
       db.listExamScores(),
+      db.listExamParticipants(),
       db.listHomework(),
       db.listHomeworkStatus(),
       db.listCertificates(),
@@ -1157,6 +1193,7 @@ export function useAcademyData() {
     setLessonAttendanceState(la);
     setExams(ex);
     setExamScoresState(es);
+    setExamParticipants(ep);
     setHomework(hw);
     setHomeworkStatusState(hs);
     setCertificates(cert);
@@ -1205,6 +1242,7 @@ export function useAcademyData() {
     lessonAttendance,
     exams,
     examScores,
+    examParticipants,
     homework,
     homeworkStatus,
     homeworkSubmissionFiles,
@@ -1246,6 +1284,8 @@ export function useAcademyData() {
     editExam,
     removeExam,
     setExamScoreForStudent,
+    finalizeExamFor,
+    editFinalizedScoreFor,
     addHomework,
     editHomework,
     removeHomework,
